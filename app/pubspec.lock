@@ -428,10 +428,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_svg
-      sha256: "4565a66f0a968f2e1ab4197854686990258aadab9572eb80a7655053a01dc302"
+      sha256: "5b0dd02de78d110e4acaca042e3be80c9b2ec04c1f41a83ca39a717497c7e2d2"
       url: "https://pub.dev"
     source: hosted
-    version: "2.5.0"
+    version: "2.5.1"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -664,10 +664,10 @@ packages:
     dependency: "direct main"
     description:
       name: ml_linalg
-      sha256: fc0db6e388896397fdf6c7e2ce4e4e038773054bfc9459ccec45f11afec23fb7
+      sha256: "88bb0de33d068e1ee0c422663a7b5447b5b7326c0f9b082c3ec5937cf96333e1"
       url: "https://pub.dev"
     source: hosted
-    version: "13.12.9"
+    version: "13.13.0"
   native_toolchain_c:
     dependency: transitive
     description:
