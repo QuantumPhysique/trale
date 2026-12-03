@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -32,11 +33,28 @@ void main() {
       }
     });
 
-    test('exportString produces correct header', () async {
+    test('exportString writes one user with its measurements', () async {
       await box.add(Measurement(weight: 75.0, date: DateTime(2024, 1, 1)));
-      final String export = db.exportString;
-      expect(export, startsWith('# This file was created with trale.\n'));
-      expect(export, contains('#Date weight[kg]'));
+      expect(jsonDecode(db.exportString), <String, Object>{
+        'app': 'trale',
+        'version': 1,
+        'users': <Object>[
+          <String, Object>{
+            'measurements': <Object>[
+              <String, Object>{
+                'date': '2024-01-01T00:00:00.000',
+                'weight_kg': 75.0,
+              },
+            ],
+          },
+        ],
+      });
+    });
+
+    test('parseString rejects a backup of an unknown version', () {
+      const String backup =
+          '{"app": "trale", "version": 2, "users": [{"measurements": []}]}';
+      expect(() => db.parseString(exportString: backup), throwsFormatException);
     });
 
     test(

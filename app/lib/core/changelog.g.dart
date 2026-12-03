@@ -10,6 +10,11 @@ part of 'changelog.dart';
 const Changelog changelog = Changelog(<ChangelogEntry>[
   ChangelogEntry(
     version: 'Unreleased',
+    sections: <ChangelogSection, List<String>>{
+      ChangelogSection.addedFeatures: <String>[
+        'Backups are now saved as JSON, older backups can still be imported',
+      ],
+    },
   ),
   ChangelogEntry(
     version: '1.6.1',

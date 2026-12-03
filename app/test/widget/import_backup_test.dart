@@ -13,8 +13,8 @@ import '../helpers/widget_test_helper.dart';
 
 // Covers the file picker side of importBackup, which is the part the
 // file_picker 12 upgrade touched: which file is handed to the parser, how its
-// extension decides between the txt and csv branches, and what happens when
-// the user backs out.  The parsers themselves are covered by
+// extension decides between the json, txt and csv branches, and what happens
+// when the user backs out.  The parsers themselves are covered by
 // import_parser_test.dart, and the insert path is untouched by the upgrade —
 // every test here stops at the confirmation dialog, which lists exactly what
 // was parsed.
@@ -132,6 +132,17 @@ void main() {
   /// Number of measurement rows listed in the confirmation dialog.
   int listedMeasurements() => find.byType(AutoSizeText).evaluate().length;
 
+  testWidgets('a picked legacy .txt backup is routed to the txt parser', (
+    WidgetTester tester,
+  ) async {
+    installPicker('trale_legacy.txt', content: traleBackup);
+
+    await runImport(tester);
+
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(listedMeasurements(), 3);
+  });
+
   testWidgets('a picked .csv backup is routed to the csv parser', (
     WidgetTester tester,
   ) async {
@@ -169,7 +180,7 @@ void main() {
     );
 
     installPicker(
-      'trale_roundtrip.txt',
+      'trale_roundtrip.json',
       content: MeasurementDatabase().exportString,
     );
 

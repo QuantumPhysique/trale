@@ -69,3 +69,9 @@ const int refitEveryDayUpTo = 60;
 
 /// New days with measurements between two refits after that.
 const int refitIntervalDays = 7;
+
+/// App name a backup file is marked with.
+const String backupApp = 'trale';
+
+/// Version of the backup format; every change to the format raises it.
+const int backupVersion = 1;
