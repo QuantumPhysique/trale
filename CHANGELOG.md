@@ -14,6 +14,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added Features and Improvements 🙌:
+- Backups are now saved as JSON, older backups can still be imported
+
 ## [1.6.1] - 2026-11-24
 
 ### Bugfix 🐛:

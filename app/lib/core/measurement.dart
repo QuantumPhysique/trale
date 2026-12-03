@@ -13,6 +13,23 @@ class Measurement {
   }) : assert(weight.isFinite, 'weight must be a finite number'),
        assert(weight > 0, 'weight must be positive');
 
+  /// Parses a [Measurement] from an entry written by [toJson].
+  ///
+  /// Throws a [FormatException] if the date or weight is missing or invalid.
+  factory Measurement.fromJson(Map<String, dynamic> json) {
+    if (json case {
+      'date': final String dateString,
+      'weight_kg': final num weightKg,
+    }) {
+      final DateTime? date = DateTime.tryParse(dateString);
+      final double weight = weightKg.toDouble();
+      if (date != null && weight.isFinite && weight > 0) {
+        return Measurement(weight: weight, date: date, isMeasured: true);
+      }
+    }
+    throw FormatException('Invalid measurement in backup: $json');
+  }
+
   /// weight of measurement
   @HiveField(0)
   final double weight;
@@ -52,29 +69,27 @@ class Measurement {
   /// return date in milliseconds
   int get dateInMs => date.millisecondsSinceEpoch;
 
-  /// return string for export
+  /// Entry of the backup file.
   ///
-  /// The date is truncated to millisecond precision so that exports always
+  /// The date is truncated to millisecond precision so that backups always
   /// use the same number of fractional digits.
-  String get exportString {
-    final DateTime truncatedDate = DateTime.fromMillisecondsSinceEpoch(
+  Map<String, Object> toJson() => <String, Object>{
+    'date': DateTime.fromMillisecondsSinceEpoch(
       date.millisecondsSinceEpoch,
       isUtc: date.isUtc,
-    );
-    return '${truncatedDate.toIso8601String()} '
-        '${weight.toStringAsFixed(10)}';
-  }
+    ).toIso8601String(),
+    'weight_kg': weight,
+  };
 
-  /// Parses a [Measurement] from an [exportString] produced by [exportString].
+  /// Parses a [Measurement] from a line of a legacy `.txt` backup.
   ///
-  /// Throws a [FormatException] if the string is malformed or contains
+  /// Throws a [FormatException] if the line is malformed or contains
   /// an invalid weight or date.
-  static Measurement fromString({required String exportString}) {
-    final List<String> parts = exportString.split(' ');
+  static Measurement fromString({required String line}) {
+    final List<String> parts = line.split(' ');
     if (parts.length != 2) {
       throw FormatException(
-        'Invalid measurement format (expected "<date> <weight>"): '
-        '$exportString',
+        'Invalid measurement format (expected "<date> <weight>"): $line',
       );
     }
     final DateTime? date = DateTime.tryParse(parts[0]);

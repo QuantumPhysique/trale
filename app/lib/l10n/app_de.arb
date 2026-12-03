@@ -37,7 +37,7 @@
     "home": "Start",
     "import": "Importiere Backup",
     "importDialog": "Importiere alle Messwerte in die aktuelle Messreihe. Dies kann nicht rückgängig gemacht werden!",
-    "importSubtitle": "Messwerte aus einem .txt-Backup oder einer .csv-Datei importieren.",
+    "importSubtitle": "Messwerte aus einer Sicherung oder einer .csv-Datei importieren.",
     "importingAbort": "Import abgebrochen.",
     "interpolation": "Interpolation",
     "intro1": "drücke",
@@ -335,7 +335,7 @@
     "@userDialogTitle": {
         "description": "User settings"
     },
-    "importLongDescription": "Du kannst Messwerte importieren. Das löscht existierende Messwerte nicht und doppelte Einträge werden ignoriert. „.txt“-Dateien von trale und „.csv“-Dateien von OpenScales werden unterstützt. In „.csv“-Dateien müssen die Spalten als „weight“ und „datetime“ benannt sein. Andernfalls wird die erste Spalte als Zeitpunkt und die Zweite als Gewicht interpretiert. Eine „.txt“-Datei sollte eines der folgenden Formate verwenden:",
+    "importLongDescription": "Du kannst Messwerte importieren. Das löscht existierende Messwerte nicht und doppelte Einträge werden ignoriert. „.json“-Sicherungen und „.txt“-Dateien von trale sowie „.csv“-Dateien von OpenScales werden unterstützt. In „.csv“-Dateien müssen die Spalten als „weight“ und „datetime“ benannt sein. Andernfalls wird die erste Spalte als Zeitpunkt und die Zweite als Gewicht interpretiert. Eine „.txt“-Datei sollte eines der folgenden Formate verwenden:",
     "@importLongDescription": {
         "description": "Explanation of which files are supported by import."
     },

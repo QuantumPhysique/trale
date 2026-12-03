@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/core/constants.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_interpolation.dart';
@@ -310,34 +311,43 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
   /// get largest measurement
   Measurement get latestMeasurement => sortedMeasurements.first.measurement;
 
-  /// return string for export
-  String get exportString {
-    const String header =
-        '# This file was created with trale.\n'
-        '#Date weight[kg]\n';
-    final String body = <String>[
-      for (final Measurement m in measurements) m.exportString,
-    ].join('\n');
-    return header + body;
-  }
+  /// Backup file content as JSON, holding the measurements of one user.
+  String get exportString =>
+      const JsonEncoder.withIndent('  ').convert(<String, Object>{
+        'app': backupApp,
+        'version': backupVersion,
+        'users': <Map<String, Object>>[
+          <String, Object>{
+            'measurements': <Map<String, Object>>[
+              for (final Measurement m in measurements) m.toJson(),
+            ],
+          },
+        ],
+      });
 
-  /// parse list of measurements from export string
+  /// Parses the measurements from a backup written by [exportString].
+  ///
+  /// Throws a [FormatException] if the content is no trale backup, has an
+  /// unknown version, does not hold exactly one user or an invalid entry.
   List<Measurement> parseString({required String exportString}) {
-    final List<String> lines = const LineSplitter().convert(exportString);
-    lines.removeWhere((String element) => element.startsWith('#'));
-
-    final List<Measurement> results = <Measurement>[];
-    for (final String line in lines) {
-      try {
-        results.add(Measurement.fromString(exportString: line));
-      } on FormatException catch (e) {
-        QPAppLogger.warning(
-          'Skipping invalid measurement line',
-          tag: 'Database',
-          error: e,
-        );
-      }
+    final Object? backup = jsonDecode(exportString);
+    if (backup is! Map<String, dynamic> || backup['app'] != backupApp) {
+      throw const FormatException('Not a trale backup');
     }
-    return results;
+    if (backup['version'] != backupVersion) {
+      throw FormatException('Unknown backup version: ${backup['version']}');
+    }
+    if (backup case {
+      'users': <Object?>[{'measurements': final List<dynamic> entries}],
+    }) {
+      return <Measurement>[
+        for (final Object? entry in entries)
+          if (entry is Map<String, dynamic>)
+            Measurement.fromJson(entry)
+          else
+            throw FormatException('Invalid measurement in backup: $entry'),
+      ];
+    }
+    throw const FormatException('Backup must hold exactly one user');
   }
 }

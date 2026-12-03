@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -25,7 +26,7 @@ Future<bool> exportBackup(BuildContext context, {bool share = false}) async {
   );
   final DateFormat formatter = DateFormat('yyyy-MM-dd');
   final String filename = 'trale_${formatter.format(DateTime.now())}';
-  const String fileext = 'txt';
+  const String fileext = 'json';
   final Directory localPath = await getTemporaryDirectory();
   final String path = '${localPath.path}/$filename.$fileext';
   final File file = File(path);
@@ -47,7 +48,7 @@ Future<bool> exportBackup(BuildContext context, {bool share = false}) async {
       name: filename,
       file: file,
       fileExtension: fileext,
-      mimeType: MimeType.text,
+      mimeType: MimeType.json,
     );
     success = path != null;
   }
@@ -77,7 +78,7 @@ List<Measurement> parseMeasurementsTxt(List<String?> lines) {
     // parse comments
     if ((line != null) && !line.startsWith('#')) {
       try {
-        newMeasurements.add(Measurement.fromString(exportString: line));
+        newMeasurements.add(Measurement.fromString(line: line));
       } on FormatException catch (e) {
         QPAppLogger.warning(
           'Skipping invalid measurement line',
@@ -260,7 +261,7 @@ List<Measurement> _parseOpenScaleSplitDatetime(
 Future<bool> importBackup(BuildContext context) async {
   final PlatformFile? pickerResult = await FilePicker.pickFile(
     type: FileType.custom,
-    allowedExtensions: <String>['txt', 'csv'],
+    allowedExtensions: <String>['json', 'txt', 'csv'],
   );
   if (!context.mounted) {
     return false;
@@ -275,9 +276,9 @@ Future<bool> importBackup(BuildContext context) async {
     // get file extension of the file
     final String ext = pickerResult.extension ?? '';
     final File file = File(pickerResult.path!);
-    final List<String> lines;
+    final String content;
     try {
-      lines = file.readAsLinesSync();
+      content = file.readAsStringSync();
     } on Exception catch (e) {
       QPAppLogger.warning(
         'Failed to read import file',
@@ -293,8 +294,15 @@ Future<bool> importBackup(BuildContext context) async {
       return false;
     }
 
+    final List<String> lines = const LineSplitter().convert(content);
     final List<Measurement> newMeasurements = <Measurement>[];
-    if (ext == 'txt') {
+    if (ext == 'json') {
+      try {
+        newMeasurements.addAll(db.parseString(exportString: content));
+      } on FormatException catch (e) {
+        QPAppLogger.warning('Invalid backup', tag: 'Import', error: e);
+      }
+    } else if (ext == 'txt') {
       newMeasurements.addAll(parseMeasurementsTxt(lines));
     } else if (ext == 'csv') {
       // Try OpenScale format first (both legacy dateTime and new DATE+TIME).

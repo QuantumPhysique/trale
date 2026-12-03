@@ -35,30 +35,16 @@ void main() {
     });
   });
 
-  group('Measurement.exportString', () {
+  group('Measurement.toJson', () {
     test('truncates microseconds to millisecond precision', () {
       final Measurement m = Measurement(
         weight: 73.8,
         date: DateTime(2026, 7, 15, 12, 13, 59, 170, 608),
       );
-      expect(m.exportString, '2026-07-15T12:13:59.170 73.8000000000');
-    });
-  });
-
-  group('Measurement.fromString', () {
-    test('round-trip: exportString -> fromString', () {
-      final Measurement original = Measurement(
-        weight: 75.5,
-        date: DateTime(2024, 1, 15, 10, 30),
-      );
-      final Measurement parsed = Measurement.fromString(
-        exportString: original.exportString,
-      );
-      expect(parsed.weight, closeTo(original.weight, 0.0001));
-      expect(parsed.date.year, original.date.year);
-      expect(parsed.date.month, original.date.month);
-      expect(parsed.date.day, original.date.day);
-      expect(parsed.isMeasured, true);
+      expect(m.toJson(), <String, Object>{
+        'date': '2026-07-15T12:13:59.170',
+        'weight_kg': 73.8,
+      });
     });
   });
 }
