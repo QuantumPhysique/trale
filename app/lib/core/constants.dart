@@ -18,6 +18,13 @@ const double minWeightKg = 0;
 /// only in the sense that no more digits than these fit.
 const double maxWeightKg = 500;
 
+/// Weights in kg are rounded to multiples of one over this factor.
+///
+/// Ten decimals hold every lb or st entry exactly, as their kg factors have
+/// eight, while the float noise of the conversion is cut off. Dividing by it
+/// is exact, multiplying by its inverse would add noise again.
+const double weightRoundingFactor = 1e10;
+
 /// Slowest trend still counted as heading towards the target, as a fraction
 /// of body weight per day: 0.005 kg/day at 83 kg.
 const double minSlopeToTarget = 0.00006;

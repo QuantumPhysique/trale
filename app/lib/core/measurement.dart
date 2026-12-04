@@ -1,4 +1,5 @@
 import 'package:hive_ce/hive.dart';
+import 'package:trale/core/constants.dart';
 
 part 'measurement.g.dart';
 
@@ -7,11 +8,14 @@ part 'measurement.g.dart';
 class Measurement {
   /// constructor
   Measurement({
-    required this.weight,
+    required double weight,
     required this.date,
     this.isMeasured = false,
   }) : assert(weight.isFinite, 'weight must be a finite number'),
-       assert(weight > 0, 'weight must be positive');
+       assert(weight > 0, 'weight must be positive'),
+       weight =
+           (weight * weightRoundingFactor).roundToDouble() /
+           weightRoundingFactor;
 
   /// Parses a [Measurement] from an entry written by [toJson].
   ///
@@ -30,7 +34,7 @@ class Measurement {
     throw FormatException('Invalid measurement in backup: $json');
   }
 
-  /// weight of measurement
+  /// weight of measurement in kg, rounded by [weightRoundingFactor]
   @HiveField(0)
   final double weight;
 
