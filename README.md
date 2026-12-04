@@ -50,7 +50,6 @@ Please open a new <a href="https://github.com/QuantumPhysique/trale/issues">issu
 
 ##### Will this app stay gratis?
 This app will always be gratis on F-Droid with all features.
-Once leaving beta, a small fee will be added on the Google Play Store.
 
 ##### Could you please add feature X?
 At this stage we are focusing on improving stability before adding new features.
