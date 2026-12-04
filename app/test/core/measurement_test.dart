@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trale/core/measurement.dart';
+import 'package:trale/core/units.dart';
 
 void main() {
   group('Measurement.isIdentical', () {
@@ -32,6 +33,21 @@ void main() {
       );
       final int expected = DateTime(2024, 1, 15, 12).millisecondsSinceEpoch;
       expect(m.dayInMs, expected);
+    });
+  });
+
+  group('Measurement.weight', () {
+    test('drops the float noise of an lb entry but keeps it exact', () {
+      final Measurement m = Measurement(
+        weight: 1683 / 10 * TraleUnit.lb.scaling,
+        date: DateTime(2024, 1, 15),
+      );
+      expect(m.weight, 76.339595871);
+      // The line released versions wrote for this entry into a .txt backup.
+      final Measurement fromBackup = Measurement.fromString(
+        line: '2024-01-15T00:00:00.000 76.3395958710',
+      );
+      expect(fromBackup.isIdentical(m), true);
     });
   });
 

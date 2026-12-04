@@ -14,6 +14,9 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
       ChangelogSection.addedFeatures: <String>[
         'Backups are now saved as JSON, older backups can still be imported',
       ],
+      ChangelogSection.bugfix: <String>[
+        'Fixed duplicate measurements when importing a backup again in lb or st',
+      ],
     },
   ),
   ChangelogEntry(
