@@ -30,13 +30,13 @@ dependencies:
   flutter_auto_size_text: ^5.0.0
   flutter_localizations:
     sdk: flutter
-  flutter_svg: ^2.5.0
+  flutter_svg: ^2.5.1
   health: ^14.0.0
   hive_ce: ^2.24.0
   hive_ce_flutter: ^2.6.0
   intl: ^0.20.3
   material_ui: ^1.11.1
-  ml_linalg: ^13.12.9
+  ml_linalg: ^13.13.0
   path_provider: ^2.1.6
   phosphor_flutter: ^2.1.0
   provider: ^6.1.5+1
