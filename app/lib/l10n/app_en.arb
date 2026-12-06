@@ -318,6 +318,10 @@
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
     },
+    "restoreSettings": "Restore settings",
+    "@restoreSettings": {
+        "description": "Switch in the import dialog to restore the settings included in a backup."
+    },
     "home": "Home",
     "@home": {
         "description": "home screen"

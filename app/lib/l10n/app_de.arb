@@ -522,6 +522,10 @@
     "@importNoMeasurements": {
         "description": "Warning shown when the file was read but no valid measurements were parsed."
     },
+    "restoreSettings": "Einstellungen wiederherstellen",
+    "@restoreSettings": {
+        "description": "Switch in the import dialog to restore the settings included in a backup."
+    },
     "changelog": "Versionshinweise",
     "@changelog": {
         "description": "changelog"

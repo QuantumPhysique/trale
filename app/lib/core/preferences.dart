@@ -258,4 +258,65 @@ class Preferences extends QPPreferences {
       prefs.remove('interpolation_cache');
     }
   }
+
+  // ---------------------------------------------------------------------------
+  // Backup
+  // ---------------------------------------------------------------------------
+
+  @override
+  Map<String, QPBackupSetting<Object>> get backupSettings =>
+      <String, QPBackupSetting<Object>>{
+        ...super.backupSettings,
+        'unit': QPBackupSetting<String>(
+          defaultUnit.name,
+          isValid: (String value) => value.toTraleUnit() != null,
+        ),
+        'unitPrecision': QPBackupSetting<String>(
+          defaultUnitPrecision.name,
+          isValid: (String value) => value.toTraleUnitPrecision() != null,
+        ),
+        'heightUnit': QPBackupSetting<String>(
+          defaultHeightUnit.name,
+          isValid: (String value) => value.toTraleUnitHeight() != null,
+        ),
+        'interpolStrength': QPBackupSetting<String>(
+          defaultInterpolStrength.name,
+          isValid: (String value) => value.toInterpolStrength() != null,
+        ),
+        'physiologicalModel': QPBackupSetting<bool>(defaultPhysiologicalModel),
+        'statsUseInterpolation': QPBackupSetting<bool>(
+          defaultStatsUseInterpolation,
+        ),
+        'backupInterval': QPBackupSetting<String>(
+          defaultBackupInterval.name,
+          isValid: (String value) => value.toBackupInterval() != null,
+        ),
+      };
+
+  /// Settings of the user a backup restores, by preference key.
+  Map<String, QPBackupSetting<Object>>
+  get userBackupSettings => <String, QPBackupSetting<Object>>{
+    'userName': QPBackupSetting<String>(defaultUserName),
+    'userHeight': QPBackupSetting<double>(defaultUserHeight ?? -1),
+    'targetWeightEnabled': QPBackupSetting<bool>(defaultTargetWeightEnabled),
+    'userTargetWeight': QPBackupSetting<double>(defaultUserTargetWeight ?? -1),
+    'userTargetWeightDate': QPBackupSetting<String>(
+      (defaultUserTargetWeightDate ?? DateTime.fromMillisecondsSinceEpoch(0))
+          .toIso8601String(),
+      isValid: _isStoredDate,
+    ),
+    'userTargetWeightSetDate': QPBackupSetting<String>(
+      (defaultUserTargetWeightSetDate ?? DateTime.fromMillisecondsSinceEpoch(0))
+          .toIso8601String(),
+      isValid: _isStoredDate,
+    ),
+    'weightGoal': QPBackupSetting<String>(
+      defaultWeightGoal.name,
+      isValid: (String value) => value.toWeightGoal() != null,
+    ),
+  };
+
+  /// Whether the target date getters can read [value].
+  static bool _isStoredDate(String value) =>
+      value.isEmpty || DateTime.tryParse(value) != null;
 }

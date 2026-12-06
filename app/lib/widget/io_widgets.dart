@@ -11,6 +11,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:trale/core/backup.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
@@ -30,8 +31,10 @@ Future<bool> exportBackup(BuildContext context, {bool share = false}) async {
   final Directory localPath = await getTemporaryDirectory();
   final String path = '${localPath.path}/$filename.$fileext';
   final File file = File(path);
-  final MeasurementDatabase db = MeasurementDatabase();
-  await file.writeAsString(db.exportString, mode: FileMode.write);
+  await file.writeAsString(
+    Backup.current().toJsonString(),
+    mode: FileMode.write,
+  );
 
   bool success = false;
   if (share) {
@@ -267,6 +270,10 @@ Future<bool> importBackup(BuildContext context) async {
     return false;
   }
   final ScaffoldMessengerState sm = ScaffoldMessenger.of(context);
+  final TraleNotifier traleNotifier = Provider.of<TraleNotifier>(
+    context,
+    listen: false,
+  );
   final MeasurementDatabase db = MeasurementDatabase();
 
   final bool pickedSuccess = pickerResult != null && pickerResult.path != null;
@@ -296,9 +303,11 @@ Future<bool> importBackup(BuildContext context) async {
 
     final List<String> lines = const LineSplitter().convert(content);
     final List<Measurement> newMeasurements = <Measurement>[];
+    Backup? backup;
     if (ext == 'json') {
       try {
-        newMeasurements.addAll(db.parseString(exportString: content));
+        backup = Backup.parse(content);
+        newMeasurements.addAll(backup.measurements);
       } on FormatException catch (e) {
         QPAppLogger.warning('Invalid backup', tag: 'Import', error: e);
       }
@@ -317,8 +326,11 @@ Future<bool> importBackup(BuildContext context) async {
       }
     }
 
+    final bool hasSettings = backup?.hasSettings ?? false;
+    bool restoreSettings = hasSettings;
+
     // guard: nothing was parsed — show descriptive error and bail out
-    if (newMeasurements.isEmpty) {
+    if (newMeasurements.isEmpty && !hasSettings) {
       sm.showSnackBar(
         SnackBar(
           content: Text(context.l10n.importNoMeasurements),
@@ -332,61 +344,76 @@ Future<bool> importBackup(BuildContext context) async {
     accepted =
         await showDialog<bool>(
           context: context,
-          builder: (BuildContext context) => QPDialog(
-            title: context.l10n.import,
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: <Widget>[
-                SizedBox(
-                  width: double.maxFinite,
-                  height: MediaQuery.of(context).size.height / 4,
-                  child: Scrollbar(
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: newMeasurements.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return Center(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 2,
-                              horizontal: QPLayout.padding,
-                            ),
-                            child: AutoSizeText(
-                              MeasurementFormatter.fromContext(
-                                context,
-                              ).measureToString(newMeasurements[index], ws: 8),
-                              style: Theme.of(
-                                context,
-                              ).textTheme.monospace.bodyLarge,
-                              maxLines: 1,
-                            ),
-                          ),
-                        );
-                      },
+          builder: (BuildContext context) => StatefulBuilder(
+            builder: (BuildContext context, StateSetter setState) => QPDialog(
+              title: context.l10n.import,
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: <Widget>[
+                  if (newMeasurements.isNotEmpty) ...<Widget>[
+                    SizedBox(
+                      width: double.maxFinite,
+                      height: MediaQuery.of(context).size.height / 4,
+                      child: Scrollbar(
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: newMeasurements.length,
+                          itemBuilder: (BuildContext context, int index) {
+                            return Center(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 2,
+                                  horizontal: QPLayout.padding,
+                                ),
+                                child: AutoSizeText(
+                                  MeasurementFormatter.fromContext(
+                                    context,
+                                  ).measureToString(
+                                    newMeasurements[index],
+                                    ws: 8,
+                                  ),
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.monospace.bodyLarge,
+                                  maxLines: 1,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
                     ),
+                    const Divider(height: 2 * QPLayout.padding),
+                  ],
+                  Text(
+                    context.l10n.importDialog,
+                    style: Theme.of(context).textTheme.bodyLarge,
                   ),
+                  if (hasSettings)
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(context.l10n.restoreSettings),
+                      value: restoreSettings,
+                      onChanged: (bool value) =>
+                          setState(() => restoreSettings = value),
+                    ),
+                ],
+              ),
+              actions: <Widget>[
+                QPDialogAction(
+                  onPressed: () => Navigator.pop(context, false),
+                  icon: PhosphorIconsRegular.x,
+                  label: context.l10n.abort,
                 ),
-                const Divider(height: 2 * QPLayout.padding),
-                Text(
-                  context.l10n.importDialog,
-                  style: Theme.of(context).textTheme.bodyLarge,
+                QPDialogAction(
+                  onPressed: () => Navigator.pop(context, true),
+                  icon: PhosphorIconsRegular.download,
+                  label: context.l10n.yes,
+                  isPrimary: true,
                 ),
               ],
             ),
-            actions: <Widget>[
-              QPDialogAction(
-                onPressed: () => Navigator.pop(context, false),
-                icon: PhosphorIconsRegular.x,
-                label: context.l10n.abort,
-              ),
-              QPDialogAction(
-                onPressed: () => Navigator.pop(context, true),
-                icon: PhosphorIconsRegular.download,
-                label: context.l10n.yes,
-                isPrimary: true,
-              ),
-            ],
           ),
         ) ??
         false;
@@ -395,6 +422,11 @@ Future<bool> importBackup(BuildContext context) async {
       return true;
     }
     if (accepted) {
+      if (backup != null && restoreSettings) {
+        await backup.restoreSettings();
+        await db.reinit();
+        traleNotifier.notify;
+      }
       final int measurementCounts = await db.insertMeasurementList(
         newMeasurements,
       );

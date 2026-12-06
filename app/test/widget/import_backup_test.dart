@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:trale/core/backup.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/trale_notifier.dart';
@@ -181,7 +182,7 @@ void main() {
 
     installPicker(
       'trale_roundtrip.json',
-      content: MeasurementDatabase().exportString,
+      content: Backup.current().toJsonString(),
     );
 
     await runImport(tester);
