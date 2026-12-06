@@ -15,7 +15,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added Features and Improvements 🙌:
-- Backups are now saved as JSON, older backups can still be imported
+- Backups are now saved as JSON and include your settings, older backups can still be imported (#380)
 
 ### Bugfix 🐛:
 - Fixed duplicate measurements when importing a backup again in lb or st
