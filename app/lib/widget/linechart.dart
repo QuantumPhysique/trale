@@ -10,6 +10,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/l10n_extension.dart';
+import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/text_size.dart';
@@ -18,5 +19,6 @@ import 'package:trale/core/units.dart';
 import 'package:trale/core/weight_goal.dart';
 import 'package:trale/core/zoom_level.dart';
 
+part 'linechart_parts/note_dot_painter.dart';
 part 'linechart_parts/custom_line_chart.dart';
 part 'linechart_parts/target_weight_segments.dart';

@@ -5,6 +5,8 @@
     "abort": "Abbrechen",
     "achievements": "Erfolge",
     "addWeight": "Gewicht eintragen",
+    "note": "Notiz",
+    "measuredWeight": "gemessen {weight}",
     "enterWeightManually": "Tippen, um das Gewicht einzugeben",
     "decreaseWeight": "Gewicht verringern",
     "increaseWeight": "Gewicht erhöhen",

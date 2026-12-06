@@ -412,6 +412,20 @@
     "@addWeight": {
         "description": "Enter your weight"
     },
+    "note": "Note",
+    "@note": {
+        "description": "Label of the optional note field of a measurement."
+    },
+    "measuredWeight": "measured {weight}",
+    "@measuredWeight": {
+        "description": "Line in the chart's tooltip with the measured weight of the day, below its trend weight.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "72.8 kg"
+            }
+        }
+    },
     "enterWeightManually": "Tap to type the weight",
     "@enterWeightManually": {
         "description": "Accessibility label of the weight bar in the add weight dialog, which turns into a text field when tapped."

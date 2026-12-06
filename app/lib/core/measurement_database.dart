@@ -189,17 +189,48 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
         );
         return false;
       }
-      await reinit();
-      // Today's weight is in, so today's reminder has nothing left to ask for.
-      skipTodaysWeightReminder();
-
-      // Auto-export to Health Connect if enabled
-      if (Preferences().healthConnectEnabled &&
-          Preferences().healthConnectExportEnabled) {
-        unawaited(HealthConnectService().exportMeasurement(m));
-      }
+      await _onWeightStored(m);
     }
     return !isContained;
+  }
+
+  /// Replaces [old] with [m], unless another measurement is identical to [m].
+  Future<bool> replaceMeasurement(SortedMeasurement old, Measurement m) async {
+    if (sortedMeasurements.any(
+      (SortedMeasurement other) =>
+          other.key != old.key && other.measurement.isIdentical(m),
+    )) {
+      return false;
+    }
+    try {
+      await box.put(old.key, m);
+    } catch (e) {
+      QPAppLogger.error(
+        'Failed to replace measurement',
+        tag: 'Database',
+        error: e,
+      );
+      return false;
+    }
+    // Health Connect holds no notes, so a changed note alone exports nothing.
+    if (m.isIdentical(old.measurement)) {
+      await reinit();
+    } else {
+      await _onWeightStored(m);
+    }
+    return true;
+  }
+
+  Future<void> _onWeightStored(Measurement m) async {
+    await reinit();
+    // Today's weight is in, so today's reminder has nothing left to ask for.
+    skipTodaysWeightReminder();
+
+    // Auto-export to Health Connect if enabled
+    if (Preferences().healthConnectEnabled &&
+        Preferences().healthConnectExportEnabled) {
+      unawaited(HealthConnectService().exportMeasurement(m));
+    }
   }
 
   /// insert a list of measurements into the box

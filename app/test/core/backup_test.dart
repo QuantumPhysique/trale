@@ -72,7 +72,11 @@ void main() {
     test('reads back the exported measurements and settings', () async {
       for (final Measurement m in <Measurement>[
         Measurement(weight: 65.0, date: DateTime(2024, 6, 1, 6, 30)),
-        Measurement(weight: 64.5, date: DateTime(2024, 6, 8, 6, 0)),
+        Measurement(
+          weight: 64.5,
+          date: DateTime(2024, 6, 8, 6, 0),
+          note: 'After breakfast',
+        ),
         Measurement(weight: 63.8, date: DateTime(2024, 6, 15, 7, 0)),
       ]) {
         await box.add(m);
@@ -87,6 +91,7 @@ void main() {
 
       prefs.resetSettings();
       final Backup backup = Backup.parse(exported);
+      expect(backup.measurements[1].note, 'After breakfast');
       expect(backup.settings, <String, Object>{
         'qp_nightMode': 'on',
         'unit': 'lb',

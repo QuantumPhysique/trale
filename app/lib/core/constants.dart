@@ -82,3 +82,6 @@ const String backupApp = 'trale';
 
 /// Version of the backup format; every change to the format raises it.
 const int backupVersion = 1;
+
+/// Longest note of a measurement, in characters: one line of the list.
+const int maxNoteLength = 30;

@@ -16,6 +16,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added Features and Improvements 🙌:
 - Backups are now saved as JSON and include your settings, older backups can still be imported (#380)
+- Measurements can now have a short note, shown in the list and on the chart (#145)
+- Scrolling the chart now also shows the measured weight of the day
 
 ### Bugfix 🐛:
 - Fixed duplicate measurements when importing a backup again in lb or st

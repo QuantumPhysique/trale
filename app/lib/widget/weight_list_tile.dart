@@ -145,15 +145,12 @@ class _WeightListTileState extends State<WeightListTile>
   }
 
   Future<void> _edit() async {
-    final bool changed = await showAddWeightDialog(
+    await showAddWeightDialog(
       context: context,
       weight: widget.measurement.measurement.weight,
       date: widget.measurement.measurement.date,
-      editMode: true,
+      edited: widget.measurement,
     );
-    if (changed) {
-      await database.deleteMeasurement(widget.measurement);
-    }
     if (mounted) {
       _ctrl.reverse();
     }
@@ -252,6 +249,10 @@ class _WeightListTileState extends State<WeightListTile>
             '${formatter.timeToString(widget.measurement.measurement)}',
             style: Theme.of(context).textTheme.monospace.bodyLarge,
           ),
+          subtitle: switch (widget.measurement.measurement.note) {
+            final String note => Text(note),
+            null => null,
+          },
           trailing: Text(
             formatter.weightToString(widget.measurement.measurement),
             style: Theme.of(context).textTheme.monospace.bodyLarge,
