@@ -26,6 +26,17 @@ extension ThemeStateExtension on TraleNotifier {
     }
   }
 
+  /// Whether the chart draws measurements as spinning, morphing shapes.
+  bool get expressiveShapes => _prefs.expressiveShapes;
+
+  /// Set whether the chart draws measurements as expressive shapes.
+  set expressiveShapes(bool value) {
+    if (value != _prefs.expressiveShapes) {
+      _prefs.expressiveShapes = value;
+      notify;
+    }
+  }
+
   /// Zoom in one step.
   void zoomIn() {
     final ZoomLevel newLevel = _prefs.zoomLevel.zoomIn;

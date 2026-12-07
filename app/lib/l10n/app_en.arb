@@ -412,6 +412,14 @@
     "@addWeight": {
         "description": "Enter your weight"
     },
+    "expressiveShapes": "Expressive shapes",
+    "@expressiveShapes": {
+        "description": "Switch drawing the measurements in the line chart as spinning, morphing shapes."
+    },
+    "expressiveShapesSubtitle": "Measurements as spinning, morphing shapes",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the expressive shapes switch."
+    },
     "enterWeightManually": "Tap to type the weight",
     "@enterWeightManually": {
         "description": "Accessibility label of the weight bar in the add weight dialog, which turns into a text field when tapped."

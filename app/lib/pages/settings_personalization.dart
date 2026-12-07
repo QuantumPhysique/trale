@@ -127,6 +127,21 @@ class _PersonalizationSettingsPageState
                 });
               },
             ),
+          QPGroupedSwitchListTile(
+            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: QPLayout.padding,
+            ),
+            title: Text(
+              context.l10n.expressiveShapes,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            subtitle: Text(context.l10n.expressiveShapesSubtitle),
+            value: Provider.of<TraleNotifier>(context).expressiveShapes,
+            onChanged: (bool? value) {
+              notifier.expressiveShapes = value ?? false;
+            },
+          ),
           QPGroupedWidget(
             color: Theme.of(context).colorScheme.surfaceContainerLowest,
             child: sliderTile,

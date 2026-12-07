@@ -78,7 +78,7 @@ class CustomLineChart extends StatefulWidget {
 }
 
 class _CustomLineChartState extends State<CustomLineChart>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   // Animation targets (where the viewport will end up).
   late double minX;
   late double maxX;
@@ -95,6 +95,31 @@ class _CustomLineChartState extends State<CustomLineChart>
   Timer? _tooltipTimer;
 
   late AnimationController _viewAnim;
+
+  // Drives the expressive shapes; runs only while the setting is on.
+  late final Ticker _shapeTicker;
+  double _shapeSeconds = 0;
+  final Random _random = Random();
+  final Map<double, _ExpressiveDot> _expressiveDots =
+      <double, _ExpressiveDot>{};
+
+  void _onShapeTick(Duration elapsed) {
+    setState(
+      () => _shapeSeconds =
+          elapsed.inMicroseconds / Duration.microsecondsPerSecond,
+    );
+  }
+
+  void _syncShapeTicker(bool expressive) {
+    if (expressive && !_shapeTicker.isActive) {
+      _shapeTicker.start();
+    } else if (!expressive && _shapeTicker.isActive) {
+      // A restarted ticker counts from zero again, so are the shapes.
+      _shapeTicker.stop();
+      _expressiveDots.clear();
+      _shapeSeconds = 0;
+    }
+  }
 
   void _onViewAnimTick() {
     final double t = Curves.easeOut.transform(_viewAnim.value);
@@ -148,6 +173,7 @@ class _CustomLineChartState extends State<CustomLineChart>
   @override
   void dispose() {
     _tooltipTimer?.cancel();
+    _shapeTicker.dispose();
     _viewAnim.dispose();
     super.dispose();
   }
@@ -169,6 +195,13 @@ class _CustomLineChartState extends State<CustomLineChart>
       vsync: this,
       duration: const Duration(milliseconds: 500),
     )..addListener(_onViewAnimTick);
+    _shapeTicker = createTicker(_onShapeTick);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncShapeTicker(Provider.of<TraleNotifier>(context).expressiveShapes);
   }
 
   @override
@@ -609,17 +642,30 @@ class _CustomLineChartState extends State<CustomLineChart>
                       double percent,
                       LineChartBarData barData,
                       int index,
-                    ) => FlDotCirclePainter(
-                      radius:
-                          max<double>(
-                            5 - (maxX - minX) / (90 * 24 * 3600 * 1000),
-                            1.0,
-                          ) +
-                          0.4,
-                      color: measurementLineColor,
-                      strokeColor: measurementDotStrokeColor,
-                      strokeWidth: 0.2,
-                    ),
+                    ) {
+                      // Dots outside the view are clipped, so their shapes
+                      // need not be computed.
+                      if (_shapeTicker.isActive &&
+                          spot.x >= minX &&
+                          spot.x <= maxX) {
+                        return _ExpressiveDotPainter(
+                          dotRadius: dotRadius,
+                          color: measurementLineColor,
+                          frame: _expressiveDots
+                              .putIfAbsent(
+                                spot.x,
+                                () => _ExpressiveDot(_random, _shapeSeconds),
+                              )
+                              .frameAt(_shapeSeconds),
+                        );
+                      }
+                      return FlDotCirclePainter(
+                        radius: dotRadius,
+                        color: measurementLineColor,
+                        strokeColor: measurementDotStrokeColor,
+                        strokeWidth: 0.2,
+                      );
+                    },
               ),
             ),
             // Target weight line segments

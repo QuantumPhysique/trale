@@ -50,7 +50,9 @@ class _OverviewScreen extends State<OverviewScreen>
           : SlideDirection.fromRight; // fallback (app launch / settings)
       _replayController.replay(dir: dir);
     }
-    _isActive = nowActive;
+    if (nowActive != _isActive) {
+      setState(() => _isActive = nowActive);
+    }
   }
 
   @override
@@ -113,10 +115,15 @@ class _OverviewScreen extends State<OverviewScreen>
           AnimatedStatsWidgets(key: ValueKey<int>(hash)),
           QPAnimateInEffect(
             durationInMilliseconds: animationDurationInMilliseconds,
-            child: CustomLineChart(
-              loadedFirst: loadedFirst,
-              ip: ip,
-              key: ValueKey<int>(hash),
+            // The tab stays alive behind the others, where the chart's
+            // shapes would keep spinning unseen.
+            child: TickerMode(
+              enabled: _isActive,
+              child: CustomLineChart(
+                loadedFirst: loadedFirst,
+                ip: ip,
+                key: ValueKey<int>(hash),
+              ),
             ),
           ),
           const SizedBox(height: 80.0),

@@ -115,6 +115,9 @@ class Preferences extends QPPreferences {
   /// Default zoom level.
   final ZoomLevel defaultZoomLevel = ZoomLevel.all;
 
+  /// Default for expressiveShapes: plain dots.
+  final bool defaultExpressiveShapes = false;
+
   /// Default backup interval.
   final BackupInterval defaultBackupInterval = BackupInterval.monthly;
 
@@ -210,6 +213,9 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('zoomLevel')) {
       zoomLevel = defaultZoomLevel;
     }
+    if (override || !prefs.containsKey('expressiveShapes')) {
+      expressiveShapes = defaultExpressiveShapes;
+    }
     if (override || !prefs.containsKey('backupInterval')) {
       backupInterval = defaultBackupInterval;
     }
@@ -291,6 +297,7 @@ class Preferences extends QPPreferences {
           defaultBackupInterval.name,
           isValid: (String value) => value.toBackupInterval() != null,
         ),
+        'expressiveShapes': QPBackupSetting<bool>(defaultExpressiveShapes),
       };
 
   /// Settings of the user a backup restores, by preference key.

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,4 +20,5 @@ import 'package:trale/core/weight_goal.dart';
 import 'package:trale/core/zoom_level.dart';
 
 part 'linechart_parts/custom_line_chart.dart';
+part 'linechart_parts/expressive_dots.dart';
 part 'linechart_parts/target_weight_segments.dart';
