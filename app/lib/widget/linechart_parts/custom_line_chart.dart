@@ -100,14 +100,15 @@ class _CustomLineChartState extends State<CustomLineChart>
   late final Ticker _shapeTicker;
   double _shapeSeconds = 0;
   final Random _random = Random();
+  late _ExpressiveCycle _shapeCycle = _ExpressiveCycle(_random);
   final Map<double, _ExpressiveDot> _expressiveDots =
       <double, _ExpressiveDot>{};
 
   void _onShapeTick(Duration elapsed) {
-    setState(
-      () => _shapeSeconds =
-          elapsed.inMicroseconds / Duration.microsecondsPerSecond,
-    );
+    setState(() {
+      _shapeSeconds = elapsed.inMicroseconds / Duration.microsecondsPerSecond;
+      _shapeCycle.advance(_shapeSeconds);
+    });
   }
 
   void _syncShapeTicker(bool expressive) {
@@ -117,6 +118,7 @@ class _CustomLineChartState extends State<CustomLineChart>
       // A restarted ticker counts from zero again, so are the shapes.
       _shapeTicker.stop();
       _expressiveDots.clear();
+      _shapeCycle = _ExpressiveCycle(_random);
       _shapeSeconds = 0;
     }
   }
@@ -654,9 +656,9 @@ class _CustomLineChartState extends State<CustomLineChart>
                           frame: _expressiveDots
                               .putIfAbsent(
                                 spot.x,
-                                () => _ExpressiveDot(_random, _shapeSeconds),
+                                () => _ExpressiveDot(_random, _shapeCycle),
                               )
-                              .frameAt(_shapeSeconds),
+                              .frameAt(_shapeSeconds, _shapeCycle),
                         );
                       }
                       return FlDotCirclePainter(

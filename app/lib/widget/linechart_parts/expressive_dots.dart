@@ -1,25 +1,49 @@
 part of '../linechart.dart';
 
-/// Shapes a measurement can take: the rounded Material shapes, without the
-/// pixelated ones.
+/// Shapes the measurements can take: the rounded Material shapes whose
+/// rotational symmetry is at most sixfold, so that their spin stays visible.
 final List<RoundedPolygon> _expressiveShapes = <RoundedPolygon>[
-  for (final RoundedPolygon shape in MaterialShapes.all)
-    if (shape != MaterialShapes.pixelCircle &&
-        shape != MaterialShapes.pixelTriangle)
-      shape,
+  MaterialShapes.square,
+  MaterialShapes.slanted,
+  MaterialShapes.arch,
+  MaterialShapes.semiCircle,
+  MaterialShapes.oval,
+  MaterialShapes.pill,
+  MaterialShapes.triangle,
+  MaterialShapes.arrow,
+  MaterialShapes.fan,
+  MaterialShapes.diamond,
+  MaterialShapes.clamShell,
+  MaterialShapes.pentagon,
+  MaterialShapes.gem,
+  MaterialShapes.cookie4Sided,
+  MaterialShapes.cookie6Sided,
+  MaterialShapes.clover4Leaf,
+  MaterialShapes.puffy,
+  MaterialShapes.puffyDiamond,
+  MaterialShapes.ghostish,
+  MaterialShapes.bun,
 ];
 
-/// Slowest spin of a shape, in rotations per minute.
+/// Slowest spin of a measurement's shape, in rotations per minute.
 const double _minRotationsPerMinute = 2;
 
-/// Fastest spin of a shape, in rotations per minute.
+/// Fastest spin of a measurement's shape, in rotations per minute.
 const double _maxRotationsPerMinute = 10;
 
-/// Shortest time in seconds a shape lives before it morphs into the next.
+/// Shortest time in seconds the measurements keep a shape.
 const double _minLifetimeSeconds = 5;
 
-/// Longest time in seconds a shape lives before it morphs into the next.
-const double _maxLifetimeSeconds = 20;
+/// Longest time in seconds the measurements keep a shape.
+const double _maxLifetimeSeconds = 10;
+
+/// Longest delay in seconds of a measurement's morph, which spreads the
+/// morphs of all measurements over this time.
+const double _maxMorphDelaySeconds = 1;
+
+/// Number of evenly spaced delays, from none to [_maxMorphDelaySeconds], a
+/// measurement's morph can start after.
+const int _morphDelaySteps = 11;
 
 /// Duration of a morph in seconds.
 const double _morphSeconds = 0.65;
@@ -37,6 +61,9 @@ const Rect _unitSquare = Rect.fromLTWH(0, 0, 1, 1);
 final Map<MaterialShapeBorder, Path> _shapePaths =
     <MaterialShapeBorder, Path>{};
 
+Path _pathOf(MaterialShapeBorder shape) =>
+    _shapePaths.putIfAbsent(shape, () => shape.getOuterPath(_unitSquare));
+
 MaterialShapeBorder _randomShape(Random random, [MaterialShapeBorder? other]) {
   final MaterialShapeBorder shape = MaterialShapeBorder(
     shape: _expressiveShapes[random.nextInt(_expressiveShapes.length)],
@@ -44,89 +71,114 @@ MaterialShapeBorder _randomShape(Random random, [MaterialShapeBorder? other]) {
   return shape == other ? _randomShape(random, other) : shape;
 }
 
-/// Angular velocity in radians per second, clockwise on screen.
-double _randomVelocity(Random random) =>
-    (_minRotationsPerMinute +
-        random.nextDouble() *
-            (_maxRotationsPerMinute - _minRotationsPerMinute)) *
-    2 *
-    pi /
-    60;
-
 double _randomLifetime(Random random) =>
     _minLifetimeSeconds +
     random.nextDouble() * (_maxLifetimeSeconds - _minLifetimeSeconds);
+
+double _randomMorphDelay(Random random) =>
+    random.nextInt(_morphDelaySteps) *
+    _maxMorphDelaySeconds /
+    (_morphDelaySteps - 1);
+
+/// The shape all measurements share and when they start to morph into the
+/// next one.
+class _ExpressiveCycle {
+  _ExpressiveCycle(this._random)
+    : shape = _randomShape(_random),
+      morphTime = _randomLifetime(_random) {
+    next = _randomShape(_random, shape);
+  }
+
+  final Random _random;
+
+  /// Counts the shapes, so that a measurement sees when the next one began.
+  int index = 0;
+
+  /// Current shape of the measurements.
+  MaterialShapeBorder shape;
+
+  /// Shape the measurements morph into at [morphTime].
+  late MaterialShapeBorder next;
+
+  /// Time in seconds the morphs to [next] start, each after its own delay.
+  double morphTime;
+
+  // Halfway along the morph to [next], built once per shape: lerping on from
+  // it reuses its morph instead of looking it up for every measurement.
+  ShapeBorder? _midway;
+
+  /// Moves on to [next] once every measurement has morphed into it.
+  void advance(double time) {
+    final double morphsEnd = morphTime + _maxMorphDelaySeconds + _morphSeconds;
+    if (time < morphsEnd) {
+      return;
+    }
+    index++;
+    shape = next;
+    next = _randomShape(_random, shape);
+    _midway = null;
+    morphTime = max(time, morphsEnd) + _randomLifetime(_random);
+  }
+
+  /// The shape partway along the morph from [shape] to [next].
+  ShapeBorder morphAt(double progress) {
+    final ShapeBorder midway = _midway ??= ShapeBorder.lerp(shape, next, 0.5)!;
+    return progress < 0.5
+        ? ShapeBorder.lerp(midway, shape, 1 - 2 * progress)!
+        : ShapeBorder.lerp(midway, next, 2 * progress - 1)!;
+  }
+}
 
 /// What a shape looks like at one moment: its outline in [_unitSquare], its
 /// angle and its scale.
 typedef _ExpressiveFrame = ({Path path, double angle, double scale});
 
-/// The shape of one measurement: it spins at its own speed and morphs into
-/// the next random shape once its lifetime is over.
+/// The spin of one measurement's shape and the delay of its next morph.
 class _ExpressiveDot {
-  _ExpressiveDot(this._random, double now)
-    : _shape = _randomShape(_random),
-      _velocity = _randomVelocity(_random),
+  _ExpressiveDot(this._random, _ExpressiveCycle cycle)
+    : _velocity =
+          (_minRotationsPerMinute +
+              _random.nextDouble() *
+                  (_maxRotationsPerMinute - _minRotationsPerMinute)) *
+          2 *
+          pi /
+          60,
       _angle = _random.nextDouble() * 2 * pi,
-      _angleTime = now {
-    _next = _randomShape(_random, _shape);
-    // A random point of the first life, so that the shapes do not morph in
-    // step.
-    _morphStart = now + _random.nextDouble() * _randomLifetime(_random);
-  }
+      _cycle = cycle.index,
+      _delay = _randomMorphDelay(_random);
 
   final Random _random;
-  MaterialShapeBorder _shape;
-  late MaterialShapeBorder _next;
-  double _velocity;
+
+  // Clockwise on screen, in radians per second.
+  final double _velocity;
   double _angle;
-  double _angleTime;
-  late double _morphStart;
+  int _cycle;
+  double _delay;
 
-  // Halfway along the morph to [_next], built once per morph: lerping on from
-  // it reuses its morph, where lerping the two shapes would look the morph up
-  // in a cache too small for all the shapes morphing at once.
-  ShapeBorder? _midway;
-
-  ShapeBorder _morphAt(double progress) {
-    final ShapeBorder midway = _midway ??= ShapeBorder.lerp(
-      _shape,
-      _next,
-      0.5,
-    )!;
-    return progress < 0.5
-        ? ShapeBorder.lerp(midway, _shape, 1 - 2 * progress)!
-        : ShapeBorder.lerp(midway, _next, 2 * progress - 1)!;
-  }
-
-  /// The shape at [time] in seconds, starting its next life if this one is
-  /// over.
-  _ExpressiveFrame frameAt(double time) {
-    final double morphEnd = _morphStart + _morphSeconds;
-    if (time >= morphEnd) {
-      _angle += _velocity * (morphEnd - _angleTime) + _morphExtraAngle;
-      _angleTime = morphEnd;
-      _shape = _next;
-      _next = _randomShape(_random, _shape);
-      _midway = null;
-      _velocity = _randomVelocity(_random);
-      _morphStart = max(time, morphEnd) + _randomLifetime(_random);
+  /// The shape at [time] in seconds within [cycle].
+  _ExpressiveFrame frameAt(double time, _ExpressiveCycle cycle) {
+    if (_cycle != cycle.index) {
+      // The cycle moves on only after every morph is over, this one included.
+      _angle += _morphExtraAngle;
+      _cycle = cycle.index;
+      _delay = _randomMorphDelay(_random);
     }
-    final double angle = _angle + _velocity * (time - _angleTime);
-    if (time < _morphStart) {
+    final double angle = _angle + _velocity * time;
+    final double progress = ((time - cycle.morphTime - _delay) / _morphSeconds)
+        .clamp(0, 1);
+    if (progress == 0) {
+      return (path: _pathOf(cycle.shape), angle: angle, scale: 1);
+    }
+    if (progress == 1) {
       return (
-        path: _shapePaths.putIfAbsent(
-          _shape,
-          () => _shape.getOuterPath(_unitSquare),
-        ),
-        angle: angle,
+        path: _pathOf(cycle.next),
+        angle: angle + _morphExtraAngle,
         scale: 1,
       );
     }
-    final double progress = (time - _morphStart) / _morphSeconds;
     final double eased = Curves.easeInOutCubic.transform(progress);
     return (
-      path: _morphAt(eased).getOuterPath(_unitSquare),
+      path: cycle.morphAt(eased).getOuterPath(_unitSquare),
       angle: angle + _morphExtraAngle * eased,
       scale: 1 + (_morphPeakScale - 1) * sin(pi * progress),
     );
