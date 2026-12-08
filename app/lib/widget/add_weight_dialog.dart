@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -80,6 +79,36 @@ Future<bool> showAddWeightDialog({
             ),
           QPWidgetGroup(
             children: <Widget>[
+              QPGroupedListTile(
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                leading: PPIcon(PhosphorIconsDuotone.notePencil, context),
+                title: Focus(
+                  skipTraversal: true,
+                  onFocusChange: (bool focused) =>
+                      setState(() => noteFocused = focused),
+                  child: TextFormField(
+                    initialValue: currentNote,
+                    maxLength: maxNoteLength,
+                    maxLines: 1,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText: context.l10n.note,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                      // The count is a suffix, as a counter below the text
+                      // would grow the row and shift the text while typing.
+                      counterText: '',
+                      suffixText: noteFocused
+                          ? '${currentNote.characters.length}/$maxNoteLength'
+                          : null,
+                    ),
+                    onChanged: (String value) =>
+                        setState(() => currentNote = value),
+                  ),
+                ),
+              ),
+
               QPGroupedListTile(
                 color: Theme.of(context).colorScheme.surfaceContainerLow,
                 leading: PPIcon(PhosphorIconsDuotone.calendar, context),
@@ -172,35 +201,6 @@ Future<bool> showAddWeightDialog({
             ticksPerStep:
                 notifier.unitPrecision.ticksPerStep ??
                 notifier.unit.ticksPerStep,
-          ),
-          QPWidgetGroup(
-            children: <Widget>[
-              QPGroupedListTile(
-                color: Theme.of(context).colorScheme.surfaceContainerLow,
-                leading: PPIcon(PhosphorIconsDuotone.notePencil, context),
-                title: Focus(
-                  skipTraversal: true,
-                  onFocusChange: (bool focused) => noteFocused = focused,
-                  child: TextFormField(
-                    initialValue: currentNote,
-                    maxLength: maxNoteLength,
-                    // Wraps instead of scrolling, but stays a single line of
-                    // text: a done key instead of enter, no pasted breaks.
-                    maxLines: null,
-                    keyboardType: TextInputType.text,
-                    inputFormatters: <TextInputFormatter>[
-                      FilteringTextInputFormatter.singleLineFormatter,
-                    ],
-                    textCapitalization: TextCapitalization.sentences,
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      labelText: context.l10n.note,
-                    ),
-                    onChanged: (String value) => currentNote = value,
-                  ),
-                ),
-              ),
-            ],
           ),
         ],
       );
