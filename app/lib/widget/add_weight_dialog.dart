@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -183,6 +184,13 @@ Future<bool> showAddWeightDialog({
                   child: TextFormField(
                     initialValue: currentNote,
                     maxLength: maxNoteLength,
+                    // Wraps instead of scrolling, but stays a single line of
+                    // text: a done key instead of enter, no pasted breaks.
+                    maxLines: null,
+                    keyboardType: TextInputType.text,
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.singleLineFormatter,
+                    ],
                     textCapitalization: TextCapitalization.sentences,
                     decoration: InputDecoration(
                       border: InputBorder.none,
