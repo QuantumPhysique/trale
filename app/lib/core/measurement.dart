@@ -62,13 +62,17 @@ class Measurement {
   final bool isMeasured;
 
   /// copy with applying change
-  Measurement apply({double? weight, DateTime? date, bool? isMeasured}) =>
-      Measurement(
-        weight: weight ?? this.weight,
-        date: date ?? this.date,
-        isMeasured: isMeasured ?? this.isMeasured,
-        note: note,
-      );
+  Measurement apply({
+    double? weight,
+    DateTime? date,
+    bool? isMeasured,
+    String? note,
+  }) => Measurement(
+    weight: weight ?? this.weight,
+    date: date ?? this.date,
+    isMeasured: isMeasured ?? this.isMeasured,
+    note: note ?? this.note,
+  );
 
   /// implement sorting entries by date
   /// comparator method
