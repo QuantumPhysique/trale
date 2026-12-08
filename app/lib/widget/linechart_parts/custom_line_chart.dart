@@ -77,13 +77,13 @@ class CustomLineChart extends StatefulWidget {
   State<CustomLineChart> createState() => _CustomLineChartState();
 }
 
-/// Characters of a note shown in the chart's tooltip.
-const int _tooltipNoteLength = 15;
+/// Fewest characters a shortened note label at the top of the chart shows;
+/// with less room before the next note, the label is left out.
+const int _minNoteLabelLength = 10;
 
-/// Start of [note] that fits the chart's tooltip.
-String _truncateNote(String note) => note.characters.length > _tooltipNoteLength
-    ? '${note.characters.take(_tooltipNoteLength)}…'
-    : note;
+/// The first [length] characters of [note], with an ellipsis if cut.
+String _truncateNote(String note, int length) =>
+    note.characters.length > length ? '${note.characters.take(length)}…' : note;
 
 class _CustomLineChartState extends State<CustomLineChart>
     with SingleTickerProviderStateMixin {
@@ -270,7 +270,7 @@ class _CustomLineChartState extends State<CustomLineChart>
     final Color targetRangeColor =
         widget.targetRangeColor ?? colorScheme.surfaceContainerHigh;
     final Color tooltipLineColor = colorScheme.tertiary;
-    final Color noteDotColor = colorScheme.tertiary;
+    final Color noteLineColor = colorScheme.outline;
 
     final List<FlSpot> measurements = vectorsToFlSpot(msTimes, ms);
     final List<FlSpot> measurementsInterpol = vectorsToFlSpot(
@@ -293,6 +293,20 @@ class _CustomLineChartState extends State<CustomLineChart>
         if (m.note case final String note)
           DateTime(m.date.year, m.date.month, m.date.day): note,
     };
+    final List<({double x, String note})> notes = <({double x, String note})>[
+      for (final FlSpot spot in measurements)
+        if (noteByDay[dayOf(spot.x)] case final String note)
+          (x: spot.x, note: note),
+    ];
+    // Monospace, so that every character of a note label is this wide.
+    final double noteCharWidth = sizeOfText(
+      text: ' ',
+      context: context,
+      style: labelTextStyle,
+    ).width;
+    const EdgeInsets noteLabelPadding = EdgeInsets.only(
+      left: QPLayout.smallPadding / 2,
+    );
 
     final int indexFirst = measurements.lastIndexWhere(
       (FlSpot e) => e.x < _curMinX,
@@ -409,7 +423,13 @@ class _CustomLineChartState extends State<CustomLineChart>
       );
     }
 
-    Widget lineChart(double minX, double maxX, double minY, double maxY) {
+    Widget lineChart(
+      double minX,
+      double maxX,
+      double minY,
+      double maxY,
+      double width,
+    ) {
       // centerX is derived directly from the animated viewport values, so
       // the tooltip spot is always in sync with the visible chart centre.
       int centerInterpolIdx = 0;
@@ -428,6 +448,47 @@ class _CustomLineChartState extends State<CustomLineChart>
       // Dot radius – same formula used for measurement dots.
       final double dotRadius =
           max<double>(5 - (maxX - minX) / (90 * 24 * 3600 * 1000), 1.0) + 0.4;
+
+      final double pixelsPerMs = (width - textSize.width) / (maxX - minX);
+
+      /// Note at [index], cut to end before the line of the next one, or null
+      /// if not even a shortened note fits.
+      String? noteLabel(int index) {
+        final String note = notes[index].note;
+        if (index + 1 == notes.length) {
+          return note;
+        }
+        final int fitting =
+            ((notes[index + 1].x - notes[index].x) * pixelsPerMs -
+                2 * noteLabelPadding.left) ~/
+            noteCharWidth;
+        if (note.characters.length <= fitting) {
+          return note;
+        }
+        // One character's room is left for the ellipsis.
+        return fitting - 1 >= _minNoteLabelLength
+            ? _truncateNote(note, fitting - 1)
+            : null;
+      }
+
+      final List<String?> noteLabels = <String?>[
+        for (int i = 0; i < notes.length; i++) noteLabel(i),
+      ];
+
+      // Drawn before the estimation, whose area hides their lower part.
+      final List<LineChartBarData> noteLines = <LineChartBarData>[
+        if (!widget.isPreview)
+          for (final ({double x, String note}) note in notes)
+            LineChartBarData(
+              spots: <FlSpot>[
+                FlSpot(note.x, minY.floorToDouble()),
+                FlSpot(note.x, maxY.ceilToDouble()),
+              ],
+              color: noteLineColor,
+              barWidth: 1,
+              dotData: const FlDotData(show: false),
+            ),
+      ];
 
       // Build the interpolation bar once so we can reference it in both
       // lineBarsData and showingTooltipIndicators.
@@ -480,7 +541,7 @@ class _CustomLineChartState extends State<CustomLineChart>
                   ShowingTooltipIndicators(<LineBarSpot>[
                     LineBarSpot(
                       interpolBarData,
-                      0,
+                      noteLines.length,
                       measurementsInterpol[centerInterpolIdx],
                     ),
                   ]),
@@ -540,7 +601,6 @@ class _CustomLineChartState extends State<CustomLineChart>
                             ),
                             null => null,
                           };
-                          final String? note = noteByDay[day];
                           return LineTooltipItem(
                             notifier.dayFormat(context).format(date),
                             theme.textTheme.bodySmall!.copyWith(
@@ -559,13 +619,6 @@ class _CustomLineChartState extends State<CustomLineChart>
                               ),
                               if (measured != null)
                                 TextSpan(text: '\n$measured'),
-                              if (note != null)
-                                TextSpan(
-                                  text: '\n${_truncateNote(note)}',
-                                  style: const TextStyle(
-                                    fontStyle: FontStyle.italic,
-                                  ),
-                                ),
                             ],
                           );
                         }).toList(),
@@ -597,6 +650,23 @@ class _CustomLineChartState extends State<CustomLineChart>
           ),
           extraLinesData: ExtraLinesData(
             extraLinesOnTop: true,
+            verticalLines: <VerticalLine>[
+              if (!widget.isPreview)
+                // Only the labels, the lines are drawn behind the estimation.
+                for (int i = 0; i < notes.length; i++)
+                  VerticalLine(
+                    x: notes[i].x,
+                    color: Colors.transparent,
+                    strokeWidth: 0,
+                    label: VerticalLineLabel(
+                      show: noteLabels[i] != null,
+                      alignment: Alignment.topRight,
+                      padding: noteLabelPadding,
+                      style: labelTextStyle,
+                      labelResolver: (VerticalLine line) => noteLabels[i]!,
+                    ),
+                  ),
+            ],
             horizontalLines: <HorizontalLine>[
               if (targetWeight != null &&
                   !widget.isPreview &&
@@ -639,6 +709,7 @@ class _CustomLineChartState extends State<CustomLineChart>
             ],
           ),
           lineBarsData: <LineChartBarData>[
+            ...noteLines,
             interpolBarData,
             LineChartBarData(
               spots: measurements,
@@ -656,9 +727,7 @@ class _CustomLineChartState extends State<CustomLineChart>
                       int index,
                     ) => FlDotCirclePainter(
                       radius: dotRadius,
-                      color: noteByDay.containsKey(dayOf(spot.x))
-                          ? noteDotColor
-                          : measurementLineColor,
+                      color: measurementLineColor,
                       strokeColor: measurementDotStrokeColor,
                       strokeWidth: 0.2,
                     ),
@@ -808,7 +877,16 @@ class _CustomLineChartState extends State<CustomLineChart>
                   }
                 });
               },
-              child: lineChart(_curMinX, _curMaxX, minY, maxY),
+              child: LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints constraints) =>
+                    lineChart(
+                      _curMinX,
+                      _curMaxX,
+                      minY,
+                      maxY,
+                      constraints.maxWidth,
+                    ),
+              ),
             ),
           ),
         ),
