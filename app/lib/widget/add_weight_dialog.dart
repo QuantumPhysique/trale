@@ -214,19 +214,7 @@ Future<bool> showAddWeightDialog({
         builder: (BuildContext context) {
           return QPDialog(
             title: context.l10n.addWeight,
-            content: NotificationListener<ScrollMetricsNotification>(
-              // The dialog shrinks above the keyboard over several frames,
-              // which the text field's own scrolling does not follow.
-              onNotification: (ScrollMetricsNotification notification) {
-                if (noteFocused) {
-                  Scrollable.of(
-                    notification.context,
-                  ).position.jumpTo(notification.metrics.maxScrollExtent);
-                }
-                return false;
-              },
-              child: SingleChildScrollView(child: content),
-            ),
+            content: SingleChildScrollView(child: content),
             contentPadding: _weightDialogContentPadding,
             actionsPadding: _weightDialogActionsPadding,
             actions: actions(context, () async {
