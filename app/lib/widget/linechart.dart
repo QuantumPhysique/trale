@@ -19,6 +19,5 @@ import 'package:trale/core/units.dart';
 import 'package:trale/core/weight_goal.dart';
 import 'package:trale/core/zoom_level.dart';
 
-part 'linechart_parts/note_dot_painter.dart';
 part 'linechart_parts/custom_line_chart.dart';
 part 'linechart_parts/target_weight_segments.dart';

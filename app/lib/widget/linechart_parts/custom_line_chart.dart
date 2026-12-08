@@ -270,6 +270,7 @@ class _CustomLineChartState extends State<CustomLineChart>
     final Color targetRangeColor =
         widget.targetRangeColor ?? colorScheme.surfaceContainerHigh;
     final Color tooltipLineColor = colorScheme.tertiary;
+    final Color noteDotColor = colorScheme.tertiary;
 
     final List<FlSpot> measurements = vectorsToFlSpot(msTimes, ms);
     final List<FlSpot> measurementsInterpol = vectorsToFlSpot(
@@ -653,17 +654,14 @@ class _CustomLineChartState extends State<CustomLineChart>
                       double percent,
                       LineChartBarData barData,
                       int index,
-                    ) => noteByDay.containsKey(dayOf(spot.x))
-                    ? _NoteDotPainter(
-                        dotRadius: dotRadius,
-                        color: measurementLineColor,
-                      )
-                    : FlDotCirclePainter(
-                        radius: dotRadius,
-                        color: measurementLineColor,
-                        strokeColor: measurementDotStrokeColor,
-                        strokeWidth: 0.2,
-                      ),
+                    ) => FlDotCirclePainter(
+                      radius: dotRadius,
+                      color: noteByDay.containsKey(dayOf(spot.x))
+                          ? noteDotColor
+                          : measurementLineColor,
+                      strokeColor: measurementDotStrokeColor,
+                      strokeWidth: 0.2,
+                    ),
               ),
             ),
             // Target weight line segments
