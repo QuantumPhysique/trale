@@ -13,6 +13,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
     sections: <ChangelogSection, List<String>>{
       ChangelogSection.addedFeatures: <String>[
         'Backups are now saved as JSON and include your settings, older backups can still be imported (#380)',
+        'The year below the chart now stays in view while scrolling',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed duplicate measurements when importing a backup again in lb or st',

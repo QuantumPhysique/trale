@@ -77,6 +77,11 @@ class CustomLineChart extends StatefulWidget {
   State<CustomLineChart> createState() => _CustomLineChartState();
 }
 
+/// Widest visible time range, in ms, over which the year label of the x-axis
+/// sticks to the centre; wider ranges, from the two-year zoom on, show each
+/// year over its middle.
+const int _maxStickyYearRange = 3 * 365 * dayInMs ~/ 2;
+
 class _CustomLineChartState extends State<CustomLineChart>
     with SingleTickerProviderStateMixin {
   // Animation targets (where the viewport will end up).
@@ -304,31 +309,15 @@ class _CustomLineChartState extends State<CustomLineChart>
       maxY = (maxY + minY) / 2 + 1;
     }
 
-    /// Build the x-tick label widget for a given [time] (ms since epoch).
-    /// For January 1st, shows the month name and the year in bold below it.
+    /// Build the x-tick label widget for a given [time] (ms since epoch), in
+    /// the lower row of the x-axis; [yearLabels] fill the upper one.
     Widget time2xtickwidget(double time) {
       final DateTime date = DateTime.fromMillisecondsSinceEpoch(time.toInt());
       final String locale = Localizations.localeOf(context).languageCode;
       final int interval =
           (max<double>(_curMaxX - _curMinX, 1) / (24 * 3600 * 1000) ~/ 6)
               .toInt();
-      if (date.day == 1 && date.month == 1) {
-        // January 1st: year on top row, month on bottom row
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            AutoSizeText(
-              DateFormat('yyyy', locale).format(date),
-              style: labelTextStyle.copyWith(fontWeight: FontWeight.bold),
-            ),
-            AutoSizeText(
-              DateFormat('MMM', locale).format(date),
-              style: labelTextStyle,
-            ),
-          ],
-        );
-      } else if (date.day == 1) {
-        // First of month – align to bottom to match the 'Jan' row position
+      if (date.day == 1) {
         if ((interval <= 45) ||
             (interval > 45 && interval < 75 && date.month % 2 == 1) ||
             (interval >= 75 && interval < 120 && date.month % 3 == 1) ||
@@ -370,6 +359,53 @@ class _CustomLineChartState extends State<CustomLineChart>
           },
         ),
       );
+    }
+
+    /// The years in the upper row of the x-axis between [minX] and [maxX],
+    /// placed on a plot [plotWidth] wide.
+    List<Widget> yearLabels(double minX, double maxX, double plotWidth) {
+      if (maxX <= minX) {
+        return <Widget>[];
+      }
+      final String locale = Localizations.localeOf(context).languageCode;
+      final TextStyle style = labelTextStyle.copyWith(
+        fontWeight: FontWeight.bold,
+      );
+      final bool sticky = maxX - minX <= _maxStickyYearRange;
+      double pixelOf(DateTime date) =>
+          (date.millisecondsSinceEpoch - minX) / (maxX - minX) * plotWidth;
+
+      Widget yearLabel(int year) {
+        final String text = DateFormat('yyyy', locale).format(DateTime(year));
+        final double width = sizeOfText(
+          text: text,
+          context: context,
+          style: style,
+        ).width;
+        final double start = pixelOf(DateTime(year));
+        final double end = pixelOf(DateTime(year + 1));
+        // Kept within its year, so that the next year's label pushes it out.
+        final double center = sticky
+            ? max(
+                start + QPLayout.smallPadding + width / 2,
+                min(plotWidth / 2, end - QPLayout.smallPadding - width / 2),
+              )
+            : (start + end) / 2;
+        return Positioned(
+          left: center - width / 2,
+          bottom: textSize.height,
+          child: Text(text, style: style, maxLines: 1, softWrap: false),
+        );
+      }
+
+      return <Widget>[
+        for (
+          int year = DateTime.fromMillisecondsSinceEpoch(minX.toInt()).year;
+          year <= DateTime.fromMillisecondsSinceEpoch(maxX.toInt()).year;
+          year++
+        )
+          yearLabel(year),
+      ];
     }
 
     AxisTitles leftTitles() {
@@ -766,7 +802,25 @@ class _CustomLineChartState extends State<CustomLineChart>
                   }
                 });
               },
-              child: lineChart(_curMinX, _curMaxX, minY, maxY),
+              child: LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints constraints) =>
+                    Stack(
+                      children: <Widget>[
+                        lineChart(_curMinX, _curMaxX, minY, maxY),
+                        // Clips the years to the plot's width.
+                        Positioned.fill(
+                          left: textSize.width,
+                          child: Stack(
+                            children: yearLabels(
+                              _curMinX,
+                              _curMaxX,
+                              constraints.maxWidth - textSize.width,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+              ),
             ),
           ),
         ),
