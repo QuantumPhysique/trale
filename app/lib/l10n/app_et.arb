@@ -94,7 +94,7 @@
     "@import": {
         "description": "Import backup."
     },
-    "importSubtitle": "Impordi andmed .txt-failina salvestatud varukoopiast või .csv-failist.",
+    "importSubtitle": "Impordi mõõdistused varukoopiast või .csv-failist.",
     "@importSubtitle": {
         "description": "Import measurements from txt backup file."
     },
@@ -611,7 +611,7 @@
     "@themeDescription": {
         "description": "Description for theme selection."
     },
-    "importLongDescription": "Sa saad andmeid importida. Sellega olemasolevad andmed ei kustu ning topeltkirjed jäävad vahele. Kasutada saad trale .txt-faile ja OpenScales'i .csv-faile. Viimasel juhul peavad veergude nimed olema „weight“ ja „datetime“ ja kui see nii pole, siis esimene veerg väärtustub ajatemplina ja teine kaaluna. Kui sa kasutad enda tehtud .txt-faili, siis ta peaks olema ühes järgnevas vormingus:",
+    "importLongDescription": "Sa saad andmeid importida. Sellega olemasolevad andmed ei kustu ning topeltkirjed jäävad vahele. Kasutada saad trale .json-faile ja OpenScales'i .csv-faile. Viimasel juhul peavad veergude nimed olema „weight“ ja „datetime“ ja kui see nii pole, siis esimene veerg väärtustub ajatemplina ja teine kaaluna. Kui sa kasutad enda tehtud .txt-faili, siis ta peaks olema ühes järgnevas vormingus:",
     "@importLongDescription": {
         "description": "Explanation of which files are supported by import."
     },
@@ -1106,5 +1106,27 @@
     "healthConnectBusy": "Üks sünkroonimine on juba töös. Palun proovi mõne hetke pärast uuesti.",
     "@healthConnectBusy": {
         "description": "Message shown when a sync or import is triggered while another one is still running"
+    },
+    "restoreSettings": "Taasta seadistused",
+    "@restoreSettings": {
+        "description": "Switch in the import dialog to restore the settings included in a backup."
+    },
+    "interpolationExplanationPhysiological": "Füsioloogiline tehisarumudel tuvastab sinu igapäevaste kõikumiste taga peituva suundumuse Kalmani silumisfunktsiooni abil, mida arvutatakse sinu seadmes. Mudel õpib sinu mõõtmistulemuste põhjal, kui palju sinu kaal päevast päeva ja nädalast nädalasse kõigub. Kõrgemad tugevused siluvad igapäevaseid kõikumisi rohkem, kuid reageerivad tegelikele muutustele aeglasemalt. Vali „{noneInterpol}“, et ühendada sinu mõõtmistulemused sirgjoontega; kiirus ja prognoos põhinevad sel juhul endiselt keskmisel silumisel.",
+    "@interpolationExplanationPhysiological": {
+        "description": "Explanation text for interpolation settings when the physiological AI model is on",
+        "placeholders": {
+            "noneInterpol": {
+                "type": "String",
+                "example": "none"
+            }
+        }
+    },
+    "physiologicalModel": "füsioloogiline tehisarumudel",
+    "@physiologicalModel": {
+        "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
+    },
+    "physiologicalModelSubtitle": "katseline. Õpib sinu andmete põhjal, kuidas sinu kaal kõigub, ja seda täielikult sinu nutiseadmes.",
+    "@physiologicalModelSubtitle": {
+        "description": "Subtitle of the physiological AI model setting"
     }
 }
