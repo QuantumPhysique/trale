@@ -29,9 +29,6 @@ final List<RoundedPolygon> _expressiveShapes = <RoundedPolygon>[
 /// small to show a shape and only swell as the wave passes.
 const double _maxExpressiveRangeInMs = 180.0 * dayInMs;
 
-/// Shortest time in seconds between two frames of the expressive shapes.
-const double _shapeFrameSeconds = 1 / 30;
-
 /// Slowest spin of a measurement's shape, in rotations per minute.
 const double _minRotationsPerMinute = 2;
 

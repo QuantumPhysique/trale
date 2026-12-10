@@ -240,45 +240,80 @@ class _CustomLineChartState extends State<CustomLineChart>
 
   late AnimationController _viewAnim;
 
-  // Drives the expressive shapes and their wave; runs only while they are on.
+  // Drives the expressive shapes and their wave while they are on; zoomed
+  // out, it pauses between the waves, when nothing moves.
   late final Ticker _shapeTicker;
   double _shapeSeconds = 0;
+  // [_shapeSeconds] when the ticker last started, as a restarted ticker
+  // counts from zero again.
+  double _shapeStartSeconds = 0;
+  // Restarts the paused ticker for the next wave.
+  Timer? _shapeWake;
   final Random _random = Random();
   late _ExpressiveCycle _shapeCycle = _ExpressiveCycle(_random);
   final Map<double, _ExpressiveDot> _expressiveDots =
       <double, _ExpressiveDot>{};
+
+  // Lets the shapes repaint the chart without building it again.
+  final GlobalKey _chartPaintKey = GlobalKey();
 
   // The setting is on and the system does not ask to remove animations.
   bool _expressive = false;
 
   void _onShapeTick(Duration elapsed) {
     final double seconds =
+        _shapeStartSeconds +
         elapsed.inMicroseconds / Duration.microsecondsPerSecond;
-    // Each frame of the shapes rebuilds the whole chart.
-    if (seconds - _shapeSeconds < _shapeFrameSeconds) {
-      return;
-    }
     final bool wasWaving = _shapeCycle.isWaving(_shapeSeconds);
     _shapeCycle.advance(seconds);
+    _shapeSeconds = seconds;
     // Zoomed out, the dots move only while the wave passes; one more frame
     // after it puts them back to rest.
     if (_showsShapes || wasWaving || _shapeCycle.isWaving(seconds)) {
-      setState(() => _shapeSeconds = seconds);
+      _chartPaintKey.currentContext?.findRenderObject()?.markNeedsPaint();
+      return;
     }
+    _shapeTicker.stop();
+    _shapeWake = Timer(
+      Duration(
+        microseconds:
+            ((_shapeCycle.morphTime - seconds) * Duration.microsecondsPerSecond)
+                .ceil(),
+      ),
+      () {
+        // The stopped ticker's clock did not count the wait.
+        _shapeSeconds = _shapeCycle.morphTime;
+        _startShapeTicker();
+      },
+    );
   }
 
   /// Whether the view is narrow enough to draw measurements as shapes.
   bool get _showsShapes => maxX - minX <= _maxExpressiveRangeInMs;
 
+  void _startShapeTicker() {
+    _shapeWake?.cancel();
+    _shapeWake = null;
+    _shapeStartSeconds = _shapeSeconds;
+    _shapeTicker.start();
+  }
+
   void _syncShapeTicker() {
-    if (_expressive && !_shapeTicker.isActive) {
-      _shapeTicker.start();
-    } else if (!_expressive && _shapeTicker.isActive) {
-      // A restarted ticker counts from zero again, so do the shapes.
-      _shapeTicker.stop();
-      _expressiveDots.clear();
-      _shapeCycle = _ExpressiveCycle(_random);
-      _shapeSeconds = 0;
+    final bool running = _shapeTicker.isActive || _shapeWake != null;
+    if (!_expressive) {
+      if (running) {
+        _shapeWake?.cancel();
+        _shapeWake = null;
+        _shapeTicker.stop();
+        _expressiveDots.clear();
+        _shapeCycle = _ExpressiveCycle(_random);
+        _shapeSeconds = 0;
+      }
+      return;
+    }
+    // Zoomed in while paused for the next wave, the shapes spin at once.
+    if (!_shapeTicker.isActive && (!running || _showsShapes)) {
+      _startShapeTicker();
     }
   }
 
@@ -298,6 +333,7 @@ class _CustomLineChartState extends State<CustomLineChart>
     minX = newMinX;
     maxX = newMaxX;
     _viewAnim.forward(from: 0.0);
+    _syncShapeTicker();
   }
 
   /// Snap the viewport instantly to [newMinX]/[newMaxX] (no animation).
@@ -309,6 +345,7 @@ class _CustomLineChartState extends State<CustomLineChart>
     _curMaxX = newMaxX;
     _fromMinX = newMinX;
     _fromMaxX = newMaxX;
+    _syncShapeTicker();
   }
 
   ({double minX, double maxX}) _resolveViewport(Preferences prefs) {
@@ -334,6 +371,7 @@ class _CustomLineChartState extends State<CustomLineChart>
   @override
   void dispose() {
     _tooltipTimer?.cancel();
+    _shapeWake?.cancel();
     _shapeTicker.dispose();
     _viewAnim.dispose();
     _yTicker.dispose();
@@ -961,7 +999,7 @@ class _CustomLineChartState extends State<CustomLineChart>
                       double scale = 1;
                       // Dots outside the view are clipped, so their shapes
                       // need not be computed.
-                      if (_shapeTicker.isActive &&
+                      if (_expressive &&
                           minX < maxX &&
                           spot.x >= minX &&
                           spot.x <= maxX) {
@@ -1143,7 +1181,10 @@ class _CustomLineChartState extends State<CustomLineChart>
                 builder: (BuildContext context, BoxConstraints constraints) =>
                     Stack(
                       children: <Widget>[
-                        lineChart(_curMinX, _curMaxX, minY, maxY),
+                        RepaintBoundary(
+                          key: _chartPaintKey,
+                          child: lineChart(_curMinX, _curMaxX, minY, maxY),
+                        ),
                         // Clips the years to the plot's width.
                         Positioned.fill(
                           left: textSize.width,
