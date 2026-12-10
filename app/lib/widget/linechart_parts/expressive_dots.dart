@@ -275,15 +275,17 @@ class _ExpressiveDotPainter extends FlDotPainter {
       ..rotate(frame.angle)
       ..scale(size)
       ..translate(-centroid.dx, -centroid.dy)
-      ..drawPath(frame.outline.path, Paint()..color = color)
-      ..drawPath(
+      ..drawPath(frame.outline.path, Paint()..color = color);
+    if (strokeColor.a != 0) {
+      canvas.drawPath(
         frame.outline.path,
         Paint()
           ..color = strokeColor
           ..style = PaintingStyle.stroke
           ..strokeWidth = _dotStrokeWidth / size,
-      )
-      ..restore();
+      );
+    }
+    canvas.restore();
   }
 
   @override
