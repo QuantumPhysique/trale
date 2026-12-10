@@ -69,10 +69,29 @@ void main() {
       expect(() => Backup.parse(backup), throwsFormatException);
     });
 
+    test('restores a note to the same measurement stored without it', () async {
+      await box.add(Measurement(weight: 64.5, date: DateTime(2024, 6, 8, 6)));
+      const String backup =
+          '{"app": "trale", "version": 1, "users": [{"measurements": [{'
+          '"date": "2024-06-08T06:00:00.000", "weight_kg": 64.5, '
+          '"note": "After breakfast"}]}]}';
+
+      final int added = await MeasurementDatabase().insertMeasurementList(
+        Backup.parse(backup).measurements,
+      );
+
+      expect(added, 0);
+      expect(box.values.single.note, 'After breakfast');
+    });
+
     test('reads back the exported measurements and settings', () async {
       for (final Measurement m in <Measurement>[
         Measurement(weight: 65.0, date: DateTime(2024, 6, 1, 6, 30)),
-        Measurement(weight: 64.5, date: DateTime(2024, 6, 8, 6, 0)),
+        Measurement(
+          weight: 64.5,
+          date: DateTime(2024, 6, 8, 6, 0),
+          note: 'After breakfast',
+        ),
         Measurement(weight: 63.8, date: DateTime(2024, 6, 15, 7, 0)),
       ]) {
         await box.add(m);
@@ -87,6 +106,7 @@ void main() {
 
       prefs.resetSettings();
       final Backup backup = Backup.parse(exported);
+      expect(backup.measurements[1].note, 'After breakfast');
       expect(backup.settings, <String, Object>{
         'qp_nightMode': 'on',
         'unit': 'lb',

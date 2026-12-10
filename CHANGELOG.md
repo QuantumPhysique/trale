@@ -20,6 +20,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The weight axis of the chart now moves smoothly while scrolling, zooms in closer and labels narrow ranges in finer steps
 - Optional horizontal stripes make weights easier to read off the chart (#520)
 - Optional animated measurements make the chart a little more playful
+- Measurements can now have a short note, shown in the list and on the chart (#145)
+- Scrolling the chart now also shows the measured weight of the day
 
 ### Bugfix 🐛:
 - Fixed duplicate measurements when importing a backup again in lb or st

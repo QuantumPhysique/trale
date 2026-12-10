@@ -77,6 +77,14 @@ class CustomLineChart extends StatefulWidget {
   State<CustomLineChart> createState() => _CustomLineChartState();
 }
 
+/// Characters of a note shown in the chart's tooltip.
+const int _tooltipNoteLength = 15;
+
+/// Start of [note] that fits the chart's tooltip.
+String _truncateNote(String note) => note.characters.length > _tooltipNoteLength
+    ? '${note.characters.take(_tooltipNoteLength)}…'
+    : note;
+
 /// Widest visible time range, in ms, over which the year label of the x-axis
 /// sticks to the centre; wider ranges, from the two-year zoom on, show each
 /// year over its middle.
@@ -515,6 +523,22 @@ class _CustomLineChartState extends State<CustomLineChart>
       interpol,
     );
 
+    DateTime dayOf(double time) {
+      final DateTime date = DateTime.fromMillisecondsSinceEpoch(time.toInt());
+      return DateTime(date.year, date.month, date.day);
+    }
+
+    final Map<DateTime, double> measuredByDay = <DateTime, double>{
+      for (final FlSpot spot in measurements)
+        dayOf(spot.x): spot.y * unitScaling,
+    };
+    // Oldest first, so that the latest note of a day wins.
+    final Map<DateTime, String> noteByDay = <DateTime, String>{
+      for (final Measurement m in ip.db.measurements.reversed)
+        if (m.note case final String note)
+          DateTime(m.date.year, m.date.month, m.date.day): note,
+    };
+
     bool isVisible(FlSpot spot) => spot.x >= _curMinX && spot.x <= _curMaxX;
     final List<double> visibleWeights = <double>[
       for (final FlSpot spot in measurements)
@@ -887,6 +911,17 @@ class _CustomLineChartState extends State<CustomLineChart>
                               DateTime.fromMillisecondsSinceEpoch(
                                 spot.x.toInt(),
                               );
+                          final DateTime day = dayOf(spot.x);
+                          final String? measured = switch (measuredByDay[day]) {
+                            final double kg => context.l10n.measuredWeight(
+                              weight: notifier.unit.weightToString(
+                                kg,
+                                notifier.unitPrecision,
+                              ),
+                            ),
+                            null => null,
+                          };
+                          final String? note = noteByDay[day];
                           return LineTooltipItem(
                             notifier.dayFormat(context).format(date),
                             theme.textTheme.bodySmall!.copyWith(
@@ -903,6 +938,15 @@ class _CustomLineChartState extends State<CustomLineChart>
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
+                              if (measured != null)
+                                TextSpan(text: '\n$measured'),
+                              if (note != null)
+                                TextSpan(
+                                  text: '\n${_truncateNote(note)}',
+                                  style: const TextStyle(
+                                    fontStyle: FontStyle.italic,
+                                  ),
+                                ),
                             ],
                           );
                         }).toList(),

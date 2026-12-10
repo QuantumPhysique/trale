@@ -5,6 +5,8 @@
     "abort": "Abbrechen",
     "achievements": "Erfolge",
     "addWeight": "Gewicht eintragen",
+    "note": "Notiz",
+    "measuredWeight": "gemessen {weight}",
     "expressiveShapes": "Animierte Messungen",
     "expressiveShapesSubtitle": "Das Diagramm etwas verspielter machen.",
     "enterWeightManually": "Tippen, um das Gewicht einzugeben",

@@ -19,17 +19,20 @@ class MeasurementAdapter extends TypeAdapter<Measurement> {
     return Measurement(
       weight: (fields[0] as num).toDouble(),
       date: fields[1] as DateTime,
+      note: fields[2] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, Measurement obj) {
     writer
-      ..writeByte(2)
+      ..writeByte(3)
       ..writeByte(0)
       ..write(obj.weight)
       ..writeByte(1)
-      ..write(obj.date);
+      ..write(obj.date)
+      ..writeByte(2)
+      ..write(obj.note);
   }
 
   @override

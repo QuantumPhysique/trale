@@ -189,38 +189,76 @@ class MeasurementDatabase extends MeasurementDatabaseBaseclass {
         );
         return false;
       }
-      await reinit();
-      // Today's weight is in, so today's reminder has nothing left to ask for.
-      skipTodaysWeightReminder();
-
-      // Auto-export to Health Connect if enabled
-      if (Preferences().healthConnectEnabled &&
-          Preferences().healthConnectExportEnabled) {
-        unawaited(HealthConnectService().exportMeasurement(m));
-      }
+      await _onWeightStored(m);
     }
     return !isContained;
   }
 
-  /// insert a list of measurements into the box
+  /// Replaces [old] with [m], unless another measurement is identical to [m].
+  Future<bool> replaceMeasurement(SortedMeasurement old, Measurement m) async {
+    if (sortedMeasurements.any(
+      (SortedMeasurement other) =>
+          other.key != old.key && other.measurement.isIdentical(m),
+    )) {
+      return false;
+    }
+    try {
+      await box.put(old.key, m);
+    } catch (e) {
+      QPAppLogger.error(
+        'Failed to replace measurement',
+        tag: 'Database',
+        error: e,
+      );
+      return false;
+    }
+    // Health Connect holds no notes, so a changed note alone exports nothing.
+    if (m.isIdentical(old.measurement)) {
+      await reinit();
+    } else {
+      await _onWeightStored(m);
+    }
+    return true;
+  }
+
+  Future<void> _onWeightStored(Measurement m) async {
+    await reinit();
+    // Today's weight is in, so today's reminder has nothing left to ask for.
+    skipTodaysWeightReminder();
+
+    // Auto-export to Health Connect if enabled
+    if (Preferences().healthConnectEnabled &&
+        Preferences().healthConnectExportEnabled) {
+      unawaited(HealthConnectService().exportMeasurement(m));
+    }
+  }
+
+  /// Inserts [ms] into the box; a stored measurement without a note takes the
+  /// note of an identical one in [ms]. Returns the number of inserted ones.
   Future<int> insertMeasurementList(List<Measurement> ms) async {
     int count = 0;
+    bool noteAdded = false;
     for (final Measurement m in ms) {
-      final bool isContained = containsMeasurement(m);
-      if (!isContained) {
-        try {
+      final SortedMeasurement? stored = sortedMeasurements
+          .where((SortedMeasurement s) => s.measurement.isIdentical(m))
+          .firstOrNull;
+      try {
+        if (stored == null) {
           await box.add(m);
           count++;
-        } catch (e) {
-          QPAppLogger.error(
-            'Failed to insert measurement in batch',
-            tag: 'Database',
-            error: e,
-          );
+        } else if (stored.measurement.note == null && m.note != null) {
+          await box.put(stored.key, stored.measurement.apply(note: m.note));
+          noteAdded = true;
         }
+      } catch (e) {
+        QPAppLogger.error(
+          'Failed to insert measurement in batch',
+          tag: 'Database',
+          error: e,
+        );
       }
     }
-    if (count > 0) {
+    if (count > 0 || noteAdded) {
       await reinit();
     }
     return count;

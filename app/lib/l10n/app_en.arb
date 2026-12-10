@@ -412,6 +412,20 @@
     "@addWeight": {
         "description": "Enter your weight"
     },
+    "note": "Note",
+    "@note": {
+        "description": "Label of the optional note field of a measurement."
+    },
+    "measuredWeight": "measured {weight}",
+    "@measuredWeight": {
+        "description": "Line in the chart's tooltip with the measured weight of the day, below its trend weight.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "72.8 kg"
+            }
+        }
+    },
     "expressiveShapes": "animated measurements",
     "@expressiveShapes": {
         "description": "Title of the setting that animates the measurements in the line chart"

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/core/constants.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
@@ -40,12 +41,12 @@ const EdgeInsets _weightDialogActionsPadding = EdgeInsets.only(
   bottom: QPLayout.padding - QPLayout.smallPadding / 2,
 );
 
-///
+/// Opens the dialog to add a measurement, or to change [edited].
 Future<bool> showAddWeightDialog({
   required BuildContext context,
   required double weight,
   required DateTime date,
-  bool editMode = false,
+  SortedMeasurement? edited,
   String? message,
   void Function(DateTime date, double weight)? onSaved,
 }) async {
@@ -54,10 +55,10 @@ Future<bool> showAddWeightDialog({
     listen: false,
   );
 
-  final double initialSliderValue = weight.toDouble() / notifier.unit.scaling;
-  double currentSliderValue = initialSliderValue;
-  final DateTime initialDate = date;
-  DateTime currentDate = initialDate;
+  double currentSliderValue = weight / notifier.unit.scaling;
+  DateTime currentDate = date;
+  String currentNote = edited?.measurement.note ?? '';
+  bool noteFocused = false;
   final MeasurementDatabase database = MeasurementDatabase();
 
   final Widget content = StatefulBuilder(
@@ -78,6 +79,36 @@ Future<bool> showAddWeightDialog({
             ),
           QPWidgetGroup(
             children: <Widget>[
+              QPGroupedListTile(
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                leading: PPIcon(PhosphorIconsDuotone.notePencil, context),
+                title: Focus(
+                  skipTraversal: true,
+                  onFocusChange: (bool focused) =>
+                      setState(() => noteFocused = focused),
+                  child: TextFormField(
+                    initialValue: currentNote,
+                    maxLength: maxNoteLength,
+                    maxLines: 1,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText: context.l10n.note,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                      // The count is a suffix, as a counter below the text
+                      // would grow the row and shift the text while typing.
+                      counterText: '',
+                      suffixText: noteFocused
+                          ? '${currentNote.characters.length}/$maxNoteLength'
+                          : null,
+                    ),
+                    onChanged: (String value) =>
+                        setState(() => currentNote = value),
+                  ),
+                ),
+              ),
+
               QPGroupedListTile(
                 color: Theme.of(context).colorScheme.surfaceContainerLow,
                 leading: PPIcon(PhosphorIconsDuotone.calendar, context),
@@ -187,19 +218,18 @@ Future<bool> showAddWeightDialog({
             contentPadding: _weightDialogContentPadding,
             actionsPadding: _weightDialogActionsPadding,
             actions: actions(context, () async {
-              final bool wasInserted = await database.insertMeasurement(
-                Measurement(
-                  weight: currentSliderValue * notifier.unit.scaling,
-                  date: currentDate,
-                ),
+              final Measurement measurement = Measurement(
+                weight: currentSliderValue * notifier.unit.scaling,
+                date: currentDate,
+                note: currentNote,
               );
+              final bool wasInserted = edited == null
+                  ? await database.insertMeasurement(measurement)
+                  : await database.replaceMeasurement(edited, measurement);
               if (!context.mounted) {
                 return;
               }
-              if (!wasInserted &&
-                  !(editMode &&
-                      currentDate == initialDate &&
-                      currentSliderValue == initialSliderValue)) {
+              if (!wasInserted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text(
