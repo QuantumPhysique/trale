@@ -96,7 +96,7 @@ class _CustomLineChartState extends State<CustomLineChart>
 
   late AnimationController _viewAnim;
 
-  // Drives the expressive shapes; runs only while the setting is on.
+  // Drives the expressive shapes and their wave; runs only while they are on.
   late final Ticker _shapeTicker;
   double _shapeSeconds = 0;
   final Random _random = Random();
@@ -104,18 +104,33 @@ class _CustomLineChartState extends State<CustomLineChart>
   final Map<double, _ExpressiveDot> _expressiveDots =
       <double, _ExpressiveDot>{};
 
+  // The setting is on and the system does not ask to remove animations.
+  bool _expressive = false;
+
   void _onShapeTick(Duration elapsed) {
-    setState(() {
-      _shapeSeconds = elapsed.inMicroseconds / Duration.microsecondsPerSecond;
-      _shapeCycle.advance(_shapeSeconds);
-    });
+    final double seconds =
+        elapsed.inMicroseconds / Duration.microsecondsPerSecond;
+    // Each frame of the shapes rebuilds the whole chart.
+    if (seconds - _shapeSeconds < _shapeFrameSeconds) {
+      return;
+    }
+    final bool wasWaving = _shapeCycle.isWaving(_shapeSeconds);
+    _shapeCycle.advance(seconds);
+    // Zoomed out, the dots move only while the wave passes; one more frame
+    // after it puts them back to rest.
+    if (_showsShapes || wasWaving || _shapeCycle.isWaving(seconds)) {
+      setState(() => _shapeSeconds = seconds);
+    }
   }
 
-  void _syncShapeTicker(bool expressive) {
-    if (expressive && !_shapeTicker.isActive) {
+  /// Whether the view is narrow enough to draw measurements as shapes.
+  bool get _showsShapes => maxX - minX <= _maxExpressiveRangeInMs;
+
+  void _syncShapeTicker() {
+    if (_expressive && !_shapeTicker.isActive) {
       _shapeTicker.start();
-    } else if (!expressive && _shapeTicker.isActive) {
-      // A restarted ticker counts from zero again, so are the shapes.
+    } else if (!_expressive && _shapeTicker.isActive) {
+      // A restarted ticker counts from zero again, so do the shapes.
       _shapeTicker.stop();
       _expressiveDots.clear();
       _shapeCycle = _ExpressiveCycle(_random);
@@ -203,7 +218,10 @@ class _CustomLineChartState extends State<CustomLineChart>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _syncShapeTicker(Provider.of<TraleNotifier>(context).expressiveShapes);
+    _expressive =
+        Provider.of<TraleNotifier>(context).expressiveShapes &&
+        !MediaQuery.disableAnimationsOf(context);
+    _syncShapeTicker();
   }
 
   @override
@@ -645,27 +663,39 @@ class _CustomLineChartState extends State<CustomLineChart>
                       LineChartBarData barData,
                       int index,
                     ) {
+                      double scale = 1;
                       // Dots outside the view are clipped, so their shapes
                       // need not be computed.
                       if (_shapeTicker.isActive &&
+                          minX < maxX &&
                           spot.x >= minX &&
                           spot.x <= maxX) {
-                        return _ExpressiveDotPainter(
-                          dotRadius: dotRadius,
-                          color: measurementLineColor,
-                          frame: _expressiveDots
-                              .putIfAbsent(
-                                spot.x,
-                                () => _ExpressiveDot(_random, _shapeCycle),
-                              )
-                              .frameAt(_shapeSeconds, _shapeCycle),
+                        final _ExpressiveDot dot = _expressiveDots.putIfAbsent(
+                          spot.x,
+                          () => _ExpressiveDot(_random, _shapeCycle),
+                        );
+                        final double position = (spot.x - minX) / (maxX - minX);
+                        if (_showsShapes) {
+                          return _ExpressiveDotPainter(
+                            dotRadius: dotRadius,
+                            color: measurementLineColor,
+                            strokeColor: measurementDotStrokeColor,
+                            frame: dot.frameAt(
+                              _shapeSeconds,
+                              _shapeCycle,
+                              position,
+                            ),
+                          );
+                        }
+                        scale = _waveScale(
+                          dot.progressAt(_shapeSeconds, _shapeCycle, position),
                         );
                       }
                       return FlDotCirclePainter(
-                        radius: dotRadius,
+                        radius: dotRadius * scale,
                         color: measurementLineColor,
                         strokeColor: measurementDotStrokeColor,
-                        strokeWidth: 0.2,
+                        strokeWidth: _dotStrokeWidth,
                       );
                     },
               ),
