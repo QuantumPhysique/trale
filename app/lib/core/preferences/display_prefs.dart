@@ -16,4 +16,11 @@ extension DisplayPrefsExtension on Preferences {
 
   /// Set whether the chart draws measurements as expressive shapes.
   set expressiveShapes(bool value) => prefs.setBool('expressiveShapes', value);
+
+  /// Whether the chart shows faint stripes between the weights of its axis.
+  bool get chartStripes => prefs.getBool('chartStripes')!;
+
+  /// Sets whether the chart shows faint stripes between the weights of its
+  /// axis.
+  set chartStripes(bool show) => prefs.setBool('chartStripes', show);
 }

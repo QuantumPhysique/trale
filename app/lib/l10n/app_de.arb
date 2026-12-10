@@ -536,6 +536,9 @@
     "@showUserData": {
         "description": "Toggle label to show user's own data in the interpolation preview"
     },
+    "chart": "Diagramm",
+    "chartStripes": "Querstreifen",
+    "chartStripesSubtitle": "Gewichte im Diagramm leichter ablesen.",
     "targetWeightEnabled": "Zielgewicht",
     "@targetWeightEnabled": {
         "description": "Toggle label for enabling or disabling the target weight feature."

@@ -118,6 +118,9 @@ class Preferences extends QPPreferences {
   /// Default for expressiveShapes: plain dots.
   final bool defaultExpressiveShapes = false;
 
+  /// Default for chartStripes.
+  final bool defaultChartStripes = false;
+
   /// Default backup interval.
   final BackupInterval defaultBackupInterval = BackupInterval.monthly;
 
@@ -216,6 +219,9 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('expressiveShapes')) {
       expressiveShapes = defaultExpressiveShapes;
     }
+    if (override || !prefs.containsKey('chartStripes')) {
+      chartStripes = defaultChartStripes;
+    }
     if (override || !prefs.containsKey('backupInterval')) {
       backupInterval = defaultBackupInterval;
     }
@@ -293,6 +299,7 @@ class Preferences extends QPPreferences {
         'statsUseInterpolation': QPBackupSetting<bool>(
           defaultStatsUseInterpolation,
         ),
+        'chartStripes': QPBackupSetting<bool>(defaultChartStripes),
         'backupInterval': QPBackupSetting<String>(
           defaultBackupInterval.name,
           isValid: (String value) => value.toBackupInterval() != null,
