@@ -25,9 +25,9 @@ final List<RoundedPolygon> _expressiveShapes = <RoundedPolygon>[
 ];
 
 /// Widest view in milliseconds whose measurements are drawn as spinning
-/// shapes, that of the six-month zoom; zoomed out further, the dots are too
+/// shapes, that of the two-month zoom; zoomed out further, the dots are too
 /// small to show a shape and only swell as the wave passes.
-const double _maxExpressiveRangeInMs = 180.0 * dayInMs;
+const double _maxExpressiveRangeInMs = 90.0 * dayInMs;
 
 /// Slowest spin of a measurement's shape, in rotations per minute.
 const double _minRotationsPerMinute = 2;
