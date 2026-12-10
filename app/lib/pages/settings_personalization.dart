@@ -181,6 +181,21 @@ class _PersonalizationSettingsPageState
               notifier.chartStripes = value ?? false;
             },
           ),
+          QPGroupedSwitchListTile(
+            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: QPLayout.padding,
+            ),
+            title: Text(
+              context.l10n.expressiveShapes.inCaps,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            subtitle: Text(context.l10n.expressiveShapesSubtitle),
+            value: Provider.of<TraleNotifier>(context).expressiveShapes,
+            onChanged: (bool? value) {
+              notifier.expressiveShapes = value ?? false;
+            },
+          ),
         ],
       ),
       const SizedBox(height: QPLayout.padding),

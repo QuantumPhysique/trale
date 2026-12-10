@@ -240,6 +240,83 @@ class _CustomLineChartState extends State<CustomLineChart>
 
   late AnimationController _viewAnim;
 
+  // Drives the expressive shapes and their wave while they are on; zoomed
+  // out, it pauses between the waves, when nothing moves.
+  late final Ticker _shapeTicker;
+  double _shapeSeconds = 0;
+  // [_shapeSeconds] when the ticker last started, as a restarted ticker
+  // counts from zero again.
+  double _shapeStartSeconds = 0;
+  // Restarts the paused ticker for the next wave.
+  Timer? _shapeWake;
+  final Random _random = Random();
+  late _ExpressiveCycle _shapeCycle = _ExpressiveCycle(_random);
+  final Map<double, _ExpressiveDot> _expressiveDots =
+      <double, _ExpressiveDot>{};
+
+  // Lets the shapes repaint the chart without building it again.
+  final GlobalKey _chartPaintKey = GlobalKey();
+
+  // The setting is on and the system does not ask to remove animations.
+  bool _expressive = false;
+
+  void _onShapeTick(Duration elapsed) {
+    final double seconds =
+        _shapeStartSeconds +
+        elapsed.inMicroseconds / Duration.microsecondsPerSecond;
+    final bool wasWaving = _shapeCycle.isWaving(_shapeSeconds);
+    _shapeCycle.advance(seconds);
+    _shapeSeconds = seconds;
+    // Zoomed out, the dots move only while the wave passes; one more frame
+    // after it puts them back to rest.
+    if (_showsShapes || wasWaving || _shapeCycle.isWaving(seconds)) {
+      _chartPaintKey.currentContext?.findRenderObject()?.markNeedsPaint();
+      return;
+    }
+    _shapeTicker.stop();
+    _shapeWake = Timer(
+      Duration(
+        microseconds:
+            ((_shapeCycle.morphTime - seconds) * Duration.microsecondsPerSecond)
+                .ceil(),
+      ),
+      () {
+        // The stopped ticker's clock did not count the wait.
+        _shapeSeconds = _shapeCycle.morphTime;
+        _startShapeTicker();
+      },
+    );
+  }
+
+  /// Whether the view is narrow enough to draw measurements as shapes.
+  bool get _showsShapes => maxX - minX <= _maxExpressiveRangeInMs;
+
+  void _startShapeTicker() {
+    _shapeWake?.cancel();
+    _shapeWake = null;
+    _shapeStartSeconds = _shapeSeconds;
+    _shapeTicker.start();
+  }
+
+  void _syncShapeTicker() {
+    final bool running = _shapeTicker.isActive || _shapeWake != null;
+    if (!_expressive) {
+      if (running) {
+        _shapeWake?.cancel();
+        _shapeWake = null;
+        _shapeTicker.stop();
+        _expressiveDots.clear();
+        _shapeCycle = _ExpressiveCycle(_random);
+        _shapeSeconds = 0;
+      }
+      return;
+    }
+    // Zoomed in while paused for the next wave, the shapes spin at once.
+    if (!_shapeTicker.isActive && (!running || _showsShapes)) {
+      _startShapeTicker();
+    }
+  }
+
   void _onViewAnimTick() {
     final double t = Curves.easeOut.transform(_viewAnim.value);
     setState(() {
@@ -256,6 +333,7 @@ class _CustomLineChartState extends State<CustomLineChart>
     minX = newMinX;
     maxX = newMaxX;
     _viewAnim.forward(from: 0.0);
+    _syncShapeTicker();
   }
 
   /// Snap the viewport instantly to [newMinX]/[newMaxX] (no animation).
@@ -267,6 +345,7 @@ class _CustomLineChartState extends State<CustomLineChart>
     _curMaxX = newMaxX;
     _fromMinX = newMinX;
     _fromMaxX = newMaxX;
+    _syncShapeTicker();
   }
 
   ({double minX, double maxX}) _resolveViewport(Preferences prefs) {
@@ -292,6 +371,8 @@ class _CustomLineChartState extends State<CustomLineChart>
   @override
   void dispose() {
     _tooltipTimer?.cancel();
+    _shapeWake?.cancel();
+    _shapeTicker.dispose();
     _viewAnim.dispose();
     _yTicker.dispose();
     _labelTicker.dispose();
@@ -315,6 +396,16 @@ class _CustomLineChartState extends State<CustomLineChart>
       vsync: this,
       duration: const Duration(milliseconds: 500),
     )..addListener(_onViewAnimTick);
+    _shapeTicker = createTicker(_onShapeTick);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _expressive =
+        Provider.of<TraleNotifier>(context).expressiveShapes &&
+        !MediaQuery.disableAnimationsOf(context);
+    _syncShapeTicker();
   }
 
   @override
@@ -904,17 +995,42 @@ class _CustomLineChartState extends State<CustomLineChart>
                       double percent,
                       LineChartBarData barData,
                       int index,
-                    ) => FlDotCirclePainter(
-                      radius:
-                          max<double>(
-                            5 - (maxX - minX) / (90 * 24 * 3600 * 1000),
-                            1.0,
-                          ) +
-                          0.4,
-                      color: measurementLineColor,
-                      strokeColor: measurementDotStrokeColor,
-                      strokeWidth: 0.2,
-                    ),
+                    ) {
+                      double scale = 1;
+                      // Dots outside the view are clipped, so their shapes
+                      // need not be computed.
+                      if (_expressive &&
+                          minX < maxX &&
+                          spot.x >= minX &&
+                          spot.x <= maxX) {
+                        final _ExpressiveDot dot = _expressiveDots.putIfAbsent(
+                          spot.x,
+                          () => _ExpressiveDot(_random, _shapeCycle),
+                        );
+                        final double position = (spot.x - minX) / (maxX - minX);
+                        if (_showsShapes) {
+                          return _ExpressiveDotPainter(
+                            dotRadius: dotRadius,
+                            color: measurementLineColor,
+                            strokeColor: measurementDotStrokeColor,
+                            frame: dot.frameAt(
+                              _shapeSeconds,
+                              _shapeCycle,
+                              position,
+                            ),
+                          );
+                        }
+                        scale = _waveScale(
+                          dot.progressAt(_shapeSeconds, _shapeCycle, position),
+                        );
+                      }
+                      return FlDotCirclePainter(
+                        radius: dotRadius * scale,
+                        color: measurementLineColor,
+                        strokeColor: measurementDotStrokeColor,
+                        strokeWidth: _dotStrokeWidth,
+                      );
+                    },
               ),
             ),
             // Target weight line segments
@@ -1065,7 +1181,10 @@ class _CustomLineChartState extends State<CustomLineChart>
                 builder: (BuildContext context, BoxConstraints constraints) =>
                     Stack(
                       children: <Widget>[
-                        lineChart(_curMinX, _curMaxX, minY, maxY),
+                        RepaintBoundary(
+                          key: _chartPaintKey,
+                          child: lineChart(_curMinX, _curMaxX, minY, maxY),
+                        ),
                         // Clips the years to the plot's width.
                         Positioned.fill(
                           left: textSize.width,

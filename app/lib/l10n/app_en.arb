@@ -412,6 +412,14 @@
     "@addWeight": {
         "description": "Enter your weight"
     },
+    "expressiveShapes": "animated measurements",
+    "@expressiveShapes": {
+        "description": "Title of the setting that animates the measurements in the line chart"
+    },
+    "expressiveShapesSubtitle": "Make the chart a little more playful.",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the animated measurements setting"
+    },
     "enterWeightManually": "Tap to type the weight",
     "@enterWeightManually": {
         "description": "Accessibility label of the weight bar in the add weight dialog, which turns into a text field when tapped."

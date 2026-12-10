@@ -115,6 +115,9 @@ class Preferences extends QPPreferences {
   /// Default zoom level.
   final ZoomLevel defaultZoomLevel = ZoomLevel.all;
 
+  /// Default for expressiveShapes: plain dots.
+  final bool defaultExpressiveShapes = false;
+
   /// Default for chartStripes.
   final bool defaultChartStripes = false;
 
@@ -213,6 +216,9 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('zoomLevel')) {
       zoomLevel = defaultZoomLevel;
     }
+    if (override || !prefs.containsKey('expressiveShapes')) {
+      expressiveShapes = defaultExpressiveShapes;
+    }
     if (override || !prefs.containsKey('chartStripes')) {
       chartStripes = defaultChartStripes;
     }
@@ -298,6 +304,7 @@ class Preferences extends QPPreferences {
           defaultBackupInterval.name,
           isValid: (String value) => value.toBackupInterval() != null,
         ),
+        'expressiveShapes': QPBackupSetting<bool>(defaultExpressiveShapes),
       };
 
   /// Settings of the user a backup restores, by preference key.
