@@ -15,6 +15,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Backups are now saved as JSON and include your settings, older backups can still be imported (#380)',
         'The year below the chart now stays in view while scrolling',
         'The weight axis of the chart now moves smoothly while scrolling, zooms in closer and labels narrow ranges in finer steps',
+        'Optional horizontal stripes make weights easier to read off the chart (#520)',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed duplicate measurements when importing a backup again in lb or st',

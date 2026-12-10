@@ -131,6 +131,10 @@ bool _isMultipleOf(double weight, double step) {
 /// new step fade in.
 const Duration _yLabelFadeDuration = Duration(milliseconds: 300);
 
+/// Opacity of the stripes between the weights of the axis; translucent, so
+/// that they darken or lighten whatever lies below them.
+const double _stripeOpacity = 0.04;
+
 /// Time constant with which the y-axis follows its target range; it settles
 /// in about three of them.
 const Duration _yAxisLag = Duration(milliseconds: 80);
@@ -340,6 +344,9 @@ class _CustomLineChartState extends State<CustomLineChart>
     // A unit change fires no measurement stream, so the chart listens itself.
     final double unitScaling = context.select<TraleNotifier, double>(
       (TraleNotifier notifier) => notifier.unit.scaling,
+    );
+    final bool stripes = context.select<TraleNotifier, bool>(
+      (TraleNotifier notifier) => notifier.chartStripes,
     );
 
     final ml.Vector ms = widget.loadedFirst
@@ -661,6 +668,33 @@ class _CustomLineChartState extends State<CustomLineChart>
       final double dotRadius =
           max<double>(5 - (maxX - minX) / (90 * 24 * 3600 * 1000), 1.0) + 0.4;
 
+      /// Stripes between the weights of label [step], at [share] of their
+      /// full opacity.
+      List<LineChartBarData> stripeBars(double step, double share) =>
+          <LineChartBarData>[
+            for (int band = (minY / step).floor(); band * step < maxY; band++)
+              // Every other band, by weight, so that the stripes keep their
+              // place while scrolling.
+              if (band.isEven)
+                LineChartBarData(
+                  spots: <FlSpot>[
+                    FlSpot(minX, (band + 1) * step),
+                    FlSpot(maxX, (band + 1) * step),
+                  ],
+                  color: Colors.transparent,
+                  barWidth: 0,
+                  dotData: const FlDotData(show: false),
+                  belowBarData: BarAreaData(
+                    show: true,
+                    color: colorScheme.onSurface.withValues(
+                      alpha: _stripeOpacity * share,
+                    ),
+                    cutOffY: band * step,
+                    applyCutOffY: true,
+                  ),
+                ),
+          ];
+
       // Build the interpolation bar once so we can reference it in both
       // lineBarsData and showingTooltipIndicators.
       final LineChartBarData interpolBarData = LineChartBarData(
@@ -849,6 +883,13 @@ class _CustomLineChartState extends State<CustomLineChart>
           ),
           lineBarsData: <LineChartBarData>[
             interpolBarData,
+            // Between the estimate's area and the dots, so that the stripes
+            // show below the curve too.
+            if (stripes) ...<LineChartBarData>[
+              ...stripeBars(weightInterval, _labelFade),
+              if (fadingInterval != null)
+                ...stripeBars(fadingInterval, 1 - _labelFade),
+            ],
             LineChartBarData(
               spots: measurements,
               isCurved: false,

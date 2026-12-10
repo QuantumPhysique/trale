@@ -163,6 +163,27 @@ class _PersonalizationSettingsPageState
         ),
       ),
       const SizedBox(height: QPLayout.padding),
+      QPWidgetGroup(
+        title: context.l10n.chart,
+        children: <Widget>[
+          QPGroupedSwitchListTile(
+            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: QPLayout.padding,
+            ),
+            title: Text(
+              context.l10n.chartStripes,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            subtitle: Text(context.l10n.chartStripesSubtitle),
+            value: Provider.of<TraleNotifier>(context).chartStripes,
+            onChanged: (bool? value) {
+              notifier.chartStripes = value ?? false;
+            },
+          ),
+        ],
+      ),
+      const SizedBox(height: QPLayout.padding),
       Consumer<TraleNotifier>(
         builder: (BuildContext context, TraleNotifier notifier, _) {
           final ColorScheme colorScheme = Theme.of(context).colorScheme;

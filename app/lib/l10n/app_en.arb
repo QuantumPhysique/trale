@@ -444,6 +444,18 @@
     "@showUserData": {
         "description": "Toggle label to show user's own data in the interpolation preview"
     },
+    "chart": "Chart",
+    "@chart": {
+        "description": "Title of the personalization section that customizes the chart."
+    },
+    "chartStripes": "Horizontal stripes",
+    "@chartStripes": {
+        "description": "Toggle label for faint horizontal stripes in the chart between the weights of its axis."
+    },
+    "chartStripesSubtitle": "Make weights easier to read off the chart.",
+    "@chartStripesSubtitle": {
+        "description": "Subtitle of the chart stripes toggle."
+    },
     "personalization": "personalization",
     "@personalization": {
         "description": "personalization"
