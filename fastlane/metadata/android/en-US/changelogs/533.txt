@@ -1,0 +1,6 @@
+A fresh round of new features: you can finally add notes to your measurements, and backups now include your settings as well 🎉
+
+- Optional horizontal stripes and animated measurements for the chart
+- Reworked chart labels that scroll smoothly and are easier to read
+- Improved translation
+- Fixed duplicate measurements when importing a backup again in lb or st

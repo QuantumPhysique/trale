@@ -14,17 +14,23 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-10
+
+A fresh round of new features: you can finally add notes to your measurements, and backups now include your settings as well 🎉
+
 ### Added Features and Improvements 🙌:
+- Measurements can now have a short note, shown in the list and on the chart (#145)
 - Backups are now saved as JSON and include your settings, older backups can still be imported (#380)
-- The year below the chart now stays in view while scrolling
-- The weight axis of the chart now moves smoothly while scrolling, zooms in closer and labels narrow ranges in finer steps
 - Optional horizontal stripes make weights easier to read off the chart (#520)
 - Optional animated measurements make the chart a little more playful
-- Measurements can now have a short note, shown in the list and on the chart (#145)
-- Scrolling the chart now also shows the measured weight of the day
+- Reworked the chart's labels, which now scroll smoothly and are easier to read
 
 ### Bugfix 🐛:
 - Fixed duplicate measurements when importing a backup again in lb or st
+
+### Other Changes:
+- Improved translation
+- Scrolling the chart now also shows the measured weight of the day
 
 ## [1.6.1] - 2026-11-24
 
@@ -602,7 +608,8 @@ This release is the foundation for the upcoming version 1.0. Now that the UI has
 - initial release
 
 
-[Unreleased]: https://github.com/quantumphysique/trale/compare/v1.6.1...main
+[Unreleased]: https://github.com/quantumphysique/trale/compare/v1.7.0...main
+[1.7.0]: https://github.com/quantumphysique/trale/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/quantumphysique/trale/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/quantumphysique/trale/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/quantumphysique/trale/compare/v1.5.1...v1.5.2

@@ -10,18 +10,25 @@ part of 'changelog.dart';
 const Changelog changelog = Changelog(<ChangelogEntry>[
   ChangelogEntry(
     version: 'Unreleased',
+  ),
+  ChangelogEntry(
+    version: '1.7.0',
+    dateString: '2026-12-10',
+    summary: 'A fresh round of new features: you can finally add notes to your measurements, and backups now include your settings as well 🎉',
     sections: <ChangelogSection, List<String>>{
       ChangelogSection.addedFeatures: <String>[
+        'Measurements can now have a short note, shown in the list and on the chart (#145)',
         'Backups are now saved as JSON and include your settings, older backups can still be imported (#380)',
-        'The year below the chart now stays in view while scrolling',
-        'The weight axis of the chart now moves smoothly while scrolling, zooms in closer and labels narrow ranges in finer steps',
         'Optional horizontal stripes make weights easier to read off the chart (#520)',
         'Optional animated measurements make the chart a little more playful',
-        'Measurements can now have a short note, shown in the list and on the chart (#145)',
-        'Scrolling the chart now also shows the measured weight of the day',
+        'Reworked the chart\'s labels, which now scroll smoothly and are easier to read',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed duplicate measurements when importing a backup again in lb or st',
+      ],
+      ChangelogSection.otherChanges: <String>[
+        'Improved translation',
+        'Scrolling the chart now also shows the measured weight of the day',
       ],
     },
   ),
