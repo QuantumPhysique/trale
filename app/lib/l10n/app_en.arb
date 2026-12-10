@@ -416,7 +416,7 @@
     "@expressiveShapes": {
         "description": "Title of the setting that animates the measurements in the line chart"
     },
-    "expressiveShapesSubtitle": "Measurements in the chart spin and change shape in waves.",
+    "expressiveShapesSubtitle": "Make the chart a little more playful.",
     "@expressiveShapesSubtitle": {
         "description": "Subtitle of the animated measurements setting"
     },

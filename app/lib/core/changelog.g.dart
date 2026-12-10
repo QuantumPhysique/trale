@@ -16,7 +16,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'The year below the chart now stays in view while scrolling',
         'The weight axis of the chart now moves smoothly while scrolling, zooms in closer and labels narrow ranges in finer steps',
         'Optional horizontal stripes make weights easier to read off the chart (#520)',
-        'New option in the personalization settings: measurements in the chart as spinning, morphing shapes',
+        'Optional animated measurements make the chart a little more playful',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed duplicate measurements when importing a backup again in lb or st',
