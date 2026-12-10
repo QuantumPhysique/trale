@@ -188,9 +188,7 @@ class _WeightListTileState extends State<WeightListTile>
       context,
     );
     final String? note = widget.measurement.measurement.note;
-    final TextTheme textTheme = Theme.of(context).textTheme.monospace.apply(
-      bodyColor: note == null ? null : cs.onTertiaryContainer,
-    );
+    final TextTheme textTheme = Theme.of(context).textTheme.monospace;
 
     return AnimatedBuilder(
       animation: _reveal,
@@ -248,7 +246,6 @@ class _WeightListTileState extends State<WeightListTile>
       child: Material(
         type: MaterialType.transparency,
         child: QPGroupedListTile(
-          color: note == null ? null : cs.tertiaryContainer,
           title: Text(
             '${formatter.dayToString(widget.measurement.measurement)} '
             '${formatter.timeToString(widget.measurement.measurement)}',
