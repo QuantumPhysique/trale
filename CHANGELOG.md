@@ -17,6 +17,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added Features and Improvements 🙌:
 - Backups are now saved as JSON and include your settings, older backups can still be imported (#380)
 - The year below the chart now stays in view while scrolling
+- The weight axis of the chart now moves smoothly while scrolling, zooms in closer and labels narrow ranges in finer steps
 
 ### Bugfix 🐛:
 - Fixed duplicate measurements when importing a backup again in lb or st
