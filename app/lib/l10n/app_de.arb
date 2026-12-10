@@ -7,6 +7,8 @@
     "addWeight": "Gewicht eintragen",
     "note": "Notiz",
     "measuredWeight": "gemessen {weight}",
+    "expressiveShapes": "Animierte Messungen",
+    "expressiveShapesSubtitle": "Das Diagramm etwas verspielter machen.",
     "enterWeightManually": "Tippen, um das Gewicht einzugeben",
     "decreaseWeight": "Gewicht verringern",
     "increaseWeight": "Gewicht erhöhen",
@@ -536,6 +538,9 @@
     "@showUserData": {
         "description": "Toggle label to show user's own data in the interpolation preview"
     },
+    "chart": "Diagramm",
+    "chartStripes": "Querstreifen",
+    "chartStripesSubtitle": "Gewichte im Diagramm leichter ablesen.",
     "targetWeightEnabled": "Zielgewicht",
     "@targetWeightEnabled": {
         "description": "Toggle label for enabling or disabling the target weight feature."
