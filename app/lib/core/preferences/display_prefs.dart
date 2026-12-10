@@ -10,4 +10,11 @@ extension DisplayPrefsExtension on Preferences {
 
   /// set zoom Level
   set zoomLevel(ZoomLevel level) => prefs.setInt('zoomLevel', level.index);
+
+  /// Whether the chart shows faint stripes between the weights of its axis.
+  bool get chartStripes => prefs.getBool('chartStripes')!;
+
+  /// Sets whether the chart shows faint stripes between the weights of its
+  /// axis.
+  set chartStripes(bool show) => prefs.setBool('chartStripes', show);
 }
