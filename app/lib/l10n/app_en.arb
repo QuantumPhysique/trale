@@ -412,13 +412,13 @@
     "@addWeight": {
         "description": "Enter your weight"
     },
-    "expressiveShapes": "Expressive shapes",
+    "expressiveShapes": "animated measurements",
     "@expressiveShapes": {
-        "description": "Switch drawing the measurements in the line chart as spinning, morphing shapes."
+        "description": "Title of the setting that animates the measurements in the line chart"
     },
-    "expressiveShapesSubtitle": "Measurements as spinning, morphing shapes",
+    "expressiveShapesSubtitle": "Measurements in the chart spin and change shape in waves.",
     "@expressiveShapesSubtitle": {
-        "description": "Subtitle of the expressive shapes switch."
+        "description": "Subtitle of the animated measurements setting"
     },
     "enterWeightManually": "Tap to type the weight",
     "@enterWeightManually": {

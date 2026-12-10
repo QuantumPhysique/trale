@@ -133,7 +133,7 @@ class _PersonalizationSettingsPageState
               horizontal: QPLayout.padding,
             ),
             title: Text(
-              context.l10n.expressiveShapes,
+              context.l10n.expressiveShapes.inCaps,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             subtitle: Text(context.l10n.expressiveShapesSubtitle),
