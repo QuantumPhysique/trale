@@ -82,8 +82,68 @@ class CustomLineChart extends StatefulWidget {
 /// year over its middle.
 const int _maxStickyYearRange = 3 * 365 * dayInMs ~/ 2;
 
+/// Share of the shown weight span added as room above and below the data.
+const double _yPadding = 0.1;
+
+/// Span, in label steps, from which a step is used: the widest step the shown
+/// span covers this many times.
+const double _yLabelStepSpan = 2.5;
+
+/// Smallest weight span the y-axis shows, in kg, in every unit: about
+/// 0.25 st, so that stones still get [_yLabelStepSpan] of the finest step.
+const double _minYSpanKg = 1.6;
+
+/// Label step whose labels between the whole weights show as "½"; finer
+/// steps show one decimal.
+const double _halfStep = 0.5;
+
+/// Spacings of the weight labels, in the display unit.
+const List<double> _yLabelSteps = <double>[
+  0.1,
+  0.2,
+  _halfStep,
+  1,
+  2,
+  5,
+  10,
+  20,
+  50,
+  100,
+];
+
+/// Share of a character the point of a decimal label takes up between its
+/// digits.
+const double _labelPointWidth = 0.3;
+
+/// Parts per display unit that every label step is a whole number of.
+const int _yLabelResolution = 10;
+
+/// Largest rounding error, in steps, of the label positions fl_chart yields.
+const double _yLabelTolerance = 1e-6;
+
+/// Whether [weight] lies on the grid of label [step].
+bool _isMultipleOf(double weight, double step) {
+  final double ratio = weight / step;
+  return (ratio - ratio.round()).abs() < _yLabelTolerance;
+}
+
+/// Time in which the labels of a dropped step fade out and then those of the
+/// new step fade in.
+const Duration _yLabelFadeDuration = Duration(milliseconds: 300);
+
+/// Time constant with which the y-axis follows its target range; it settles
+/// in about three of them.
+const Duration _yAxisLag = Duration(milliseconds: 80);
+
+/// Distance to its target range, in the display unit, below which the y-axis
+/// snaps to it.
+const double _yAxisPrecision = 0.001;
+
+/// A weight range of the y-axis, in the display unit.
+typedef _YRange = ({double min, double max});
+
 class _CustomLineChartState extends State<CustomLineChart>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   // Animation targets (where the viewport will end up).
   late double minX;
   late double maxX;
@@ -98,6 +158,81 @@ class _CustomLineChartState extends State<CustomLineChart>
 
   bool _showTooltip = false;
   Timer? _tooltipTimer;
+
+  // The range the y-axis shows, null before the first build, and the one it
+  // eases towards.
+  _YRange? _yRange;
+  _YRange _yTarget = (min: 0, max: 0);
+  late final Ticker _yTicker = createTicker(_onYTick);
+  Duration _lastYTick = Duration.zero;
+
+  void _onYTick(Duration elapsed) {
+    final double step =
+        1 -
+        exp(-(elapsed - _lastYTick).inMicroseconds / _yAxisLag.inMicroseconds);
+    _lastYTick = elapsed;
+    final _YRange range = _yRange!;
+    final _YRange next = (
+      min: range.min + (_yTarget.min - range.min) * step,
+      max: range.max + (_yTarget.max - range.max) * step,
+    );
+    final bool settled =
+        (_yTarget.min - next.min).abs() < _yAxisPrecision &&
+        (_yTarget.max - next.max).abs() < _yAxisPrecision;
+    setState(() => _yRange = settled ? _yTarget : next);
+    if (settled) {
+      _yTicker.stop();
+    }
+  }
+
+  /// Shows [target] at once on the first build, and eases towards it later.
+  void _followYRange(_YRange target) {
+    _yRange ??= target;
+    _yTarget = target;
+    if (target != _yRange && !_yTicker.isActive) {
+      _lastYTick = Duration.zero;
+      _yTicker.start();
+    }
+  }
+
+  // The label step shown, the one fading out after a change, and how far
+  // the change has come, from 0 to 1.
+  double? _labelStep;
+  double? _fadingLabelStep;
+  double _labelFade = 1;
+  late final Ticker _labelTicker = createTicker(_onLabelTick);
+
+  void _onLabelTick(Duration elapsed) {
+    setState(() {
+      _labelFade = min(
+        1,
+        elapsed.inMicroseconds / _yLabelFadeDuration.inMicroseconds,
+      );
+      if (_labelFade == 1) {
+        _fadingLabelStep = null;
+      }
+    });
+    if (_labelFade == 1) {
+      _labelTicker.stop();
+    }
+  }
+
+  /// Shows [step] at once on the first build, and fades over to it later.
+  void _showLabelStep(double step) {
+    if (_labelStep == null) {
+      _labelStep = step;
+      return;
+    }
+    if (step == _labelStep) {
+      return;
+    }
+    _fadingLabelStep = _labelStep;
+    _labelStep = step;
+    _labelFade = 0;
+    _labelTicker
+      ..stop()
+      ..start();
+  }
 
   late AnimationController _viewAnim;
 
@@ -154,6 +289,8 @@ class _CustomLineChartState extends State<CustomLineChart>
   void dispose() {
     _tooltipTimer?.cancel();
     _viewAnim.dispose();
+    _yTicker.dispose();
+    _labelTicker.dispose();
     super.dispose();
   }
 
@@ -223,6 +360,12 @@ class _CustomLineChartState extends State<CustomLineChart>
       context: context,
       style: labelTextStyle,
     );
+    // Monospace, so that every character of a label is this wide.
+    final double labelCharWidth = sizeOfText(
+      text: ' ',
+      context: context,
+      style: labelTextStyle,
+    ).width;
     const double margin = QPLayout.padding;
 
     List<FlSpot> vectorsToFlSpot(ml.Vector times, ml.Vector weights) {
@@ -274,39 +417,59 @@ class _CustomLineChartState extends State<CustomLineChart>
       interpol,
     );
 
-    final int indexFirst = measurements.lastIndexWhere(
-      (FlSpot e) => e.x < _curMinX,
+    bool isVisible(FlSpot spot) => spot.x >= _curMinX && spot.x <= _curMaxX;
+    final List<double> visibleWeights = <double>[
+      for (final FlSpot spot in measurements)
+        if (isVisible(spot)) spot.y,
+      for (final FlSpot spot in measurementsInterpol)
+        if (isVisible(spot)) spot.y,
+    ];
+    // The extrema of all measurements if nothing is shown.
+    final Iterable<double> rangeWeights = visibleWeights.isEmpty
+        ? measurements.map((FlSpot e) => e.y)
+        : visibleWeights;
+    final double dataMin = rangeWeights.reduce(min);
+    final double dataMax = rangeWeights.reduce(max);
+    final double padding = _yPadding * (dataMax - dataMin);
+    final double center = (dataMin + dataMax) / 2;
+    final double halfSpan = max(
+      (dataMax - dataMin) / 2 + padding,
+      _minYSpanKg / unitScaling / 2,
     );
-    final int indexLast =
-        measurements.indexWhere((FlSpot e) => e.x > _curMaxX) + 1;
-    final List<FlSpot> shownData = measurements.sublist(
-      indexFirst == -1 ? 0 : indexFirst,
-      (indexLast == -1 ||
-              indexLast >= measurements.length ||
-              indexLast <
-                  indexFirst // TODO(pb): this includes -1 ?
-                  )
-          ? measurements.length
-          : indexLast,
+    _followYRange((min: center - halfSpan, max: center + halfSpan));
+    final double minY = _yRange!.min;
+    final double maxY = _yRange!.max;
+    _showLabelStep(
+      _yLabelSteps.lastWhere(
+        (double step) => maxY - minY >= _yLabelStepSpan * step,
+      ),
     );
+    final double weightInterval = _labelStep!;
+    final double? fadingInterval = _fadingLabelStep;
+    // While fading, the labels sit at every multiple both steps share.
+    final double labelInterval = fadingInterval == null
+        ? weightInterval
+        : (_yLabelResolution * weightInterval).round().gcd(
+                (_yLabelResolution * fadingInterval).round(),
+              ) /
+              _yLabelResolution;
 
-    double minY;
-    double maxY;
-    if (shownData.isEmpty) {
-      // take global extrema if shownData is empty.
-      minY = measurements.map((FlSpot e) => e.y).toList().reduce(min);
-      maxY = measurements.map((FlSpot e) => e.y).toList().reduce(max);
-    } else {
-      minY = shownData.map((FlSpot e) => e.y).toList().reduce(min);
-      maxY = shownData.map((FlSpot e) => e.y).toList().reduce(max);
-    }
-    // add padding to minY and maxY
-    minY -= 0.2 * (maxY - minY);
-    maxY += 0.2 * (maxY - minY);
-    // ensure that minY and maxY are not to close
-    if (maxY - minY < 2) {
-      minY = (maxY + minY) / 2 - 1;
-      maxY = (maxY + minY) / 2 + 1;
+    /// Opacity of the label at [weight]: after a step change, the labels of
+    /// only the old step fade out, then those of only the new one fade in.
+    double labelOpacity(double weight) {
+      final bool shown = _isMultipleOf(weight, weightInterval);
+      final bool fading =
+          fadingInterval != null && _isMultipleOf(weight, fadingInterval);
+      if (shown && (fading || fadingInterval == null)) {
+        return 1;
+      }
+      if (fading) {
+        return (1 - 2 * _labelFade).clamp(0, 1);
+      }
+      if (shown) {
+        return (2 * _labelFade - 1).clamp(0, 1);
+      }
+      return 0;
     }
 
     /// Build the x-tick label widget for a given [time] (ms since epoch), in
@@ -413,9 +576,67 @@ class _CustomLineChartState extends State<CustomLineChart>
         sideTitles: SideTitles(
           showTitles: true,
           reservedSize: textSize.width,
-          interval: max<int>((maxY - minY) ~/ 4, 1).toDouble(),
-          getTitlesWidget: (double weight, TitleMeta titleMeta) =>
-              AutoSizeText(weight.toStringAsFixed(0), style: labelTextStyle),
+          interval: labelInterval,
+          minIncluded: false,
+          maxIncluded: false,
+          getTitlesWidget: (double weight, TitleMeta titleMeta) {
+            final double opacity = labelOpacity(weight);
+            if (opacity == 0) {
+              return const SizedBox.shrink();
+            }
+            // The step whose labels this one belongs to while fading.
+            final double step = _isMultipleOf(weight, weightInterval)
+                ? weightInterval
+                : fadingInterval!;
+            final Widget label;
+            if (_isMultipleOf(weight, 1)) {
+              label = AutoSizeText(
+                weight.round().toString(),
+                style: labelTextStyle,
+              );
+            } else if (step < _halfStep) {
+              // The point takes only [_labelPointWidth] of a character: it
+              // and the digit before it give up the rest in equal parts,
+              // which centres it between its neighbours.
+              final String digits = weight
+                  .toStringAsFixed(1)
+                  .replaceFirst('.', '');
+              final TextStyle tight = labelTextStyle.copyWith(
+                letterSpacing: -labelCharWidth * (1 - _labelPointWidth) / 2,
+              );
+              label = AutoSizeText.rich(
+                TextSpan(
+                  children: <TextSpan>[
+                    TextSpan(text: digits.substring(0, digits.length - 2)),
+                    TextSpan(text: digits[digits.length - 2], style: tight),
+                    TextSpan(text: '.', style: tight),
+                    TextSpan(text: digits.substring(digits.length - 1)),
+                  ],
+                ),
+                style: labelTextStyle,
+              );
+            } else {
+              // Halves show as "½" between the whole weights, as on a ruler,
+              // centred on the digits of their neighbours, which fill the
+              // labels' width from its left edge.
+              label = Align(
+                alignment: Alignment.centerLeft,
+                child: SizedBox(
+                  width: sizeOfText(
+                    text: weight.floor().toString(),
+                    context: context,
+                    style: labelTextStyle,
+                  ).width,
+                  child: AutoSizeText(
+                    '½',
+                    style: labelTextStyle,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              );
+            }
+            return Opacity(opacity: opacity, child: label);
+          },
         ),
       );
     }
@@ -465,11 +686,11 @@ class _CustomLineChartState extends State<CustomLineChart>
       // so the band has to be cut to the visible y-range here.
       final double bandLower = max(
         (maintainRange?.lower ?? 0) / unitScaling,
-        minY.floorToDouble(),
+        minY,
       );
       final double bandUpper = min(
         (maintainRange?.upper ?? 0) / unitScaling,
-        maxY.ceilToDouble(),
+        maxY,
       );
       final bool showTargetRange =
           maintainRange != null &&
@@ -481,8 +702,8 @@ class _CustomLineChartState extends State<CustomLineChart>
         LineChartData(
           minX: minX,
           maxX: maxX,
-          minY: minY.floorToDouble(),
-          maxY: maxY.ceilToDouble(),
+          minY: minY,
+          maxY: maxY,
           showingTooltipIndicators:
               (!widget.isPreview &&
                   _showTooltip &&
@@ -603,10 +824,7 @@ class _CustomLineChartState extends State<CustomLineChart>
                   ),
                 // Label clamped to visible y-range so it never disappears
                 HorizontalLine(
-                  y: (targetWeight / unitScaling).clamp(
-                    minY.floorToDouble(),
-                    maxY.ceilToDouble(),
-                  ),
+                  y: (targetWeight / unitScaling).clamp(minY, maxY),
                   color: Colors.transparent,
                   strokeWidth: 0,
                   label: HorizontalLineLabel(
