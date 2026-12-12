@@ -7,6 +7,7 @@ import 'package:trale/core/health_connect_messages.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/widget/custom_scroll_view_snapping.dart';
 
 /// Settings page for configuring Health Connect integration.
 class HealthConnectSettingsPage extends StatefulWidget {
@@ -71,349 +72,292 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
     final ShapeBorder shape = qpTheme.borderShape;
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.healthConnect)),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : CustomScrollView(
-              slivers: <Widget>[
-                SliverPadding(
-                  padding: EdgeInsets.all(pad),
-                  sliver: SliverList(
-                    delegate: SliverChildListDelegate(<Widget>[
-                      if (!_isAvailable)
-                        Padding(
-                          padding: EdgeInsets.symmetric(vertical: pad),
-                          child: Text(
-                            context.l10n.healthConnectNotAvailable,
-                            style: Theme.of(context).textTheme.bodyLarge
-                                ?.copyWith(
-                                  color: Theme.of(context).colorScheme.error,
-                                ),
-                            textAlign: TextAlign.center,
-                          ),
-                        )
-                      else ...<Widget>[
-                        // Privacy warning card
-                        Card(
-                          margin: EdgeInsets.only(bottom: pad),
-                          color: Theme.of(context).colorScheme.errorContainer,
-                          shape: shape,
-                          elevation: 0,
-                          child: Padding(
-                            padding: EdgeInsets.all(pad),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Row(
-                                  children: <Widget>[
-                                    Icon(
-                                      PhosphorIconsBold.warning,
+      body: SliverAppBarSnap(
+        title: context.l10n.healthConnect,
+        sliverlist: _loading
+            ? const <Widget>[Center(child: CircularProgressIndicator())]
+            : <Widget>[
+                if (!_isAvailable)
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: pad),
+                    child: Text(
+                      context.l10n.healthConnectNotAvailable,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                else ...<Widget>[
+                  // Privacy warning card
+                  Card(
+                    margin: EdgeInsets.only(bottom: pad),
+                    color: Theme.of(context).colorScheme.errorContainer,
+                    shape: shape,
+                    elevation: 0,
+                    child: Padding(
+                      padding: EdgeInsets.all(pad),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Row(
+                            children: <Widget>[
+                              Icon(
+                                PhosphorIconsBold.warning,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onErrorContainer,
+                              ),
+                              SizedBox(width: bpad),
+                              Text(
+                                context.l10n.healthConnectWarningTitle,
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(
                                       color: Theme.of(
                                         context,
                                       ).colorScheme.onErrorContainer,
+                                      fontWeight: FontWeight.bold,
                                     ),
-                                    SizedBox(width: bpad),
-                                    Text(
-                                      context.l10n.healthConnectWarningTitle,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium
-                                          ?.copyWith(
-                                            color: Theme.of(
-                                              context,
-                                            ).colorScheme.onErrorContainer,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(height: bpad),
-                                Text(
-                                  context.l10n.healthConnectWarningText,
-                                  style: Theme.of(context).textTheme.bodyMedium
-                                      ?.copyWith(
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.onErrorContainer,
-                                      ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-
-                        // Master enable/disable group
-                        QPWidgetGroup(
-                          title: context.l10n.healthConnect,
-                          children: <Widget>[
-                            QPGroupedSwitchListTile(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.surfaceContainerLowest,
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: pad,
                               ),
-                              title: Text(context.l10n.healthConnectEnable),
-                              value: notifier.healthConnectEnabled,
-                              onChanged: (bool? value) async {
+                            ],
+                          ),
+                          SizedBox(height: bpad),
+                          Text(
+                            context.l10n.healthConnectWarningText,
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onErrorContainer,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  // Master enable/disable group
+                  QPWidgetGroup(
+                    title: context.l10n.healthConnect,
+                    children: <Widget>[
+                      QPGroupedSwitchListTile(
+                        color: Theme.of(context).colorScheme.surfaceBright,
+                        contentPadding: EdgeInsets.symmetric(horizontal: pad),
+                        title: Text(context.l10n.healthConnectEnable),
+                        value: notifier.healthConnectEnabled,
+                        onChanged: (bool? value) async {
+                          final bool val = value ?? false;
+                          if (val) {
+                            final bool granted = await HealthConnectService()
+                                .requestPermissions(read: true, write: true);
+                            if (granted) {
+                              notifier.healthConnectEnabled = true;
+                            } else {
+                              if (context.mounted) {
+                                final String msg = context
+                                    .l10n
+                                    .healthConnectPermissionsRequired;
+                                ScaffoldMessenger.of(
+                                  context,
+                                ).showSnackBar(SnackBar(content: Text(msg)));
+                              }
+                            }
+                          } else {
+                            notifier.healthConnectEnabled = false;
+                            notifier.healthConnectImportEnabled = false;
+                            notifier.healthConnectExportEnabled = false;
+                            unawaited(
+                              HealthConnectService().revokePermissions(),
+                            );
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+
+                  SizedBox(height: pad),
+
+                  // Sub-settings group (disabled if master switch is off)
+                  QPWidgetGroup(
+                    title: context.l10n.dataSettings,
+                    children: <Widget>[
+                      QPGroupedSwitchListTile(
+                        color: Theme.of(context).colorScheme.surfaceBright,
+                        contentPadding: EdgeInsets.symmetric(horizontal: pad),
+                        title: Text(context.l10n.healthConnectImport),
+                        subtitle: Text(context.l10n.healthConnectImportDesc),
+                        value: notifier.healthConnectImportEnabled,
+                        onChanged: notifier.healthConnectEnabled
+                            ? (bool? value) async {
                                 final bool val = value ?? false;
                                 if (val) {
-                                  final bool granted =
+                                  final bool hasRead =
                                       await HealthConnectService()
-                                          .requestPermissions(
+                                          .hasPermissions(
                                             read: true,
-                                            write: true,
+                                            write: false,
                                           );
-                                  if (granted) {
-                                    notifier.healthConnectEnabled = true;
-                                  } else {
-                                    if (context.mounted) {
-                                      final String msg = context
-                                          .l10n
-                                          .healthConnectPermissionsRequired;
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        SnackBar(content: Text(msg)),
-                                      );
+                                  if (!hasRead) {
+                                    final bool granted =
+                                        await HealthConnectService()
+                                            .requestPermissions(
+                                              read: true,
+                                              write: false,
+                                            );
+                                    if (!granted) {
+                                      return;
                                     }
                                   }
-                                } else {
-                                  notifier.healthConnectEnabled = false;
-                                  notifier.healthConnectImportEnabled = false;
-                                  notifier.healthConnectExportEnabled = false;
-                                  unawaited(
-                                    HealthConnectService().revokePermissions(),
-                                  );
                                 }
-                              },
-                            ),
-                          ],
-                        ),
-
-                        SizedBox(height: pad),
-
-                        // Sub-settings group (disabled if master switch is off)
-                        QPWidgetGroup(
-                          title: context.l10n.dataSettings,
-                          children: <Widget>[
-                            QPGroupedSwitchListTile(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.surfaceContainerLowest,
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: pad,
-                              ),
-                              title: Text(context.l10n.healthConnectImport),
-                              subtitle: Text(
-                                context.l10n.healthConnectImportDesc,
-                              ),
-                              value: notifier.healthConnectImportEnabled,
-                              onChanged: notifier.healthConnectEnabled
-                                  ? (bool? value) async {
-                                      final bool val = value ?? false;
-                                      if (val) {
-                                        final bool hasRead =
-                                            await HealthConnectService()
-                                                .hasPermissions(
-                                                  read: true,
-                                                  write: false,
-                                                );
-                                        if (!hasRead) {
-                                          final bool granted =
-                                              await HealthConnectService()
-                                                  .requestPermissions(
-                                                    read: true,
-                                                    write: false,
-                                                  );
-                                          if (!granted) {
-                                            return;
-                                          }
-                                        }
-                                      }
-                                      notifier.healthConnectImportEnabled = val;
-                                      if (val) {
-                                        await _importFullHistory();
-                                      }
-                                    }
-                                  : null,
-                            ),
-                            QPGroupedSwitchListTile(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.surfaceContainerLowest,
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: pad,
-                              ),
-                              title: Text(context.l10n.healthConnectExport),
-                              subtitle: Text(
-                                context.l10n.healthConnectExportDesc,
-                              ),
-                              value: notifier.healthConnectExportEnabled,
-                              onChanged: notifier.healthConnectEnabled
-                                  ? (bool? value) async {
-                                      final bool val = value ?? false;
-                                      if (val) {
-                                        final bool hasWrite =
-                                            await HealthConnectService()
-                                                .hasPermissions(
-                                                  read: false,
-                                                  write: true,
-                                                );
-                                        if (!hasWrite) {
-                                          final bool granted =
-                                              await HealthConnectService()
-                                                  .requestPermissions(
-                                                    read: false,
-                                                    write: true,
-                                                  );
-                                          if (!granted) {
-                                            return;
-                                          }
-                                        }
-                                      }
-                                      notifier.healthConnectExportEnabled = val;
-                                    }
-                                  : null,
-                            ),
-                          ],
-                        ),
-
-                        SizedBox(height: pad),
-
-                        // Action sync buttons
-                        QPWidgetGroup(
-                          children: <Widget>[
-                            QPGroupedListTile(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.surfaceContainerLowest,
-                              title: Text(context.l10n.healthConnectSyncNow),
-                              enabled:
-                                  notifier.healthConnectEnabled &&
-                                  (notifier.healthConnectImportEnabled ||
-                                      notifier.healthConnectExportEnabled),
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: pad,
-                              ),
-                              trailing: IconButton(
-                                icon: PPIcon(
-                                  PhosphorIconsDuotone.arrowsClockwise,
-                                  context,
-                                ),
-                                onPressed:
-                                    (notifier.healthConnectEnabled &&
-                                        (notifier.healthConnectImportEnabled ||
-                                            notifier
-                                                .healthConnectExportEnabled))
-                                    ? () async {
-                                        showDialog<void>(
-                                          context: context,
-                                          barrierDismissible: false,
-                                          builder: (_) => const Center(
-                                            child: CircularProgressIndicator(),
-                                          ),
-                                        );
-                                        final HealthConnectSyncResult result =
-                                            await HealthConnectService().sync();
-                                        if (context.mounted) {
-                                          Navigator.of(context).pop();
-                                          final String msg =
-                                              healthConnectSyncMessage(
-                                                context.l10n,
-                                                result,
-                                              );
-                                          ScaffoldMessenger.of(
-                                            context,
-                                          ).showSnackBar(
-                                            SnackBar(content: Text(msg)),
+                                notifier.healthConnectImportEnabled = val;
+                                if (val) {
+                                  await _importFullHistory();
+                                }
+                              }
+                            : null,
+                      ),
+                      QPGroupedSwitchListTile(
+                        color: Theme.of(context).colorScheme.surfaceBright,
+                        contentPadding: EdgeInsets.symmetric(horizontal: pad),
+                        title: Text(context.l10n.healthConnectExport),
+                        subtitle: Text(context.l10n.healthConnectExportDesc),
+                        value: notifier.healthConnectExportEnabled,
+                        onChanged: notifier.healthConnectEnabled
+                            ? (bool? value) async {
+                                final bool val = value ?? false;
+                                if (val) {
+                                  final bool hasWrite =
+                                      await HealthConnectService()
+                                          .hasPermissions(
+                                            read: false,
+                                            write: true,
                                           );
-                                        }
-                                      }
-                                    : null,
-                              ),
-                            ),
-                            QPGroupedListTile(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.surfaceContainerLowest,
-                              title: Text(
-                                context.l10n.healthConnectImportHistory,
-                              ),
-                              enabled:
-                                  notifier.healthConnectEnabled &&
-                                  notifier.healthConnectImportEnabled,
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: pad,
-                              ),
-                              trailing: IconButton(
-                                icon: PPIcon(
-                                  PhosphorIconsDuotone.downloadSimple,
-                                  context,
-                                ),
-                                onPressed:
-                                    (notifier.healthConnectEnabled &&
-                                        notifier.healthConnectImportEnabled)
-                                    ? _importFullHistory
-                                    : null,
-                              ),
-                            ),
-                            QPGroupedListTile(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.surfaceContainerLowest,
-                              title: Text(
-                                context.l10n.healthConnectExportHistory,
-                              ),
-                              enabled:
-                                  notifier.healthConnectEnabled &&
-                                  notifier.healthConnectExportEnabled,
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: pad,
-                              ),
-                              trailing: IconButton(
-                                icon: PPIcon(
-                                  PhosphorIconsDuotone.export,
-                                  context,
-                                ),
-                                onPressed:
-                                    (notifier.healthConnectEnabled &&
-                                        notifier.healthConnectExportEnabled)
-                                    ? () async {
-                                        showDialog<void>(
-                                          context: context,
-                                          barrierDismissible: false,
-                                          builder: (_) => const Center(
-                                            child: CircularProgressIndicator(),
-                                          ),
-                                        );
-                                        final int exported =
-                                            await HealthConnectService()
-                                                .exportAllMeasurements();
-                                        if (context.mounted) {
-                                          Navigator.of(context).pop();
-                                          final String msg = context.l10n
-                                              .healthConnectExportSuccess(
-                                                count: exported,
-                                              );
-                                          ScaffoldMessenger.of(
-                                            context,
-                                          ).showSnackBar(
-                                            SnackBar(content: Text(msg)),
-                                          );
-                                        }
-                                      }
-                                    : null,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ]),
+                                  if (!hasWrite) {
+                                    final bool granted =
+                                        await HealthConnectService()
+                                            .requestPermissions(
+                                              read: false,
+                                              write: true,
+                                            );
+                                    if (!granted) {
+                                      return;
+                                    }
+                                  }
+                                }
+                                notifier.healthConnectExportEnabled = val;
+                              }
+                            : null,
+                      ),
+                    ],
                   ),
-                ),
+
+                  SizedBox(height: pad),
+
+                  // Action sync buttons
+                  QPWidgetGroup(
+                    children: <Widget>[
+                      QPGroupedListTile(
+                        color: Theme.of(context).colorScheme.surfaceBright,
+                        title: Text(context.l10n.healthConnectSyncNow),
+                        enabled:
+                            notifier.healthConnectEnabled &&
+                            (notifier.healthConnectImportEnabled ||
+                                notifier.healthConnectExportEnabled),
+                        contentPadding: EdgeInsets.symmetric(horizontal: pad),
+                        trailing: IconButton(
+                          icon: PPIcon(
+                            PhosphorIconsDuotone.arrowsClockwise,
+                            context,
+                          ),
+                          onPressed:
+                              (notifier.healthConnectEnabled &&
+                                  (notifier.healthConnectImportEnabled ||
+                                      notifier.healthConnectExportEnabled))
+                              ? () async {
+                                  showDialog<void>(
+                                    context: context,
+                                    barrierDismissible: false,
+                                    builder: (_) => const Center(
+                                      child: CircularProgressIndicator(),
+                                    ),
+                                  );
+                                  final HealthConnectSyncResult result =
+                                      await HealthConnectService().sync();
+                                  if (context.mounted) {
+                                    Navigator.of(context).pop();
+                                    final String msg = healthConnectSyncMessage(
+                                      context.l10n,
+                                      result,
+                                    );
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(content: Text(msg)),
+                                    );
+                                  }
+                                }
+                              : null,
+                        ),
+                      ),
+                      QPGroupedListTile(
+                        color: Theme.of(context).colorScheme.surfaceBright,
+                        title: Text(context.l10n.healthConnectImportHistory),
+                        enabled:
+                            notifier.healthConnectEnabled &&
+                            notifier.healthConnectImportEnabled,
+                        contentPadding: EdgeInsets.symmetric(horizontal: pad),
+                        trailing: IconButton(
+                          icon: PPIcon(
+                            PhosphorIconsDuotone.downloadSimple,
+                            context,
+                          ),
+                          onPressed:
+                              (notifier.healthConnectEnabled &&
+                                  notifier.healthConnectImportEnabled)
+                              ? _importFullHistory
+                              : null,
+                        ),
+                      ),
+                      QPGroupedListTile(
+                        color: Theme.of(context).colorScheme.surfaceBright,
+                        title: Text(context.l10n.healthConnectExportHistory),
+                        enabled:
+                            notifier.healthConnectEnabled &&
+                            notifier.healthConnectExportEnabled,
+                        contentPadding: EdgeInsets.symmetric(horizontal: pad),
+                        trailing: IconButton(
+                          icon: PPIcon(PhosphorIconsDuotone.export, context),
+                          onPressed:
+                              (notifier.healthConnectEnabled &&
+                                  notifier.healthConnectExportEnabled)
+                              ? () async {
+                                  showDialog<void>(
+                                    context: context,
+                                    barrierDismissible: false,
+                                    builder: (_) => const Center(
+                                      child: CircularProgressIndicator(),
+                                    ),
+                                  );
+                                  final int exported =
+                                      await HealthConnectService()
+                                          .exportAllMeasurements();
+                                  if (context.mounted) {
+                                    Navigator.of(context).pop();
+                                    final String msg = context.l10n
+                                        .healthConnectExportSuccess(
+                                          count: exported,
+                                        );
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(content: Text(msg)),
+                                    );
+                                  }
+                                }
+                              : null,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
-            ),
+      ),
     );
   }
 }
