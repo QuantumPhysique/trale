@@ -10,6 +10,11 @@ part of 'changelog.dart';
 const Changelog changelog = Changelog(<ChangelogEntry>[
   ChangelogEntry(
     version: 'Unreleased',
+    sections: <ChangelogSection, List<String>>{
+      ChangelogSection.bugfix: <String>[
+        'Fixed cards in the settings and dialogs looking darker than the page in dark mode',
+      ],
+    },
   ),
   ChangelogEntry(
     version: '1.7.0',

@@ -42,7 +42,7 @@ class _ExportSettingsPageState extends State<ExportSettingsPage> {
           const ExportListTile(),
           const BackupIntervalListTile(),
           QPGroupedListTile(
-            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceBright,
             title: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
@@ -59,7 +59,7 @@ class _ExportSettingsPageState extends State<ExportSettingsPage> {
             ),
           ),
           QPGroupedListTile(
-            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceBright,
             title: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
@@ -97,7 +97,7 @@ class _ExportSettingsPageState extends State<ExportSettingsPage> {
               '2025-12-24 67.9',
             ])
               QPGroupedText(
-                color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                color: Theme.of(context).colorScheme.surfaceBright,
                 text: Text(
                   fmt,
                   style: Theme.of(context).textTheme.bodyMedium,
@@ -130,7 +130,7 @@ class BackupIntervalListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceBright,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: QPLayout.padding,
         vertical: QPLayout.padding,
@@ -173,7 +173,7 @@ class ExportListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceBright,
       title: AutoSizeText(
         context.l10n.export,
         style: Theme.of(context).textTheme.bodyLarge,
@@ -209,7 +209,7 @@ class ImportListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceBright,
       title: AutoSizeText(
         context.l10n.import,
         style: Theme.of(context).textTheme.bodyLarge,

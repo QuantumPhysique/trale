@@ -91,7 +91,7 @@ class _PersonalizationSettingsPageState
         title: context.l10n.interpolation,
         children: <Widget>[
           QPGroupedWidget(
-            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceBright,
             // A new strength is computed in the background, after the page
             // was rebuilt for it; the stream fires once the curve is ready.
             child: StreamBuilder<List<Measurement>>(
@@ -103,16 +103,14 @@ class _PersonalizationSettingsPageState
                     : PreviewInterpolation(),
                 isPreview: true,
                 relativeHeight: 0.25,
-                backgroundColor: Theme.of(
-                  context,
-                ).colorScheme.surfaceContainerLowest,
+                backgroundColor: Theme.of(context).colorScheme.surfaceBright,
                 chartMargin: EdgeInsets.zero,
               ),
             ),
           ),
           if (hasEnoughData)
             QPGroupedSwitchListTile(
-              color: Theme.of(context).colorScheme.surfaceContainerLowest,
+              color: Theme.of(context).colorScheme.surfaceBright,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: QPLayout.padding,
               ),
@@ -128,11 +126,11 @@ class _PersonalizationSettingsPageState
               },
             ),
           QPGroupedWidget(
-            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceBright,
             child: sliderTile,
           ),
           QPGroupedSwitchListTile(
-            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceBright,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: QPLayout.padding,
             ),
@@ -167,7 +165,7 @@ class _PersonalizationSettingsPageState
         title: context.l10n.chart,
         children: <Widget>[
           QPGroupedSwitchListTile(
-            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceBright,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: QPLayout.padding,
             ),
@@ -182,7 +180,7 @@ class _PersonalizationSettingsPageState
             },
           ),
           QPGroupedSwitchListTile(
-            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceBright,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: QPLayout.padding,
             ),
@@ -218,7 +216,7 @@ class _PersonalizationSettingsPageState
                     QPGroupedRadioListTile<bool>(
                       color: notifier.statsUseInterpolation
                           ? colorScheme.primaryContainer
-                          : colorScheme.surfaceContainerLowest,
+                          : colorScheme.surfaceBright,
                       shape: notifier.statsUseInterpolation
                           ? const StadiumBorder()
                           : null,
@@ -234,7 +232,7 @@ class _PersonalizationSettingsPageState
                     QPGroupedRadioListTile<bool>(
                       color: !notifier.statsUseInterpolation
                           ? colorScheme.primaryContainer
-                          : colorScheme.surfaceContainerLowest,
+                          : colorScheme.surfaceBright,
                       shape: !notifier.statsUseInterpolation
                           ? const StadiumBorder()
                           : null,
@@ -277,13 +275,11 @@ class _PersonalizationSettingsPageState
       ),
       UserDetailsGroup(
         title: context.l10n.user,
-        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
         notifier: notifier,
         onRefresh: () => setState(() {}),
       ),
       TargetWeightGroup(
         title: context.l10n.targetWeight,
-        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
         notifier: notifier,
         onRefresh: () => setState(() {}),
       ),
@@ -306,7 +302,7 @@ class UnitsListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceBright,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: QPLayout.padding,
         vertical: QPLayout.padding,
@@ -345,7 +341,7 @@ class UnitPrecisionListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceBright,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: QPLayout.padding,
         vertical: QPLayout.padding,
@@ -393,7 +389,7 @@ class FirstDayListTile extends StatelessWidget {
       future: TraleFirstDayExtension.loadLocalizedNames(locale),
       builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
         return QPGroupedListTile(
-          color: Theme.of(context).colorScheme.surfaceContainerLowest,
+          color: Theme.of(context).colorScheme.surfaceBright,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: QPLayout.padding,
             vertical: QPLayout.padding,
@@ -443,7 +439,7 @@ class DatePrintListTile extends StatelessWidget {
     final TraleNotifier traleNotifier = Provider.of<TraleNotifier>(context);
 
     return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceBright,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: QPLayout.padding,
         vertical: QPLayout.padding,
@@ -486,7 +482,7 @@ class HeightUnitListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceBright,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: QPLayout.padding,
         vertical: QPLayout.padding,
