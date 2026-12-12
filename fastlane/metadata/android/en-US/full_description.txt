@@ -1,21 +1,19 @@
-Lock in your optimal weight by losing or gaining with this simple, material design app.
+<b>Real science, no cloud: AI that learns your body and never leaves your phone.</b>
 
-<b>Why trale 🐺?</b>
-* Truly <b>gratis</b>: No annoying advertising, no tracker
-* Modern appearance using <b>Material Design 3</b>
-* <b>Customizable</b>: Many custom themes, <b>dark mode</b>, and several <b>units</b>
-* Track your <b>progress</b> with state-of-the-art data modeling 🧑‍💻
-* Import and export of your measurements
-* <b>Privacy</b>: Permissions are optional. Only reminders and Health Connect sync ask for one, and we do not collect any data
-* <b><a href="https://github.com/comradekingu/trale/blob/main/LICENSE">Copylefted libre software</a></b>: Our words are not just empty promises
+<b>Why trale?</b>
+* <b>Your real weight, not the water</b>: a physiological AI model, built from scratch on published research, shows the trend behind your daily readings and estimates when you will reach your goal
+* <b>Honest about uncertainty</b>: the scientific mode shows the band your next reading will most likely fall in
+* <b>Private by design</b>: no account, no ads, no tracking. Your data and the model stay on your phone
+* <b>Gratis and libre</b>: every feature for free, <a href="https://github.com/QuantumPhysique/trale/blob/main/LICENSE">copylefted</a> under the AGPLv3+
+* <b>Your goal, your way</b>: lose, gain or maintain your weight, with an optional target date, a stats overview and your BMI
+* <b>Made to fit you</b>: customizable main page, colour themes or Material You, dark mode, and kg, lb or st, all in Material 3 Expressive
+* <b>Works with what you have</b>: Health Connect sync, CSV import (e.g. from openScale) and JSON backups
+* <b>Never miss a weigh-in</b>: daily reminders and a shortcut on the app icon
+* Translated into more than 25 languages by the community
 
+<b>Join the community</b>
+Questions, ideas and bug reports are welcome on <a href="https://github.com/QuantumPhysique/trale">GitHub</a>. Help translate trale on <a href="https://hosted.weblate.org/engage/trale/">Weblate</a>.
 
-<b>Upcoming features 🚀</b>
-* Achievements and motivational messages
-
-Join our community today! 🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇
-
-<b>Disclaimer ⚠️</b>
-Anorexia is a serious disease. Especially due to the many negative examples on social media, anorexia is increasingly becoming a problem for society as a whole. As part of our contribution to prevention, no target weight below 50 kg / 110 lb / 7.9 st is possible.
-
-This app is still in <b>beta</b> stage and may contain bugs. <a href="https://github.com/quantumphysique/trale/issues">Open a new issue</a> to report bugs or request features.
+<b>Disclaimer</b>
+trale is a diary, not a medical device. Its trend and predictions are estimates, not a diagnosis.
+Anorexia is a serious disease. As our contribution to prevention, trale accepts no target weight below 50 kg / 110 lb / 7.9 st. Once you enter your height, the limit is a BMI of 18.5 instead.
