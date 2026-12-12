@@ -17,6 +17,9 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
       ChangelogSection.bugfix: <String>[
         'Fixed cards in the settings and dialogs looking darker than the page in dark mode',
       ],
+      ChangelogSection.otherChanges: <String>[
+        'Minor improvements to the code base',
+      ],
     },
   ),
   ChangelogEntry(

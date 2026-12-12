@@ -20,6 +20,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Bugfix 🐛:
 - Fixed cards in the settings and dialogs looking darker than the page in dark mode
 
+### Other Changes:
+- Minor improvements to the code base
+
 ## [1.7.0] - 2026-12-10
 
 A fresh round of new features: you can finally add notes to your measurements, and backups now include your settings as well 🎉
