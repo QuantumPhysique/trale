@@ -85,6 +85,15 @@ class _StatsWidgetsListState extends State<StatsWidgetsList> {
               stats: stats,
               delayInMilliseconds: delay,
             ),
+            weekdayPatternCard(
+              context: context,
+              stats: stats,
+              delayInMilliseconds: delay,
+            ),
+            dailyFluctuationCard(context: context, stats: stats),
+            monthlyTrendCard(context: context, stats: stats),
+            weeklyTrendPercentCard(context: context, stats: stats),
+            targetProgressCard(context: context, stats: stats),
             bmiCard(context: context, stats: stats),
           ],
         ),
@@ -122,7 +131,7 @@ class GlobalStatsWidgetsList extends StatelessWidget {
             delayInMilliseconds: delay,
           ),
           maxStreakCard(context: context, stats: stats),
-          measurementFrequencyCard(context: context, stats: stats),
+          longestGapCard(context: context, stats: stats),
           timeSinceFirstCard(context: context, stats: stats),
           globalMaxWeightDateCard(
             context: context,
@@ -134,6 +143,7 @@ class GlobalStatsWidgetsList extends StatelessWidget {
             stats: stats,
             delayInMilliseconds: delay,
           ),
+          measurementFrequencyCard(context: context, stats: stats),
         ],
       ),
     );

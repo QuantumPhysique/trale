@@ -36,7 +36,8 @@ QPBentoCard changeRatesCard({
           child: Align(
             alignment: Alignment.centerLeft,
             child: AutoSizeText(
-              '/ ${l10n.week}\n${weightToString(context, stats.deltaWeightLastWeek)}',
+              '7 ${l10n.days}\n'
+              '${weightToString(context, stats.deltaWeightLastWeek)}',
               style: Theme.of(
                 context,
               ).textTheme.bodyMedium!.onSurface(context).copyWith(height: 1.0),
@@ -49,7 +50,8 @@ QPBentoCard changeRatesCard({
           child: Align(
             alignment: Alignment.centerLeft,
             child: AutoSizeText(
-              '/ ${l10n.month}\n${weightToString(context, stats.deltaWeightLastMonth)}',
+              '30 ${l10n.days}\n'
+              '${weightToString(context, stats.deltaWeightLastMonth)}',
               style: Theme.of(
                 context,
               ).textTheme.bodyMedium!.onSurface(context).copyWith(height: 1.0),
@@ -62,7 +64,8 @@ QPBentoCard changeRatesCard({
           child: Align(
             alignment: Alignment.centerLeft,
             child: AutoSizeText(
-              '/ ${l10n.year}\n${weightToString(context, stats.deltaWeightLastYear)}',
+              '365 ${l10n.days}\n'
+              '${weightToString(context, stats.deltaWeightLastYear)}',
               style: Theme.of(
                 context,
               ).textTheme.bodyMedium!.onSurface(context).copyWith(height: 1.0),
@@ -149,5 +152,48 @@ QPBentoCard weightForecastCard({
         ),
       ],
     ),
+  );
+}
+
+/// Decimals of a trend relative to body weight: a few tenths of a percent.
+const int _trendPercentDecimals = 2;
+
+/// Inline card: trend per month, as on the home screen.
+QPBentoCard monthlyTrendCard({
+  required BuildContext context,
+  required MeasurementStats stats,
+  int delayInMilliseconds = 0,
+}) {
+  final AppLocalizations l10n = context.l10n;
+  final String unit = Provider.of<TraleNotifier>(
+    context,
+    listen: false,
+  ).unit.name;
+  return QPBentoCard.textInline(
+    columnSpan: 8,
+    rowSpan: 2,
+    label: '${l10n.trend} / ${l10n.month} ($unit)',
+    value: weightToString(context, stats.monthlyTrend),
+    delayInMilliseconds: delayInMilliseconds,
+  );
+}
+
+/// Inline card: trend per week relative to body weight.
+QPBentoCard weeklyTrendPercentCard({
+  required BuildContext context,
+  required MeasurementStats stats,
+  int delayInMilliseconds = 0,
+}) {
+  final AppLocalizations l10n = context.l10n;
+  final double? percent = stats.weeklyTrendPercent;
+  return QPBentoCard.textInline(
+    columnSpan: 8,
+    rowSpan: 2,
+    label: '${l10n.trend} / ${l10n.week} (%bw)',
+    value: percent == null
+        ? '--'
+        : percent.toStringAsFixed(_trendPercentDecimals),
+    reversed: true,
+    delayInMilliseconds: delayInMilliseconds,
   );
 }

@@ -15,9 +15,12 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Adapted to tablets and foldables, with the navigation at the side, settings next to their pages, more statistics at a glance and the measurement list beside the chart',
         'The Health Connect settings now look like the other settings',
         'True black now also covers the settings and the navigation bar',
+        'New stats: monthly trend, weekly trend relative to body weight, progress to the target weight, daily fluctuation, weekday pattern and longest gap',
+        'Clearer labels for the trend and the changes over the last days',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed cards in the settings and dialogs looking darker than the page in dark mode',
+        'Fixed the total change counting from the highest weight instead of the start of the range',
       ],
       ChangelogSection.otherChanges: <String>[
         'Upgraded deps',

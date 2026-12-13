@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trale/core/interpolation.dart';
+import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/measurement_stats.dart';
 import 'package:trale/core/preferences.dart';
@@ -56,5 +57,67 @@ void main() {
     notifier.weightGoal = WeightGoal.maintain;
 
     expect(MeasurementStats().referenceAtDay(now), closeTo(70, 0.01));
+  });
+
+  test('the total change is the trend today minus at the start', () async {
+    await setUpWidgetTestDependencies(
+      measurements: dailyMeasurements((int daysAgo) => 80 - 0.1 * daysAgo),
+    );
+    Preferences().interpolStrength = InterpolStrength.none;
+    MeasurementInterpolation.resetInstance();
+
+    // A gain of 0.1 kg a day over 29 days.
+    expect(MeasurementStats().totalChange, closeTo(2.9, 0.01));
+  });
+
+  test('the target progress is the share of the way, never below 0', () async {
+    final TraleNotifier notifier = await setUpWidgetTestDependencies(
+      measurements: dailyMeasurements((int daysAgo) => daysAgo < 10 ? 75 : 80),
+    );
+    Preferences().interpolStrength = InterpolStrength.none;
+    MeasurementInterpolation.resetInstance();
+    notifier.targetWeightEnabled = true;
+    notifier.userTargetWeight = 70;
+    notifier.userTargetWeightSetDate = DateTime.now().subtract(
+      const Duration(days: 20),
+    );
+
+    expect(MeasurementStats().targetProgress, closeTo(0.5, 0.01));
+
+    notifier.userTargetWeight = 90;
+
+    expect(MeasurementStats().targetProgress, 0);
+  });
+
+  test('the longest gap counts the days between two measurements', () async {
+    final DateTime now = DateTime.now();
+    await setUpWidgetTestDependencies(
+      measurements: <Measurement>[
+        for (final int daysAgo in <int>[0, 1, 2, 8, 9, 20])
+          Measurement(weight: 80, date: now.subtract(Duration(days: daysAgo))),
+      ],
+    );
+
+    expect(MeasurementStats().globalLongestGap, const Duration(days: 10));
+  });
+
+  test('the weekday pattern shows the weekday above the trend', () async {
+    final DateTime now = DateTime.now();
+    await setUpWidgetTestDependencies(
+      measurements: dailyMeasurements(
+        (int daysAgo) =>
+            now.subtract(Duration(days: daysAgo)).weekday == DateTime.monday
+            ? 81
+            : 80,
+        days: 84,
+      ),
+    );
+
+    final List<double?> deviation = MeasurementStats().weekdayDeviation;
+
+    expect(deviation.first, greaterThan(0.5));
+    for (final double? other in deviation.skip(1)) {
+      expect(other, lessThan(0));
+    }
   });
 }

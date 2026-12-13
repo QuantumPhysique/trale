@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/core/constants.dart';
 import 'package:trale/core/duration_extension.dart';
 import 'package:trale/core/gap.dart';
 import 'package:trale/core/l10n_extension.dart';
@@ -20,6 +21,7 @@ part 'stats/info_cards.dart';
 part 'stats/rate_cards.dart';
 part 'stats/streak_cards.dart';
 part 'stats/utils.dart';
+part 'stats/weekday_card.dart';
 part 'stats/weight_cards.dart';
 
 /// Animated statistics widgets container.
@@ -126,7 +128,7 @@ class _AnimatedStatsWidgetsState extends State<AnimatedStatsWidgets> {
     }
 
     Card userWeightLostCard() {
-      final double deltaWeight = stats.monthlyChange;
+      final double deltaWeight = stats.monthlyTrend;
 
       return Card(
         shape: const StadiumBorder(),
@@ -139,7 +141,7 @@ class _AnimatedStatsWidgetsState extends State<AnimatedStatsWidgets> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
               AutoSizeText(
-                '${context.l10n.change} / '
+                '${context.l10n.trend} / '
                 '${context.l10n.month}',
                 style: Theme.of(
                   context,
