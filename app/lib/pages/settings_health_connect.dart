@@ -39,25 +39,43 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
     }
   }
 
+  /// Runs [task] behind a spinner.
+  Future<T> _behindSpinner<T>(Future<T> Function() task) async {
+    // A resize between one and two settings panes rebuilds this page in
+    // another navigator, and back may close the spinner first.
+    final NavigatorState navigator = Navigator.of(context, rootNavigator: true);
+    bool spinning = true;
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => const Center(child: CircularProgressIndicator()),
+      ).whenComplete(() => spinning = false),
+    );
+    try {
+      return await task();
+    } finally {
+      if (spinning) {
+        navigator.pop();
+      }
+    }
+  }
+
   /// Import the full history behind a spinner and report the outcome.
   ///
   /// Health Connect withholds anything older than 30 days until the history
   /// permission is granted, so this asks for it and names the reason when the
   /// import still comes back capped.
   Future<void> _importFullHistory() async {
-    unawaited(
-      showDialog<void>(
-        context: context,
-        barrierDismissible: false,
-        builder: (_) => const Center(child: CircularProgressIndicator()),
+    final HealthConnectImportResult result = await _behindSpinner(
+      () => HealthConnectService().importMeasurements(
+        ignoreOwnOrigin: true,
+        requestHistory: true,
       ),
     );
-    final HealthConnectImportResult result = await HealthConnectService()
-        .importMeasurements(ignoreOwnOrigin: true, requestHistory: true);
     if (!mounted) {
       return;
     }
-    Navigator.of(context).pop();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(healthConnectImportMessage(context.l10n, result))),
     );
@@ -274,17 +292,11 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
                                   (notifier.healthConnectImportEnabled ||
                                       notifier.healthConnectExportEnabled))
                               ? () async {
-                                  showDialog<void>(
-                                    context: context,
-                                    barrierDismissible: false,
-                                    builder: (_) => const Center(
-                                      child: CircularProgressIndicator(),
-                                    ),
-                                  );
                                   final HealthConnectSyncResult result =
-                                      await HealthConnectService().sync();
+                                      await _behindSpinner(
+                                        HealthConnectService().sync,
+                                      );
                                   if (context.mounted) {
-                                    Navigator.of(context).pop();
                                     final String msg = healthConnectSyncMessage(
                                       context.l10n,
                                       result,
@@ -329,18 +341,11 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
                               (notifier.healthConnectEnabled &&
                                   notifier.healthConnectExportEnabled)
                               ? () async {
-                                  showDialog<void>(
-                                    context: context,
-                                    barrierDismissible: false,
-                                    builder: (_) => const Center(
-                                      child: CircularProgressIndicator(),
-                                    ),
+                                  final int exported = await _behindSpinner(
+                                    HealthConnectService()
+                                        .exportAllMeasurements,
                                   );
-                                  final int exported =
-                                      await HealthConnectService()
-                                          .exportAllMeasurements();
                                   if (context.mounted) {
-                                    Navigator.of(context).pop();
                                     final String msg = context.l10n
                                         .healthConnectExportSuccess(
                                           count: exported,
