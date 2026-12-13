@@ -16,11 +16,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added Features and Improvements 🙌:
 - The Health Connect settings now look like the other settings
+- True black now also covers the settings and the navigation bar
 
 ### Bugfix 🐛:
 - Fixed cards in the settings and dialogs looking darker than the page in dark mode
 
 ### Other Changes:
+- Upgraded deps
 - Minor improvements to the code base
 
 ## [1.7.0] - 2026-12-10

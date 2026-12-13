@@ -13,11 +13,13 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
     sections: <ChangelogSection, List<String>>{
       ChangelogSection.addedFeatures: <String>[
         'The Health Connect settings now look like the other settings',
+        'True black now also covers the settings and the navigation bar',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed cards in the settings and dialogs looking darker than the page in dark mode',
       ],
       ChangelogSection.otherChanges: <String>[
+        'Upgraded deps',
         'Minor improvements to the code base',
       ],
     },
