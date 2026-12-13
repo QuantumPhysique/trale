@@ -227,8 +227,7 @@ class ImportListTile extends StatelessWidget {
           if (!context.mounted) {
             return;
           }
-          Navigator.of(context).pop();
-          Navigator.of(context).pop();
+          _leaveSettings(context);
         },
       ),
     );
@@ -295,12 +294,16 @@ class ResetListTile extends StatelessWidget {
           }
           if (accepted) {
             Provider.of<TraleNotifier>(context, listen: false).factoryReset();
-            // leave settings
-            Navigator.of(context).pop();
-            Navigator.of(context).pop();
+            _leaveSettings(context);
           }
         },
       ),
     );
   }
 }
+
+/// Returns to the home page, from a pushed page or a settings pane alike.
+void _leaveSettings(BuildContext context) => Navigator.of(
+  context,
+  rootNavigator: true,
+).popUntil((Route<dynamic> route) => route.isFirst);

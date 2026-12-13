@@ -109,6 +109,9 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
               MeasurementScreen(tabController: tc),
         ),
       ],
+      // On wide windows, the list shows beside the chart on demand instead
+      // of as a tab of its own.
+      supportingTabs: const <int, int>{0: 2},
       settingsPageBuilder: (_) => const SettingsOverviewPage(),
       onUserPressed: () => showUserDialog(context: context),
       onFABPressed: _popupShown ? null : _onFABPressed,

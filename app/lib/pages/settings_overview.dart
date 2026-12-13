@@ -21,10 +21,6 @@ class SettingsOverviewPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
 
-    void push(Widget page) => Navigator.of(
-      context,
-    ).push<dynamic>(MaterialPageRoute<Widget>(builder: (_) => page));
-
     return QPSettingsOverviewPage(
       strings: qpStringsFromL10n(l10n),
       headerWidget: Column(
@@ -46,19 +42,19 @@ class SettingsOverviewPage extends StatelessWidget {
               icon: PhosphorIconsDuotone.faders,
               title: l10n.personalizationTitle,
               subtitle: l10n.personalizationSubtitle,
-              onTap: () => push(const PersonalizationSettingsPage()),
+              pageBuilder: (_) => const PersonalizationSettingsPage(),
             ),
             QPSettingsTile(
               icon: PhosphorIconsDuotone.palette,
               title: l10n.theme,
               subtitle: l10n.themeSubtitle,
-              onTap: () => push(const ThemeSettingsPage()),
+              pageBuilder: (_) => const ThemeSettingsPage(),
             ),
             QPSettingsTile(
               icon: PhosphorIconsDuotone.globe,
               title: l10n.language,
               subtitle: l10n.languageSubtitle,
-              onTap: () => push(const LanguageSettingsPage()),
+              pageBuilder: (_) => const LanguageSettingsPage(),
             ),
           ],
         ),
@@ -69,7 +65,7 @@ class SettingsOverviewPage extends StatelessWidget {
               icon: PhosphorIconsDuotone.bellRinging,
               title: l10n.reminderTitle,
               subtitle: l10n.reminderSubtitle,
-              onTap: () => push(const ReminderSettingsPage()),
+              pageBuilder: (_) => const ReminderSettingsPage(),
             ),
           ],
         ),
@@ -80,13 +76,13 @@ class SettingsOverviewPage extends StatelessWidget {
               icon: PhosphorIconsDuotone.database,
               title: l10n.importAndExport,
               subtitle: l10n.importAndExportSubtitle,
-              onTap: () => push(const ExportSettingsPage()),
+              pageBuilder: (_) => const ExportSettingsPage(),
             ),
             QPSettingsTile(
               icon: PhosphorIconsDuotone.heartbeat,
               title: l10n.healthConnect,
               subtitle: l10n.healthConnectSubtitle,
-              onTap: () => push(const HealthConnectSettingsPage()),
+              pageBuilder: (_) => const HealthConnectSettingsPage(),
             ),
           ],
         ),
@@ -97,13 +93,13 @@ class SettingsOverviewPage extends StatelessWidget {
               icon: PhosphorIconsDuotone.question,
               title: l10n.faq,
               subtitle: l10n.faqSubtitle,
-              onTap: () => push(const FAQ()),
+              pageBuilder: (_) => const FAQ(),
             ),
             QPSettingsTile(
               icon: PhosphorIconsDuotone.info,
               title: l10n.about,
               subtitle: l10n.aboutSubtitle,
-              onTap: () => push(const About()),
+              pageBuilder: (_) => const About(),
             ),
           ],
         ),

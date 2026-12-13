@@ -12,6 +12,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
     version: 'Unreleased',
     sections: <ChangelogSection, List<String>>{
       ChangelogSection.addedFeatures: <String>[
+        'Adapted to tablets and foldables, with the navigation at the side, settings next to their pages, more statistics at a glance and the measurement list beside the chart',
         'The Health Connect settings now look like the other settings',
         'True black now also covers the settings and the navigation bar',
       ],

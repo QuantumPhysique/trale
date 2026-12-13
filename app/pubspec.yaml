@@ -35,7 +35,7 @@ dependencies:
   hive_ce: ^2.24.0
   hive_ce_flutter: ^2.6.0
   intl: ^0.20.3
-  material_ui: ^1.11.1
+  material_ui: ^1.13.0
   ml_linalg: ^13.12.9
   path_provider: ^2.1.6
   phosphor_flutter: ^2.1.0
