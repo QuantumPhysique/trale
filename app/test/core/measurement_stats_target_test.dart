@@ -120,4 +120,14 @@ void main() {
       expect(other, lessThan(0));
     }
   });
+
+  test('the range stats end today, not with the forecast', () async {
+    await setUpWidgetTestDependencies(
+      measurements: dailyMeasurements((int daysAgo) => 70 + 0.1 * daysAgo),
+    );
+
+    final DateTime? minDate = MeasurementStats().minInterpolatedWeightDate.date;
+
+    expect(minDate!.isAfter(DateTime.now()), isFalse);
+  });
 }

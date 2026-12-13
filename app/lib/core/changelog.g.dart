@@ -21,6 +21,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
       ChangelogSection.bugfix: <String>[
         'Fixed cards in the settings and dialogs looking darker than the page in dark mode',
         'Fixed the total change counting from the highest weight instead of the start of the range',
+        'Fixed the stats counting forecast days, such as a minimum weight dated in the future',
       ],
       ChangelogSection.otherChanges: <String>[
         'Upgraded deps',
