@@ -80,7 +80,7 @@ Future<bool> showAddWeightDialog({
           QPWidgetGroup(
             children: <Widget>[
               QPGroupedListTile(
-                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                color: Theme.of(context).colorScheme.surfaceBright,
                 leading: PPIcon(PhosphorIconsDuotone.notePencil, context),
                 title: Focus(
                   skipTraversal: true,
@@ -110,7 +110,7 @@ Future<bool> showAddWeightDialog({
               ),
 
               QPGroupedListTile(
-                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                color: Theme.of(context).colorScheme.surfaceBright,
                 leading: PPIcon(PhosphorIconsDuotone.calendar, context),
                 title: Text(context.l10n.date),
                 trailing: Text(
@@ -162,7 +162,7 @@ Future<bool> showAddWeightDialog({
                 },
               ),
               QPGroupedListTile(
-                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                color: Theme.of(context).colorScheme.surfaceBright,
                 title: Text(context.l10n.time),
                 leading: PPIcon(PhosphorIconsDuotone.clock, context),
                 trailing: Text(
@@ -320,14 +320,14 @@ Future<bool> showTargetWeightDialog({
 
   final Widget content = StatefulBuilder(
     builder: (BuildContext context, StateSetter setState) {
-      final Color tileColor = Theme.of(context).colorScheme.surfaceContainerLow;
+      final Color tileColor = Theme.of(context).colorScheme.surfaceBright;
       return Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           QPWidgetGroup(
             children: <Widget>[
               QPGroupedWidget(
-                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                color: Theme.of(context).colorScheme.surfaceBright,
                 child: Padding(
                   padding: const EdgeInsets.all(QPLayout.padding),
                   child: Text(

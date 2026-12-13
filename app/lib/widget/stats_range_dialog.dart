@@ -25,7 +25,7 @@ Future<bool> showStatsRangeDialog({required BuildContext context}) async {
   final Widget content = StatefulBuilder(
     builder: (BuildContext context, StateSetter setState) {
       const double padding = QPLayout.padding;
-      final Color tileColor = Theme.of(context).colorScheme.surfaceContainerLow;
+      final Color tileColor = Theme.of(context).colorScheme.surfaceBright;
       final bool isCustom = selectedRange == StatsRange.custom;
 
       // Resolve effective dates for the selected range

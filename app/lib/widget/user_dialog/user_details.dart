@@ -8,7 +8,6 @@ class UserDetailsGroup extends StatelessWidget {
     required this.notifier,
     required this.onRefresh,
     this.title,
-    this.backgroundColor,
   });
 
   /// The notifier providing user settings.
@@ -20,13 +19,9 @@ class UserDetailsGroup extends StatelessWidget {
   /// Optional title displayed above the group.
   final String? title;
 
-  /// Optional background color.
-  final Color? backgroundColor;
-
   @override
   Widget build(BuildContext context) {
-    final Color tileColor =
-        backgroundColor ?? Theme.of(context).colorScheme.surfaceContainerLow;
+    final Color tileColor = Theme.of(context).colorScheme.surfaceBright;
     return QPWidgetGroup(
       title: title,
       children: <Widget>[

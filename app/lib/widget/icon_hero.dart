@@ -74,7 +74,7 @@ class _IconHeroState extends State<IconHero> {
           SvgAssetLoader(
             assetName,
             colorMapper: TraleIconColorMapper(
-              bgColor: ctheme.surfaceContainerLowest,
+              bgColor: ctheme.surfaceBright,
               wolfColor: ctheme.primary,
               titleColor: ctheme.onSurface,
               sloganColor: ctheme.secondaryContainer,
