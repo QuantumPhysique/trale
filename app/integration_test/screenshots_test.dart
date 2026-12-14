@@ -8,11 +8,16 @@
 //     --driver=test_driver/screenshot_driver.dart \
 //     --target=integration_test/screenshots_test.dart \
 //     --device-id=<device-id> \
+//     --dart-define=SCREENSHOT_FORM_FACTOR=phone \
 //     --dart-define=SCREENSHOT_THEMES=water,berry,forest,amber
 //
 // PNGs land in the repo-root screenshots/ directory as
-// `<theme>/<light|dark>/<NN_screen>.png`; the driver turns the slashes in each
-// screenshot name into directories.
+// `<form factor>/<theme>/<light|dark>/<NN_screen>.png`; the driver turns the
+// slashes in each screenshot name into directories.
+//
+// On a foldable or tablet, the list shows beside the chart and settings beside
+// their pages, so 03_measurements is the chart with the list and 06_settings
+// already shows the personalization page, which has no shot of its own there.
 //
 // NOTE ON POINTER EVENTS:
 //   binding.convertFlutterSurfaceToImage() is one-way inside a single
@@ -35,10 +40,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/main.dart' as app;
+import 'package:trale/pages/overview.dart';
 import 'package:trale/pages/settings_overview.dart';
 import 'package:trale/pages/settings_personalization.dart';
 import 'package:trale/pages/settings_reminder.dart';
@@ -47,6 +54,13 @@ import 'package:trale/widget/add_weight_dialog.dart';
 import 'package:trale/widget/user_dialog.dart';
 
 import 'screenshot_data.dart';
+
+/// Device class the tour runs on, naming the top folder of its shots; set with
+/// `--dart-define=SCREENSHOT_FORM_FACTOR=...`.
+const String _formFactor = String.fromEnvironment('SCREENSHOT_FORM_FACTOR');
+
+/// The values [_formFactor] may take.
+const Set<String> _formFactors = <String>{'phone', 'foldable', 'tablet'};
 
 /// Comma-separated palette names to sweep, overridable with
 /// `--dart-define=SCREENSHOT_THEMES=...`.
@@ -76,7 +90,8 @@ void main() {
 
   final List<QPCustomTheme> themes = _parseThemes();
 
-  /// Waits for the app to fully reach the Home screen (NavigationBar visible).
+  /// Waits for the app to fully reach the Home screen (its navigation bar or
+  /// rail visible).
   ///
   /// `pumpAndSettle()` is unusable here: the Splash screen awaits Hive I/O on a
   /// platform channel (the frame pipeline is idle meanwhile, so pumpAndSettle
@@ -88,7 +103,12 @@ void main() {
     final DateTime deadline = DateTime.now().add(timeout);
     while (DateTime.now().isBefore(deadline)) {
       await tester.pump(pollInterval);
-      if (find.byType(NavigationBar).evaluate().isNotEmpty) {
+      if (find
+          .byWidgetPredicate(
+            (Widget w) => w is NavigationBar || w is NavigationRail,
+          )
+          .evaluate()
+          .isNotEmpty) {
         return;
       }
     }
@@ -97,6 +117,12 @@ void main() {
   testWidgets('capture screenshots for every theme in light and dark', (
     WidgetTester tester,
   ) async {
+    expect(
+      _formFactors,
+      contains(_formFactor),
+      reason: 'Set --dart-define=SCREENSHOT_FORM_FACTOR.',
+    );
+
     // Must happen before app.main(): Preferences() is constructed as part of
     // TraleNotifier() inside runApp().  This swaps in an in-memory store, so
     // the run is reproducible and the device's real settings stay untouched.
@@ -128,8 +154,27 @@ void main() {
       listen: false,
     );
     final TabController tabs = tester
-        .widget<TabBarView>(find.byType(TabBarView))
-        .controller!;
+        .widget<OverviewScreen>(find.byType(OverviewScreen))
+        .tabController!;
+
+    // QPHomePage drops its TabBarView for panes in expanded windows, the
+    // width from which settings show beside their pages too.
+    final bool wide = find.byType(TabBarView).evaluate().isEmpty;
+    expect(
+      wide,
+      _formFactor != 'phone',
+      reason: '${wide ? 'Wide' : 'Compact'} window on a $_formFactor',
+    );
+
+    /// Shows or hides the measurement list beside the chart.
+    void togglePane() => tester
+        .widget<IconButton>(
+          find.ancestor(
+            of: find.byTooltip(ctx.l10n.measurements),
+            matching: find.byType(IconButton),
+          ),
+        )
+        .onPressed!();
 
     /// Replaces the database content and user profile with [persona]'s.
     ///
@@ -184,9 +229,13 @@ void main() {
     // resume once the tab has been left again — so a tab captured on its
     // very first visit comes out blank.  Mounting each tab once here means
     // every capture below is a second visit, with the animations already
-    // resolved.
-    for (final int i in <int>[1, 2, 0]) {
+    // resolved.  In wide windows the list is a pane beside the chart instead.
+    for (final int i in wide ? <int>[1, 0] : <int>[1, 2, 0]) {
       await live(const Duration(seconds: 3), () => tabs.animateTo(i));
+    }
+    if (wide) {
+      await live(const Duration(seconds: 3), togglePane);
+      await live(const Duration(seconds: 3), togglePane);
     }
 
     // From here on: no taps (see the note at the top of this file).
@@ -209,8 +258,12 @@ void main() {
       await shoot(name);
     }
 
-    /// Pushes [page], captures it, then pops back to Home.
-    Future<void> capturePage(String name, Widget page) async {
+    /// Pushes [page], runs [then] on it, captures it, then pops back to Home.
+    Future<void> capturePage(
+      String name,
+      Widget page, [
+      VoidCallback? then,
+    ]) async {
       await live(
         const Duration(seconds: 3),
         () => unawaited(
@@ -219,9 +272,17 @@ void main() {
           ).push<void>(MaterialPageRoute<void>(builder: (_) => page)),
         ),
       );
+      if (then != null) {
+        await live(const Duration(seconds: 3), then);
+      }
       await shoot(name);
       await live(const Duration(seconds: 2), () => Navigator.of(ctx).pop());
     }
+
+    /// Shows the settings page of the tile titled [title] beside the list.
+    void openSetting(String title) => tester
+        .widget<ListTile>(find.widgetWithText(QPGroupedListTile, title).first)
+        .onTap!();
 
     /// Opens a dialog via [open], captures it, then dismisses it.
     ///
@@ -257,14 +318,21 @@ void main() {
         });
 
         final String dir =
-            '${theme.name}/${mode == ThemeMode.dark ? 'dark' : 'light'}';
+            '$_formFactor/${theme.name}/'
+            '${mode == ThemeMode.dark ? 'dark' : 'light'}';
 
         await captureTab('$dir/01_home', 0);
         await captureTab('$dir/02_stats', 1);
-        await captureTab('$dir/03_measurements', 2);
-
-        // Dialogs and settings pages are opened from the Home tab.
-        await live(const Duration(seconds: 2), () => tabs.animateTo(0));
+        if (wide) {
+          await live(const Duration(seconds: 2), () => tabs.animateTo(0));
+          await live(const Duration(seconds: 3), togglePane);
+          await shoot('$dir/03_measurements');
+          await live(const Duration(seconds: 3), togglePane);
+        } else {
+          await captureTab('$dir/03_measurements', 2);
+          // Dialogs and settings pages are opened from the Home tab.
+          await live(const Duration(seconds: 2), () => tabs.animateTo(0));
+        }
 
         await captureDialog(
           '$dir/04_add_weight',
@@ -277,12 +345,25 @@ void main() {
         await captureDialog('$dir/05_user', () => showUserDialog(context: ctx));
 
         await capturePage('$dir/06_settings', const SettingsOverviewPage());
-        await capturePage('$dir/07_theme', const ThemeSettingsPage());
-        await capturePage(
-          '$dir/08_personalization',
-          const PersonalizationSettingsPage(),
-        );
-        await capturePage('$dir/09_reminder', const ReminderSettingsPage());
+        if (wide) {
+          await capturePage(
+            '$dir/07_theme',
+            const SettingsOverviewPage(),
+            () => openSetting(ctx.l10n.theme),
+          );
+          await capturePage(
+            '$dir/09_reminder',
+            const SettingsOverviewPage(),
+            () => openSetting(ctx.l10n.reminderTitle),
+          );
+        } else {
+          await capturePage('$dir/07_theme', const ThemeSettingsPage());
+          await capturePage(
+            '$dir/08_personalization',
+            const PersonalizationSettingsPage(),
+          );
+          await capturePage('$dir/09_reminder', const ReminderSettingsPage());
+        }
       }
     }
   }, timeout: const Timeout(Duration(minutes: 45)));
