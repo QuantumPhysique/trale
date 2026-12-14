@@ -1,20 +1,19 @@
-Erreiche Dein optimales Gewicht mit Hilfe dieser schlichten App im Material Design.
+<b>Echte Wissenschaft, keine Cloud: KI, die deinen Körper kennenlernt und dein Handy nie verlässt.</b>
 
-<b> Wieso trale 🐺?</b>
-* Komplett <b>kostenlos</b>: Keine nervige Werbung, keine Tracker
-* Modernes Design basierend auf <b>Material Design 3</b>
-* <b>Anpassbar</b>: Viele Farbthemen, <b>Dark Mode</b>, und verschiedene <b>Gewichtseinheiten</b>
-* Verfolge deinen Fortschritt mit <b>state-of-the-art</b> Datenmodellierung 🧑‍💻
-* Import und Export der Messwerte möglich
-* <b>Privatsphäre</b>: Berechtigungen sind optional. Nur Erinnerungen und die Health-Connect-Synchronisierung fragen danach, und wir sammeln keinerlei Daten
-* <b><a href="https://github.com/comradekingu/trale/blob/main/LICENSE">Open-source</a></b>: Unsere Worte sind nicht nur leere Versprechen
+<b>Wieso trale?</b>
+* <b>Dein echtes Gewicht, nicht das Wasser</b>: Ein physiologisches KI-Modell, von Grund auf selbst entwickelt auf Basis veröffentlichter Forschung, zeigt den Trend hinter deinen täglichen Messungen und schätzt, wann du dein Ziel erreichst
+* <b>Ehrlich bei der Unsicherheit</b>: Der wissenschaftliche Modus zeigt den Bereich, in dem deine nächste Messung am wahrscheinlichsten liegt
+* <b>Privat von Grund auf</b>: kein Konto, keine Werbung, kein Tracking. Deine Daten und das Modell bleiben auf deinem Handy
+* <b>Kostenlos und frei</b>: alle Funktionen gratis, als <a href="https://github.com/QuantumPhysique/trale/blob/main/LICENSE">Copyleft-Software</a> unter der AGPLv3+
+* <b>Dein Ziel, dein Weg</b>: abnehmen, zunehmen oder das Gewicht halten, mit optionalem Zieldatum, Statistikübersicht und BMI
+* <b>Ganz nach deinem Geschmack</b>: anpassbare Startseite, Farbthemen oder Material You, Dark Mode und kg, lb oder st, alles in Material 3 Expressive
+* <b>Passt zu deinen Apps</b>: Health-Connect-Synchronisierung, CSV-Import (z. B. aus openScale) und JSON-Backups
+* <b>Keine Messung vergessen</b>: tägliche Erinnerungen und eine Verknüpfung am App-Icon
+* Von der Community in über 25 Sprachen übersetzt
 
-<b>Zukünftige Funktionen 🚀</b>
-* Errungenschaften und motivierende Nachrichten
+<b>Mach mit</b>
+Fragen, Ideen und Fehlermeldungen sind auf <a href="https://github.com/QuantumPhysique/trale">GitHub</a> willkommen. Hilf mit, trale auf <a href="https://hosted.weblate.org/engage/trale/">Weblate</a> zu übersetzen.
 
-Werde noch heute Teil unserer Community! 🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇
-
-<b>Disclaimer ⚠️</b>
-Magersucht ist eine ernstzunehmende Krankheit. Insbesondere durch die vielen Negativbeispiele in den sozialen Medien wird Magersucht zunehmend zu einem gesamtgesellschaftlichen Problem. Um unseren Beitrag zur Prävention zu leisten, ist daher keine Zielgewichteingabe unter 50 kg / 110 lb / 7,9 st möglich.
-
-Diese App befindet sich noch im <b>beta</b> Stadium und kann Fehler enthalten. Falls Du einen Fehler findest oder eine Funktion vermisst, bitte <a href="https://github.com/quantumphysique/trale/issues">eröffne ein neues Issue</a>.
+<b>Hinweis</b>
+trale ist ein Tagebuch, kein Medizinprodukt. Trend und Vorhersagen sind Schätzungen, keine Diagnose.
+Magersucht ist eine ernste Krankheit. Als Beitrag zur Prävention erlaubt trale kein Zielgewicht unter 50 kg / 110 lb / 7,9 st. Sobald du deine Körpergröße angibst, liegt die Grenze stattdessen bei einem BMI von 18,5.
