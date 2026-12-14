@@ -126,8 +126,13 @@ void main() {
       measurements: dailyMeasurements((int daysAgo) => 70 + 0.1 * daysAgo),
     );
 
+    final DateTime now = DateTime.now();
     final DateTime? minDate = MeasurementStats().minInterpolatedWeightDate.date;
 
-    expect(minDate!.isAfter(DateTime.now()), isFalse);
+    // The trend's days sit at noon, so the bound is the end of today.
+    expect(
+      minDate!.isAfter(DateTime(now.year, now.month, now.day + 1)),
+      isFalse,
+    );
   });
 }
