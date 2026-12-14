@@ -84,10 +84,32 @@ QPBentoCard totalChangeCard({
   return QPBentoCard.hero(
     span: 4,
     label: '${context.l10n.totalChange}\n($unit)',
-    value: weightToString(context, stats.deltaWeight),
+    value: weightToString(context, stats.totalChange),
     valueFlex: 3,
     textColor: Theme.of(context).colorScheme.onSecondaryContainer,
     backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+    delayInMilliseconds: delayInMilliseconds,
+  );
+}
+
+/// Hero card: typical difference of a measurement from the trend.
+QPBentoCard dailyFluctuationCard({
+  required BuildContext context,
+  required MeasurementStats stats,
+  int delayInMilliseconds = 0,
+}) {
+  final String unit = Provider.of<TraleNotifier>(
+    context,
+    listen: false,
+  ).unit.name;
+  final double? fluctuation = stats.std;
+  return QPBentoCard.hero(
+    span: 4,
+    label: '${context.l10n.dailyFluctuation}\n($unit)',
+    value: fluctuation == null
+        ? '--'
+        : '±${weightToString(context, fluctuation)}',
+    valueFlex: 3,
     delayInMilliseconds: delayInMilliseconds,
   );
 }

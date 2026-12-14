@@ -23,21 +23,28 @@ QPBentoCard iconHeroCard({
   );
 }
 
+/// [bmi] with a decimal only where it has one.
+String _bmiToString(double bmi) => bmi.toStringAsFixed(bmi % 1 == 0 ? 0 : 1);
+
 /// Returns the BMI range string and category label for a given [bmi] value.
 ({String range, String category}) _bmiCategory(
   double bmi,
   AppLocalizations l10n,
 ) {
-  if (bmi < 17) {
-    return (range: '< 17', category: l10n.bmiSevereUnderweight);
-  } else if (bmi < 18.5) {
-    return (range: '17 – 18.5', category: l10n.bmiUnderweight);
-  } else if (bmi < 25) {
-    return (range: '18.5 – 25', category: l10n.bmiNormal);
-  } else if (bmi < 30) {
-    return (range: '25 – 30', category: l10n.bmiOverweight);
+  final String underweight = _bmiToString(bmiUnderweightMin);
+  final String normal = _bmiToString(bmiNormalMin);
+  final String overweight = _bmiToString(bmiOverweightMin);
+  final String obese = _bmiToString(bmiObeseMin);
+  if (bmi < bmiUnderweightMin) {
+    return (range: '< $underweight', category: l10n.bmiSevereUnderweight);
+  } else if (bmi < bmiNormalMin) {
+    return (range: '$underweight – $normal', category: l10n.bmiUnderweight);
+  } else if (bmi < bmiOverweightMin) {
+    return (range: '$normal – $overweight', category: l10n.bmiNormal);
+  } else if (bmi < bmiObeseMin) {
+    return (range: '$overweight – $obese', category: l10n.bmiOverweight);
   } else {
-    return (range: '> 30', category: l10n.bmiObese);
+    return (range: '> $obese', category: l10n.bmiObese);
   }
 }
 
@@ -145,5 +152,46 @@ QPBentoCard diffFromTargetCard({
     textColor: Theme.of(context).colorScheme.onTertiaryContainer,
     backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
     delayInMilliseconds: delayInMilliseconds,
+  );
+}
+
+/// Full-width card: progress towards the target weight, as a bar between its
+/// label and its value.
+QPBentoCard targetProgressCard({
+  required BuildContext context,
+  required MeasurementStats stats,
+  int delayInMilliseconds = 0,
+}) {
+  final double? progress = stats.targetProgress;
+  final TextStyle style = Theme.of(context).textTheme.emphasized.bodyLarge!
+      .onSurface(context)
+      .copyWith(fontWeight: FontWeight.w900);
+  return QPBentoCard(
+    columnSpan: 12,
+    rowSpan: 2,
+    delayInMilliseconds: delayInMilliseconds,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
+      child: Row(
+        children: <Widget>[
+          Text(context.l10n.targetProgress, style: style),
+          const SizedBox(width: QPLayout.padding),
+          Expanded(
+            child: FractionallySizedBox(
+              heightFactor: 0.5,
+              child: LinearProgressIndicator(
+                value: progress ?? 0,
+                borderRadius: BorderRadius.circular(QPLayout.borderRadius),
+              ),
+            ),
+          ),
+          const SizedBox(width: QPLayout.padding),
+          Text(
+            progress == null ? '--' : '${(100 * progress).round()} %',
+            style: style,
+          ),
+        ],
+      ),
+    ),
   );
 }

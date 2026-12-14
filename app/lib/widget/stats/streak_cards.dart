@@ -12,6 +12,18 @@ QPBentoCard maxStreakCard({
   delayInMilliseconds: delayInMilliseconds,
 );
 
+/// Text card: all-time longest gap without a measurement.
+QPBentoCard longestGapCard({
+  required BuildContext context,
+  required MeasurementStats stats,
+  int delayInMilliseconds = 0,
+}) => QPBentoCard.text(
+  columnSpan: 6,
+  label: context.l10n.longestGap,
+  value: stats.globalLongestGap.streakToStringDays(context),
+  delayInMilliseconds: delayInMilliseconds,
+);
+
 /// Hero card: current streak (with rotating M3E shape).
 QPBentoCard currentStreakCard({
   required BuildContext context,
@@ -41,8 +53,9 @@ QPBentoCard measurementFrequencyCard({
   int delayInMilliseconds = 0,
 }) {
   final AppLocalizations l10n = context.l10n;
-  return QPBentoCard.text(
-    columnSpan: 6,
+  return QPBentoCard.textInline(
+    reversed: true,
+    columnSpan: 12,
     label: '${l10n.measurementFrequency}\n(/ ${l10n.week})',
     value: stats.globalFrequency!.toStringAsFixed(2),
     delayInMilliseconds: delayInMilliseconds,

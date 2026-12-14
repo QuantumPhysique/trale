@@ -917,5 +917,25 @@
     "healthConnectBusy": "Es läuft bereits eine Synchronisierung. Bitte versuche es gleich noch einmal.",
     "@healthConnectBusy": {
         "description": "Message shown when a sync or import is triggered while another one is still running"
+    },
+    "trend": "Trend",
+    "@trend": {
+        "description": "Current speed of the weight trend, as in 'trend / week'"
+    },
+    "dailyFluctuation": "tägliche Schwankung",
+    "@dailyFluctuation": {
+        "description": "Typical difference of a measurement from the weight trend"
+    },
+    "targetProgress": "Fortschritt",
+    "@targetProgress": {
+        "description": "Share of the way to the target weight already covered"
+    },
+    "weekdayPattern": "Wochentagsmuster",
+    "@weekdayPattern": {
+        "description": "Mean difference of the measurements from the trend on each weekday"
+    },
+    "longestGap": "längste Pause",
+    "@longestGap": {
+        "description": "Longest run of days without a measurement"
     }
 }

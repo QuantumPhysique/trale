@@ -62,23 +62,22 @@ class MeasurementStats {
   Vector? _measurements;
 
   /// get measurements in stats range
-  Vector get measurements => _measurements ??= ip
-      .measured(from: _dates.from, to: _dates.to)
-      .measurements;
+  Vector get measurements =>
+      _measurements ??= ip.measured(from: _dates.from, to: toDate).measurements;
 
   /// cached diff in stats range
   Vector? _diff;
 
   /// get measurements in stats range
   Vector get diff =>
-      _diff ??= ip.measuredDiff(from: _dates.from, to: _dates.to).difference;
+      _diff ??= ip.measuredDiff(from: _dates.from, to: toDate).difference;
 
   /// cached weights in stats range
   Vector? _weights;
 
   /// get weights in stats range
   Vector get weights =>
-      _weights ??= ip.weightsInRange(from: _dates.from, to: _dates.to);
+      _weights ??= ip.weightsInRange(from: _dates.from, to: toDate);
 
   /// get toDate, default to now if null
   DateTime get toDate => _dates.to ?? DateTime.now();
@@ -145,7 +144,7 @@ class MeasurementStats {
     }
     final ({Vector times, Vector measurements}) data = ip.measured(
       from: _dates.from,
-      to: _dates.to,
+      to: toDate,
     );
     final int maxIndex = data.measurements.argmax();
     return (
@@ -161,7 +160,7 @@ class MeasurementStats {
     }
     final ({Vector times, Vector measurements}) data = ip.measured(
       from: _dates.from,
-      to: _dates.to,
+      to: toDate,
     );
     final int minIndex = data.measurements.argmin();
     return (
@@ -175,7 +174,7 @@ class MeasurementStats {
     if (nMeasurements == 0) {
       return (weight: null, date: null);
     }
-    final Vector dates = ip.timesInRange(from: _dates.from, to: _dates.to);
+    final Vector dates = ip.timesInRange(from: _dates.from, to: toDate);
     final int maxIndex = weights.argmax();
     return (
       weight: weights[maxIndex],
@@ -188,7 +187,7 @@ class MeasurementStats {
     if (nMeasurements == 0) {
       return (weight: null, date: null);
     }
-    final Vector dates = ip.timesInRange(from: _dates.from, to: _dates.to);
+    final Vector dates = ip.timesInRange(from: _dates.from, to: toDate);
     final int minIndex = weights.argmin();
     return (
       weight: weights[minIndex],
@@ -224,14 +223,17 @@ class MeasurementStats {
     return weight / (notifier.userHeight! * notifier.userHeight! * 0.0001);
   }
 
-  /// get total change in weight
-  double? get deltaWeight {
-    final double? maxWeight = maxInterpolatedWeight;
-    final double? weight = ip.interpolationForDay(toDate);
-    if (weight == null || maxWeight == null) {
+  /// Trend weight at the start of the stats range [kg].
+  double? get weightAtStart => ip.interpolationForDay(fromDate);
+
+  /// Change of the trend over the stats range [kg]; negative for a loss.
+  double? get totalChange {
+    final double? start = weightAtStart;
+    final double? end = weightToday;
+    if (start == null || end == null) {
       return null;
     }
-    return maxWeight - weight;
+    return end - start;
   }
 
   /// the start of the first measurement until now
@@ -264,6 +266,24 @@ class MeasurementStats {
   /// get max streak (all time)
   Duration get globalMaxStreak =>
       Duration(days: globalStreakList.max().round());
+
+  /// Longest run of days without a measurement between two measurements
+  /// (all time).
+  Duration get globalLongestGap {
+    int longest = 0;
+    int gap = 0;
+    bool measured = false;
+    for (final double isMS in ip.isMeasurement) {
+      if (isMS.round() == 1) {
+        longest = max(longest, gap);
+        measured = true;
+        gap = 0;
+      } else if (measured) {
+        gap++;
+      }
+    }
+    return Duration(days: longest);
+  }
 
   /// get frequency of taking measurements (all time) [/week]
   double? get globalFrequency =>
@@ -469,8 +489,61 @@ class MeasurementStats {
   /// give in precision of 10 kcal/day
   int get dailyDeficit => (rate * constants.kcalPerKg / 10).round() * 10;
 
-  /// get monthly change in weight [kg/month]
-  double get monthlyChange => rate * 30;
+  /// Trend [kg/week], see [rate].
+  double get weeklyTrend => rate * DateTime.daysPerWeek;
+
+  /// [weeklyTrend] relative to [weightToday] [%/week].
+  double? get weeklyTrendPercent {
+    final double? weight = weightToday;
+    return weight == null ? null : 100 * weeklyTrend / weight;
+  }
+
+  /// Trend [kg/month], see [rate].
+  double get monthlyTrend => rate * 30;
+
+  /// Share of the way from the weight the target was set at to the target
+  /// that the trend has covered, from 0 to 1; null for the maintain goal and
+  /// without a target.
+  double? get targetProgress {
+    final TraleNotifier notifier = TraleNotifier();
+    final double? target = notifier.effectiveTargetWeight;
+    final double? start = notifier.userTargetWeightSetWeight;
+    final double? weight = weightToday;
+    if (notifier.weightGoal == WeightGoal.maintain ||
+        target == null ||
+        start == null ||
+        weight == null ||
+        start == target) {
+      return null;
+    }
+    return ((start - weight) / (start - target)).clamp(0, 1);
+  }
+
+  /// Mean difference of the measurements from the trend in the stats range
+  /// on each weekday [kg], from Monday to Sunday; null for a weekday with
+  /// fewer than [constants.minMeasurementsPerWeekday] measurements.
+  List<double?> get weekdayDeviation {
+    final ({Vector times, Vector difference}) data = ip.measuredDiff(
+      from: _dates.from,
+      to: toDate,
+    );
+    final List<double> sums = List<double>.filled(DateTime.daysPerWeek, 0);
+    final List<int> counts = List<int>.filled(DateTime.daysPerWeek, 0);
+    for (int i = 0; i < data.times.length; i++) {
+      final int weekday = DateTime.fromMillisecondsSinceEpoch(
+        data.times[i].round(),
+      ).weekday;
+      // The difference is the trend minus the measurement.
+      sums[weekday - DateTime.monday] -= data.difference[i];
+      counts[weekday - DateTime.monday]++;
+    }
+    return <double?>[
+      for (int day = 0; day < DateTime.daysPerWeek; day++)
+        counts[day] < constants.minMeasurementsPerWeekday
+            ? null
+            : sums[day] / counts[day],
+    ];
+  }
 
   /// get interpolated weight today [kg]
   double? get weightToday => ip.interpolationForDay(toDate);
