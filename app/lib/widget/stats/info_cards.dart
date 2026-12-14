@@ -31,18 +31,20 @@ String _bmiToString(double bmi) => bmi.toStringAsFixed(bmi % 1 == 0 ? 0 : 1);
   double bmi,
   AppLocalizations l10n,
 ) {
-  final String normalMin = _bmiToString(bmiNormalMin);
-  final String normalMax = _bmiToString(bmiNormalMax);
-  if (bmi < 17) {
-    return (range: '< 17', category: l10n.bmiSevereUnderweight);
+  final String underweight = _bmiToString(bmiUnderweightMin);
+  final String normal = _bmiToString(bmiNormalMin);
+  final String overweight = _bmiToString(bmiOverweightMin);
+  final String obese = _bmiToString(bmiObeseMin);
+  if (bmi < bmiUnderweightMin) {
+    return (range: '< $underweight', category: l10n.bmiSevereUnderweight);
   } else if (bmi < bmiNormalMin) {
-    return (range: '17 – $normalMin', category: l10n.bmiUnderweight);
-  } else if (bmi < bmiNormalMax) {
-    return (range: '$normalMin – $normalMax', category: l10n.bmiNormal);
-  } else if (bmi < 30) {
-    return (range: '$normalMax – 30', category: l10n.bmiOverweight);
+    return (range: '$underweight – $normal', category: l10n.bmiUnderweight);
+  } else if (bmi < bmiOverweightMin) {
+    return (range: '$normal – $overweight', category: l10n.bmiNormal);
+  } else if (bmi < bmiObeseMin) {
+    return (range: '$overweight – $obese', category: l10n.bmiOverweight);
   } else {
-    return (range: '> 30', category: l10n.bmiObese);
+    return (range: '> $obese', category: l10n.bmiObese);
   }
 }
 
