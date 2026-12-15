@@ -93,12 +93,26 @@ const int _maxStickyYearRange = 3 * 365 * dayInMs ~/ 2;
 /// Share of the shown weight span added as room above and below the data.
 const double _yPadding = 0.1;
 
-/// Span, in label steps, from which a step is used: the widest step the shown
-/// span covers this many times.
-const double _yLabelStepSpan = 2.5;
+/// Smallest distance between two weight labels, in lines of a label; over
+/// the plot's height, it gives the most labels the y-axis shows.
+const double _yLabelSpacing = 2.5;
+
+/// Smallest distance between two date labels, in characters of a label;
+/// over the plot's width, it gives the most labels the x-axis shows.
+const double _xLabelSpacing = 5;
+
+/// Spacings of the day labels of the x-axis, in days of the month.
+const List<int> _xLabelDaySteps = <int>[1, 2, 5, 10, 15];
+
+/// Spacings of the month labels of the x-axis, in months, once even the
+/// widest of [_xLabelDaySteps] gives too many labels.
+const List<int> _xLabelMonthSteps = <int>[1, 2, 3, 6, 12];
+
+/// Mean length of a month, in days.
+const double _daysPerMonth = 365.25 / 12;
 
 /// Smallest weight span the y-axis shows, in kg, in every unit: about
-/// 0.25 st, so that stones still get [_yLabelStepSpan] of the finest step.
+/// 0.25 st, so that stones still get two labels of the finest step.
 const double _minYSpanKg = 1.6;
 
 /// Label step whose labels between the whole weights show as "½"; finer
@@ -473,6 +487,14 @@ class _CustomLineChartState extends State<CustomLineChart>
       style: labelTextStyle,
     ).width;
     const double margin = QPLayout.padding;
+    final double chartHeight =
+        MediaQuery.of(context).size.height * widget.relativeHeight;
+    final EdgeInsetsGeometry chartPadding =
+        widget.chartPadding ??
+        const EdgeInsets.fromLTRB(margin, 2 * margin, margin, margin);
+    // Below the plot, the two rows of the x-axis.
+    final double plotHeight =
+        chartHeight - chartPadding.vertical - 2 * textSize.height;
 
     List<FlSpot> vectorsToFlSpot(ml.Vector times, ml.Vector weights) {
       return <FlSpot>[
@@ -561,9 +583,11 @@ class _CustomLineChartState extends State<CustomLineChart>
     _followYRange((min: center - halfSpan, max: center + halfSpan));
     final double minY = _yRange!.min;
     final double maxY = _yRange!.max;
+    final double maxYLabels = plotHeight / (_yLabelSpacing * textSize.height);
     _showLabelStep(
-      _yLabelSteps.lastWhere(
-        (double step) => maxY - minY >= _yLabelStepSpan * step,
+      _yLabelSteps.firstWhere(
+        (double step) => (maxY - minY) / step <= maxYLabels,
+        orElse: () => _yLabelSteps.last,
       ),
     );
     final double weightInterval = _labelStep!;
@@ -595,18 +619,14 @@ class _CustomLineChartState extends State<CustomLineChart>
     }
 
     /// Build the x-tick label widget for a given [time] (ms since epoch), in
-    /// the lower row of the x-axis; [yearLabels] fill the upper one.
-    Widget time2xtickwidget(double time) {
+    /// the lower row of the x-axis, with a day label every [dayStep] days of
+    /// the month and a month label every [monthStep] months; [yearLabels]
+    /// fill the upper row.
+    Widget time2xtickwidget(double time, int? dayStep, int? monthStep) {
       final DateTime date = DateTime.fromMillisecondsSinceEpoch(time.toInt());
       final String locale = Localizations.localeOf(context).languageCode;
-      final int interval =
-          (max<double>(_curMaxX - _curMinX, 1) / (24 * 3600 * 1000) ~/ 6)
-              .toInt();
       if (date.day == 1) {
-        if ((interval <= 45) ||
-            (interval > 45 && interval < 75 && date.month % 2 == 1) ||
-            (interval >= 75 && interval < 120 && date.month % 3 == 1) ||
-            (interval >= 120 && date.month % 6 == 1)) {
+        if (monthStep != null && (date.month - 1) % monthStep == 0) {
           return Align(
             alignment: Alignment.bottomCenter,
             child: AutoSizeText(
@@ -616,12 +636,12 @@ class _CustomLineChartState extends State<CustomLineChart>
           );
         }
         return const SizedBox.shrink();
-      } else if (date.month !=
-              date.add(Duration(days: interval ~/ 1.5)).month ||
+      } else if (dayStep == null ||
+          date.month != date.add(Duration(days: dayStep ~/ 1.5)).month ||
           (_curMaxX - date.millisecondsSinceEpoch <
               const Duration(days: 1).inMilliseconds)) {
         return const SizedBox.shrink();
-      } else if (date.day % interval == 0 && date.day - interval ~/ 1.5 > 0) {
+      } else if (date.day % dayStep == 0 && date.day - dayStep ~/ 1.5 > 0) {
         return Align(
           alignment: Alignment.bottomCenter,
           child: AutoSizeText(date.day.toString(), style: labelTextStyle),
@@ -630,17 +650,31 @@ class _CustomLineChartState extends State<CustomLineChart>
       return const SizedBox.shrink();
     }
 
-    AxisTitles bottomTitles() {
+    /// The x-axis of a plot [plotWidth] wide, with the finest label steps
+    /// that keep the labels [_xLabelSpacing] apart.
+    AxisTitles bottomTitles(double plotWidth) {
+      final double maxLabels = plotWidth / (_xLabelSpacing * labelCharWidth);
+      final double days = (_curMaxX - _curMinX) / dayInMs;
+      final int? dayStep = _xLabelDaySteps
+          .where((int step) => days / step <= maxLabels)
+          .firstOrNull;
+      // A day step counts the month labels among its own, so every month
+      // keeps one.
+      final int? monthStep = dayStep != null
+          ? 1
+          : _xLabelMonthSteps
+                .where((int step) => days / (step * _daysPerMonth) <= maxLabels)
+                .firstOrNull;
       return AxisTitles(
         sideTitles: SideTitles(
           showTitles: true,
           reservedSize: textSize.height * 2,
-          interval: 24 * 3600 * 1000, // days
+          interval: dayInMs.toDouble(),
           getTitlesWidget: (double time, TitleMeta titleMeta) {
             if (time == titleMeta.min || time == titleMeta.max) {
               return const SizedBox.shrink();
             }
-            return time2xtickwidget(time);
+            return time2xtickwidget(time, dayStep, monthStep);
           },
         ),
       );
@@ -763,7 +797,13 @@ class _CustomLineChartState extends State<CustomLineChart>
       );
     }
 
-    Widget lineChart(double minX, double maxX, double minY, double maxY) {
+    Widget lineChart(
+      double minX,
+      double maxX,
+      double minY,
+      double maxY,
+      double plotWidth,
+    ) {
       // centerX is derived directly from the animated viewport values, so
       // the tooltip spot is always in sync with the visible chart centre.
       int centerInterpolIdx = 0;
@@ -955,7 +995,7 @@ class _CustomLineChartState extends State<CustomLineChart>
           borderData: FlBorderData(show: false),
           gridData: const FlGridData(show: false),
           titlesData: FlTitlesData(
-            bottomTitles: bottomTitles(),
+            bottomTitles: bottomTitles(plotWidth),
             leftTitles: leftTitles(),
             topTitles: const AxisTitles(
               sideTitles: SideTitles(showTitles: false),
@@ -1203,11 +1243,9 @@ class _CustomLineChartState extends State<CustomLineChart>
               widget.chartMargin ??
               const EdgeInsets.symmetric(horizontal: QPLayout.padding),
           child: Container(
-            height: MediaQuery.of(context).size.height * widget.relativeHeight,
+            height: chartHeight,
             width: MediaQuery.of(context).size.width,
-            padding:
-                widget.chartPadding ??
-                const EdgeInsets.fromLTRB(margin, 2 * margin, margin, margin),
+            padding: chartPadding,
             child: GestureDetector(
               onDoubleTap: doubleTap,
               //onScaleUpdate: scaleUpdate,
@@ -1222,26 +1260,31 @@ class _CustomLineChartState extends State<CustomLineChart>
                 });
               },
               child: LayoutBuilder(
-                builder: (BuildContext context, BoxConstraints constraints) =>
-                    Stack(
-                      children: <Widget>[
-                        RepaintBoundary(
-                          key: _chartPaintKey,
-                          child: lineChart(_curMinX, _curMaxX, minY, maxY),
+                builder: (BuildContext context, BoxConstraints constraints) {
+                  final double plotWidth =
+                      constraints.maxWidth - textSize.width;
+                  return Stack(
+                    children: <Widget>[
+                      RepaintBoundary(
+                        key: _chartPaintKey,
+                        child: lineChart(
+                          _curMinX,
+                          _curMaxX,
+                          minY,
+                          maxY,
+                          plotWidth,
                         ),
-                        // Clips the years to the plot's width.
-                        Positioned.fill(
-                          left: textSize.width,
-                          child: Stack(
-                            children: yearLabels(
-                              _curMinX,
-                              _curMaxX,
-                              constraints.maxWidth - textSize.width,
-                            ),
-                          ),
+                      ),
+                      // Clips the years to the plot's width.
+                      Positioned.fill(
+                        left: textSize.width,
+                        child: Stack(
+                          children: yearLabels(_curMinX, _curMaxX, plotWidth),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ),
