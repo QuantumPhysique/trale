@@ -17,6 +17,9 @@ import 'package:trale/widget/custom_scroll_view_snapping.dart';
 import 'package:trale/widget/linechart.dart';
 import 'package:trale/widget/user_dialog.dart';
 
+/// Share of the screen's height the preview of the chart takes.
+const double _previewHeight = 0.25;
+
 /// Settings personalization page.
 class PersonalizationSettingsPage extends StatefulWidget {
   /// Constructor.
@@ -96,15 +99,17 @@ class _PersonalizationSettingsPageState
             // was rebuilt for it; the stream fires once the curve is ready.
             child: StreamBuilder<List<Measurement>>(
               stream: _measurementStream,
-              builder: (BuildContext context, _) => CustomLineChart(
-                loadedFirst: false,
-                ip: useUserData
-                    ? MeasurementInterpolation()
-                    : PreviewInterpolation(),
-                isPreview: true,
-                relativeHeight: 0.25,
-                backgroundColor: Theme.of(context).colorScheme.surfaceBright,
-                chartMargin: EdgeInsets.zero,
+              builder: (BuildContext context, _) => SizedBox(
+                height: MediaQuery.sizeOf(context).height * _previewHeight,
+                child: CustomLineChart(
+                  loadedFirst: false,
+                  ip: useUserData
+                      ? MeasurementInterpolation()
+                      : PreviewInterpolation(),
+                  isPreview: true,
+                  backgroundColor: Theme.of(context).colorScheme.surfaceBright,
+                  chartMargin: EdgeInsets.zero,
+                ),
               ),
             ),
           ),

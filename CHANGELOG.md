@@ -21,6 +21,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - New stats: monthly trend, weekly trend relative to body weight, progress to the target weight, daily fluctuation, weekday pattern and longest gap
 - Clearer labels for the trend, the time to the target weight and the changes over the last days
 - Choose the layout and the stats of the cards above the chart in the new home screen settings
+- The chart fills the free space of the home screen, which scrolls on short screens
 
 ### Bugfix 🐛:
 - Fixed cards in the settings and dialogs looking darker than the page in dark mode
