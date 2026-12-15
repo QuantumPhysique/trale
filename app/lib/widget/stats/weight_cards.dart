@@ -3,13 +3,9 @@ part of '../stats_widgets.dart';
 /// From this many days on, a maintain streak is praised as an achievement.
 const int _longMaintainStreakDays = 28;
 
-/// Hero card: days until target weight is reached, or for the maintain goal
-/// days within the target range (with rotating M3E shape).
-QPBentoCard reachingTargetWeightCard({
-  required BuildContext context,
-  required MeasurementStats stats,
-  int delayInMilliseconds = 0,
-}) {
+/// Label and value of the time until the target weight is reached, or for
+/// the maintain goal of the days within the target range.
+StatText timeToTargetText(BuildContext context, MeasurementStats stats) {
   final TraleNotifier notifier = Provider.of<TraleNotifier>(
     context,
     listen: false,
@@ -25,11 +21,19 @@ QPBentoCard reachingTargetWeightCard({
       : timeToRange;
   final List<String> labels =
       (shown?.durationToString(context) ?? '-- ${l10n.days}').split(' ');
+  final double? target = notifier.effectiveTargetWeight;
   final String subtext;
-  if (!maintaining) {
+  if (target == null) {
+    subtext = l10n.timeToTarget;
+  } else if (!maintaining) {
+    final String weight = notifier.unit.weightToString(
+      target,
+      notifier.unitPrecision,
+      trailingZeros: false,
+    );
     subtext = labels.length == 1
         ? l10n.targetWeightReached
-        : '${labels[1]} ${l10n.targetWeightReachedIn}';
+        : '${labels[1]} ${l10n.targetWeightReachedIn(weight: weight)}';
   } else if (inRange) {
     subtext = shown!.inDays >= _longMaintainStreakDays
         ? '${labels[1]} ${l10n.targetRangeDaysInLong}'
@@ -40,11 +44,22 @@ QPBentoCard reachingTargetWeightCard({
     subtext = l10n.targetRangeBackIn(unit: labels[1]);
   }
 
+  return (label: subtext, value: labels[0]);
+}
+
+/// Inline card: days until target weight is reached, or for the maintain goal
+/// days within the target range.
+QPBentoCard reachingTargetWeightCard({
+  required BuildContext context,
+  required MeasurementStats stats,
+  int delayInMilliseconds = 0,
+}) {
+  final StatText text = timeToTargetText(context, stats);
   return QPBentoCard.textInline(
     columnSpan: 8,
     rowSpan: 3,
-    label: subtext,
-    value: labels[0],
+    label: text.label,
+    value: text.value,
     reversed: true,
     // German needs four lines for the way back into the target range.
     labelMaxLines: 4,

@@ -249,7 +249,7 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "verbleibend bis zum Erreichen des Zielgewichts",
+    "targetWeightReachedIn": "verbleibend bis {weight}",
     "@targetWeightReachedIn": {
         "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
     },
@@ -937,5 +937,11 @@
     "longestGap": "längste Pause",
     "@longestGap": {
         "description": "Longest run of days without a measurement"
-    }
+    },
+    "homeScreen": "Startbildschirm",
+    "homeScreenSubtitle": "Wähle die Statistiken über dem Diagramm",
+    "homeLayout": "Anordnung",
+    "homeStatsHint": "Tippe auf eine Karte, um auszuwählen, was sie zeigt.",
+    "timeToTarget": "Zeit bis zum Ziel",
+    "defaultHomeStat": "Standard: {stat}"
 }

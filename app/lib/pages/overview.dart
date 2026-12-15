@@ -7,9 +7,9 @@ import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/widget/empty_chart.dart';
+import 'package:trale/widget/home_stats.dart';
 import 'package:trale/widget/io_widgets.dart';
 import 'package:trale/widget/linechart.dart';
-import 'package:trale/widget/stats_widgets.dart';
 
 /// Overview screen widget.
 class OverviewScreen extends StatefulWidget {
@@ -112,7 +112,10 @@ class _OverviewScreen extends State<OverviewScreen>
       return Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          AnimatedStatsWidgets(key: ValueKey<int>(hash)),
+          HomeStatsGrid(
+            key: ValueKey<int>(hash),
+            padding: const EdgeInsets.only(bottom: QPLayout.padding),
+          ),
           QPAnimateInEffect(
             durationInMilliseconds: animationDurationInMilliseconds,
             // The tab stays alive behind the others, where the chart's

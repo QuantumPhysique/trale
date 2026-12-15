@@ -702,9 +702,15 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "left to reach target weight",
+    "targetWeightReachedIn": "left to reach {weight}",
     "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
+        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...' and ends with the target weight and its unit.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81 kg"
+            }
+        }
     },
     "maxStreak": "longest streak",
     "@maxStreak": {
@@ -1224,5 +1230,35 @@
     "longestGap": "longest gap",
     "@longestGap": {
         "description": "Longest run of days without a measurement"
+    },
+    "homeScreen": "Home screen",
+    "@homeScreen": {
+        "description": "Title of the settings page for the stat cards above the chart"
+    },
+    "homeScreenSubtitle": "Choose the stats above the chart",
+    "@homeScreenSubtitle": {
+        "description": "Subtitle of the home screen settings"
+    },
+    "homeLayout": "Layout",
+    "@homeLayout": {
+        "description": "Heading of the layouts the stat cards above the chart can take"
+    },
+    "homeStatsHint": "Tap a card to choose what it shows.",
+    "@homeStatsHint": {
+        "description": "Hint below the preview of the stat cards above the chart"
+    },
+    "timeToTarget": "Time to target",
+    "@timeToTarget": {
+        "description": "Name of the stat with the time until the target weight is reached"
+    },
+    "defaultHomeStat": "Default: {stat}",
+    "@defaultHomeStat": {
+        "description": "Entry for a stat card left to its default, which follows after the colon",
+        "placeholders": {
+            "stat": {
+                "type": "String",
+                "example": "Monthly trend"
+            }
+        }
     }
 }

@@ -27,7 +27,7 @@ QPBentoCard iconHeroCard({
 String _bmiToString(double bmi) => bmi.toStringAsFixed(bmi % 1 == 0 ? 0 : 1);
 
 /// Returns the BMI range string and category label for a given [bmi] value.
-({String range, String category}) _bmiCategory(
+({String range, String category}) bmiCategory(
   double bmi,
   AppLocalizations l10n,
 ) {
@@ -58,7 +58,7 @@ QPBentoCard bmiCard({
   final double? bmi = stats.currentBMI(context);
   final String bmiStr = doubleToString(bmi);
   final ({String range, String category}) info = bmi != null
-      ? _bmiCategory(bmi, l10n)
+      ? bmiCategory(bmi, l10n)
       : (range: '--', category: '--');
   return QPBentoCard(
     columnSpan: 12,
@@ -161,15 +161,20 @@ QPBentoCard targetProgressCard({
   required BuildContext context,
   required MeasurementStats stats,
   int delayInMilliseconds = 0,
+  Color? textColor,
+  Color? backgroundColor,
+  VoidCallback? onTap,
 }) {
   final double? progress = stats.targetProgress;
   final TextStyle style = Theme.of(context).textTheme.emphasized.bodyLarge!
       .onSurface(context)
-      .copyWith(fontWeight: FontWeight.w900);
+      .copyWith(fontWeight: FontWeight.w900, color: textColor);
   return QPBentoCard(
     columnSpan: 12,
     rowSpan: 2,
     delayInMilliseconds: delayInMilliseconds,
+    backgroundColor: backgroundColor,
+    onTap: onTap,
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
       child: Row(

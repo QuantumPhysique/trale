@@ -100,3 +100,21 @@ const double bmiObeseMin = 30;
 
 /// Fewest measurements on a weekday for the weekday pattern to show it.
 const int minMeasurementsPerWeekday = 2;
+
+/// Decimals of a trend relative to body weight: a few tenths of a percent.
+const int trendPercentDecimals = 2;
+
+/// Decimals of the measurements per week.
+const int measurementFrequencyDecimals = 2;
+
+/// Short stats the layouts above the chart pick from, shared between them so
+/// that a layout keeps its stats while another one is tried.
+const int homeShortSlots = 4;
+
+/// Long stats the layouts above the chart pick from, see [homeShortSlots].
+const int homeLongSlots = 2;
+
+/// Widest the stat cards above the chart get in windows wider than a phone,
+/// in dp: a large phone's width, as the bento cells are square and wider
+/// cards would also grow taller.
+const double homeStatsMaxWidth = 412;
