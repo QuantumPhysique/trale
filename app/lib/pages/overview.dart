@@ -120,9 +120,10 @@ class _OverviewScreen extends State<OverviewScreen>
 
     Widget overviewScreen(BuildContext context) {
       final int hash = MeasurementInterpolation().hashCode;
-      // Beside a navigation rail, the add button sits in the rail instead.
+      // Above a navigation bar the add button floats over this tab, also while
+      // another tab hides it; beside a navigation rail it sits in the rail.
       final double bottomSpace =
-          Scaffold.maybeOf(context)?.hasFloatingActionButton ?? false
+          Scaffold.maybeOf(context)?.widget.bottomNavigationBar != null
           ? _fabSpace
           : 0;
       return CustomScrollView(
