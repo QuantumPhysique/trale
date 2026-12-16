@@ -100,7 +100,7 @@ void main() {
       prefs
         ..nightMode = 'on'
         ..unit = TraleUnit.lb
-        ..homeLayout = HomeLayout.thirdLeft
+        ..homeLayout = HomeLayout.quarters
         ..homeShortStats = <HomeStat?>[null, HomeStat.currentStreak, null, null]
         ..userName = 'Ada'
         ..userTargetWeight = 60
@@ -113,7 +113,7 @@ void main() {
       expect(backup.settings, <String, Object>{
         'qp_nightMode': 'on',
         'unit': 'lb',
-        'homeLayout': 'thirdLeft',
+        'homeLayout': 'quarters',
         'homeShortStats': ',currentStreak,,',
       });
       expect(backup.userSettings, <String, Object>{

@@ -125,7 +125,7 @@ class Preferences extends QPPreferences {
 
   /// Default layout of the stats above the chart: the two cards shown before
   /// the layout could be chosen.
-  final HomeLayout defaultHomeLayout = HomeLayout.halves;
+  final HomeLayout defaultHomeLayout = HomeLayout.thirdLeft;
 
   /// Default backup interval.
   final BackupInterval defaultBackupInterval = BackupInterval.monthly;
