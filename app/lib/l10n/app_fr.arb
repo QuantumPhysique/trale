@@ -1056,5 +1056,131 @@
     "healthConnectBusy": "Une synchronisation est déjà en cours. Veuillez réessayer dans un instant.",
     "@healthConnectBusy": {
         "description": "Message shown when a sync or import is triggered while another one is still running"
+    },
+    "starOnGithub": "Étoile sur GitHub",
+    "@starOnGithub": {
+        "description": "Star banner title"
+    },
+    "starOnGithubSubtitle": "Soutenez-nous avec une étoile.",
+    "@starOnGithubSubtitle": {
+        "description": "Star banner subtitle"
+    },
+    "maintainWeight": "Maintenir le poids",
+    "@maintainWeight": {
+        "description": "Name of the goal to keep the weight within a range around the target weight."
+    },
+    "weightGoalSubtitle": "Choisissez de perdre, maintenir ou prendre du poids.",
+    "@weightGoalSubtitle": {
+        "description": "Subtitle of the goal selector in the target weight dialog."
+    },
+    "targetRange": "Plage cible",
+    "@targetRange": {
+        "description": "Label of the target weight range of the maintain goal."
+    },
+    "targetRangeDaysIn": "à maintenir votre poids stable",
+    "@targetRangeDaysIn": {
+        "description": "Shown after 'x days' while the trend has stayed in the target range for less than four weeks."
+    },
+    "targetRangeDaysInLong": "et toujours à maintenir votre poids stable",
+    "@targetRangeDaysInLong": {
+        "description": "Shown after 'x weeks/months' while the trend has stayed in the target range for four weeks or more, praising the streak."
+    },
+    "targetRangeBackIn": "{unit} avant de retrouver votre poids cible",
+    "@targetRangeBackIn": {
+        "description": "Shown after the number of days/weeks while the trend heads back into the target range.",
+        "placeholders": {
+            "unit": {
+                "type": "String",
+                "example": "weeks"
+            }
+        }
+    },
+    "outsideTargetRange": "pas à votre poids cible",
+    "@outsideTargetRange": {
+        "description": "Shown while the trend is outside the target range and not heading back."
+    },
+    "inTargetRangeShort": "dans la plage",
+    "@inTargetRangeShort": {
+        "description": "Short note that the trend is inside the target range."
+    },
+    "targetWeightIn": "dans",
+    "@targetWeightIn": {
+        "description": "Follows the target weight, before the time left to reach it, e.g. '75 kg in' / '3 weeks'."
+    },
+    "interpolationExplanationPhysiological": "Le modèle d'IA physiologique trouve la tendance derrière vos hauts et bas quotidiens grâce à un lisseur de Kalman, calculé sur votre appareil. Il apprend de vos mesures à quel point votre poids varie d'un jour à l'autre et d'une semaine à l'autre. Un lissage plus fort atténue davantage les fluctuations quotidiennes mais suit plus lentement les changements réels. Choisissez '{noneInterpol}' pour relier vos mesures par des lignes droites ; le rythme et la projection proviennent alors toujours du lissage moyen.",
+    "@interpolationExplanationPhysiological": {
+        "description": "Explanation text for interpolation settings when the physiological AI model is on",
+        "placeholders": {
+            "noneInterpol": {
+                "type": "String",
+                "example": "none"
+            }
+        }
+    },
+    "physiologicalModel": "modèle d'IA physiologique",
+    "@physiologicalModel": {
+        "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
+    },
+    "physiologicalModelSubtitle": "Expérimental. Apprend de vos données comment votre poids varie, entièrement sur votre appareil.",
+    "@physiologicalModelSubtitle": {
+        "description": "Subtitle of the physiological AI model setting"
+    },
+    "restoreSettings": "Restaurer les paramètres",
+    "@restoreSettings": {
+        "description": "Switch in the import dialog to restore the settings included in a backup."
+    },
+    "chart": "Graphique",
+    "@chart": {
+        "description": "Title of the personalization section that customizes the chart."
+    },
+    "chartStripes": "Bandes horizontales",
+    "@chartStripes": {
+        "description": "Toggle label for faint horizontal stripes in the chart between the weights of its axis."
+    },
+    "chartStripesSubtitle": "Rendre les poids plus faciles à lire sur le graphique.",
+    "@chartStripesSubtitle": {
+        "description": "Subtitle of the chart stripes toggle."
+    },
+    "expressiveShapes": "mesures animées",
+    "@expressiveShapes": {
+        "description": "Title of the setting that animates the measurements in the line chart"
+    },
+    "expressiveShapesSubtitle": "Rendre le graphique un peu plus ludique.",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the animated measurements setting"
+    },
+    "note": "Note",
+    "@note": {
+        "description": "Label of the optional note field of a measurement."
+    },
+    "measuredWeight": "{weight} mesuré",
+    "@measuredWeight": {
+        "description": "Line in the chart's tooltip with the measured weight of the day, below its trend weight.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "72.8 kg"
+            }
+        }
+    },
+    "trend": "tendance",
+    "@trend": {
+        "description": "Current speed of the weight trend, as in 'trend / week'"
+    },
+    "dailyFluctuation": "fluctuation quotidienne",
+    "@dailyFluctuation": {
+        "description": "Typical difference of a measurement from the weight trend"
+    },
+    "targetProgress": "progression",
+    "@targetProgress": {
+        "description": "Share of the way to the target weight already covered"
+    },
+    "weekdayPattern": "tendance par jour de la semaine",
+    "@weekdayPattern": {
+        "description": "Mean difference of the measurements from the trend on each weekday"
+    },
+    "longestGap": "plus long écart",
+    "@longestGap": {
+        "description": "Longest run of days without a measurement"
     }
 }
