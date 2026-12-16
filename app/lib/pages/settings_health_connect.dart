@@ -129,12 +129,14 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
                               SizedBox(width: bpad),
                               Text(
                                 context.l10n.healthConnectWarningTitle,
-                                style: Theme.of(context).textTheme.titleMedium
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .emphasized
+                                    .titleMedium
                                     ?.copyWith(
                                       color: Theme.of(
                                         context,
                                       ).colorScheme.onErrorContainer,
-                                      fontWeight: FontWeight.bold,
                                     ),
                               ),
                             ],

@@ -31,7 +31,7 @@ QPBentoCard changeRatesCard({
               '${l10n.change} ($unit)',
               style: Theme.of(context).textTheme.emphasized.bodyLarge!
                   .onSurface(context)
-                  .copyWith(fontWeight: FontWeight.w900, color: textColor),
+                  .copyWith(color: textColor),
               maxLines: 2,
               textAlign: TextAlign.center,
             ),
@@ -115,7 +115,7 @@ QPBentoCard weightForecastCard({
               '${l10n.weightForecast} ($unit)',
               style: Theme.of(context).textTheme.emphasized.bodyLarge!
                   .onSurface(context)
-                  .copyWith(fontWeight: FontWeight.w900, color: textColor),
+                  .copyWith(color: textColor),
               maxLines: 2,
               textAlign: TextAlign.center,
             ),

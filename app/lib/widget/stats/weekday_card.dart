@@ -35,9 +35,9 @@ QPBentoCard weekdayPatternCard({
         children: <Widget>[
           AutoSizeText(
             '${context.l10n.weekdayPattern} ($unit)',
-            style: Theme.of(context).textTheme.emphasized.bodyLarge!
-                .onSurface(context)
-                .copyWith(fontWeight: FontWeight.w900),
+            style: Theme.of(
+              context,
+            ).textTheme.emphasized.bodyLarge!.onSurface(context),
             maxLines: 1,
           ),
           const SizedBox(height: QPLayout.smallPadding),
