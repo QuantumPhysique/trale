@@ -7,7 +7,6 @@ class CustomLineChart extends StatefulWidget {
     required this.loadedFirst,
     required this.ip,
     this.isPreview = false,
-    this.relativeHeight = 0.33,
     this.axisLabelColor,
     this.interpolationLineColor,
     this.interpolationBelowAreaColor,
@@ -31,9 +30,6 @@ class CustomLineChart extends StatefulWidget {
 
   /// Measurement interpolation data.
   final MeasurementInterpolationBaseclass ip;
-
-  /// Relative height of the chart.
-  final double relativeHeight;
 
   /// Axis label color.
   final Color? axisLabelColor;
@@ -167,6 +163,10 @@ const double _yAxisPrecision = 0.001;
 
 /// A weight range of the y-axis, in the display unit.
 typedef _YRange = ({double min, double max});
+
+/// Label steps of the y-axis: the one shown, the one fading out after a
+/// change, and the one at whose multiples the labels of both sit.
+typedef _YLabelSteps = ({double shown, double? fading, double labels});
 
 class _CustomLineChartState extends State<CustomLineChart>
     with TickerProviderStateMixin {
@@ -487,14 +487,9 @@ class _CustomLineChartState extends State<CustomLineChart>
       style: labelTextStyle,
     ).width;
     const double margin = QPLayout.padding;
-    final double chartHeight =
-        MediaQuery.of(context).size.height * widget.relativeHeight;
     final EdgeInsetsGeometry chartPadding =
         widget.chartPadding ??
         const EdgeInsets.fromLTRB(margin, 2 * margin, margin, margin);
-    // Below the plot, the two rows of the x-axis.
-    final double plotHeight =
-        chartHeight - chartPadding.vertical - 2 * textSize.height;
 
     List<FlSpot> vectorsToFlSpot(ml.Vector times, ml.Vector weights) {
       return <FlSpot>[
@@ -583,26 +578,38 @@ class _CustomLineChartState extends State<CustomLineChart>
     _followYRange((min: center - halfSpan, max: center + halfSpan));
     final double minY = _yRange!.min;
     final double maxY = _yRange!.max;
-    final double maxYLabels = plotHeight / (_yLabelSpacing * textSize.height);
-    _showLabelStep(
-      _yLabelSteps.firstWhere(
-        (double step) => (maxY - minY) / step <= maxYLabels,
-        orElse: () => _yLabelSteps.last,
-      ),
-    );
-    final double weightInterval = _labelStep!;
-    final double? fadingInterval = _fadingLabelStep;
-    // While fading, the labels sit at every multiple both steps share.
-    final double labelInterval = fadingInterval == null
-        ? weightInterval
-        : (_yLabelResolution * weightInterval).round().gcd(
-                (_yLabelResolution * fadingInterval).round(),
-              ) /
-              _yLabelResolution;
 
-    /// Opacity of the label at [weight]: after a step change, the labels of
-    /// only the old step fade out, then those of only the new one fade in.
-    double labelOpacity(double weight) {
+    /// The label steps of the y-axis on a plot [plotHeight] high, with the
+    /// finest step that keeps the labels [_yLabelSpacing] apart.
+    _YLabelSteps yLabelSteps(double plotHeight) {
+      final double maxYLabels = plotHeight / (_yLabelSpacing * textSize.height);
+      _showLabelStep(
+        _yLabelSteps.firstWhere(
+          (double step) => (maxY - minY) / step <= maxYLabels,
+          orElse: () => _yLabelSteps.last,
+        ),
+      );
+      final double shown = _labelStep!;
+      final double? fading = _fadingLabelStep;
+      return (
+        shown: shown,
+        fading: fading,
+        // While fading, the labels sit at every multiple both steps share.
+        labels: fading == null
+            ? shown
+            : (_yLabelResolution * shown).round().gcd(
+                    (_yLabelResolution * fading).round(),
+                  ) /
+                  _yLabelResolution,
+      );
+    }
+
+    /// Opacity of the label at [weight] for [steps]: after a step change, the
+    /// labels of only the old step fade out, then those of only the new one
+    /// fade in.
+    double labelOpacity(double weight, _YLabelSteps steps) {
+      final double weightInterval = steps.shown;
+      final double? fadingInterval = steps.fading;
       final bool shown = _isMultipleOf(weight, weightInterval);
       final bool fading =
           fadingInterval != null && _isMultipleOf(weight, fadingInterval);
@@ -727,23 +734,23 @@ class _CustomLineChartState extends State<CustomLineChart>
       ];
     }
 
-    AxisTitles leftTitles() {
+    AxisTitles leftTitles(_YLabelSteps steps) {
       return AxisTitles(
         sideTitles: SideTitles(
           showTitles: true,
           reservedSize: textSize.width,
-          interval: labelInterval,
+          interval: steps.labels,
           minIncluded: false,
           maxIncluded: false,
           getTitlesWidget: (double weight, TitleMeta titleMeta) {
-            final double opacity = labelOpacity(weight);
+            final double opacity = labelOpacity(weight, steps);
             if (opacity == 0) {
               return const SizedBox.shrink();
             }
             // The step whose labels this one belongs to while fading.
-            final double step = _isMultipleOf(weight, weightInterval)
-                ? weightInterval
-                : fadingInterval!;
+            final double step = _isMultipleOf(weight, steps.shown)
+                ? steps.shown
+                : steps.fading!;
             final Widget label;
             if (_isMultipleOf(weight, 1)) {
               label = AutoSizeText(
@@ -803,7 +810,9 @@ class _CustomLineChartState extends State<CustomLineChart>
       double minY,
       double maxY,
       double plotWidth,
+      double plotHeight,
     ) {
+      final _YLabelSteps steps = yLabelSteps(plotHeight);
       // centerX is derived directly from the animated viewport values, so
       // the tooltip spot is always in sync with the visible chart centre.
       int centerInterpolIdx = 0;
@@ -996,7 +1005,7 @@ class _CustomLineChartState extends State<CustomLineChart>
           gridData: const FlGridData(show: false),
           titlesData: FlTitlesData(
             bottomTitles: bottomTitles(plotWidth),
-            leftTitles: leftTitles(),
+            leftTitles: leftTitles(steps),
             topTitles: const AxisTitles(
               sideTitles: SideTitles(showTitles: false),
             ),
@@ -1061,9 +1070,9 @@ class _CustomLineChartState extends State<CustomLineChart>
             // Between the estimate's area and the dots, so that the stripes
             // show below the curve too.
             if (stripes) ...<LineChartBarData>[
-              ...stripeBars(weightInterval, _labelFade),
-              if (fadingInterval != null)
-                ...stripeBars(fadingInterval, 1 - _labelFade),
+              ...stripeBars(steps.shown, _labelFade),
+              if (steps.fading case final double fading)
+                ...stripeBars(fading, 1 - _labelFade),
             ],
             LineChartBarData(
               spots: measurements,
@@ -1236,55 +1245,60 @@ class _CustomLineChartState extends State<CustomLineChart>
 
     return Column(
       children: <Widget>[
-        Card(
-          color: widget.backgroundColor,
-          shape: QPTheme.of(context)!.borderShape,
-          margin:
-              widget.chartMargin ??
-              const EdgeInsets.symmetric(horizontal: QPLayout.padding),
-          child: Container(
-            height: chartHeight,
-            width: MediaQuery.of(context).size.width,
-            padding: chartPadding,
-            child: GestureDetector(
-              onDoubleTap: doubleTap,
-              //onScaleUpdate: scaleUpdate,
-              onHorizontalDragUpdate: dragUpdate,
-              onHorizontalDragEnd: dragEnd,
-              onHorizontalDragCancel: () {
-                _tooltipTimer?.cancel();
-                _tooltipTimer = Timer(const Duration(seconds: 3), () {
-                  if (mounted) {
-                    setState(() => _showTooltip = false);
-                  }
-                });
-              },
-              child: LayoutBuilder(
-                builder: (BuildContext context, BoxConstraints constraints) {
-                  final double plotWidth =
-                      constraints.maxWidth - textSize.width;
-                  return Stack(
-                    children: <Widget>[
-                      RepaintBoundary(
-                        key: _chartPaintKey,
-                        child: lineChart(
-                          _curMinX,
-                          _curMaxX,
-                          minY,
-                          maxY,
-                          plotWidth,
-                        ),
-                      ),
-                      // Clips the years to the plot's width.
-                      Positioned.fill(
-                        left: textSize.width,
-                        child: Stack(
-                          children: yearLabels(_curMinX, _curMaxX, plotWidth),
-                        ),
-                      ),
-                    ],
-                  );
+        Expanded(
+          child: Card(
+            color: widget.backgroundColor,
+            shape: QPTheme.of(context)!.borderShape,
+            margin:
+                widget.chartMargin ??
+                const EdgeInsets.symmetric(horizontal: QPLayout.padding),
+            child: Container(
+              width: MediaQuery.of(context).size.width,
+              padding: chartPadding,
+              child: GestureDetector(
+                onDoubleTap: doubleTap,
+                //onScaleUpdate: scaleUpdate,
+                onHorizontalDragUpdate: dragUpdate,
+                onHorizontalDragEnd: dragEnd,
+                onHorizontalDragCancel: () {
+                  _tooltipTimer?.cancel();
+                  _tooltipTimer = Timer(const Duration(seconds: 3), () {
+                    if (mounted) {
+                      setState(() => _showTooltip = false);
+                    }
+                  });
                 },
+                child: LayoutBuilder(
+                  builder: (BuildContext context, BoxConstraints constraints) {
+                    final double plotWidth =
+                        constraints.maxWidth - textSize.width;
+                    // Below the plot, the two rows of the x-axis.
+                    final double plotHeight =
+                        constraints.maxHeight - 2 * textSize.height;
+                    return Stack(
+                      children: <Widget>[
+                        RepaintBoundary(
+                          key: _chartPaintKey,
+                          child: lineChart(
+                            _curMinX,
+                            _curMaxX,
+                            minY,
+                            maxY,
+                            plotWidth,
+                            plotHeight,
+                          ),
+                        ),
+                        // Clips the years to the plot's width.
+                        Positioned.fill(
+                          left: textSize.width,
+                          child: Stack(
+                            children: yearLabels(_curMinX, _curMaxX, plotWidth),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
           ),

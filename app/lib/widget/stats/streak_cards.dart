@@ -57,7 +57,7 @@ QPBentoCard measurementFrequencyCard({
     reversed: true,
     columnSpan: 12,
     label: '${l10n.measurementFrequency}\n(/ ${l10n.week})',
-    value: stats.globalFrequency!.toStringAsFixed(2),
+    value: stats.globalFrequency!.toStringAsFixed(measurementFrequencyDecimals),
     delayInMilliseconds: delayInMilliseconds,
   );
 }

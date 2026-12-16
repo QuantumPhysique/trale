@@ -1,3 +1,6 @@
+import 'dart:math';
+
+import 'package:flutter/rendering.dart' show SliverConstraints;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
@@ -7,9 +10,17 @@ import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/widget/empty_chart.dart';
+import 'package:trale/widget/home_stats.dart';
 import 'package:trale/widget/io_widgets.dart';
 import 'package:trale/widget/linechart.dart';
-import 'package:trale/widget/stats_widgets.dart';
+
+/// Space kept free below the chart where the add button floats over the
+/// page: the 80 dp of the medium button and its margin.
+const double _fabSpace = 80 + kFloatingActionButtonMargin;
+
+/// Least height of the chart with its zoom buttons; the page scrolls on
+/// screens too short for it.
+const double _minChartHeight = 320;
 
 /// Overview screen widget.
 class OverviewScreen extends StatefulWidget {
@@ -109,24 +120,48 @@ class _OverviewScreen extends State<OverviewScreen>
 
     Widget overviewScreen(BuildContext context) {
       final int hash = MeasurementInterpolation().hashCode;
-      return Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          AnimatedStatsWidgets(key: ValueKey<int>(hash)),
-          QPAnimateInEffect(
-            durationInMilliseconds: animationDurationInMilliseconds,
-            // The tab stays alive behind the others, where the chart's
-            // shapes would keep spinning unseen.
-            child: TickerMode(
-              enabled: _isActive,
-              child: CustomLineChart(
-                loadedFirst: loadedFirst,
-                ip: ip,
-                key: ValueKey<int>(hash),
-              ),
+      // Beside a navigation rail, the add button sits in the rail instead.
+      final double bottomSpace =
+          Scaffold.maybeOf(context)?.hasFloatingActionButton ?? false
+          ? _fabSpace
+          : 0;
+      return CustomScrollView(
+        slivers: <Widget>[
+          const SliverToBoxAdapter(child: SizedBox(height: QPLayout.padding)),
+          SliverToBoxAdapter(
+            child: HomeStatsGrid(
+              key: ValueKey<int>(hash),
+              padding: const EdgeInsets.only(bottom: QPLayout.padding),
+              placeholder: true,
             ),
           ),
-          const SizedBox(height: 80.0),
+          SliverLayoutBuilder(
+            builder: (BuildContext context, SliverConstraints constraints) =>
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: max(
+                      _minChartHeight,
+                      constraints.viewportMainAxisExtent -
+                          constraints.precedingScrollExtent -
+                          bottomSpace,
+                    ),
+                    child: QPAnimateInEffect(
+                      durationInMilliseconds: animationDurationInMilliseconds,
+                      // The tab stays alive behind the others, where the
+                      // chart's shapes would keep spinning unseen.
+                      child: TickerMode(
+                        enabled: _isActive,
+                        child: CustomLineChart(
+                          loadedFirst: loadedFirst,
+                          ip: ip,
+                          key: ValueKey<int>(hash),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: bottomSpace)),
         ],
       );
     }
@@ -145,7 +180,12 @@ class _OverviewScreen extends State<OverviewScreen>
       child: StreamBuilder<List<Measurement>>(
         stream: _measurementStream,
         builder: (BuildContext context, _) =>
-            SafeArea(key: key, child: overviewScreenWrapper(context)),
+            // The app bar above already keeps clear of the status bar.
+            SafeArea(
+              key: key,
+              top: false,
+              child: overviewScreenWrapper(context),
+            ),
       ),
     );
   }

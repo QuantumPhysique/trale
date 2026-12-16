@@ -37,6 +37,16 @@ void main() {
       );
       expect(result, '10.00 st');
     });
+
+    test('drops only the zeros ending the decimals', () {
+      String trimmed(double lb) => TraleUnit.lb.weightToString(
+        lb * TraleUnit.lb.scaling,
+        TraleUnitPrecision.unitDefault,
+        trailingZeros: false,
+      );
+      expect(trimmed(100), '100 lb');
+      expect(trimmed(180.5), '180.5 lb');
+    });
   });
 
   group('TraleUnitHeight.heightToString', () {

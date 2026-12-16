@@ -46,17 +46,23 @@ extension TraleUnitExtension on TraleUnit {
     return weightToString(m.weight, tup, showUnit: showUnit);
   }
 
-  /// weight given in kg to string
+  /// weight given in kg to string; [trailingZeros] keeps the zeros that end
+  /// its decimals
   String weightToString(
     double weight,
     TraleUnitPrecision tup, {
     bool showUnit = true,
+    bool trailingZeros = true,
   }) {
-    // get unit precision from context
     final String suffix = showUnit ? ' $name' : '';
-    final double scaledVal = doubleToPrecision(weight / scaling, tup);
-    return '${scaledVal.toStringAsFixed(decimals(tup))}'
-        '$suffix';
+    final String number = doubleToPrecision(
+      weight / scaling,
+      tup,
+    ).toStringAsFixed(decimals(tup));
+    final String shown = trailingZeros || !number.contains('.')
+        ? number
+        : number.replaceFirst(RegExp(r'\.?0+$'), '');
+    return '$shown$suffix';
   }
 
   /// target of the maintain goal given in kg to string, with its tolerance

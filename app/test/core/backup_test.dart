@@ -6,6 +6,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:trale/core/backup.dart';
+import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/preferences.dart';
@@ -99,6 +100,8 @@ void main() {
       prefs
         ..nightMode = 'on'
         ..unit = TraleUnit.lb
+        ..homeLayout = HomeLayout.quarters
+        ..homeShortStats = <HomeStat?>[null, HomeStat.currentStreak, null, null]
         ..userName = 'Ada'
         ..userTargetWeight = 60
         ..userTargetWeightDate = DateTime(2024, 9, 1);
@@ -110,6 +113,8 @@ void main() {
       expect(backup.settings, <String, Object>{
         'qp_nightMode': 'on',
         'unit': 'lb',
+        'homeLayout': 'quarters',
+        'homeShortStats': ',currentStreak,,',
       });
       expect(backup.userSettings, <String, Object>{
         'userName': 'Ada',

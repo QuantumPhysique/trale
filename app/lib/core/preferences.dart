@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:trale/core/backup_interval.dart';
+import 'package:trale/core/constants.dart';
+import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/language.dart';
 import 'package:trale/core/smoothing.dart';
@@ -121,6 +123,10 @@ class Preferences extends QPPreferences {
   /// Default for chartStripes.
   final bool defaultChartStripes = false;
 
+  /// Default layout of the stats above the chart: the two cards shown before
+  /// the layout could be chosen.
+  final HomeLayout defaultHomeLayout = HomeLayout.thirdLeft;
+
   /// Default backup interval.
   final BackupInterval defaultBackupInterval = BackupInterval.monthly;
 
@@ -222,6 +228,15 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('chartStripes')) {
       chartStripes = defaultChartStripes;
     }
+    if (override || !prefs.containsKey('homeLayout')) {
+      homeLayout = defaultHomeLayout;
+    }
+    if (override || !prefs.containsKey('homeShortStats')) {
+      homeShortStats = List<HomeStat?>.filled(homeShortSlots, null);
+    }
+    if (override || !prefs.containsKey('homeLongStats')) {
+      homeLongStats = List<HomeLongStat?>.filled(homeLongSlots, null);
+    }
     if (override || !prefs.containsKey('backupInterval')) {
       backupInterval = defaultBackupInterval;
     }
@@ -305,6 +320,20 @@ class Preferences extends QPPreferences {
           isValid: (String value) => value.toBackupInterval() != null,
         ),
         'expressiveShapes': QPBackupSetting<bool>(defaultExpressiveShapes),
+        'homeLayout': QPBackupSetting<String>(
+          defaultHomeLayout.name,
+          isValid: (String value) => value.toHomeLayout() != null,
+        ),
+        'homeShortStats': QPBackupSetting<String>(
+          emptyHomeShortSlots,
+          isValid: (String value) =>
+              isHomeSlots(value, HomeStat.values, homeShortSlots),
+        ),
+        'homeLongStats': QPBackupSetting<String>(
+          emptyHomeLongSlots,
+          isValid: (String value) =>
+              isHomeSlots(value, HomeLongStat.values, homeLongSlots),
+        ),
       };
 
   /// Settings of the user a backup restores, by preference key.

@@ -6,6 +6,7 @@ import 'package:trale/pages/about.dart';
 import 'package:trale/pages/faq.dart';
 import 'package:trale/pages/settings_export.dart';
 import 'package:trale/pages/settings_health_connect.dart';
+import 'package:trale/pages/settings_home_screen.dart';
 import 'package:trale/pages/settings_language.dart';
 import 'package:trale/pages/settings_personalization.dart';
 import 'package:trale/pages/settings_reminder.dart';
@@ -43,6 +44,12 @@ class SettingsOverviewPage extends StatelessWidget {
               title: l10n.personalizationTitle,
               subtitle: l10n.personalizationSubtitle,
               pageBuilder: (_) => const PersonalizationSettingsPage(),
+            ),
+            QPSettingsTile(
+              icon: PhosphorIconsDuotone.layout,
+              title: l10n.homeScreen,
+              subtitle: l10n.homeScreenSubtitle,
+              pageBuilder: (_) => const HomeScreenSettingsPage(),
             ),
             QPSettingsTile(
               icon: PhosphorIconsDuotone.palette,

@@ -57,4 +57,51 @@ extension ThemeStateExtension on TraleNotifier {
       notify;
     }
   }
+
+  /// Layout of the stats above the chart.
+  HomeLayout get homeLayout => _prefs.homeLayout;
+
+  /// Sets the layout of the stats above the chart.
+  set homeLayout(HomeLayout layout) {
+    if (layout != homeLayout) {
+      _prefs.homeLayout = layout;
+      notify;
+    }
+  }
+
+  /// Short stats of the layouts by slot, null for the slot's default.
+  List<HomeStat?> get homeShortStats => _prefs.homeShortStats;
+
+  /// Shows [stat] in the short [slot], or its default for null.
+  void setHomeShortStat(int slot, HomeStat? stat) {
+    final List<HomeStat?> stats = homeShortStats;
+    if (stats[slot] != stat) {
+      _prefs.homeShortStats = stats..[slot] = stat;
+      notify;
+    }
+  }
+
+  /// Long stats of the layouts by slot, null for the slot's default.
+  List<HomeLongStat?> get homeLongStats => _prefs.homeLongStats;
+
+  /// Shows [stat] in the long [slot], or its default for null.
+  void setHomeLongStat(int slot, HomeLongStat? stat) {
+    final List<HomeLongStat?> stats = homeLongStats;
+    if (stats[slot] != stat) {
+      _prefs.homeLongStats = stats..[slot] = stat;
+      notify;
+    }
+  }
+
+  /// Short stats empty slots show, for the target weight and goal.
+  List<HomeStat> get defaultHomeShortStats => homeStatDefaults(
+    hasTarget: effectiveTargetWeight != null,
+    goal: weightGoal,
+  );
+
+  /// Long stats empty slots show, for the target weight and goal.
+  List<HomeLongStat> get defaultHomeLongStats => homeLongStatDefaults(
+    hasTarget: effectiveTargetWeight != null,
+    goal: weightGoal,
+  );
 }
