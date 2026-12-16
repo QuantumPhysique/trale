@@ -694,9 +694,8 @@ class _CustomLineChartState extends State<CustomLineChart>
         return <Widget>[];
       }
       final String locale = Localizations.localeOf(context).languageCode;
-      final TextStyle style = labelTextStyle.copyWith(
-        fontWeight: FontWeight.bold,
-      );
+      final TextStyle style = theme.textTheme.emphasized.monospace.bodySmall!
+          .apply(color: labelTextStyle.color);
       final bool sticky = maxX - minX <= _maxStickyYearRange;
       double pixelOf(DateTime date) =>
           (date.millisecondsSinceEpoch - minX) / (maxX - minX) * plotWidth;
@@ -982,10 +981,8 @@ class _CustomLineChartState extends State<CustomLineChart>
                                 text:
                                     // ignore: lines_longer_than_80_chars
                                     '\n${notifier.unit.weightToString(spot.y * unitScaling, notifier.unitPrecision)}',
-                                style: theme.textTheme.bodySmall!.copyWith(
-                                  color: colorScheme.onSurface,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                                style: theme.textTheme.emphasized.bodySmall!
+                                    .copyWith(color: colorScheme.onSurface),
                               ),
                               if (measured != null)
                                 TextSpan(text: '\n$measured'),

@@ -22,6 +22,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Clearer labels for the trend, the time to the target weight and the changes over the last days
 - Choose the layout and the stats of the cards above the chart in the new home screen settings
 - The chart fills the free space of the home screen, which scrolls on short screens
+- Refreshed fonts and buttons in the Material 3 Expressive style
 
 ### Bugfix 🐛:
 - Fixed cards in the settings and dialogs looking darker than the page in dark mode

@@ -297,10 +297,7 @@ Future<bool> showTargetWeightDateDialog({required BuildContext context}) async {
                       '${context.l10n.targetWeightRate} '
                       '(${notifier.unit.name}'
                       '${context.l10n.perWeek})',
-                      style: Theme.of(context)
-                          .textTheme
-                          .emphasized
-                          .headlineSmall
+                      style: Theme.of(context).textTheme.sporty.headlineSmall
                           ?.apply(
                             color: Theme.of(context).colorScheme.onSecondary,
                           ),

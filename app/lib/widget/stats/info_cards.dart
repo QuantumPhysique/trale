@@ -77,9 +77,9 @@ QPBentoCard bmiCard({
               alignment: Alignment.center,
               child: AutoSizeText(
                 l10n.bmi,
-                style: Theme.of(context).textTheme.emphasized.bodyLarge!
-                    .onSurface(context)
-                    .copyWith(fontWeight: FontWeight.w900),
+                style: Theme.of(
+                  context,
+                ).textTheme.emphasized.bodyLarge!.onSurface(context),
                 maxLines: 1,
                 textAlign: TextAlign.center,
               ),
@@ -91,13 +91,9 @@ QPBentoCard bmiCard({
               alignment: Alignment.center,
               child: AutoSizeText(
                 bmiStr,
-                style: Theme.of(context).textTheme.emphasized.bodyMedium!
+                style: Theme.of(context).textTheme.sporty.bodyMedium!
                     .onSurface(context)
-                    .copyWith(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 200,
-                      height: 0.7,
-                    ),
+                    .copyWith(fontSize: 200, height: 0.7),
                 maxLines: 1,
               ),
             ),
@@ -168,7 +164,7 @@ QPBentoCard targetProgressCard({
   final double? progress = stats.targetProgress;
   final TextStyle style = Theme.of(context).textTheme.emphasized.bodyLarge!
       .onSurface(context)
-      .copyWith(fontWeight: FontWeight.w900, color: textColor);
+      .copyWith(color: textColor);
   return QPBentoCard(
     columnSpan: 12,
     rowSpan: 2,

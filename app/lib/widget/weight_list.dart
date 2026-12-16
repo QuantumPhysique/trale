@@ -244,7 +244,7 @@ class _TotalWeightList extends State<TotalWeightList>
               child: Center(
                 child: Text(
                   context.l10n.measurements,
-                  style: Theme.of(context).textTheme.emphasized.displaySmall,
+                  style: Theme.of(context).textTheme.sporty.displaySmall,
                   textAlign: TextAlign.center,
                 ),
               ),
