@@ -73,6 +73,9 @@ class Preferences extends QPPreferences {
   /// Default for userTargetWeightSetDate (not set).
   final DateTime? defaultUserTargetWeightSetDate = null;
 
+  /// Default for weightGoalChangedDate (never changed).
+  final DateTime? defaultWeightGoalChangedDate = null;
+
   /// Default weight goal.
   final WeightGoal defaultWeightGoal = WeightGoal.lose;
 
@@ -107,6 +110,10 @@ class Preferences extends QPPreferences {
   /// Default for physiologicalModel: the Gaussian interpolation until users
   /// have tried the physiological model.
   final bool defaultPhysiologicalModel = false;
+
+  /// Default for autoStrength: the chosen strength until the automatic one
+  /// has proven itself.
+  final bool defaultAutoStrength = false;
 
   /// Default for smoothingState, nothing learned yet.
   final SmoothingState? defaultSmoothingState = null;
@@ -188,6 +195,9 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('physiologicalModel')) {
       physiologicalModel = defaultPhysiologicalModel;
     }
+    if (override || !prefs.containsKey('autoStrength')) {
+      autoStrength = defaultAutoStrength;
+    }
     if (override) {
       smoothingState = defaultSmoothingState;
     }
@@ -208,6 +218,9 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('userTargetWeightSetDate')) {
       userTargetWeightSetDate = defaultUserTargetWeightSetDate;
+    }
+    if (override || !prefs.containsKey('weightGoalChangedDate')) {
+      weightGoalChangedDate = defaultWeightGoalChangedDate;
     }
     if (override || !prefs.containsKey('weightGoal')) {
       // Released versions stored only lose or gain, as the bool 'looseWeight'.
@@ -311,6 +324,7 @@ class Preferences extends QPPreferences {
           isValid: (String value) => value.toInterpolStrength() != null,
         ),
         'physiologicalModel': QPBackupSetting<bool>(defaultPhysiologicalModel),
+        'autoStrength': QPBackupSetting<bool>(defaultAutoStrength),
         'statsUseInterpolation': QPBackupSetting<bool>(
           defaultStatsUseInterpolation,
         ),
@@ -350,6 +364,11 @@ class Preferences extends QPPreferences {
     ),
     'userTargetWeightSetDate': QPBackupSetting<String>(
       (defaultUserTargetWeightSetDate ?? DateTime.fromMillisecondsSinceEpoch(0))
+          .toIso8601String(),
+      isValid: _isStoredDate,
+    ),
+    'weightGoalChangedDate': QPBackupSetting<String>(
+      (defaultWeightGoalChangedDate ?? DateTime.fromMillisecondsSinceEpoch(0))
           .toIso8601String(),
       isValid: _isStoredDate,
     ),

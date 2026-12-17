@@ -160,6 +160,53 @@ void main() {
     expect(rate(), greaterThan(0.85));
   });
 
+  test('the automatic strength follows a change and a goal', () {
+    // Daily rates of 0.8 % a week from day 30 to day 59, calm otherwise.
+    final List<double> days = <double>[for (int d = 0; d < 120; d++) d + 0.0];
+    final List<double> rates = <double>[
+      for (final double d in days) d >= 30 && d < 60 ? -0.008 / 7 : 0,
+    ];
+
+    // Read on day 33, dated a week back; over after a calm week from day 60.
+    expect(changeWindows(days: days, rates: rates), <ChangeWindow>[
+      const ChangeWindow(from: 23, to: 60),
+    ]);
+
+    // A goal opens two weeks on its day, joined with a change it overlaps.
+    expect(
+      changeWindows(
+        days: days,
+        rates: rates,
+        goal: const GoalStart(day: 50, change: 0.02),
+      ),
+      <ChangeWindow>[const ChangeWindow(from: 23, to: 64)],
+    );
+    expect(
+      changeWindows(
+        days: days,
+        rates: rates,
+        goal: const GoalStart(day: 80, change: 0.02),
+      ),
+      <ChangeWindow>[
+        const ChangeWindow(from: 23, to: 60),
+        const ChangeWindow(from: 80, to: 94),
+      ],
+    );
+
+    // None for a target less than 0.5 % away, one already passed, or a goal
+    // over before the first day.
+    for (final GoalStart goal in const <GoalStart>[
+      GoalStart(day: 80, change: 0.002),
+      GoalStart(day: 80, change: -0.02),
+      GoalStart(day: -20, change: 0.02),
+    ]) {
+      expect(
+        changeWindows(days: days, rates: rates, goal: goal),
+        <ChangeWindow>[const ChangeWindow(from: 23, to: 60)],
+      );
+    }
+  });
+
   test('the grid keeps a last day read earlier in the day', () async {
     final DateTime last = DateTime(2026, 3, 21, 8);
     final MeasurementInterpolation ip = await interpolate(<Measurement>[
