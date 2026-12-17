@@ -49,6 +49,9 @@ class _PersonalizationSettingsPageState
       context,
       listen: false,
     );
+    final TraleNotifier watched = Provider.of<TraleNotifier>(context);
+    final bool physiological = watched.physiologicalModel;
+    final bool autoStrength = physiological && watched.autoStrength;
 
     final Widget sliderTile = Container(
       padding: const EdgeInsets.fromLTRB(
@@ -75,12 +78,15 @@ class _PersonalizationSettingsPageState
             label: Provider.of<TraleNotifier>(
               context,
             ).interpolStrength.nameLong(context),
-            onChanged: (double newStrength) async {
-              Provider.of<TraleNotifier>(
-                context,
-                listen: false,
-              ).interpolStrength = InterpolStrength.values[newStrength.toInt()];
-            },
+            onChanged: autoStrength
+                ? null
+                : (double newStrength) async {
+                    Provider.of<TraleNotifier>(
+                          context,
+                          listen: false,
+                        ).interpolStrength =
+                        InterpolStrength.values[newStrength.toInt()];
+                  },
           ),
         ],
       ),
@@ -144,11 +150,33 @@ class _PersonalizationSettingsPageState
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             subtitle: Text(context.l10n.physiologicalModelSubtitle),
-            value: Provider.of<TraleNotifier>(context).physiologicalModel,
+            value: physiological,
             onChanged: (bool? value) {
               notifier.physiologicalModel = value ?? false;
             },
           ),
+          if (physiological)
+            QPGroupedSwitchListTile(
+              color: Theme.of(context).colorScheme.surfaceBright,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: QPLayout.padding,
+              ),
+              title: Text(
+                context.l10n.autoStrength.inCaps,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              // The phase is known once the curve is computed, which the
+              // stream announces.
+              subtitle: StreamBuilder<List<Measurement>>(
+                stream: _measurementStream,
+                builder: (BuildContext context, _) =>
+                    Text(_autoStrengthSubtitle(context, autoStrength)),
+              ),
+              value: autoStrength,
+              onChanged: (bool? value) {
+                notifier.autoStrength = value ?? false;
+              },
+            ),
         ],
       ),
       const SizedBox(height: QPLayout.smallPadding),
@@ -296,6 +324,25 @@ class _PersonalizationSettingsPageState
         sliverlist: sliverlist,
       ),
     );
+  }
+
+  /// What the automatic strength does and, while it is on, whether the trend
+  /// follows a change or holds, and since when.
+  String _autoStrengthSubtitle(BuildContext context, bool autoStrength) {
+    final ChangePhase? phase = autoStrength
+        ? MeasurementInterpolation().changePhase
+        : null;
+    if (phase == null) {
+      return context.l10n.autoStrengthSubtitle;
+    }
+    final String since = Provider.of<TraleNotifier>(
+      context,
+      listen: false,
+    ).dateFormat(context).format(phase.since);
+    final String state = phase.following
+        ? context.l10n.autoStrengthFollowing(date: since)
+        : context.l10n.autoStrengthCalm(date: since);
+    return '${context.l10n.autoStrengthSubtitle}\n$state';
   }
 }
 

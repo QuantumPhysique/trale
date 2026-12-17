@@ -822,6 +822,34 @@
     "@physiologicalModelSubtitle": {
         "description": "Subtitle of the physiological AI model setting"
     },
+    "autoStrength": "automatic strength",
+    "@autoStrength": {
+        "description": "Title of the setting that lets the physiological AI model choose its strength by whether the weight holds or changes"
+    },
+    "autoStrengthSubtitle": "Calm while your weight holds, quicker while it changes or after you set a goal.",
+    "@autoStrengthSubtitle": {
+        "description": "Subtitle of the automatic strength setting"
+    },
+    "autoStrengthCalm": "Calm since {date}.",
+    "@autoStrengthCalm": {
+        "description": "Line under the automatic strength setting while the trend reads the weight as holding",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/03/2026"
+            }
+        }
+    },
+    "autoStrengthFollowing": "Following a change since {date}.",
+    "@autoStrengthFollowing": {
+        "description": "Line under the automatic strength setting while the trend follows a change of the weight",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/03/2026"
+            }
+        }
+    },
     "unitTitle": "Unit",
     "@unitTitle": {
         "description": "Unit section title"
