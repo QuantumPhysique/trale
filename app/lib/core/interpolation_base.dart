@@ -1,5 +1,8 @@
 part of 'measurement_interpolation.dart';
 
+/// Whether the automatic strength follows a change or holds, and since when.
+typedef ChangePhase = ({bool following, DateTime since});
+
 /// Base class for measurement interpolation
 class MeasurementInterpolationBaseclass {
   /// Creates a [MeasurementInterpolationBaseclass] and calls [init].
@@ -14,11 +17,19 @@ class MeasurementInterpolationBaseclass {
   InterpolStrength get interpolStrength => Preferences().interpolStrength;
 
   /// Whether the curve is drawn as straight lines between the measurements.
-  bool get _isNone => interpolStrength == InterpolStrength.none;
+  bool get _isNone =>
+      interpolStrength == InterpolStrength.none && !autoStrength;
 
   /// Whether the physiological model draws the curve, otherwise the Gaussian
   /// interpolation.
   bool get physiological => Preferences().physiologicalModel;
+
+  /// Whether the physiological model's strength follows the phase instead of
+  /// [interpolStrength].
+  bool get autoStrength => physiological && Preferences().autoStrength;
+
+  /// The goal that lets the automatic strength follow a change, or null.
+  GoalStart? get goalStart => null;
 
   /// Step in kg that weights are entered in, from the unit settings.
   double get stepKg {
@@ -32,6 +43,9 @@ class MeasurementInterpolationBaseclass {
 
   /// The amplitudes and the scale error the curve is drawn with.
   SmoothingState get smoothingState => SmoothingState.prior(stepKg);
+
+  /// The rates the automatic strength read on the measured days, in order.
+  List<KnownRate> get knownRates => const <KnownRate>[];
 
   /// re initialize database
   void reinit() {
@@ -67,6 +81,17 @@ class MeasurementInterpolationBaseclass {
       Preferences().smoothingState = refitted;
       Preferences().smoothingFittedDays = payload.idxsMeasurements.length;
     }
+    final List<double>? rates = result.readRates;
+    if (learnsSmoothing && rates != null) {
+      Preferences().knownRates = <KnownRate>[
+        for (int k = 0; k < rates.length; k++)
+          KnownRate(
+            date: _gridDate(payload.idxsMeasurements[k]),
+            weight: payload.weightsMeasured[k],
+            rate: rates[k],
+          ),
+      ];
+    }
   }
 
   /// initialize database
@@ -94,6 +119,7 @@ class MeasurementInterpolationBaseclass {
     _slopesDisplay = null;
     _measurementsDisplay = null;
     _isMeasurementDisplay = null;
+    _changePhases = null;
   }
 
   _InterpolationPayload _payload({required bool mayRefit}) {
@@ -108,6 +134,9 @@ class MeasurementInterpolationBaseclass {
       counts: _countsMeasured,
       physiological: physiological,
       slopeSd: interpolStrength.slopeSd,
+      autoStrength: autoStrength,
+      goal: autoStrength ? goalStart : null,
+      keptRates: autoStrength ? _keptRates(weights) : const <double>[],
       state: smoothingState,
       stepKg: stepKg,
       refit:
@@ -128,11 +157,27 @@ class MeasurementInterpolationBaseclass {
     );
   }
 
+  /// The [knownRates] of the first measured days, up to the first whose date
+  /// or mean weight in [weights] has changed since its rate was read.
+  List<double> _keptRates(Vector weights) {
+    final List<KnownRate> known = knownRates;
+    final List<double> kept = <double>[];
+    for (int k = 0; k < known.length && k < _idxsMeasurements.length; k++) {
+      final int idx = _idxsMeasurements[k];
+      if (known[k].date != _gridDate(idx) || known[k].weight != weights[idx]) {
+        break;
+      }
+      kept.add(known[k].rate);
+    }
+    return kept;
+  }
+
   /// Stores [result] with every display vector derived from the same inputs,
   /// so that none is derived later from newer ones.
   void _store(_InterpolationResult result) {
     _weightsDisplay = Vector.fromList(result.weights, dtype: dtype);
     _slopesDisplay = Vector.fromList(result.slopes, dtype: dtype);
+    _changePhases = _phases(result.windows);
     times;
     measurements;
     isMeasurement;
@@ -168,14 +213,7 @@ class MeasurementInterpolationBaseclass {
     ).difference(DateTime.utc(first.year, first.month, first.day)).inDays;
     final int timeSpawn = days + 1 + 2 * _offsetInDaysShown;
 
-    return List<DateTime>.generate(
-      timeSpawn,
-      (int idx) => DateTime(
-        db.firstDate.year,
-        db.firstDate.month,
-        db.firstDate.day + idx - _offsetInDaysShown,
-      ),
-    );
+    return List<DateTime>.generate(timeSpawn, _gridDate);
   }
 
   Vector? __times;
@@ -434,6 +472,67 @@ class MeasurementInterpolationBaseclass {
     final int? idx = indexForDay(day);
     return idx != null && isMeasurement[idx] == 1;
   }
+
+  /// The automatic strength's phases from the first measurement on, in order;
+  /// null without it.
+  List<ChangePhase>? _changePhases;
+
+  /// The phases that [windows] make from the first measurement on, null
+  /// without them.
+  List<ChangePhase>? _phases(List<ChangeWindow>? windows) {
+    if (windows == null) {
+      return null;
+    }
+    final int first = _idxsMeasurements.first;
+    return <ChangePhase>[
+      (following: false, since: _gridDate(first)),
+      for (final ChangeWindow window in windows) ...<ChangePhase>[
+        (
+          following: true,
+          since: _gridDate(math.max(first, window.from.round())),
+        ),
+        if (window.to.isFinite)
+          (following: false, since: _gridDate(window.to.round())),
+      ],
+    ];
+  }
+
+  /// The automatic strength's phase today, null without it.
+  ChangePhase? get changePhase {
+    final List<ChangePhase>? phases = _changePhases;
+    if (phases == null) {
+      return null;
+    }
+    final DateTime now = DateTime.now();
+    ChangePhase phase = phases.first;
+    for (final ChangePhase next in phases.skip(1)) {
+      if (next.since.isAfter(now)) {
+        break;
+      }
+      phase = next;
+    }
+    return phase;
+  }
+
+  /// Day at [idx] on the internal grid, also past its ends.
+  DateTime _gridDate(int idx) => DateTime(
+    db.firstDate.year,
+    db.firstDate.month,
+    db.firstDate.day + idx - _offsetInDaysShown,
+  );
+
+  /// Index on the internal grid of [day].
+  int _gridIndex(DateTime day) =>
+      DateTime.utc(day.year, day.month, day.day)
+          .difference(
+            DateTime.utc(
+              db.firstDate.year,
+              db.firstDate.month,
+              db.firstDate.day,
+            ),
+          )
+          .inDays +
+      _offsetInDaysShown;
 
   /// Days shown before the first and after the last measurement.
   static const int _offsetInDaysShown = 7;

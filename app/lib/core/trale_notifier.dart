@@ -33,6 +33,9 @@ class TraleNotifier extends QPNotifier {
   /// Typed access to trale's own [Preferences] subclass.
   Preferences get _prefs => prefs as Preferences;
 
+  /// Whether a recompute for a changed goal is already scheduled.
+  bool _goalRecomputePending = false;
+
   @override
   Future<void> factoryReset() async {
     await super.factoryReset();

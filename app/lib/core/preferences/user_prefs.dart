@@ -80,4 +80,20 @@ extension UserPrefsExtension on Preferences {
     final DateTime parsed = DateTime.parse(raw);
     return parsed.millisecondsSinceEpoch == 0 ? null : parsed;
   }
+
+  /// set when the target weight or the goal last changed
+  set weightGoalChangedDate(DateTime? date) => prefs.setString(
+    'weightGoalChangedDate',
+    (date ?? DateTime.fromMillisecondsSinceEpoch(0)).toIso8601String(),
+  );
+
+  /// When the target weight or the goal last changed.
+  DateTime? get weightGoalChangedDate {
+    final String raw = prefs.getString('weightGoalChangedDate') ?? '';
+    if (raw.isEmpty) {
+      return null;
+    }
+    final DateTime parsed = DateTime.parse(raw);
+    return parsed.millisecondsSinceEpoch == 0 ? null : parsed;
+  }
 }

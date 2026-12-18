@@ -1039,10 +1039,10 @@ packages:
     dependency: "direct main"
     description:
       name: state_space
-      sha256: "35eac5fd9a04384349a506b91a6753c48b229571b8a9d236757751b4fabdf752"
+      sha256: "206551552599ae1d9dfd5dc8bc8e1460801f47c06ba9a3a488e1e186f10c0f5d"
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.0"
+    version: "0.4.0"
   stream_channel:
     dependency: transitive
     description:

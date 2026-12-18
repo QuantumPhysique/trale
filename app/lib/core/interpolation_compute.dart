@@ -13,6 +13,9 @@ class _InterpolationPayload {
     required this.counts,
     required this.physiological,
     required this.slopeSd,
+    required this.autoStrength,
+    required this.goal,
+    required this.keptRates,
     required this.state,
     required this.stepKg,
     required this.refit,
@@ -41,6 +44,17 @@ class _InterpolationPayload {
 
   /// Slope sd of the strength, see [InterpolStrengthExtension.slopeSd].
   final double slopeSd;
+
+  /// Whether the strength follows the phase instead of [slopeSd]: strong,
+  /// looser in the windows of [changeWindows].
+  final bool autoStrength;
+
+  /// The goal that opens a window for the automatic strength, or null.
+  final GoalStart? goal;
+
+  /// The rates read on the first measured days by earlier recomputes, whose
+  /// readings have not changed since.
+  final List<double> keptRates;
 
   /// The amplitudes and the scale error the curve is drawn with.
   final SmoothingState state;
@@ -83,6 +97,8 @@ class _InterpolationResult {
     required this.weights,
     required this.slopes,
     required this.refitted,
+    this.readRates,
+    this.windows,
   });
 
   /// The curve in kg.
@@ -93,6 +109,13 @@ class _InterpolationResult {
 
   /// The state after a refit, null without one.
   final SmoothingState? refitted;
+
+  /// The medium model's rate on each measured day as known that day, null
+  /// without the automatic strength.
+  final List<double>? readRates;
+
+  /// The windows of the automatic strength, null without it.
+  final List<ChangeWindow>? windows;
 }
 
 /// The curve of the model chosen in [_InterpolationPayload.physiological].
@@ -101,7 +124,9 @@ _InterpolationResult _computeInterpolation(_InterpolationPayload p) =>
     p.physiological ? _computePhysiological(p) : _computeGaussian(p);
 
 /// Smooths the logarithm of the measured days with [smoothingModel], after
-/// refitting its state when that is due.
+/// refitting its state when that is due. With the automatic strength the
+/// trend is strong, and follows changes in the windows that the medium
+/// model's rates, as known on each measured day, and the goal open.
 ///
 /// Past the last measurement the curve continues its rate in a straight
 /// line, as the forecasts do.
@@ -116,18 +141,49 @@ _InterpolationResult _computePhysiological(_InterpolationPayload p) {
     p.weightsMeasured,
     p.counts,
   );
+  final double slopeSd = p.autoStrength
+      ? InterpolStrength.strong.slopeSd
+      : p.slopeSd;
+  final double mediumSlopeSd = InterpolStrength.medium.slopeSd;
+  final List<double> days = <double>[
+    for (final Observation observation in observations) observation.time,
+  ];
+  // Kept rates stay as read on their days, so that a refit cannot re-judge
+  // the past; the other days are read with [state].
+  List<double>? ratesFor(SmoothingState state) => p.autoStrength
+      ? <double>[
+          ...p.keptRates,
+          ...smoothingModel(
+            state: state,
+            slopeSd: mediumSlopeSd,
+            stepKg: p.stepKg,
+          ).filter(observations).trendSlope!.skip(p.keptRates.length),
+        ]
+      : null;
+  List<ChangeWindow> windowsFor(List<double>? rates) => rates == null
+      ? const <ChangeWindow>[]
+      : changeWindows(days: days, rates: rates, goal: p.goal);
+  final List<double>? fitRates = ratesFor(p.state);
   final SmoothingState? refitted = p.refit
       ? refitSmoothing(
           observations: observations,
           state: p.state,
-          slopeSd: p.slopeSd,
+          slopeSd: slopeSd,
           stepKg: p.stepKg,
+          windows: windowsFor(fitRates),
+          windowSlopeSd: mediumSlopeSd,
         )
       : null;
+  final List<double>? readRates = refitted == null
+      ? fitRates
+      : ratesFor(refitted);
+  final List<ChangeWindow> windows = windowsFor(readRates);
   final StructuralModel model = smoothingModel(
     state: refitted ?? p.state,
-    slopeSd: p.slopeSd,
+    slopeSd: slopeSd,
     stepKg: p.stepKg,
+    windows: windows,
+    windowSlopeSd: mediumSlopeSd,
   );
   final SmoothingResult posterior = model.smooth(
     observations,
@@ -155,6 +211,8 @@ _InterpolationResult _computePhysiological(_InterpolationPayload p) {
           ],
     slopes: rates,
     refitted: refitted,
+    readRates: readRates,
+    windows: p.autoStrength ? windows : null,
   );
 }
 

@@ -12,6 +12,7 @@ import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/smoothing.dart';
 import 'package:trale/core/units.dart';
+import 'package:trale/core/weight_goal.dart';
 
 part 'interpolation_base.dart';
 part 'interpolation_compute.dart';
@@ -51,4 +52,34 @@ class MeasurementInterpolation extends MeasurementInterpolationBaseclass {
   @override
   SmoothingState get smoothingState =>
       Preferences().smoothingState ?? super.smoothingState;
+
+  @override
+  List<KnownRate> get knownRates => Preferences().knownRates;
+
+  /// The user's lose or gain goal from its last change, with how far its
+  /// target lay in its direction from the weight then.
+  @override
+  GoalStart? get goalStart {
+    final Preferences prefs = Preferences();
+    final DateTime? changedDate = prefs.weightGoalChangedDate;
+    final double? target = prefs.userTargetWeight;
+    if (_n == 0 ||
+        !prefs.targetWeightEnabled ||
+        changedDate == null ||
+        target == null ||
+        prefs.weightGoal == WeightGoal.maintain) {
+      return null;
+    }
+    final int day = _gridIndex(changedDate);
+    final List<int> measured = _idxsMeasurements;
+    int k = 0;
+    while (k + 1 < measured.length && measured[k + 1] <= day) {
+      k++;
+    }
+    final double change = math.log(target / _weights[measured[k]]);
+    return GoalStart(
+      day: day.toDouble(),
+      change: prefs.weightGoal == WeightGoal.lose ? -change : change,
+    );
+  }
 }
