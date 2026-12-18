@@ -259,7 +259,7 @@
     "@import": {
         "description": "Import backup."
     },
-    "importSubtitle": "นำเข้าข้อมูลการวัดจากไฟล์สำรองข้อมูล .txt หรือ .csv",
+    "importSubtitle": "นำเข้าข้อมูลการวัดจากไฟล์สำรองข้อมูลหรือไฟล์ .csv",
     "@importSubtitle": {
         "description": "Import measurements from txt backup or .csv file."
     },
@@ -663,7 +663,7 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "จนถึงน้ำหนักเป้าหมาย",
+    "targetWeightReachedIn": "{weight} จนถึงน้ำหนักเป้าหมาย",
     "@targetWeightReachedIn": {
         "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
     },
@@ -693,7 +693,7 @@
     "@userDialogTitle": {
         "description": "User settings"
     },
-    "importLongDescription": "คุณสามารถนำเข้าข้อมูลได้ วิธีนี้จะไม่ลบข้อมูลที่มีอยู่ของคุณ และรายการซ้ำจะถูกละเลย แอปนี้รองรับไฟล์ 'txt' จาก trale และ 'csv' จาก OpenScales ในไฟล์ 'csv' คอลัมน์จะต้องมีชื่อว่า 'weight' และ 'datetime' มิฉะนั้นคอลัมน์แรกจะถูกวิเคราะห์เป็นวันที่ และคอลัมน์ที่สองจะถูกวิเคราะห์เป็นน้ำหนัก หากคุณกำลังใช้ไฟล์ 'txt' แบบกำหนดเอง ไฟล์ดังกล่าวควรจะมีรูปแบบดังต่อไปนี้:",
+    "importLongDescription": "คุณสามารถนำเข้าข้อมูลได้ วิธีนี้จะไม่ลบข้อมูลที่มีอยู่ของคุณ และรายการซ้ำจะถูกละเลย แอปนี้รองรับไฟล์ 'json' และ 'txt' จาก trale รวมไปถึง 'csv' จาก OpenScales ในไฟล์ 'csv' คอลัมน์จะต้องมีชื่อว่า 'weight' และ 'datetime' มิฉะนั้นคอลัมน์แรกจะถูกวิเคราะห์เป็นวันที่ และคอลัมน์ที่สองจะถูกวิเคราะห์เป็นน้ำหนัก หากคุณกำลังใช้ไฟล์ 'txt' แบบกำหนดเอง ไฟล์ดังกล่าวควรจะมีรูปแบบดังต่อไปนี้:",
     "@importLongDescription": {
         "description": "Explanation of which files are supported by import."
     },
@@ -1165,5 +1165,93 @@
     "physiologicalModelSubtitle": "คุณสมบัติทดลอง เรียนรู้จากข้อมูลของคุณว่าน้ำหนักของคุณเปลี่ยนแปลงอย่างไร การประมวลผลทั้งหมดจะเกิดขึ้นแค่บนอุปกรณ์ของคุณ",
     "@physiologicalModelSubtitle": {
         "description": "Subtitle of the physiological AI model setting"
+    },
+    "restoreSettings": "คืนค่าการตั้งค่า",
+    "@restoreSettings": {
+        "description": "Switch in the import dialog to restore the settings included in a backup."
+    },
+    "note": "บันทึก",
+    "@note": {
+        "description": "Label of the optional note field of a measurement."
+    },
+    "measuredWeight": "ค่าที่วัด {weight}",
+    "@measuredWeight": {
+        "description": "Line in the chart's tooltip with the measured weight of the day, below its trend weight.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "72.8 kg"
+            }
+        }
+    },
+    "expressiveShapes": "ค่าการวัดแบบเคลื่อนไหวได้",
+    "@expressiveShapes": {
+        "description": "Title of the setting that animates the measurements in the line chart"
+    },
+    "expressiveShapesSubtitle": "ทําให้แผนภูมิดูสนุกสนานขึ้นหน่อย",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the animated measurements setting"
+    },
+    "chart": "แผนภูมิ",
+    "@chart": {
+        "description": "Title of the personalization section that customizes the chart."
+    },
+    "chartStripes": "ลายเส้นแนวนอน",
+    "@chartStripes": {
+        "description": "Toggle label for faint horizontal stripes in the chart between the weights of its axis."
+    },
+    "chartStripesSubtitle": "ทำให้ค่าน้ำหนักในแผนภูมิอ่านง่ายขึ้น",
+    "@chartStripesSubtitle": {
+        "description": "Subtitle of the chart stripes toggle."
+    },
+    "trend": "แนวโน้ม",
+    "@trend": {
+        "description": "Current speed of the weight trend, as in 'trend / week'"
+    },
+    "dailyFluctuation": "ความผันผวนรายวัน",
+    "@dailyFluctuation": {
+        "description": "Typical difference of a measurement from the weight trend"
+    },
+    "targetProgress": "ความคืบหน้า",
+    "@targetProgress": {
+        "description": "Share of the way to the target weight already covered"
+    },
+    "weekdayPattern": "รูปแบบวันธรรมดา",
+    "@weekdayPattern": {
+        "description": "Mean difference of the measurements from the trend on each weekday"
+    },
+    "longestGap": "ช่องว่างที่ยาวที่สุด",
+    "@longestGap": {
+        "description": "Longest run of days without a measurement"
+    },
+    "homeScreen": "หน้าจอหลัก",
+    "@homeScreen": {
+        "description": "Title of the settings page for the stat cards above the chart"
+    },
+    "homeScreenSubtitle": "เลือกสถิติที่อยู่เหนือแผนภูมิ",
+    "@homeScreenSubtitle": {
+        "description": "Subtitle of the home screen settings"
+    },
+    "homeLayout": "รูปแบบ",
+    "@homeLayout": {
+        "description": "Heading of the layouts the stat cards above the chart can take"
+    },
+    "homeStatsHint": "แตะที่การ์ดเพื่อเลือกสิ่งที่จะแสดง",
+    "@homeStatsHint": {
+        "description": "Hint below the preview of the stat cards above the chart"
+    },
+    "timeToTarget": "เวลาที่จะถึงเป้าหมาย",
+    "@timeToTarget": {
+        "description": "Name of the stat with the time until the target weight is reached"
+    },
+    "defaultHomeStat": "ค่าเริ่มต้น: {stat}",
+    "@defaultHomeStat": {
+        "description": "Entry for a stat card left to its default, which follows after the colon",
+        "placeholders": {
+            "stat": {
+                "type": "String",
+                "example": "Monthly trend"
+            }
+        }
     }
 }
