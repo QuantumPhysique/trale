@@ -1162,7 +1162,7 @@
     "@physiologicalModel": {
         "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
     },
-    "physiologicalModelSubtitle": "คุณสมบัติทดลอง เรียนรู้จากข้อมูลของคุณว่าน้ำหนักของคุณเปลี่ยนแปลงอย่างไร การประมวลผลทั้งหมดจะเกิดขึ้นแค่บนอุปกรณ์ของคุณ",
+    "physiologicalModelSubtitle": "เรียนรู้จากข้อมูลของคุณว่าน้ำหนักของคุณเปลี่ยนแปลงอย่างไร การประมวลผลทั้งหมดจะเกิดขึ้นแค่บนอุปกรณ์ของคุณ",
     "@physiologicalModelSubtitle": {
         "description": "Subtitle of the physiological AI model setting"
     },

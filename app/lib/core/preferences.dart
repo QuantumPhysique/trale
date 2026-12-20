@@ -107,9 +107,8 @@ class Preferences extends QPPreferences {
   /// Default interpolation strength.
   final InterpolStrength defaultInterpolStrength = InterpolStrength.medium;
 
-  /// Default for physiologicalModel: the Gaussian interpolation until users
-  /// have tried the physiological model.
-  final bool defaultPhysiologicalModel = false;
+  /// Default for physiologicalModel: the physiological model.
+  final bool defaultPhysiologicalModel = true;
 
   /// Default for autoStrength: the chosen strength until the automatic one
   /// has proven itself.
@@ -194,6 +193,12 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('physiologicalModel')) {
       physiologicalModel = defaultPhysiologicalModel;
+    }
+    if (!physiologicalModelMigrated) {
+      // Released versions stored the Gaussian interpolation as everyone's
+      // default, so every install moves to the new default once.
+      physiologicalModel = defaultPhysiologicalModel;
+      physiologicalModelMigrated = true;
     }
     if (override || !prefs.containsKey('autoStrength')) {
       autoStrength = defaultAutoStrength;

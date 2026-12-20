@@ -419,7 +419,7 @@
     "@physiologicalModel": {
         "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
     },
-    "physiologicalModelSubtitle": "Experimentell. Lernt aus Deinen Daten, wie Dein Gewicht schwankt, ausschließlich auf Deinem Gerät.",
+    "physiologicalModelSubtitle": "Lernt aus Deinen Daten, wie Dein Gewicht schwankt, ausschließlich auf Deinem Gerät.",
     "@physiologicalModelSubtitle": {
         "description": "Subtitle of the physiological AI model setting"
     },
