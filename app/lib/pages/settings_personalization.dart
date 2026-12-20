@@ -133,11 +133,6 @@ class _PersonalizationSettingsPageState
                 });
               },
             ),
-          if (!autoStrength)
-            QPGroupedWidget(
-              color: Theme.of(context).colorScheme.surfaceBright,
-              child: sliderTile,
-            ),
           QPGroupedSwitchListTile(
             color: Theme.of(context).colorScheme.surfaceBright,
             contentPadding: const EdgeInsets.symmetric(
@@ -174,6 +169,11 @@ class _PersonalizationSettingsPageState
               onChanged: (bool? value) {
                 notifier.autoStrength = value ?? false;
               },
+            ),
+          if (!autoStrength)
+            QPGroupedWidget(
+              color: Theme.of(context).colorScheme.surfaceBright,
+              child: sliderTile,
             ),
         ],
       ),
