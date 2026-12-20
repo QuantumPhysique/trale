@@ -419,9 +419,37 @@
     "@physiologicalModel": {
         "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
     },
-    "physiologicalModelSubtitle": "Experimentell. Lernt aus Deinen Daten, wie Dein Gewicht schwankt, ausschließlich auf Deinem Gerät.",
+    "physiologicalModelSubtitle": "Lernt aus Deinen Daten, wie Dein Gewicht schwankt, ausschließlich auf Deinem Gerät.",
     "@physiologicalModelSubtitle": {
         "description": "Subtitle of the physiological AI model setting"
+    },
+    "autoStrength": "automatische Stärke",
+    "@autoStrength": {
+        "description": "Title of the setting that lets the physiological AI model choose its strength by whether the weight holds or changes"
+    },
+    "autoStrengthSubtitle": "Ruhig, solange Dein Gewicht stabil bleibt, schneller, solange es sich ändert oder nachdem Du ein Ziel gesetzt hast.",
+    "@autoStrengthSubtitle": {
+        "description": "Subtitle of the automatic strength setting"
+    },
+    "autoStrengthCalm": "Ruhig seit {date}.",
+    "@autoStrengthCalm": {
+        "description": "Line under the automatic strength setting while the trend reads the weight as holding",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "03.12.2026"
+            }
+        }
+    },
+    "autoStrengthFollowing": "Folgt seit {date} einer Änderung.",
+    "@autoStrengthFollowing": {
+        "description": "Line under the automatic strength setting while the trend follows a change of the weight",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "03.12.2026"
+            }
+        }
     },
     "unitTitle": "Einheit",
     "@unitTitle": {

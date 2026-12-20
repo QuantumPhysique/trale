@@ -40,6 +40,22 @@ extension UnitPrefsExtension on Preferences {
   set physiologicalModel(bool enabled) =>
       prefs.setBool('physiologicalModel', enabled);
 
+  /// Whether this install has moved to the physiological model as the new
+  /// default.
+  bool get physiologicalModelMigrated =>
+      prefs.getBool('physiologicalModelMigrated') ?? false;
+
+  /// set whether this install has moved to the physiological model
+  set physiologicalModelMigrated(bool migrated) =>
+      prefs.setBool('physiologicalModelMigrated', migrated);
+
+  /// Whether the physiological model's strength follows the phase instead of
+  /// [interpolStrength].
+  bool get autoStrength => prefs.getBool('autoStrength')!;
+
+  /// set whether the physiological model's strength follows the phase
+  set autoStrength(bool enabled) => prefs.setBool('autoStrength', enabled);
+
   /// The amplitudes and the scale error learned from the user's diary, null
   /// before the first refit.
   SmoothingState? get smoothingState {

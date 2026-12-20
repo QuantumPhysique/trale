@@ -20,6 +20,8 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Choose the layout and the stats of the cards above the chart in the new home screen settings',
         'The chart fills the free space of the home screen, which scrolls on short screens',
         'Refreshed fonts and buttons in the Material 3 Expressive style',
+        'Automatic smoothing strength for the AI model (experimental): calm while your weight holds, quicker while it changes or after you set a goal',
+        'The AI model now draws your weight trend by default; the classic curve stays available in the interpolation settings',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed cards in the settings and dialogs looking darker than the page in dark mode',

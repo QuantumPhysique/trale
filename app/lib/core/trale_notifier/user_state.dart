@@ -71,6 +71,11 @@ extension UserStateExtension on TraleNotifier {
   set targetWeightEnabled(bool enabled) {
     if (enabled != targetWeightEnabled) {
       _prefs.targetWeightEnabled = enabled;
+      if (enabled) {
+        _goalRestarted();
+      } else {
+        _goalChanged();
+      }
       notify;
     }
   }
@@ -86,6 +91,7 @@ extension UserStateExtension on TraleNotifier {
   set userTargetWeight(double? newWeight) {
     if (userTargetWeight != newWeight) {
       _prefs.userTargetWeight = newWeight;
+      _goalRestarted();
       notify;
     }
   }
@@ -97,6 +103,7 @@ extension UserStateExtension on TraleNotifier {
   set weightGoal(WeightGoal newGoal) {
     if (weightGoal != newGoal) {
       _prefs.weightGoal = newGoal;
+      _goalRestarted();
       notify;
     }
   }
@@ -187,6 +194,37 @@ extension UserStateExtension on TraleNotifier {
       MeasurementDatabase().reinit();
       notify;
     }
+  }
+
+  /// Whether the physiological model's strength follows the phase.
+  bool get autoStrength => _prefs.autoStrength;
+
+  /// setter
+  set autoStrength(bool enabled) {
+    if (autoStrength != enabled) {
+      _prefs.autoStrength = enabled;
+      MeasurementDatabase().reinit();
+      notify;
+    }
+  }
+
+  /// Dates the goal's last change today and recomputes the curve.
+  void _goalRestarted() {
+    _prefs.weightGoalChangedDate = DateTime.now();
+    _goalChanged();
+  }
+
+  /// Recomputes the curve while the automatic strength reads the goal, once
+  /// for all the goal fields a dialog saves together.
+  void _goalChanged() {
+    if (!physiologicalModel || !autoStrength || _goalRecomputePending) {
+      return;
+    }
+    _goalRecomputePending = true;
+    scheduleMicrotask(() {
+      _goalRecomputePending = false;
+      MeasurementDatabase().reinit();
+    });
   }
 
   /// getter
