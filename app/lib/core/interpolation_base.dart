@@ -103,6 +103,8 @@ class MeasurementInterpolationBaseclass {
     _timesDisplay = null;
     _weightsDisplay = null;
     _slopesDisplay = null;
+    _bandLowerDisplay = null;
+    _bandUpperDisplay = null;
     _measurementsDisplay = null;
     _isMeasurementDisplay = null;
     _changePhases = null;
@@ -147,6 +149,8 @@ class MeasurementInterpolationBaseclass {
   void _store(_InterpolationResult result) {
     _weightsDisplay = Vector.fromList(result.weights, dtype: dtype);
     _slopesDisplay = Vector.fromList(result.slopes, dtype: dtype);
+    _bandLowerDisplay = Vector.fromList(result.bandLower, dtype: dtype);
+    _bandUpperDisplay = Vector.fromList(result.bandUpper, dtype: dtype);
     _changePhases = _phases(result.windows);
     times;
     measurements;
@@ -265,6 +269,20 @@ class MeasurementInterpolationBaseclass {
   Vector get weights => _weightsDisplay ?? _weights;
 
   Vector? _slopesDisplay;
+
+  Vector? _bandLowerDisplay;
+
+  /// Lower edge of the 95 % predictive band, the range a single measurement
+  /// is expected in, aligned with [times]; empty without a band.
+  Vector get bandLower => _bandLowerDisplay ?? Vector.empty();
+
+  Vector? _bandUpperDisplay;
+
+  /// Upper edge of the band, see [bandLower].
+  Vector get bandUpper => _bandUpperDisplay ?? Vector.empty();
+
+  /// Whether [bandLower] and [bandUpper] hold a band.
+  bool get hasBand => bandLower.isNotEmpty;
 
   /// Content-based hash of the interpolated weights vector.
   @override

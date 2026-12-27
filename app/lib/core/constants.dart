@@ -107,6 +107,14 @@ const int refitEveryDayUpTo = 60;
 /// New days with measurements between two refits after that.
 const int refitIntervalDays = 7;
 
+/// Fewest days with measurements for the predictive band.
+///
+/// On fewer days the noise estimate is too uncertain for a band.
+const int minimumDaysForBand = 7;
+
+/// Two-sided z of the 95 % band.
+const double z95 = 1.959963984540054;
+
 /// App name a backup file is marked with.
 const String backupApp = 'trale';
 

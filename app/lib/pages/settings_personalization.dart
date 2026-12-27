@@ -245,6 +245,31 @@ class _PersonalizationSettingsPageState
               notifier.expressiveShapes = value ?? false;
             },
           ),
+          QPGroupedSwitchListTile(
+            color: Theme.of(context).colorScheme.surfaceBright,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: QPLayout.padding,
+            ),
+            title: Text(
+              context.l10n.scientificChart,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                color: physiological ? null : theme.disabledColor,
+              ),
+            ),
+            subtitle: Text(
+              physiological
+                  ? context.l10n.scientificChartSubtitle
+                  : '${context.l10n.scientificChartSubtitle}\n'
+                        '${context.l10n.needsPhysiologicalModel}',
+              style: physiological ? null : reasonStyle,
+            ),
+            value: physiological && watched.scientificChart,
+            onChanged: physiological
+                ? (bool? value) {
+                    notifier.scientificChart = value ?? false;
+                  }
+                : null,
+          ),
         ],
       ),
       const SizedBox(height: QPLayout.padding),
@@ -354,7 +379,7 @@ class _PersonalizationSettingsPageState
   ) {
     if (!physiological) {
       return '${context.l10n.autoStrengthSubtitle}\n'
-          '${context.l10n.autoStrengthNeedsModel}';
+          '${context.l10n.needsPhysiologicalModel}';
     }
     final ChangePhase? phase = autoStrength
         ? MeasurementInterpolation().changePhase

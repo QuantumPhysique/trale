@@ -129,6 +129,9 @@ class Preferences extends QPPreferences {
   /// Default for chartStripes.
   final bool defaultChartStripes = false;
 
+  /// Default for scientificChart: the shaded curve.
+  final bool defaultScientificChart = false;
+
   /// Default layout of the stats above the chart: the two cards shown before
   /// the layout could be chosen.
   final HomeLayout defaultHomeLayout = HomeLayout.thirdLeft;
@@ -246,6 +249,9 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('chartStripes')) {
       chartStripes = defaultChartStripes;
     }
+    if (override || !prefs.containsKey('scientificChart')) {
+      scientificChart = defaultScientificChart;
+    }
     if (override || !prefs.containsKey('homeLayout')) {
       homeLayout = defaultHomeLayout;
     }
@@ -334,6 +340,7 @@ class Preferences extends QPPreferences {
           defaultStatsUseInterpolation,
         ),
         'chartStripes': QPBackupSetting<bool>(defaultChartStripes),
+        'scientificChart': QPBackupSetting<bool>(defaultScientificChart),
         'backupInterval': QPBackupSetting<String>(
           defaultBackupInterval.name,
           isValid: (String value) => value.toBackupInterval() != null,

@@ -461,6 +461,11 @@ class _CustomLineChartState extends State<CustomLineChart>
     final bool stripes = context.select<TraleNotifier, bool>(
       (TraleNotifier notifier) => notifier.chartStripes,
     );
+    final bool scientific = context.select<TraleNotifier, bool>(
+      (TraleNotifier notifier) =>
+          notifier.scientificChart && notifier.physiologicalModel,
+    );
+    final bool showBand = scientific && ip.hasBand && !widget.loadedFirst;
 
     final ml.Vector ms = widget.loadedFirst
         ? ml.Vector.filled(
@@ -516,7 +521,8 @@ class _CustomLineChartState extends State<CustomLineChart>
         : null;
 
     final Color interpolationLineColor =
-        widget.interpolationLineColor ?? Colors.transparent;
+        widget.interpolationLineColor ??
+        (scientific ? colorScheme.secondary : Colors.transparent);
     final Color interpolationBelowAreaColor =
         widget.interpolationBelowAreaColor ?? colorScheme.secondaryContainer;
     final Color measurementLineColor =
@@ -539,6 +545,12 @@ class _CustomLineChartState extends State<CustomLineChart>
       interpolTimes,
       interpol,
     );
+    final List<FlSpot> predictiveLower = showBand
+        ? vectorsToFlSpot(interpolTimes, ip.bandLower)
+        : <FlSpot>[];
+    final List<FlSpot> predictiveUpper = showBand
+        ? vectorsToFlSpot(interpolTimes, ip.bandUpper)
+        : <FlSpot>[];
 
     DateTime dayOf(double time) {
       final DateTime date = DateTime.fromMillisecondsSinceEpoch(time.toInt());
@@ -557,11 +569,20 @@ class _CustomLineChartState extends State<CustomLineChart>
     };
 
     bool isVisible(FlSpot spot) => spot.x >= _curMinX && spot.x <= _curMaxX;
+    // The band counts only between the first and the last measurement: beyond
+    // them it widens.
+    bool isMeasuredSpan(FlSpot spot) =>
+        spot.x >= msTimes.first && spot.x <= msTimes.last;
     final List<double> visibleWeights = <double>[
       for (final FlSpot spot in measurements)
         if (isVisible(spot)) spot.y,
       for (final FlSpot spot in measurementsInterpol)
         if (isVisible(spot)) spot.y,
+      for (final FlSpot spot in <FlSpot>[
+        ...predictiveLower,
+        ...predictiveUpper,
+      ])
+        if (isVisible(spot) && isMeasuredSpan(spot)) spot.y,
     ];
     // The extrema of all measurements if nothing is shown.
     final Iterable<double> rangeWeights = visibleWeights.isEmpty
@@ -874,9 +895,17 @@ class _CustomLineChartState extends State<CustomLineChart>
         isStrokeCapRound: true,
         dotData: const FlDotData(show: false),
         belowBarData: BarAreaData(
-          show: true,
+          show: !scientific,
           color: interpolationBelowAreaColor,
         ),
+      );
+
+      LineChartBarData bandEdge(List<FlSpot> spots) => LineChartBarData(
+        spots: spots,
+        isCurved: true,
+        color: Colors.transparent,
+        barWidth: 0,
+        dotData: const FlDotData(show: false),
       );
 
       // fl_chart paints range annotations before it clips to the plot area,
@@ -1062,8 +1091,23 @@ class _CustomLineChartState extends State<CustomLineChart>
               ],
             ],
           ),
+          // fl_chart paints the band before every bar, so it lies below the
+          // stripes.
+          betweenBarsData: <BetweenBarsData>[
+            if (showBand)
+              BetweenBarsData(
+                fromIndex: 1,
+                toIndex: 2,
+                color: interpolationBelowAreaColor,
+              ),
+          ],
           lineBarsData: <LineChartBarData>[
+            // First, so that the tooltip's spot can name it by index 0.
             interpolBarData,
+            if (showBand) ...<LineChartBarData>[
+              bandEdge(predictiveLower),
+              bandEdge(predictiveUpper),
+            ],
             // Between the estimate's area and the dots, so that the stripes
             // show below the curve too.
             if (stripes) ...<LineChartBarData>[
