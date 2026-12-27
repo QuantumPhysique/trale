@@ -149,6 +149,9 @@ bool _isMultipleOf(double weight, double step) {
 /// new step fade in.
 const Duration _yLabelFadeDuration = Duration(milliseconds: 300);
 
+/// One stripe between two weights of the axis, in the display unit.
+typedef _Stripe = ({double lower, double upper, Color color});
+
 /// Opacity of the stripes between the weights of the axis; translucent, so
 /// that they darken or lighten whatever lies below them.
 const double _stripeOpacity = 0.04;
@@ -854,30 +857,27 @@ class _CustomLineChartState extends State<CustomLineChart>
 
       /// Stripes between the weights of label [step], at [share] of their
       /// full opacity.
-      List<LineChartBarData> stripeBars(double step, double share) =>
-          <LineChartBarData>[
-            for (int band = (minY / step).floor(); band * step < maxY; band++)
-              // Every other band, by weight, so that the stripes keep their
-              // place while scrolling.
-              if (band.isEven)
-                LineChartBarData(
-                  spots: <FlSpot>[
-                    FlSpot(minX, (band + 1) * step),
-                    FlSpot(maxX, (band + 1) * step),
-                  ],
-                  color: Colors.transparent,
-                  barWidth: 0,
-                  dotData: const FlDotData(show: false),
-                  belowBarData: BarAreaData(
-                    show: true,
-                    color: colorScheme.onSurface.withValues(
-                      alpha: _stripeOpacity * share,
-                    ),
-                    cutOffY: band * step,
-                    applyCutOffY: true,
-                  ),
-                ),
-          ];
+      List<_Stripe> stripesOf(double step, double share) => <_Stripe>[
+        for (int band = (minY / step).floor(); band * step < maxY; band++)
+          // Every other band, by weight, so that the stripes keep their
+          // place while scrolling.
+          if (band.isEven)
+            (
+              lower: band * step,
+              upper: (band + 1) * step,
+              color: colorScheme.onSurface.withValues(
+                alpha: _stripeOpacity * share,
+              ),
+            ),
+      ];
+
+      final List<_Stripe> shownStripes = <_Stripe>[
+        if (stripes) ...<_Stripe>[
+          ...stripesOf(steps.shown, _labelFade),
+          if (steps.fading case final double fading)
+            ...stripesOf(fading, 1 - _labelFade),
+        ],
+      ];
 
       // Build the interpolation bar once so we can reference it in both
       // lineBarsData and showingTooltipIndicators.
@@ -909,7 +909,7 @@ class _CustomLineChartState extends State<CustomLineChart>
       );
 
       // fl_chart paints range annotations before it clips to the plot area,
-      // so the band has to be cut to the visible y-range here.
+      // so they have to be cut to the visible y-range here.
       final double bandLower = max(
         (maintainRange?.lower ?? 0) / unitScaling,
         minY,
@@ -1049,6 +1049,14 @@ class _CustomLineChartState extends State<CustomLineChart>
                   y2: bandUpper,
                   color: targetRangeColor,
                 ),
+              // Range annotations lie below the predictive band.
+              if (scientific)
+                for (final _Stripe stripe in shownStripes)
+                  HorizontalRangeAnnotation(
+                    y1: max(stripe.lower, minY),
+                    y2: min(stripe.upper, maxY),
+                    color: stripe.color,
+                  ),
             ],
           ),
           extraLinesData: ExtraLinesData(
@@ -1091,8 +1099,6 @@ class _CustomLineChartState extends State<CustomLineChart>
               ],
             ],
           ),
-          // fl_chart paints the band before every bar, so it lies below the
-          // stripes.
           betweenBarsData: <BetweenBarsData>[
             if (showBand)
               BetweenBarsData(
@@ -1110,11 +1116,23 @@ class _CustomLineChartState extends State<CustomLineChart>
             ],
             // Between the estimate's area and the dots, so that the stripes
             // show below the curve too.
-            if (stripes) ...<LineChartBarData>[
-              ...stripeBars(steps.shown, _labelFade),
-              if (steps.fading case final double fading)
-                ...stripeBars(fading, 1 - _labelFade),
-            ],
+            if (!scientific)
+              for (final _Stripe stripe in shownStripes)
+                LineChartBarData(
+                  spots: <FlSpot>[
+                    FlSpot(minX, stripe.upper),
+                    FlSpot(maxX, stripe.upper),
+                  ],
+                  color: Colors.transparent,
+                  barWidth: 0,
+                  dotData: const FlDotData(show: false),
+                  belowBarData: BarAreaData(
+                    show: true,
+                    color: stripe.color,
+                    cutOffY: stripe.lower,
+                    applyCutOffY: true,
+                  ),
+                ),
             LineChartBarData(
               spots: measurements,
               isCurved: false,
