@@ -67,6 +67,36 @@ const double amplitudePriorCentre = 0.0042;
 /// factor either way: the spread between people.
 const double priorWidthFactor = 2;
 
+/// Rate of the tissue trend, as a fraction of body weight per day, from which
+/// the automatic strength reads a change: 0.5 % a week.
+const double changeOnRate = 0.005 / 7;
+
+/// Days the rate stays at [changeOnRate] or more before a change is read.
+const int changeOnDays = 3;
+
+/// Days before the rate rose that a change is dated back to, as a diet needs
+/// about a week to show in the rate.
+const int changeBackDays = 7;
+
+/// Rate below which the automatic strength reads calm: 0.25 % a week.
+const double changeOffRate = 0.0025 / 7;
+
+/// Days the rate stays below [changeOffRate] before a change is read as over.
+const int changeOffDays = 7;
+
+/// Measurements before the first change can be read.
+const int changeFirstMeasurements = 3;
+
+/// Smallest distance of a goal's target in its direction, as a fraction of
+/// body weight, that lets the trend follow a change: 0.5 %, what a diet of
+/// 0.25 % a week covers in [goalChangeDays].
+const double goalSmallestChange = 0.005;
+
+/// Days from setting a goal in which the trend follows a change: long enough
+/// for a diet that starts a few days late, short enough not to show a change
+/// that never comes.
+const int goalChangeDays = 14;
+
 /// Days with measurements before the first refit of the amplitudes and the
 /// scale error.
 const int firstRefitDays = 5;
