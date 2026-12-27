@@ -451,6 +451,14 @@
             }
         }
     },
+    "autoStrengthNeedsModel": "Nur mit dem physiologischen KI-Modell verfügbar.",
+    "@autoStrengthNeedsModel": {
+        "description": "Line under the automatic strength setting while it is greyed out because the physiological AI model is off"
+    },
+    "strengthIsAutomatic": "Automatisch gewählt.",
+    "@strengthIsAutomatic": {
+        "description": "Line under the strength slider while it is greyed out because the automatic strength is on"
+    },
     "unitTitle": "Einheit",
     "@unitTitle": {
         "description": "Unit section title"
