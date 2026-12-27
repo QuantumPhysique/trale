@@ -486,10 +486,6 @@
     "@scientificChartSubtitle": {
         "description": "Subtitle of the scientific chart toggle."
     },
-    "personalization": "personalization",
-    "@personalization": {
-        "description": "personalization"
-    },
     "strength": "strength",
     "@strength": {
         "description": "interpolation strength"
@@ -762,14 +758,6 @@
     "@customization": {
         "description": "Customization section title"
     },
-    "personalizationTitle": "Personalization",
-    "@personalizationTitle": {
-        "description": "Personalization settings title"
-    },
-    "personalizationSubtitle": "Customize your experience",
-    "@personalizationSubtitle": {
-        "description": "Personalization settings subtitle"
-    },
     "themeSubtitle": "Set the color scheme",
     "@themeSubtitle": {
         "description": "Theme settings subtitle"
@@ -1010,13 +998,17 @@
     "@statsSourceExplanation": {
         "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
     },
-    "statsHintBanner": "Statistics are based on {sourceName}. You can change this in the personalization settings.",
-    "@statsHintBanner": {
-        "description": "Hint banner on the stats screen telling the user what the stats are based on.",
+    "statsBasisHint": "Statistics are based on {sourceName}. You can change this in the settings under “{page}”.",
+    "@statsBasisHint": {
+        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
         "placeholders": {
             "sourceName": {
                 "type": "String",
                 "example": "interpolation"
+            },
+            "page": {
+                "type": "String",
+                "example": "Trend & chart"
             }
         }
     },
@@ -1278,6 +1270,30 @@
     "longestGap": "longest gap",
     "@longestGap": {
         "description": "Longest run of days without a measurement"
+    },
+    "profileAndTarget": "Profile & target",
+    "@profileAndTarget": {
+        "description": "Title of the settings page for the name, the height and the target weight"
+    },
+    "profileAndTargetSubtitle": "Your name, height and target weight",
+    "@profileAndTargetSubtitle": {
+        "description": "Subtitle of the profile and target settings"
+    },
+    "trendAndChart": "Trend & chart",
+    "@trendAndChart": {
+        "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
+    },
+    "trendAndChartSubtitle": "Set the smoothing and chart style",
+    "@trendAndChartSubtitle": {
+        "description": "Subtitle of the trend and chart settings"
+    },
+    "unitsAndDates": "Units & dates",
+    "@unitsAndDates": {
+        "description": "Title of the settings page for the units and the date format"
+    },
+    "unitsAndDatesSubtitle": "Set the units and the date format",
+    "@unitsAndDatesSubtitle": {
+        "description": "Subtitle of the units and dates settings"
     },
     "homeScreen": "Home screen",
     "@homeScreen": {

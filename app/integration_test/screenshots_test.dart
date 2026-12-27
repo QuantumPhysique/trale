@@ -17,7 +17,7 @@
 //
 // On a foldable or tablet, the list shows beside the chart and settings beside
 // their pages, so 03_measurements is the chart with the list and 06_settings
-// already shows the personalization page, which has no shot of its own there.
+// already shows the profile page.
 //
 // NOTE ON POINTER EVENTS:
 //   binding.convertFlutterSurfaceToImage() is one-way inside a single
@@ -46,8 +46,8 @@ import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/main.dart' as app;
 import 'package:trale/pages/overview.dart';
+import 'package:trale/pages/settings_chart.dart';
 import 'package:trale/pages/settings_overview.dart';
-import 'package:trale/pages/settings_personalization.dart';
 import 'package:trale/pages/settings_reminder.dart';
 import 'package:trale/pages/settings_theme.dart';
 import 'package:trale/widget/add_weight_dialog.dart';
@@ -352,16 +352,18 @@ void main() {
             () => openSetting(ctx.l10n.theme),
           );
           await capturePage(
+            '$dir/08_chart',
+            const SettingsOverviewPage(),
+            () => openSetting(ctx.l10n.trendAndChart),
+          );
+          await capturePage(
             '$dir/09_reminder',
             const SettingsOverviewPage(),
             () => openSetting(ctx.l10n.reminderTitle),
           );
         } else {
           await capturePage('$dir/07_theme', const ThemeSettingsPage());
-          await capturePage(
-            '$dir/08_personalization',
-            const PersonalizationSettingsPage(),
-          );
+          await capturePage('$dir/08_chart', const ChartSettingsPage());
           await capturePage('$dir/09_reminder', const ReminderSettingsPage());
         }
       }
