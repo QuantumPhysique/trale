@@ -22,6 +22,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Refreshed fonts and buttons in the Material 3 Expressive style',
         'Automatic smoothing strength for the AI model: calm while your weight holds, quicker while it changes or after you set a goal',
         'The AI model now draws your weight trend by default; the classic curve stays available in the interpolation settings',
+        'Scientific chart for the AI model: the trend as a line with the range your measurements are expected in',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed cards in the settings and dialogs looking darker than the page in dark mode',

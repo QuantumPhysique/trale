@@ -451,9 +451,13 @@
             }
         }
     },
-    "autoStrengthNeedsModel": "Nur mit dem physiologischen KI-Modell verfügbar.",
-    "@autoStrengthNeedsModel": {
-        "description": "Line under the automatic strength setting while it is greyed out because the physiological AI model is off"
+    "needsPhysiologicalModel": "Nur mit dem physiologischen KI-Modell verfügbar.",
+    "@needsPhysiologicalModel": {
+        "description": "Line under a setting that is greyed out because the physiological AI model is off"
+    },
+    "needsSmoothing": "Ohne Glättung nicht verfügbar.",
+    "@needsSmoothing": {
+        "description": "Line under a setting that is greyed out because the smoothing strength is set to none"
     },
     "strengthIsAutomatic": "Automatisch gewählt.",
     "@strengthIsAutomatic": {
@@ -577,6 +581,8 @@
     "chart": "Diagramm",
     "chartStripes": "Querstreifen",
     "chartStripesSubtitle": "Gewichte im Diagramm leichter ablesen.",
+    "scientificChart": "Wissenschaftliches Diagramm",
+    "scientificChartSubtitle": "Den Trend als Linie zeigen, mit dem Bereich, in dem etwa 95 von 100 Messungen erwartet werden, sobald Du an sieben Tagen gemessen hast.",
     "targetWeightEnabled": "Zielgewicht",
     "@targetWeightEnabled": {
         "description": "Toggle label for enabling or disabling the target weight feature."

@@ -110,6 +110,24 @@ void main() {
     }
   });
 
+  test('the band holds about 95 of 100 measurements', () async {
+    final MeasurementInterpolation ip = await interpolate(waterDiary(0.006));
+    await ip.reinitAsync();
+    int inside = 0;
+    int count = 0;
+    for (int i = 0; i < ip.times.length; i++) {
+      if (ip.isMeasurement[i] == 1) {
+        count++;
+        if (ip.measurements[i] >= ip.bandLower[i] &&
+            ip.measurements[i] <= ip.bandUpper[i]) {
+          inside++;
+        }
+      }
+    }
+
+    expect(inside / count, inInclusiveRange(0.9, 0.99));
+  });
+
   test('a stronger strength gives a smoother curve', () async {
     final List<double> roughnesses = <double>[
       for (final InterpolStrength strength in <InterpolStrength>[

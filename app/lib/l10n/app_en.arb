@@ -478,6 +478,14 @@
     "@chartStripesSubtitle": {
         "description": "Subtitle of the chart stripes toggle."
     },
+    "scientificChart": "Scientific chart",
+    "@scientificChart": {
+        "description": "Toggle label for drawing the trend as a line with the range the measurements are expected in; only available with the physiological AI model."
+    },
+    "scientificChartSubtitle": "Show the trend as a line with the range in which about 95 of 100 measurements are expected, once you have measured on seven days.",
+    "@scientificChartSubtitle": {
+        "description": "Subtitle of the scientific chart toggle."
+    },
     "personalization": "personalization",
     "@personalization": {
         "description": "personalization"
@@ -850,9 +858,13 @@
             }
         }
     },
-    "autoStrengthNeedsModel": "Only available with the physiological AI model.",
-    "@autoStrengthNeedsModel": {
-        "description": "Line under the automatic strength setting while it is greyed out because the physiological AI model is off"
+    "needsPhysiologicalModel": "Only available with the physiological AI model.",
+    "@needsPhysiologicalModel": {
+        "description": "Line under a setting that is greyed out because the physiological AI model is off"
+    },
+    "needsSmoothing": "Not available without smoothing.",
+    "@needsSmoothing": {
+        "description": "Line under a setting that is greyed out because the smoothing strength is set to none"
     },
     "strengthIsAutomatic": "Set automatically.",
     "@strengthIsAutomatic": {

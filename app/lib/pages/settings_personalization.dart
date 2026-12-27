@@ -52,6 +52,7 @@ class _PersonalizationSettingsPageState
     final TraleNotifier watched = Provider.of<TraleNotifier>(context);
     final bool physiological = watched.physiologicalModel;
     final bool autoStrength = physiological && watched.autoStrength;
+    final bool scientific = watched.scientificChartAvailable;
     final ThemeData theme = Theme.of(context);
     // Not greyed out with its tile, as it says why the tile is.
     final TextStyle? reasonStyle = theme.textTheme.bodyMedium?.copyWith(
@@ -245,6 +246,28 @@ class _PersonalizationSettingsPageState
               notifier.expressiveShapes = value ?? false;
             },
           ),
+          QPGroupedSwitchListTile(
+            color: Theme.of(context).colorScheme.surfaceBright,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: QPLayout.padding,
+            ),
+            title: Text(
+              context.l10n.scientificChart,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                color: scientific ? null : theme.disabledColor,
+              ),
+            ),
+            subtitle: Text(
+              _scientificChartSubtitle(context, physiological, scientific),
+              style: scientific ? null : reasonStyle,
+            ),
+            value: scientific && watched.scientificChart,
+            onChanged: scientific
+                ? (bool? value) {
+                    notifier.scientificChart = value ?? false;
+                  }
+                : null,
+          ),
         ],
       ),
       const SizedBox(height: QPLayout.padding),
@@ -344,6 +367,21 @@ class _PersonalizationSettingsPageState
     );
   }
 
+  /// What the scientific chart shows and, while it is not [available], why.
+  String _scientificChartSubtitle(
+    BuildContext context,
+    bool physiological,
+    bool available,
+  ) {
+    if (available) {
+      return context.l10n.scientificChartSubtitle;
+    }
+    final String reason = physiological
+        ? context.l10n.needsSmoothing
+        : context.l10n.needsPhysiologicalModel;
+    return '${context.l10n.scientificChartSubtitle}\n$reason';
+  }
+
   /// What the automatic strength does and, without the physiological model,
   /// that it needs it, or, while it is on, whether the trend follows a change
   /// or holds, and since when.
@@ -354,7 +392,7 @@ class _PersonalizationSettingsPageState
   ) {
     if (!physiological) {
       return '${context.l10n.autoStrengthSubtitle}\n'
-          '${context.l10n.autoStrengthNeedsModel}';
+          '${context.l10n.needsPhysiologicalModel}';
     }
     final ChangePhase? phase = autoStrength
         ? MeasurementInterpolation().changePhase

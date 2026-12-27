@@ -24,6 +24,15 @@ extension DisplayPrefsExtension on Preferences {
   /// axis.
   set chartStripes(bool show) => prefs.setBool('chartStripes', show);
 
+  /// Whether the physiological model's chart draws the trend as a line with
+  /// its predictive band.
+  bool get scientificChart => prefs.getBool('scientificChart')!;
+
+  /// Sets whether the physiological model's chart draws the trend as a line
+  /// with its predictive band.
+  set scientificChart(bool enabled) =>
+      prefs.setBool('scientificChart', enabled);
+
   /// Layout of the stats above the chart.
   HomeLayout get homeLayout => prefs.getString('homeLayout')!.toHomeLayout()!;
 

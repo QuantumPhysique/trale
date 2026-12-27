@@ -58,6 +58,25 @@ extension ThemeStateExtension on TraleNotifier {
     }
   }
 
+  /// Whether the physiological model's chart draws the trend as a line with
+  /// its predictive band.
+  bool get scientificChart => _prefs.scientificChart;
+
+  /// Sets whether the physiological model's chart draws the trend as a line
+  /// with its predictive band.
+  set scientificChart(bool enabled) {
+    if (scientificChart != enabled) {
+      _prefs.scientificChart = enabled;
+      notify;
+    }
+  }
+
+  /// Whether the scientific chart is available: only the physiological model
+  /// has a predictive band, and only around a smoothed curve.
+  bool get scientificChartAvailable =>
+      physiologicalModel &&
+      (autoStrength || interpolStrength != InterpolStrength.none);
+
   /// Layout of the stats above the chart.
   HomeLayout get homeLayout => _prefs.homeLayout;
 
