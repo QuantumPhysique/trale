@@ -30,6 +30,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Fixed the total change counting from the highest weight instead of the start of the range',
         'Fixed the stats counting forecast days, such as a minimum weight dated in the future',
         'Fixed the target weight showing as not reached with only one measurement',
+        'Fixed the app declaring internet and storage permissions it never uses',
       ],
       ChangelogSection.otherChanges: <String>[
         'Upgraded deps',
