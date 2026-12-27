@@ -1094,5 +1094,25 @@
                 "example": "Trend & chart"
             }
         }
+    },
+    "animatedMeasurements": "Misure animate",
+    "@animatedMeasurements": {
+        "description": "Title of the setting that lets a wave run through the measurements in the line chart now and then"
+    },
+    "animatedMeasurementsSubtitle": "Rendi il grafico un po’ più giocoso.",
+    "@animatedMeasurementsSubtitle": {
+        "description": "Subtitle of the animated measurements setting"
+    },
+    "expressiveShapes": "Forme espressive",
+    "@expressiveShapes": {
+        "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
+    },
+    "expressiveShapesSubtitle": "Forme rotanti al posto dei punti quando ingrandisci.",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
+    },
+    "needsAnimatedMeasurements": "Disponibile solo con le misure animate.",
+    "@needsAnimatedMeasurements": {
+        "description": "Line under a setting that is greyed out because the animated measurements are off"
     }
 }

@@ -517,5 +517,25 @@
                 "example": "Trend & chart"
             }
         }
+    },
+    "animatedMeasurements": "Mesures animades",
+    "@animatedMeasurements": {
+        "description": "Title of the setting that lets a wave run through the measurements in the line chart now and then"
+    },
+    "animatedMeasurementsSubtitle": "Fes el gràfic una mica més divertit.",
+    "@animatedMeasurementsSubtitle": {
+        "description": "Subtitle of the animated measurements setting"
+    },
+    "expressiveShapes": "Formes expressives",
+    "@expressiveShapes": {
+        "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
+    },
+    "expressiveShapesSubtitle": "Formes giratòries en lloc de punts quan amplies.",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
+    },
+    "needsAnimatedMeasurements": "Només disponible amb les mesures animades.",
+    "@needsAnimatedMeasurements": {
+        "description": "Line under a setting that is greyed out because the animated measurements are off"
     }
 }

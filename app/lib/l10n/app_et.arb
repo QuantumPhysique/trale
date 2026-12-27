@@ -1250,5 +1250,17 @@
                 "example": "Trend & chart"
             }
         }
+    },
+    "expressiveShapes": "Ekspressiivsed kujundid",
+    "@expressiveShapes": {
+        "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
+    },
+    "expressiveShapesSubtitle": "Pöörlevad kujundid punktide asemel, kui suumid sisse.",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
+    },
+    "needsAnimatedMeasurements": "Saadaval ainult animeeritud mõõtmistega.",
+    "@needsAnimatedMeasurements": {
+        "description": "Line under a setting that is greyed out because the animated measurements are off"
     }
 }

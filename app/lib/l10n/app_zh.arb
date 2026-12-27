@@ -979,5 +979,25 @@
                 "example": "Trend & chart"
             }
         }
+    },
+    "animatedMeasurements": "测量数据动画",
+    "@animatedMeasurements": {
+        "description": "Title of the setting that lets a wave run through the measurements in the line chart now and then"
+    },
+    "animatedMeasurementsSubtitle": "让图表更活泼一些。",
+    "@animatedMeasurementsSubtitle": {
+        "description": "Subtitle of the animated measurements setting"
+    },
+    "expressiveShapes": "富有表现力的形状",
+    "@expressiveShapes": {
+        "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
+    },
+    "expressiveShapesSubtitle": "放大后以旋转的形状代替圆点。",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
+    },
+    "needsAnimatedMeasurements": "仅在启用“测量数据动画”时可用。",
+    "@needsAnimatedMeasurements": {
+        "description": "Line under a setting that is greyed out because the animated measurements are off"
     }
 }
