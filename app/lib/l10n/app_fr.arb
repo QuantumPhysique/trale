@@ -1141,12 +1141,12 @@
     "@chartStripesSubtitle": {
         "description": "Subtitle of the chart stripes toggle."
     },
-    "expressiveShapes": "mesures animées",
-    "@expressiveShapes": {
+    "animatedMeasurements": "mesures animées",
+    "@animatedMeasurements": {
         "description": "Title of the setting that animates the measurements in the line chart"
     },
-    "expressiveShapesSubtitle": "Rendre le graphique un peu plus ludique.",
-    "@expressiveShapesSubtitle": {
+    "animatedMeasurementsSubtitle": "Rendre le graphique un peu plus ludique.",
+    "@animatedMeasurementsSubtitle": {
         "description": "Subtitle of the animated measurements setting"
     },
     "note": "Note",

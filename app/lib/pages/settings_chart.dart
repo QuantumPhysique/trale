@@ -312,6 +312,7 @@ class _ChartGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
+    final bool animated = notifier.animatedMeasurements;
     final bool scientific = notifier.scientificChartAvailable;
     return QPWidgetGroup(
       title: l10n.chart,
@@ -323,10 +324,21 @@ class _ChartGroup extends StatelessWidget {
           onChanged: (bool value) => notifier.chartStripes = value,
         ),
         _SwitchTile(
-          title: l10n.expressiveShapes.inCaps,
-          subtitle: l10n.expressiveShapesSubtitle,
-          value: notifier.expressiveShapes,
-          onChanged: (bool value) => notifier.expressiveShapes = value,
+          title: l10n.animatedMeasurements.inCaps,
+          subtitle: l10n.animatedMeasurementsSubtitle,
+          value: animated,
+          onChanged: (bool value) => notifier.animatedMeasurements = value,
+        ),
+        _SwitchTile(
+          title: l10n.expressiveShapes,
+          subtitle: animated
+              ? l10n.expressiveShapesSubtitle
+              : '${l10n.expressiveShapesSubtitle}\n'
+                    '${l10n.needsAnimatedMeasurements}',
+          value: animated && notifier.expressiveShapes,
+          onChanged: animated
+              ? (bool value) => notifier.expressiveShapes = value
+              : null,
         ),
         _SwitchTile(
           title: l10n.scientificChart,

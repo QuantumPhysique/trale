@@ -1184,12 +1184,12 @@
             }
         }
     },
-    "expressiveShapes": "ค่าการวัดแบบเคลื่อนไหวได้",
-    "@expressiveShapes": {
+    "animatedMeasurements": "ค่าการวัดแบบเคลื่อนไหวได้",
+    "@animatedMeasurements": {
         "description": "Title of the setting that animates the measurements in the line chart"
     },
-    "expressiveShapesSubtitle": "ทําให้แผนภูมิดูสนุกสนานขึ้นหน่อย",
-    "@expressiveShapesSubtitle": {
+    "animatedMeasurementsSubtitle": "ทําให้แผนภูมิดูสนุกสนานขึ้นหน่อย",
+    "@animatedMeasurementsSubtitle": {
         "description": "Subtitle of the animated measurements setting"
     },
     "chart": "แผนภูมิ",

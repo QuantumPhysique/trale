@@ -123,6 +123,9 @@ class Preferences extends QPPreferences {
   /// Default zoom level.
   final ZoomLevel defaultZoomLevel = ZoomLevel.all;
 
+  /// Default for animatedMeasurements.
+  final bool defaultAnimatedMeasurements = true;
+
   /// Default for expressiveShapes: plain dots.
   final bool defaultExpressiveShapes = false;
 
@@ -243,6 +246,9 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('zoomLevel')) {
       zoomLevel = defaultZoomLevel;
     }
+    if (override || !prefs.containsKey('animatedMeasurements')) {
+      animatedMeasurements = defaultAnimatedMeasurements;
+    }
     if (override || !prefs.containsKey('expressiveShapes')) {
       expressiveShapes = defaultExpressiveShapes;
     }
@@ -344,6 +350,9 @@ class Preferences extends QPPreferences {
         'backupInterval': QPBackupSetting<String>(
           defaultBackupInterval.name,
           isValid: (String value) => value.toBackupInterval() != null,
+        ),
+        'animatedMeasurements': QPBackupSetting<bool>(
+          defaultAnimatedMeasurements,
         ),
         'expressiveShapes': QPBackupSetting<bool>(defaultExpressiveShapes),
         'homeLayout': QPBackupSetting<String>(
