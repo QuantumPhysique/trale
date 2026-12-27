@@ -271,7 +271,7 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "on jäänud kaalueesmärgi saavutamiseni",
+    "targetWeightReachedIn": "on jäänud {weight} kaalueesmärgi saavutamiseni",
     "@targetWeightReachedIn": {
         "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
     },
@@ -1162,5 +1162,55 @@
     "chartStripesSubtitle": "Saad muuta kaaluandmeid diagrammilt lihtsamini loetavaks.",
     "@chartStripesSubtitle": {
         "description": "Subtitle of the chart stripes toggle."
+    },
+    "trend": "trend",
+    "@trend": {
+        "description": "Current speed of the weight trend, as in 'trend / week'"
+    },
+    "dailyFluctuation": "päevane kõikumine",
+    "@dailyFluctuation": {
+        "description": "Typical difference of a measurement from the weight trend"
+    },
+    "targetProgress": "edenemine",
+    "@targetProgress": {
+        "description": "Share of the way to the target weight already covered"
+    },
+    "weekdayPattern": "nädalane muster",
+    "@weekdayPattern": {
+        "description": "Mean difference of the measurements from the trend on each weekday"
+    },
+    "longestGap": "pikim vahemik",
+    "@longestGap": {
+        "description": "Longest run of days without a measurement"
+    },
+    "homeScreen": "Avavaade",
+    "@homeScreen": {
+        "description": "Title of the settings page for the stat cards above the chart"
+    },
+    "homeLayout": "Paigutus",
+    "@homeLayout": {
+        "description": "Heading of the layouts the stat cards above the chart can take"
+    },
+    "homeStatsHint": "Valimaks vahekaardi sisu, klõpsa seda.",
+    "@homeStatsHint": {
+        "description": "Hint below the preview of the stat cards above the chart"
+    },
+    "timeToTarget": "Aeg eesmärgini",
+    "@timeToTarget": {
+        "description": "Name of the stat with the time until the target weight is reached"
+    },
+    "defaultHomeStat": "Vaikimisi: {stat}",
+    "@defaultHomeStat": {
+        "description": "Entry for a stat card left to its default, which follows after the colon",
+        "placeholders": {
+            "stat": {
+                "type": "String",
+                "example": "Monthly trend"
+            }
+        }
+    },
+    "homeScreenSubtitle": "Vali graafiku kohal olevad statistilised andmed",
+    "@homeScreenSubtitle": {
+        "description": "Subtitle of the home screen settings"
     }
 }
