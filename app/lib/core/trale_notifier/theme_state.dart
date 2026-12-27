@@ -71,6 +71,12 @@ extension ThemeStateExtension on TraleNotifier {
     }
   }
 
+  /// Whether the scientific chart is available: only the physiological model
+  /// has a predictive band, and only around a smoothed curve.
+  bool get scientificChartAvailable =>
+      physiologicalModel &&
+      (autoStrength || interpolStrength != InterpolStrength.none);
+
   /// Layout of the stats above the chart.
   HomeLayout get homeLayout => _prefs.homeLayout;
 

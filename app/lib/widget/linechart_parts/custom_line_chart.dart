@@ -463,7 +463,7 @@ class _CustomLineChartState extends State<CustomLineChart>
     );
     final bool scientific = context.select<TraleNotifier, bool>(
       (TraleNotifier notifier) =>
-          notifier.scientificChart && notifier.physiologicalModel,
+          notifier.scientificChart && notifier.scientificChartAvailable,
     );
     final bool showBand = scientific && ip.hasBand && !widget.loadedFirst;
 

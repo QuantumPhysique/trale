@@ -862,6 +862,10 @@
     "@needsPhysiologicalModel": {
         "description": "Line under a setting that is greyed out because the physiological AI model is off"
     },
+    "needsSmoothing": "Not available without smoothing.",
+    "@needsSmoothing": {
+        "description": "Line under a setting that is greyed out because the smoothing strength is set to none"
+    },
     "strengthIsAutomatic": "Set automatically.",
     "@strengthIsAutomatic": {
         "description": "Line under the strength slider while it is greyed out because the automatic strength is on"
