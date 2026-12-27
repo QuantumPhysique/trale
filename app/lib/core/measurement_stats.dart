@@ -396,7 +396,7 @@ class MeasurementStats {
 
   /// get time until the trend enters [range]
   Duration? timeToTargetRange(TargetRange? range) {
-    if ((range == null) || (db.nMeasurements < 2)) {
+    if (range == null) {
       return null;
     }
 

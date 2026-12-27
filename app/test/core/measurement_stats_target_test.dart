@@ -41,6 +41,20 @@ void main() {
     });
   });
 
+  test('a single measurement can already be on target', () async {
+    await setUpWidgetTestDependencies(
+      measurements: dailyMeasurements((int daysAgo) => 75, days: 1),
+    );
+
+    final TargetRange range = WeightGoal.maintain.range(75);
+
+    expect(
+      MeasurementStats().timeToTargetRange(range),
+      const Duration(days: -1),
+    );
+    expect(MeasurementStats().daysInTargetRange(range), 1);
+  });
+
   test('the maintain goal ignores a stored target date', () async {
     final TraleNotifier notifier = await setUpWidgetTestDependencies(
       measurements: dailyMeasurements((int daysAgo) => 80 + 0.1 * daysAgo),
