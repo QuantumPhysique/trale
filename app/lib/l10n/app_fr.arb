@@ -1182,5 +1182,43 @@
     "longestGap": "plus long écart",
     "@longestGap": {
         "description": "Longest run of days without a measurement"
+    },
+    "profileAndTarget": "Profil et objectif",
+    "@profileAndTarget": {
+        "description": "Title of the settings page for the name, the height and the target weight"
+    },
+    "profileAndTargetSubtitle": "Nom, taille et objectif de poids",
+    "@profileAndTargetSubtitle": {
+        "description": "Subtitle of the profile and target settings"
+    },
+    "trendAndChart": "Tendance et graphique",
+    "@trendAndChart": {
+        "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
+    },
+    "trendAndChartSubtitle": "Réglez le lissage et le graphique",
+    "@trendAndChartSubtitle": {
+        "description": "Subtitle of the trend and chart settings"
+    },
+    "unitsAndDates": "Unités et dates",
+    "@unitsAndDates": {
+        "description": "Title of the settings page for the units and the date format"
+    },
+    "unitsAndDatesSubtitle": "Unités de mesure et format de date",
+    "@unitsAndDatesSubtitle": {
+        "description": "Subtitle of the units and dates settings"
+    },
+    "statsBasisHint": "Source des statistiques : {sourceName}. Vous pouvez modifier ce choix dans les paramètres, sous « {page} ».",
+    "@statsBasisHint": {
+        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
+        "placeholders": {
+            "sourceName": {
+                "type": "String",
+                "example": "interpolation"
+            },
+            "page": {
+                "type": "String",
+                "example": "Trend & chart"
+            }
+        }
     }
 }

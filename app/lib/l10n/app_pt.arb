@@ -1056,5 +1056,43 @@
     "healthConnectBusy": "Já está em curso uma sincronização. Por favor, tente novamente dentro de momentos.",
     "@healthConnectBusy": {
         "description": "Message shown when a sync or import is triggered while another one is still running"
+    },
+    "profileAndTarget": "Perfil e meta",
+    "@profileAndTarget": {
+        "description": "Title of the settings page for the name, the height and the target weight"
+    },
+    "profileAndTargetSubtitle": "Seu nome, altura e peso alvo",
+    "@profileAndTargetSubtitle": {
+        "description": "Subtitle of the profile and target settings"
+    },
+    "trendAndChart": "Tendência e gráfico",
+    "@trendAndChart": {
+        "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
+    },
+    "trendAndChartSubtitle": "Defina a suavização e o gráfico",
+    "@trendAndChartSubtitle": {
+        "description": "Subtitle of the trend and chart settings"
+    },
+    "unitsAndDates": "Unidades e datas",
+    "@unitsAndDates": {
+        "description": "Title of the settings page for the units and the date format"
+    },
+    "unitsAndDatesSubtitle": "Defina unidades e formato da data",
+    "@unitsAndDatesSubtitle": {
+        "description": "Subtitle of the units and dates settings"
+    },
+    "statsBasisHint": "As estatísticas são baseadas em {sourceName}. Você pode alterar isso nas configurações, em “{page}”.",
+    "@statsBasisHint": {
+        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
+        "placeholders": {
+            "sourceName": {
+                "type": "String",
+                "example": "interpolation"
+            },
+            "page": {
+                "type": "String",
+                "example": "Trend & chart"
+            }
+        }
     }
 }

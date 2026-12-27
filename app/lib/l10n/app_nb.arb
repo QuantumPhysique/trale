@@ -325,5 +325,43 @@
     "firstDay": "Første dagen",
     "@firstDay": {
         "description": "First displayed day of the week"
+    },
+    "profileAndTarget": "Profil og mål",
+    "@profileAndTarget": {
+        "description": "Title of the settings page for the name, the height and the target weight"
+    },
+    "profileAndTargetSubtitle": "Navn, høyde og målvekt",
+    "@profileAndTargetSubtitle": {
+        "description": "Subtitle of the profile and target settings"
+    },
+    "trendAndChart": "Trend og diagram",
+    "@trendAndChart": {
+        "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
+    },
+    "trendAndChartSubtitle": "Velg utjevning og diagramstil",
+    "@trendAndChartSubtitle": {
+        "description": "Subtitle of the trend and chart settings"
+    },
+    "unitsAndDates": "Enheter og datoer",
+    "@unitsAndDates": {
+        "description": "Title of the settings page for the units and the date format"
+    },
+    "unitsAndDatesSubtitle": "Velg enheter og datoformat",
+    "@unitsAndDatesSubtitle": {
+        "description": "Subtitle of the units and dates settings"
+    },
+    "statsBasisHint": "Statistikken er basert på {sourceName}. Du kan endre dette i innstillingene under «{page}».",
+    "@statsBasisHint": {
+        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
+        "placeholders": {
+            "sourceName": {
+                "type": "String",
+                "example": "interpolation"
+            },
+            "page": {
+                "type": "String",
+                "example": "Trend & chart"
+            }
+        }
     }
 }

@@ -4,13 +4,15 @@ import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/pages/about.dart';
 import 'package:trale/pages/faq.dart';
+import 'package:trale/pages/settings_chart.dart';
 import 'package:trale/pages/settings_export.dart';
 import 'package:trale/pages/settings_health_connect.dart';
 import 'package:trale/pages/settings_home_screen.dart';
 import 'package:trale/pages/settings_language.dart';
-import 'package:trale/pages/settings_personalization.dart';
+import 'package:trale/pages/settings_profile.dart';
 import 'package:trale/pages/settings_reminder.dart';
 import 'package:trale/pages/settings_theme.dart';
+import 'package:trale/pages/settings_units.dart';
 import 'package:trale/widget/sinewave.dart';
 
 /// Settings overview page.
@@ -40,16 +42,28 @@ class SettingsOverviewPage extends StatelessWidget {
           title: l10n.customization,
           tiles: <QPSettingsTile>[
             QPSettingsTile(
-              icon: PhosphorIconsDuotone.faders,
-              title: l10n.personalizationTitle,
-              subtitle: l10n.personalizationSubtitle,
-              pageBuilder: (_) => const PersonalizationSettingsPage(),
+              icon: PhosphorIconsDuotone.user,
+              title: l10n.profileAndTarget,
+              subtitle: l10n.profileAndTargetSubtitle,
+              pageBuilder: (_) => const ProfileSettingsPage(),
+            ),
+            QPSettingsTile(
+              icon: PhosphorIconsDuotone.chartLine,
+              title: l10n.trendAndChart,
+              subtitle: l10n.trendAndChartSubtitle,
+              pageBuilder: (_) => const ChartSettingsPage(),
             ),
             QPSettingsTile(
               icon: PhosphorIconsDuotone.layout,
               title: l10n.homeScreen,
               subtitle: l10n.homeScreenSubtitle,
               pageBuilder: (_) => const HomeScreenSettingsPage(),
+            ),
+            QPSettingsTile(
+              icon: PhosphorIconsDuotone.ruler,
+              title: l10n.unitsAndDates,
+              subtitle: l10n.unitsAndDatesSubtitle,
+              pageBuilder: (_) => const UnitsSettingsPage(),
             ),
             QPSettingsTile(
               icon: PhosphorIconsDuotone.palette,

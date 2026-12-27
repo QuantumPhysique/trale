@@ -198,8 +198,9 @@ class _StatsScreen extends State<StatsScreen>
                                     SizedBox(width: QPTheme.of(ctx)!.padding),
                                     Expanded(
                                       child: Text(
-                                        l10n.statsHintBanner(
+                                        l10n.statsBasisHint(
                                           sourceName: sourceName,
+                                          page: l10n.trendAndChart,
                                         ),
                                         style: Theme.of(ctx)
                                             .textTheme

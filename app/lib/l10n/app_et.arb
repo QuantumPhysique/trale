@@ -1212,5 +1212,43 @@
     "homeScreenSubtitle": "Vali graafiku kohal olevad statistilised andmed",
     "@homeScreenSubtitle": {
         "description": "Subtitle of the home screen settings"
+    },
+    "profileAndTarget": "Profiil ja eesmärk",
+    "@profileAndTarget": {
+        "description": "Title of the settings page for the name, the height and the target weight"
+    },
+    "profileAndTargetSubtitle": "Nimi, pikkus ja kaalueesmärk",
+    "@profileAndTargetSubtitle": {
+        "description": "Subtitle of the profile and target settings"
+    },
+    "trendAndChart": "Trend ja diagramm",
+    "@trendAndChart": {
+        "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
+    },
+    "trendAndChartSubtitle": "Vali silumine ja diagrammi stiil",
+    "@trendAndChartSubtitle": {
+        "description": "Subtitle of the trend and chart settings"
+    },
+    "unitsAndDates": "Ühikud ja kuupäevad",
+    "@unitsAndDates": {
+        "description": "Title of the settings page for the units and the date format"
+    },
+    "unitsAndDatesSubtitle": "Vali ühikud ja kuupäeva vorming",
+    "@unitsAndDatesSubtitle": {
+        "description": "Subtitle of the units and dates settings"
+    },
+    "statsBasisHint": "Statistika põhineb {sourceName} andmetel. Seda saab muuta seadistuste lehel „{page}“.",
+    "@statsBasisHint": {
+        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
+        "placeholders": {
+            "sourceName": {
+                "type": "String",
+                "example": "interpolation"
+            },
+            "page": {
+                "type": "String",
+                "example": "Trend & chart"
+            }
+        }
     }
 }

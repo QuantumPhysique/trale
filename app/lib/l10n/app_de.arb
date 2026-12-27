@@ -297,10 +297,6 @@
     "@target": {
         "description": "Short label for target weight."
     },
-    "personalization": "Personalisierung",
-    "@personalization": {
-        "description": "personalization"
-    },
     "name": "Name",
     "@name": {
         "description": "Name"
@@ -354,14 +350,6 @@
     "customization": "Personalisierung",
     "@customization": {
         "description": "Customization section title"
-    },
-    "personalizationTitle": "Personalisierung",
-    "@personalizationTitle": {
-        "description": "Personalization settings title"
-    },
-    "personalizationSubtitle": "Passe deine Erfahrung an",
-    "@personalizationSubtitle": {
-        "description": "Personalization settings subtitle"
     },
     "themeSubtitle": "Farbschema festlegen",
     "@themeSubtitle": {
@@ -711,13 +699,17 @@
     "@statsSourceExplanation": {
         "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
     },
-    "statsHintBanner": "Statistiken basieren auf {sourceName}. Du kannst das in den Einstellungen ändern.",
-    "@statsHintBanner": {
-        "description": "Hint banner on the stats screen telling the user what the stats are based on.",
+    "statsBasisHint": "Statistiken basieren auf {sourceName}. Du kannst das in den Einstellungen unter „{page}“ ändern.",
+    "@statsBasisHint": {
+        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
         "placeholders": {
             "sourceName": {
                 "type": "String",
                 "example": "interpolation"
+            },
+            "page": {
+                "type": "String",
+                "example": "Trend & chart"
             }
         }
     },
@@ -979,6 +971,30 @@
     "longestGap": "längste Pause",
     "@longestGap": {
         "description": "Longest run of days without a measurement"
+    },
+    "profileAndTarget": "Profil & Ziel",
+    "@profileAndTarget": {
+        "description": "Title of the settings page for the name, the height and the target weight"
+    },
+    "profileAndTargetSubtitle": "Name, Größe und Zielgewicht",
+    "@profileAndTargetSubtitle": {
+        "description": "Subtitle of the profile and target settings"
+    },
+    "trendAndChart": "Trend & Diagramm",
+    "@trendAndChart": {
+        "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
+    },
+    "trendAndChartSubtitle": "Glättung und Stil des Diagramms",
+    "@trendAndChartSubtitle": {
+        "description": "Subtitle of the trend and chart settings"
+    },
+    "unitsAndDates": "Einheiten & Datum",
+    "@unitsAndDates": {
+        "description": "Title of the settings page for the units and the date format"
+    },
+    "unitsAndDatesSubtitle": "Einheiten und Datumsformat festlegen",
+    "@unitsAndDatesSubtitle": {
+        "description": "Subtitle of the units and dates settings"
     },
     "homeScreen": "Startbildschirm",
     "homeScreenSubtitle": "Wähle die Statistiken über dem Diagramm",
