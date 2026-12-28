@@ -569,14 +569,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "ไอคอนของแอปกำลังแสดงถึงอะไร?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
-    "faq_a3": "หมาป่าที่กำลังนั่งเห่าหอนพร้อมด้วยหางที่ถูกบังโดยตัวอักษร 't' และตัวอักษร 'r'",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
     "faq_q4": "ฉันสามารถระบุน้ำหนักเป้าหมายต่ำกว่า 50 kg / 110 lb / 7.9 st หรือไม่?",
     "@faq_q4": {
         "description": "Can I enter a target weight below 50kg / 110 lb / 7.9 st?"

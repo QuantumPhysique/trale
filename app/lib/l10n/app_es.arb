@@ -87,10 +87,6 @@
     "@faq_q1": {
         "description": "The feature/function X is missing. When will it be implemented?"
     },
-    "faq_q3": "¿Qué muestra el icono de la aplicación?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
     "faq_a2": "¡Por supuesto! Simplemente presiona en el icono a continuación.",
     "@faq_a2": {
         "description": "Yes for sure! Simple press the icon below."
@@ -324,10 +320,6 @@
     "target_weight_warning": "La anorexia es una enfermedad grave que se está convirtiendo cada vez más en un problema para la sociedad en su conjunto, en parte debido a los numerosos ejemplos negativos que aparecen en las redes sociales. Para apoyar los esfuerzos de prevención, no permitimos pesos objetivo inferiores a 50 kg / 110 lb / 7,9 st ni IMC inferiores a 18,5.",
     "@target_weight_warning": {
         "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. As part of our contribution to prevention, no target weight below 50kg / 110 lb / 7.9 st is possible."
-    },
-    "faq_a3": "Un lobo aullador sentado, con la cola parcialmente oculta por la letra \"t\", y la letra \"r\".",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
     },
     "never": "nunca",
     "@never": {

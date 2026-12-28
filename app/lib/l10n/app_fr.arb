@@ -216,10 +216,6 @@
     "@faq_a2": {
         "description": "Yes for sure! Simple press the icon below."
     },
-    "faq_q3": "Que représente l'icône de l'application ?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
     "stats": "Statistiques",
     "@stats": {
         "description": "Header for statistics section"
@@ -316,10 +312,6 @@
     "faq_a2_widget": "Revenir à l'écran de présentation",
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
-    },
-    "faq_a3": "Un loup assis qui hurle, sa queue étant partiellement cachée par les lettres « t » et « r ».",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
     },
     "target_weight_warning": "L'anorexie est une maladie grave qui devient un problème de société de plus en plus grave, en partie à cause des mauvais exemples présents sur les réseaux sociaux. Afin de faire notre part de prévention sur ce sujet, il est impossible de définir un objectif de poids inférieur à 50kg / 110 lb / 7.9 st.",
     "@target_weight_warning": {

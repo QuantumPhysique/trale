@@ -251,10 +251,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "Mis paistab rakenduse ikoonil?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
     "min": "väikseim",
     "@min": {
         "description": "Shorthand for minimum."
@@ -400,10 +396,6 @@
     "faq_a1": "Me arendame ja haldame rakendust oma vabast ajast ning proovime seda hoida napi ja lihtsana. Usume, et liiga paljude võimaluste lisamine teeks rakenduse kehvemini kasutatavaks. Aga kui arvad, et midagi väga olulist on puudu, siis palun koosta vastav kirjeldus või konkreetne päring uue koodi lisamiseks.",
     "@faq_a1": {
         "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
-    },
-    "faq_a3": "Seal on üks ulguv hunt, mille saba varjavad osaliselt „t“ ja „r“ tähed.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
     },
     "target_weight_warning": "Anoreksia on tõsine haigus, mis on meie ühiskondades levinud ja märgatavaks probleemiks. Osaliselt on selles süüdi sotsiaalmeedia, kust võib leida palju negatiivseid näiteid. Toetamaks ennetustegevust me ei võimalda sisestada kaalueesmärki alla 50 kg (110 lb / 7.9 st) või pikkuse ja kaalu kombinatsiooni, millest johtuv kehamassiindeks on alla 18,5.",
     "@target_weight_warning": {

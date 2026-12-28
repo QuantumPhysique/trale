@@ -620,14 +620,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "What is the app icon showing?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
-    "faq_a3": "A howling wolf sitting, its tail partially hidden by the letter 't', and the letter 'r'.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
     "faq_q4": "Can I enter a target weight below 50 kg / 110 lb / 7.9 st?",
     "@faq_q4": {
         "description": "Can I enter a target weight below 50 kg / 110 lb / 7.9 st?"
@@ -1410,5 +1402,21 @@
     "tracked": "Tracked",
     "@tracked": {
         "description": "Name of a stat card with the time since the first measurement, as in 'Tracked' / '14' / 'months'"
+    },
+    "aboutSlogan": "body weight diary",
+    "@aboutSlogan": {
+        "description": "Slogan below the app name in the logo of the about page"
+    },
+    "aboutSimple": "simple",
+    "@aboutSimple": {
+        "description": "First of three words describing the app in the logo of the about page"
+    },
+    "aboutStylish": "stylish",
+    "@aboutStylish": {
+        "description": "Second of three words describing the app in the logo of the about page"
+    },
+    "aboutSecure": "secure",
+    "@aboutSecure": {
+        "description": "Third of three words describing the app in the logo of the about page"
     }
 }

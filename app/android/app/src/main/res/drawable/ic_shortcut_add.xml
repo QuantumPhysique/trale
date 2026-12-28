@@ -1,7 +1,7 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Matches the background of the app icon. -->
     <background>
-        <color android:color="#FFFFF1EF" />
+        <color android:color="#FFF0FBFF" />
     </background>
     <!-- The launcher shows only the middle 72 of the 108 dp. -->
     <foreground>
@@ -16,7 +16,7 @@
                 android:translateX="30"
                 android:translateY="30">
                 <path
-                    android:fillColor="#FF03202E"
+                    android:fillColor="#FF00658B"
                     android:pathData="M18,13h-5v5h-2v-5H6v-2h5V6h2v5h5z" />
             </group>
         </vector>
