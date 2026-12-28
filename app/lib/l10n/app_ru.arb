@@ -231,10 +231,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "Что показывает иконка приложения?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
     "edit": "Редактировать",
     "@edit": {
         "description": "edit"
@@ -358,10 +354,6 @@
     "targetWeightReached": "Поздравляем, вы достигли своего целевого веса!",
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
-    },
-    "faq_a3": "На иконке изображён воющий волк, его хвост частично перекрывает букву 't' и 'r'.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
     },
     "measurementFrequency": "Частота измерения",
     "@measurementFrequency": {

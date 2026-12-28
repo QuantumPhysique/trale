@@ -9,15 +9,15 @@ QPBentoCard iconHeroCard({
 }) {
   return QPBentoCard.shaped(
     span: 4,
-    backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
+    backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
     delayInMilliseconds: delayInMilliseconds,
     m3eShape: shape,
     rotateDuration: const Duration(seconds: 60),
     onTap: onTap,
     child: LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) => Padding(
-        padding: EdgeInsets.only(bottom: constraints.maxHeight * 0.1),
-        child: const IconHeroStatScreen(),
+        padding: EdgeInsets.symmetric(vertical: constraints.maxHeight * 0.05),
+        child: const TraleMark(),
       ),
     ),
   );

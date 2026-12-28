@@ -1,32 +1,41 @@
+import 'dart:ui';
+
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/core/l10n_extension.dart';
+import 'package:trale/widget/sinewave.dart';
 
-/// Icon color mapper for trale SVG icons.
-class TraleIconColorMapper implements ColorMapper {
+/// Colors of the trale mark, in the lightness steps of the app icon.
+extension TraleMarkColors on ColorScheme {
+  static const double _secondaryOffset = 0.4;
+
+  /// Color of the secondary bars: primary, lighter in light and darker in dark
+  /// mode.
+  Color get markSecondary {
+    final HSLColor hsl = HSLColor.fromColor(primary);
+    final double offset = brightness == Brightness.light
+        ? _secondaryOffset
+        : -_secondaryOffset;
+    return hsl
+        .withLightness(clampDouble(hsl.lightness + offset, 0, 1))
+        .toColor();
+  }
+}
+
+/// Maps the two colors of the trale mark to those of the theme.
+class TraleMarkColorMapper implements ColorMapper {
   /// Constructor.
-  const TraleIconColorMapper({
-    required this.bgColor,
-    required this.wolfColor,
-    required this.titleColor,
-    required this.sloganColor,
-  });
+  const TraleMarkColorMapper({required this.primary, required this.secondary});
 
-  static const Color _defaultBgColor = Color(0xFFFFF1EF);
-  static const Color _defaultWolfColor = Color(0xFF00658B);
-  static const Color _defaultTitleColor = Color(0xFF001D2C);
-  static const Color _defaultSloganColor = Color(0xFFFFDBCE);
+  static const Color _defaultPrimary = Color(0xFF00658B);
+  static const Color _defaultSecondary = Color(0xFF57D2FF);
 
-  /// Background color.
-  final Color bgColor;
+  /// Color of the bars forming the trend.
+  final Color primary;
 
-  /// Wolf color.
-  final Color wolfColor;
-
-  /// Title color.
-  final Color titleColor;
-
-  /// Slogan color.
-  final Color sloganColor;
+  /// Color of the bars around the trend.
+  final Color secondary;
 
   @override
   Color substitute(
@@ -34,86 +43,147 @@ class TraleIconColorMapper implements ColorMapper {
     String elementName,
     String attributeName,
     Color color,
-  ) {
-    if (color == _defaultBgColor) {
-      return bgColor;
-    } else if (color == _defaultWolfColor) {
-      return wolfColor;
-    } else if (color == _defaultTitleColor) {
-      return titleColor;
-    } else if (color == _defaultSloganColor) {
-      return sloganColor;
-    }
-
-    return color;
-  }
+  ) => switch (color) {
+    _defaultPrimary => primary,
+    _defaultSecondary => secondary,
+    _ => color,
+  };
 }
 
-/// Hero with icon for drawer
-class IconHero extends StatefulWidget {
-  /// constructor
-  const IconHero({super.key});
-
-  @override
-  State<IconHero> createState() => _IconHeroState();
-}
-
-class _IconHeroState extends State<IconHero> {
-  /// path to rive file
-  static const String assetName = 'assets/trale_icon_extended.svg';
+/// The trale mark in the colors of the theme.
+class TraleMark extends StatelessWidget {
+  /// Constructor.
+  const TraleMark({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme ctheme = Theme.of(context).colorScheme;
+    final ColorScheme colors = Theme.of(context).colorScheme;
+    return SvgPicture(
+      SvgAssetLoader(
+        'assets/trale_icon.svg',
+        colorMapper: TraleMarkColorMapper(
+          primary: colors.primary,
+          secondary: colors.markSecondary,
+        ),
+      ),
+    );
+  }
+}
+
+/// Logo of the about page: the mark beside the name with an animated wave, the
+/// slogan and three words on chips.
+class IconHero extends StatelessWidget {
+  /// Constructor.
+  const IconHero({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme colors = Theme.of(context).colorScheme;
+    final TextTheme textTheme = Theme.of(context).textTheme;
+    final List<String> words = <String>[
+      context.l10n.aboutSimple,
+      context.l10n.aboutStylish,
+      context.l10n.aboutSecure,
+    ];
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final double width = constraints.maxWidth.isFinite
-            ? constraints.maxWidth
-            : MediaQuery.of(context).size.width;
-        return SvgPicture(
-          SvgAssetLoader(
-            assetName,
-            colorMapper: TraleIconColorMapper(
-              bgColor: ctheme.surfaceBright,
-              wolfColor: ctheme.primary,
-              titleColor: ctheme.onSurface,
-              sloganColor: ctheme.secondaryContainer,
+        final double markSize = (constraints.maxWidth - QPLayout.space) / 3;
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(QPLayout.borderRadius),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: QPLayout.space,
+              children: <Widget>[
+                _HeroTile(
+                  color: colors.surfaceBright,
+                  child: SizedBox.square(
+                    dimension: markSize,
+                    child: const Padding(
+                      padding: EdgeInsets.all(QPLayout.smallPadding),
+                      child: TraleMark(),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Column(
+                    spacing: QPLayout.space,
+                    children: <Widget>[
+                      Expanded(
+                        child: _HeroTile(
+                          color: colors.surfaceBright,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              Text(
+                                'trale',
+                                style: textTheme.sporty.displaySmall?.onSurface(
+                                  context,
+                                ),
+                              ),
+                              const FractionallySizedBox(
+                                widthFactor: 0.5,
+                                child: SineWave.thin(),
+                              ),
+                              Text(
+                                context.l10n.aboutSlogan,
+                                style: textTheme.titleMedium?.onSurface(
+                                  context,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: QPLayout.space,
+                          children: <Widget>[
+                            for (final String word in words)
+                              Expanded(
+                                child: _HeroTile(
+                                  color: colors.secondaryContainer,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(
+                                      QPLayout.smallPadding,
+                                    ),
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(
+                                        word,
+                                        style: textTheme.titleMedium
+                                            ?.onSecondaryContainer(context),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-          width: width,
-          fit: BoxFit.contain,
         );
       },
     );
   }
 }
 
-/// Hero with icon for drawer
-class IconHeroStatScreen extends StatefulWidget {
-  /// constructor
-  const IconHeroStatScreen({super.key});
+class _HeroTile extends StatelessWidget {
+  const _HeroTile({required this.color, required this.child});
+
+  final Color color;
+  final Widget child;
 
   @override
-  State<IconHeroStatScreen> createState() => _IconHeroStatScreenState();
-}
-
-class _IconHeroStatScreenState extends State<IconHeroStatScreen> {
-  /// path to rive file
-  static const String assetName = 'assets/trale_icon.svg';
-
-  @override
-  Widget build(BuildContext context) {
-    final ColorScheme ctheme = Theme.of(context).colorScheme;
-    return SvgPicture(
-      SvgAssetLoader(
-        assetName,
-        colorMapper: TraleIconColorMapper(
-          bgColor: ctheme.onSurface,
-          wolfColor: ctheme.primary,
-          titleColor: ctheme.onSurface,
-          sloganColor: ctheme.primary,
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: ShapeDecoration(color: color, shape: QPLayout.innerBorderShape),
+    child: Center(child: child),
+  );
 }

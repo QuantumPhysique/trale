@@ -256,14 +256,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "Co pokazuje ikona aplikacji?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
-    "faq_a3": "Siedzącego, wyjącego wilka, częściowo zasłoniętego przez litery 't' oraz 'r'.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
     "faq_q1": "Nie ma funkcji X. Kiedy zostanie zaimplementowana?",
     "@faq_q1": {
         "description": "The feature/function X is missing. When will it be implemented?"

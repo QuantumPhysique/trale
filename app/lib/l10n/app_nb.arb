@@ -132,10 +132,6 @@
     "@skip": {
         "description": "Skip onboarding screen."
     },
-    "faq_q3": "Hva viser programikonet?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
     "startApp": "Start",
     "@startApp": {
         "description": "Press to start the app."
@@ -219,10 +215,6 @@
     "faq_a2": "Ja. Trykk på ikonet nedenfor.",
     "@faq_a2": {
         "description": "Yes for sure! Simple press the icon below."
-    },
-    "faq_a3": "En ulv som sitter, og bokstaven «r» der halen er delvis skjult av bokstaven «t».",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
     },
     "faqtext": "Her finner du svar på ofte stilte spørsmål. Hvis du har andre kan du bruke vårt GitHub-kodelager.",
     "@faqtext": {

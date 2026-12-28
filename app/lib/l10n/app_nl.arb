@@ -327,14 +327,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "Wat betekend de app icoon?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
-    "faq_a3": "Een zittende huilende wolf met zijn staart gedeeltelijk verborgen door de letter 't' en de letter 'r'.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
     "target_weight_warning": "Anorexia is een ernstige ziekte die, mede door de vele negatieve voorbeelden op sociale media, steeds meer een probleem wordt voor de samenleving als geheel. Als onderdeel van onze bijdrage aan preventie is een streefgewicht lager dan 50 Kg / 110 lb / 7,9 st niet mogelijk.",
     "@target_weight_warning": {
         "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. As part of our contribution to prevention, no target weight below 50kg / 110 lb / 7.9 st is possible."

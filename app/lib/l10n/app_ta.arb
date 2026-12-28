@@ -48,10 +48,6 @@
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"
     },
-    "faq_a3": "ஒரு அலறல் ஓநாய் உட்கார்ந்து, அதன் வால் ஓரளவு 'டி' என்ற எழுத்துக்களால் மறைக்கப்பட்டுள்ளது, மற்றும் 'ஆர்' என்ற எழுத்து.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
     "targetWeightReachedIn": "இலக்கு எடையை அடைய மீதம்",
     "@targetWeightReachedIn": {
         "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
@@ -409,10 +405,6 @@
     "faq_a2_widget": "துவக்க திரைக்குத் திரும்புக",
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
-    },
-    "faq_q3": "பயன்பாட்டு படவுரு என்ன காட்டுகிறது?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
     },
     "target_weight_warning": "அனோரெக்ஸியா என்பது ஒரு தீவிர நோயாகும், இது ஒட்டுமொத்த சமூகத்திற்கும் அதிகரித்து வரும் ஒரு பிரச்சனையாக மாறி வருகிறது, இதற்குச் சமூக ஊடகங்களில் உள்ள பல எதிர்மறை உதாரணங்கள் ஓரளவு காரணமாகும். தடுப்பு முயற்சிகளை ஆதரிக்க, 50 கிலோ / 110 பவுண்டு / 7.9 எச்டிகளுக்குக் குறைவான இலக்கு எடைகள் மற்றும் 18.5 க்குக் குறைவான பிஎம்ஐ ஆகியவற்றை நாங்கள் அனுமதிப்பதில்லை.",
     "@target_weight_warning": {

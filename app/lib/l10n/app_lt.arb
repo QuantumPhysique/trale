@@ -220,10 +220,6 @@
     "@faq_q1": {
         "description": "The feature/function X is missing. When will it be implemented?"
     },
-    "faq_q3": "Kas ant programos piktogramos?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
     "achievements": "Pasiekimai",
     "@achievements": {
         "description": "achievements"
@@ -317,10 +313,6 @@
     "faq_a2_widget": "Grįžti į įvadinį ekraną",
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
-    },
-    "faq_a3": "Sėdinti vilką ir raidę \"r\", o jo uodegą iš dalies slepia raidę \"t\".",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
     },
     "target_weight_warning": "Anoreksija yra rimta liga, kuri vis dažniau tampa visos visuomenės problema, iš dalies dėl daugybės neigiamų pavyzdžių socialinėje žiniasklaidoje. Prisidėdami prie prevencijos, apribojome galimybę siekti mažesnio nei 50 kg / 110 svarų / 7,9 st. svorio.",
     "@target_weight_warning": {

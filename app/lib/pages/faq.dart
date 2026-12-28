@@ -16,7 +16,6 @@ class FAQ extends StatelessWidget {
       entries: <QPFAQEntry>[
         QPFAQEntry(question: l10n.faq_q1, answer: l10n.faq_a1),
         QPFAQEntry(question: l10n.faq_q4, answer: l10n.faq_a4),
-        QPFAQEntry(question: l10n.faq_q3, answer: l10n.faq_a3),
       ],
       headerWidget: QPSettingsBanner(
         leadingIcon: PhosphorIconsBold.githubLogo,

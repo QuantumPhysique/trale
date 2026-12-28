@@ -124,14 +124,6 @@
     "@faq_a2": {
         "description": "Yes for sure! Simple press the icon below."
     },
-    "faq_q3": "Uygulama simgesi neyi gösteriyor?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
-    "faq_a3": "Uluyan bir kurt oturuyor, kuyruğu kısmen 't' harfi ve 'r' harfi tarafından gizlenmiş.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
     "achievements": "Başarılar",
     "@achievements": {
         "description": "achievements"

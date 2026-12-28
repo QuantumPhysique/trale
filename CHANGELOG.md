@@ -15,6 +15,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added Features and Improvements 🙌:
+- New app icon
 - Adapted to tablets and foldables, with the navigation at the side, settings next to their pages, more statistics at a glance, the measurement list beside the chart and as many chart labels as fit
 - The Health Connect settings now look like the other settings
 - True black now also covers the settings and the navigation bar

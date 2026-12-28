@@ -136,14 +136,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "Co zobrazuje ikona aplikace?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
-    "faq_a3": "Sedící vyjící vlk, jehož ocas je částečně zakryt písmenem „t“ a písmeno „r“.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
     "factoryResetDialog": "Obnovení výchozího nastavení aplikace? Tím se odstraní všechna nastavení a přidaná měření. Tato akce je nevratná.",
     "@factoryResetDialog": {
         "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
