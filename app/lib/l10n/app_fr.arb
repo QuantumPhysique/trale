@@ -1141,12 +1141,12 @@
     "@chartStripesSubtitle": {
         "description": "Subtitle of the chart stripes toggle."
     },
-    "expressiveShapes": "mesures animées",
-    "@expressiveShapes": {
+    "animatedMeasurements": "mesures animées",
+    "@animatedMeasurements": {
         "description": "Title of the setting that animates the measurements in the line chart"
     },
-    "expressiveShapesSubtitle": "Rendre le graphique un peu plus ludique.",
-    "@expressiveShapesSubtitle": {
+    "animatedMeasurementsSubtitle": "Rendre le graphique un peu plus ludique.",
+    "@animatedMeasurementsSubtitle": {
         "description": "Subtitle of the animated measurements setting"
     },
     "note": "Note",
@@ -1220,5 +1220,17 @@
                 "example": "Trend & chart"
             }
         }
+    },
+    "expressiveShapes": "Formes expressives",
+    "@expressiveShapes": {
+        "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
+    },
+    "expressiveShapesSubtitle": "Des formes qui tournent à la place des points quand vous zoomez.",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
+    },
+    "needsAnimatedMeasurements": "Disponible uniquement avec les mesures animées.",
+    "@needsAnimatedMeasurements": {
+        "description": "Line under a setting that is greyed out because the animated measurements are off"
     }
 }

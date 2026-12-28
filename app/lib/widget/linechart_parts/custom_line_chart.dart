@@ -265,8 +265,8 @@ class _CustomLineChartState extends State<CustomLineChart>
 
   late AnimationController _viewAnim;
 
-  // Drives the expressive shapes and their wave while they are on; zoomed
-  // out, it pauses between the waves, when nothing moves.
+  // Drives the wave through the measurements and their expressive shapes;
+  // without shapes, it pauses between the waves, when nothing moves.
   late final Ticker _shapeTicker;
   double _shapeSeconds = 0;
   // [_shapeSeconds] when the ticker last started, as a restarted ticker
@@ -283,6 +283,9 @@ class _CustomLineChartState extends State<CustomLineChart>
   final GlobalKey _chartPaintKey = GlobalKey();
 
   // The setting is on and the system does not ask to remove animations.
+  bool _animated = false;
+
+  // The setting that draws animated measurements as shapes.
   bool _expressive = false;
 
   void _onShapeTick(Duration elapsed) {
@@ -292,8 +295,8 @@ class _CustomLineChartState extends State<CustomLineChart>
     final bool wasWaving = _shapeCycle.isWaving(_shapeSeconds);
     _shapeCycle.advance(seconds);
     _shapeSeconds = seconds;
-    // Zoomed out, the dots move only while the wave passes; one more frame
-    // after it puts them back to rest.
+    // Plain dots move only while the wave passes; one more frame after it
+    // puts them back to rest.
     if (_showsShapes || wasWaving || _shapeCycle.isWaving(seconds)) {
       _chartPaintKey.currentContext?.findRenderObject()?.markNeedsPaint();
       return;
@@ -313,8 +316,10 @@ class _CustomLineChartState extends State<CustomLineChart>
     );
   }
 
-  /// Whether the view is narrow enough to draw measurements as shapes.
-  bool get _showsShapes => maxX - minX <= _maxExpressiveRangeInMs;
+  /// Whether animated measurements are drawn as shapes, for which the view has
+  /// to be narrow enough.
+  bool get _showsShapes =>
+      _expressive && maxX - minX <= _maxExpressiveRangeInMs;
 
   void _startShapeTicker() {
     _shapeWake?.cancel();
@@ -325,7 +330,7 @@ class _CustomLineChartState extends State<CustomLineChart>
 
   void _syncShapeTicker() {
     final bool running = _shapeTicker.isActive || _shapeWake != null;
-    if (!_expressive) {
+    if (!_animated) {
       if (running) {
         _shapeWake?.cancel();
         _shapeWake = null;
@@ -336,7 +341,7 @@ class _CustomLineChartState extends State<CustomLineChart>
       }
       return;
     }
-    // Zoomed in while paused for the next wave, the shapes spin at once.
+    // Shapes that appear while paused for the next wave spin at once.
     if (!_shapeTicker.isActive && (!running || _showsShapes)) {
       _startShapeTicker();
     }
@@ -427,9 +432,11 @@ class _CustomLineChartState extends State<CustomLineChart>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _expressive =
-        Provider.of<TraleNotifier>(context).expressiveShapes &&
+    final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
+    _animated =
+        notifier.animatedMeasurements &&
         !MediaQuery.disableAnimationsOf(context);
+    _expressive = notifier.expressiveShapes;
     _syncShapeTicker();
   }
 
@@ -1151,7 +1158,7 @@ class _CustomLineChartState extends State<CustomLineChart>
                       double scale = 1;
                       // Dots outside the view are clipped, so their shapes
                       // need not be computed.
-                      if (_expressive &&
+                      if (_animated &&
                           minX < maxX &&
                           spot.x >= minX &&
                           spot.x <= maxX) {

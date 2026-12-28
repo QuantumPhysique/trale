@@ -26,7 +26,19 @@ extension ThemeStateExtension on TraleNotifier {
     }
   }
 
-  /// Whether the chart draws measurements as spinning, morphing shapes.
+  /// Whether a wave runs through the measurements in the chart now and then.
+  bool get animatedMeasurements => _prefs.animatedMeasurements;
+
+  /// Sets whether a wave runs through the measurements in the chart.
+  set animatedMeasurements(bool value) {
+    if (value != _prefs.animatedMeasurements) {
+      _prefs.animatedMeasurements = value;
+      notify;
+    }
+  }
+
+  /// Whether the chart draws animated measurements as spinning, morphing
+  /// shapes.
   bool get expressiveShapes => _prefs.expressiveShapes;
 
   /// Set whether the chart draws measurements as expressive shapes.
