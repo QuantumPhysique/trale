@@ -48,8 +48,8 @@ const double _waveSweepSeconds = 1.5;
 /// Longest random lag in seconds of a measurement's morph behind the wave.
 const double _waveJitterSeconds = 0.3;
 
-/// Time in seconds the wave takes to pass one measurement: its morph, or its
-/// swell while zoomed out.
+/// Time in seconds the wave takes to pass one measurement: its morph, or the
+/// swell of a plain dot.
 const double _morphSeconds = 0.4;
 
 /// Number of steps a morph is drawn in, each outline shared by all
@@ -189,7 +189,7 @@ typedef _ExpressiveFrame = ({_Outline outline, double angle, double scale});
 
 /// The spin of one measurement's shape and when the wave reaches it.
 ///
-/// Zoomed out, only the wave is used.
+/// A plain dot only uses the wave.
 class _ExpressiveDot {
   _ExpressiveDot(this._random, _ExpressiveCycle cycle)
     : _velocity =

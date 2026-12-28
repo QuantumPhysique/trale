@@ -426,13 +426,21 @@
             }
         }
     },
-    "expressiveShapes": "animated measurements",
-    "@expressiveShapes": {
-        "description": "Title of the setting that animates the measurements in the line chart"
+    "animatedMeasurements": "animated measurements",
+    "@animatedMeasurements": {
+        "description": "Title of the setting that lets a wave run through the measurements in the line chart now and then"
     },
-    "expressiveShapesSubtitle": "Make the chart a little more playful.",
-    "@expressiveShapesSubtitle": {
+    "animatedMeasurementsSubtitle": "Make the chart a little more playful.",
+    "@animatedMeasurementsSubtitle": {
         "description": "Subtitle of the animated measurements setting"
+    },
+    "expressiveShapes": "Expressive shapes",
+    "@expressiveShapes": {
+        "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
+    },
+    "expressiveShapesSubtitle": "Spinning shapes instead of dots once you zoom in.",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
     },
     "enterWeightManually": "Tap to type the weight",
     "@enterWeightManually": {
@@ -845,6 +853,10 @@
                 "example": "12/03/2026"
             }
         }
+    },
+    "needsAnimatedMeasurements": "Only available with animated measurements.",
+    "@needsAnimatedMeasurements": {
+        "description": "Line under a setting that is greyed out because the animated measurements are off"
     },
     "needsPhysiologicalModel": "Only available with the physiological AI model.",
     "@needsPhysiologicalModel": {

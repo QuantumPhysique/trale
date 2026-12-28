@@ -26,6 +26,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Automatic smoothing strength for the AI model: calm while your weight holds, quicker while it changes or after you set a goal
 - The AI model now draws your weight trend by default; the classic curve stays available in the interpolation settings
 - Clearer settings: your profile, the chart and the units have their own pages, and the chart stays in view while you change it
+- A gentle wave now animates the measurements in the chart; the spinning shapes have their own setting
 - Scientific chart for the AI model: the trend as a line with the range your measurements are expected in
 
 ### Bugfix 🐛:

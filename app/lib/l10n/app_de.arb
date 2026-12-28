@@ -7,8 +7,10 @@
     "addWeight": "Gewicht eintragen",
     "note": "Notiz",
     "measuredWeight": "gemessen {weight}",
-    "expressiveShapes": "Animierte Messungen",
-    "expressiveShapesSubtitle": "Das Diagramm etwas verspielter machen.",
+    "animatedMeasurements": "Animierte Messungen",
+    "animatedMeasurementsSubtitle": "Das Diagramm etwas verspielter machen.",
+    "expressiveShapes": "Expressive Formen",
+    "expressiveShapesSubtitle": "Drehende Formen statt Punkte, sobald du hineinzoomst.",
     "enterWeightManually": "Tippen, um das Gewicht einzugeben",
     "decreaseWeight": "Gewicht verringern",
     "increaseWeight": "Gewicht erhöhen",
@@ -439,6 +441,7 @@
             }
         }
     },
+    "needsAnimatedMeasurements": "Nur mit animierten Messungen verfügbar.",
     "needsPhysiologicalModel": "Nur mit dem physiologischen KI-Modell verfügbar.",
     "@needsPhysiologicalModel": {
         "description": "Line under a setting that is greyed out because the physiological AI model is off"

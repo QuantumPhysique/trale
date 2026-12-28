@@ -11,7 +11,15 @@ extension DisplayPrefsExtension on Preferences {
   /// set zoom Level
   set zoomLevel(ZoomLevel level) => prefs.setInt('zoomLevel', level.index);
 
-  /// Whether the chart draws measurements as spinning, morphing shapes.
+  /// Whether a wave runs through the measurements in the chart now and then.
+  bool get animatedMeasurements => prefs.getBool('animatedMeasurements')!;
+
+  /// Sets whether a wave runs through the measurements in the chart.
+  set animatedMeasurements(bool value) =>
+      prefs.setBool('animatedMeasurements', value);
+
+  /// Whether the chart draws animated measurements as spinning, morphing
+  /// shapes.
   bool get expressiveShapes => prefs.getBool('expressiveShapes')!;
 
   /// Set whether the chart draws measurements as expressive shapes.
