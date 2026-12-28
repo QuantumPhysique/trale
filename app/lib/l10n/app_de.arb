@@ -5,6 +5,12 @@
     "abort": "Abbrechen",
     "achievements": "Erfolge",
     "addWeight": "Gewicht eintragen",
+    "note": "Notiz",
+    "measuredWeight": "gemessen {weight}",
+    "animatedMeasurements": "Animierte Messungen",
+    "animatedMeasurementsSubtitle": "Das Diagramm etwas verspielter machen.",
+    "expressiveShapes": "Expressive Formen",
+    "expressiveShapesSubtitle": "Drehende Formen statt Punkte, sobald du hineinzoomst.",
     "enterWeightManually": "Tippen, um das Gewicht einzugeben",
     "decreaseWeight": "Gewicht verringern",
     "increaseWeight": "Gewicht erhöhen",
@@ -245,7 +251,7 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "verbleibend bis zum Erreichen des Zielgewichts",
+    "targetWeightReachedIn": "verbleibend bis {weight}",
     "@targetWeightReachedIn": {
         "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
     },
@@ -292,10 +298,6 @@
     "target": "Ziel",
     "@target": {
         "description": "Short label for target weight."
-    },
-    "personalization": "Personalisierung",
-    "@personalization": {
-        "description": "personalization"
     },
     "name": "Name",
     "@name": {
@@ -350,14 +352,6 @@
     "customization": "Personalisierung",
     "@customization": {
         "description": "Customization section title"
-    },
-    "personalizationTitle": "Personalisierung",
-    "@personalizationTitle": {
-        "description": "Personalization settings title"
-    },
-    "personalizationSubtitle": "Passe deine Erfahrung an",
-    "@personalizationSubtitle": {
-        "description": "Personalization settings subtitle"
     },
     "themeSubtitle": "Farbschema festlegen",
     "@themeSubtitle": {
@@ -415,9 +409,50 @@
     "@physiologicalModel": {
         "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
     },
-    "physiologicalModelSubtitle": "Experimentell. Lernt aus Deinen Daten, wie Dein Gewicht schwankt, ausschließlich auf Deinem Gerät.",
+    "physiologicalModelSubtitle": "Lernt aus Deinen Daten, wie Dein Gewicht schwankt, ausschließlich auf Deinem Gerät.",
     "@physiologicalModelSubtitle": {
         "description": "Subtitle of the physiological AI model setting"
+    },
+    "autoStrength": "automatische Stärke",
+    "@autoStrength": {
+        "description": "Title of the setting that lets the physiological AI model choose its strength by whether the weight holds or changes"
+    },
+    "autoStrengthSubtitle": "Ruhig, solange Dein Gewicht stabil bleibt, schneller, solange es sich ändert oder nachdem Du ein Ziel gesetzt hast.",
+    "@autoStrengthSubtitle": {
+        "description": "Subtitle of the automatic strength setting"
+    },
+    "autoStrengthCalm": "Ruhig seit {date}.",
+    "@autoStrengthCalm": {
+        "description": "Line under the automatic strength setting while the trend reads the weight as holding",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "03.12.2026"
+            }
+        }
+    },
+    "autoStrengthFollowing": "Folgt seit {date} einer Änderung.",
+    "@autoStrengthFollowing": {
+        "description": "Line under the automatic strength setting while the trend follows a change of the weight",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "03.12.2026"
+            }
+        }
+    },
+    "needsAnimatedMeasurements": "Nur mit animierten Messungen verfügbar.",
+    "needsPhysiologicalModel": "Nur mit dem physiologischen KI-Modell verfügbar.",
+    "@needsPhysiologicalModel": {
+        "description": "Line under a setting that is greyed out because the physiological AI model is off"
+    },
+    "needsSmoothing": "Ohne Glättung nicht verfügbar.",
+    "@needsSmoothing": {
+        "description": "Line under a setting that is greyed out because the smoothing strength is set to none"
+    },
+    "strengthIsAutomatic": "Automatisch gewählt.",
+    "@strengthIsAutomatic": {
+        "description": "Line under the strength slider while it is greyed out because the automatic strength is on"
     },
     "unitTitle": "Einheit",
     "@unitTitle": {
@@ -522,6 +557,10 @@
     "@importNoMeasurements": {
         "description": "Warning shown when the file was read but no valid measurements were parsed."
     },
+    "restoreSettings": "Einstellungen wiederherstellen",
+    "@restoreSettings": {
+        "description": "Switch in the import dialog to restore the settings included in a backup."
+    },
     "changelog": "Versionshinweise",
     "@changelog": {
         "description": "changelog"
@@ -530,6 +569,11 @@
     "@showUserData": {
         "description": "Toggle label to show user's own data in the interpolation preview"
     },
+    "chart": "Diagramm",
+    "chartStripes": "Querstreifen",
+    "chartStripesSubtitle": "Gewichte im Diagramm leichter ablesen.",
+    "scientificChart": "Wissenschaftliches Diagramm",
+    "scientificChartSubtitle": "Den Trend als Linie zeigen, mit dem Bereich, in dem etwa 95 von 100 Messungen erwartet werden, sobald Du an sieben Tagen gemessen hast.",
     "targetWeightEnabled": "Zielgewicht",
     "@targetWeightEnabled": {
         "description": "Toggle label for enabling or disabling the target weight feature."
@@ -658,13 +702,17 @@
     "@statsSourceExplanation": {
         "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
     },
-    "statsHintBanner": "Statistiken basieren auf {sourceName}. Du kannst das in den Einstellungen ändern.",
-    "@statsHintBanner": {
-        "description": "Hint banner on the stats screen telling the user what the stats are based on.",
+    "statsBasisHint": "Statistiken basieren auf {sourceName}. Du kannst das in den Einstellungen unter „{page}“ ändern.",
+    "@statsBasisHint": {
+        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
         "placeholders": {
             "sourceName": {
                 "type": "String",
                 "example": "interpolation"
+            },
+            "page": {
+                "type": "String",
+                "example": "Trend & chart"
             }
         }
     },
@@ -906,5 +954,55 @@
     "healthConnectBusy": "Es läuft bereits eine Synchronisierung. Bitte versuche es gleich noch einmal.",
     "@healthConnectBusy": {
         "description": "Message shown when a sync or import is triggered while another one is still running"
-    }
+    },
+    "trend": "Trend",
+    "@trend": {
+        "description": "Current speed of the weight trend, as in 'trend / week'"
+    },
+    "dailyFluctuation": "tägliche Schwankung",
+    "@dailyFluctuation": {
+        "description": "Typical difference of a measurement from the weight trend"
+    },
+    "targetProgress": "Fortschritt",
+    "@targetProgress": {
+        "description": "Share of the way to the target weight already covered"
+    },
+    "weekdayPattern": "Wochentagsmuster",
+    "@weekdayPattern": {
+        "description": "Mean difference of the measurements from the trend on each weekday"
+    },
+    "longestGap": "längste Pause",
+    "@longestGap": {
+        "description": "Longest run of days without a measurement"
+    },
+    "profileAndTarget": "Profil & Ziel",
+    "@profileAndTarget": {
+        "description": "Title of the settings page for the name, the height and the target weight"
+    },
+    "profileAndTargetSubtitle": "Name, Größe und Zielgewicht",
+    "@profileAndTargetSubtitle": {
+        "description": "Subtitle of the profile and target settings"
+    },
+    "trendAndChart": "Trend & Diagramm",
+    "@trendAndChart": {
+        "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
+    },
+    "trendAndChartSubtitle": "Glättung und Stil des Diagramms",
+    "@trendAndChartSubtitle": {
+        "description": "Subtitle of the trend and chart settings"
+    },
+    "unitsAndDates": "Einheiten & Datum",
+    "@unitsAndDates": {
+        "description": "Title of the settings page for the units and the date format"
+    },
+    "unitsAndDatesSubtitle": "Einheiten und Datumsformat festlegen",
+    "@unitsAndDatesSubtitle": {
+        "description": "Subtitle of the units and dates settings"
+    },
+    "homeScreen": "Startbildschirm",
+    "homeScreenSubtitle": "Wähle die Statistiken über dem Diagramm",
+    "homeLayout": "Anordnung",
+    "homeStatsHint": "Tippe auf eine Karte, um auszuwählen, was sie zeigt.",
+    "timeToTarget": "Zeit bis zum Ziel",
+    "defaultHomeStat": "Standard: {stat}"
 }

@@ -15,10 +15,48 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added Features and Improvements 🙌:
-- Backups are now saved as JSON, older backups can still be imported
+- Adapted to tablets and foldables, with the navigation at the side, settings next to their pages, more statistics at a glance, the measurement list beside the chart and as many chart labels as fit
+- The Health Connect settings now look like the other settings
+- True black now also covers the settings and the navigation bar
+- New stats: monthly trend, weekly trend relative to body weight, progress to the target weight, daily fluctuation, weekday pattern and longest gap
+- Clearer labels for the trend, the time to the target weight and the changes over the last days
+- Choose the layout and the stats of the cards above the chart in the new home screen settings
+- The chart fills the free space of the home screen, which scrolls on short screens
+- Refreshed fonts and buttons in the Material 3 Expressive style
+- Automatic smoothing strength for the AI model: calm while your weight holds, quicker while it changes or after you set a goal
+- The AI model now draws your weight trend by default; the classic curve stays available in the interpolation settings
+- Clearer settings: your profile, the chart and the units have their own pages, and the chart stays in view while you change it
+- A gentle wave now animates the measurements in the chart; the spinning shapes have their own setting
+- Scientific chart for the AI model: the trend as a line with the range your measurements are expected in
+
+### Bugfix 🐛:
+- Fixed cards in the settings and dialogs looking darker than the page in dark mode
+- Fixed the total change counting from the highest weight instead of the start of the range
+- Fixed the stats counting forecast days, such as a minimum weight dated in the future
+- Fixed the target weight showing as not reached with only one measurement
+- Fixed the app declaring internet and storage permissions it never uses
+
+### Other Changes:
+- Upgraded deps
+- Minor improvements to the code base
+
+## [1.7.0] - 2026-12-10
+
+A fresh round of new features: you can finally add notes to your measurements, and backups now include your settings as well 🎉
+
+### Added Features and Improvements 🙌:
+- Measurements can now have a short note, shown in the list and on the chart (#145)
+- Backups are now saved as JSON and include your settings, older backups can still be imported (#380)
+- Optional horizontal stripes make weights easier to read off the chart (#520)
+- Optional animated measurements make the chart a little more playful
+- Reworked the chart's labels, which now scroll smoothly and are easier to read
 
 ### Bugfix 🐛:
 - Fixed duplicate measurements when importing a backup again in lb or st
+
+### Other Changes:
+- Improved translation
+- Scrolling the chart now also shows the measured weight of the day
 
 ## [1.6.1] - 2026-11-24
 
@@ -596,7 +634,8 @@ This release is the foundation for the upcoming version 1.0. Now that the UI has
 - initial release
 
 
-[Unreleased]: https://github.com/quantumphysique/trale/compare/v1.6.1...main
+[Unreleased]: https://github.com/quantumphysique/trale/compare/v1.7.0...main
+[1.7.0]: https://github.com/quantumphysique/trale/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/quantumphysique/trale/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/quantumphysique/trale/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/quantumphysique/trale/compare/v1.5.1...v1.5.2

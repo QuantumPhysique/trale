@@ -10,16 +10,27 @@ permissions:
 
 jobs:
   screenshots:
-    name: 📸 Screenshot tour (Android emulator)
+    name: 📸 Screenshot tour (${{ matrix.form_factor }})
     runs-on: ubuntu-latest
     timeout-minutes: 90
     # Patch releases (vX.Y.Z with Z > 0) leave the screens unchanged.
     if: >-
       github.event_name != 'release' ||
       endsWith(github.event.release.tag_name, '.0')
+    strategy:
+      # A failing device leaves the shots of the others for inspection.
+      fail-fast: false
+      matrix:
+        include:
+          - form_factor: phone
+            profile: pixel_10
+          - form_factor: foldable
+            profile: pixel_10_pro_fold
+          - form_factor: tablet
+            profile: pixel_tablet
     env:
       # The runner image ships cmdline-tools 12.0, which predates the
-      # pixel_10 profile the screenshots are taken on.
+      # pixel_10 profiles the phone and foldable shots are taken on.
       CMDLINE_TOOLS_BUILD: "16111833"
     steps:
       - name: ⬇️ Checkout repository
@@ -67,14 +78,41 @@ jobs:
           api-level: '37.0'
           target: google_apis
           arch: x86_64
-          profile: pixel_10
+          profile: ${{ matrix.profile }}
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           # Flutter maps a zero animation scale to disableAnimations, which
           # would make the shots differ from a local run.
           disable-animations: false
-          script: cd app && make screenshots
-      # Minted only now: the token lives one hour, the tour runs longer.  The
-      # app, unlike GITHUB_TOKEN, opens a PR that triggers the required checks.
+          script: cd app && make screenshots FORM_FACTOR=${{ matrix.form_factor }}
+      - name: ⬆️ Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          # Named as its folder: downloaded together, each lands in one of
+          # its name.
+          name: ${{ matrix.form_factor }}
+          path: screenshots/${{ matrix.form_factor }}/
+          if-no-files-found: error
+          retention-days: 7
+
+  pull-request:
+    name: ⬆️ Open screenshots PR
+    needs: screenshots
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Shots the tour no longer takes are removed along with the rest.
+      - name: 🧹 Remove previous screenshots
+        run: rm -rf screenshots
+      - name: ⬇️ Download screenshots
+        uses: actions/download-artifact@v8
+        with:
+          path: screenshots
+      # The app, unlike GITHUB_TOKEN, opens a PR that triggers the required
+      # checks.
       - name: 🔑 Create bot token
         id: bot
         uses: actions/create-github-app-token@v3
@@ -102,10 +140,3 @@ jobs:
           gh pr create --base "$BASE" --head "$BRANCH" \
             --title "chore: regenerate screenshots" \
             --body "Screenshot tour of $SOURCE."
-      - name: ⬆️ Upload partial screenshots
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: screenshots
-          path: screenshots/
-          retention-days: 7

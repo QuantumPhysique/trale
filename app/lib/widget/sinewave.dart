@@ -82,26 +82,29 @@ class _SineWaveState extends State<SineWave>
     final double height =
         widget.amplitude + widget.strokeWidth + 4 * QPLayout.padding;
     const double pad = QPLayout.padding;
-    return SizedBox(
-      width: double.infinity,
-      height: height,
-      child: OverflowBox(
-        maxWidth: MediaQuery.of(context).size.width + 2 * pad,
-        alignment: Alignment.centerLeft,
-        child: Transform.translate(
-          offset: const Offset(-2 * pad, 0),
-          child: SizedBox(
-            height: height,
-            width: MediaQuery.of(context).size.width * 2 * pad,
-            child: CustomPaint(
-              painter: SineWavePainter(
-                amplitude: widget.amplitude,
-                wavelength: widget.wavelength,
-                speed: widget.speed,
-                elapsed: _elapsedSeconds,
-                color: widget.color ?? Theme.of(context).colorScheme.primary,
-                strokeWidth: widget.strokeWidth,
-                sampleStep: widget.sampleStep,
+    // Bleeds one padding past the content on both sides.
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) => SizedBox(
+        width: double.infinity,
+        height: height,
+        child: OverflowBox(
+          maxWidth: constraints.maxWidth + 2 * pad,
+          alignment: Alignment.centerLeft,
+          child: Transform.translate(
+            offset: const Offset(-pad, 0),
+            child: SizedBox(
+              height: height,
+              width: constraints.maxWidth + 2 * pad,
+              child: CustomPaint(
+                painter: SineWavePainter(
+                  amplitude: widget.amplitude,
+                  wavelength: widget.wavelength,
+                  speed: widget.speed,
+                  elapsed: _elapsedSeconds,
+                  color: widget.color ?? Theme.of(context).colorScheme.primary,
+                  strokeWidth: widget.strokeWidth,
+                  sampleStep: widget.sampleStep,
+                ),
               ),
             ),
           ),

@@ -104,8 +104,8 @@ Future<void> pumpUntilSettled(
 // Widget wrapper
 // ---------------------------------------------------------------------------
 
-/// Wraps [child] in a [MaterialApp] with [notifier] in the Provider tree and
-/// English localizations.
+/// Wraps [child] in a [MaterialApp] with the app's light theme, [notifier] in
+/// the Provider tree and English localizations.
 ///
 /// The notifier is registered under both types, the way [QPApp] does it in
 /// production, so that QP widgets reaching for `QPNotifier` — `QPTheme.of`
@@ -117,6 +117,7 @@ Widget buildTestApp({required Widget child, required TraleNotifier notifier}) {
       ChangeNotifierProvider<QPNotifier>.value(value: notifier),
     ],
     child: MaterialApp(
+      theme: notifier.lightTheme,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(body: child),

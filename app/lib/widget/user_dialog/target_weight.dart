@@ -12,7 +12,6 @@ class TargetWeightGroup extends StatelessWidget {
     required this.notifier,
     required this.onRefresh,
     this.title,
-    this.backgroundColor,
   });
 
   /// The notifier providing user settings.
@@ -24,13 +23,9 @@ class TargetWeightGroup extends StatelessWidget {
   /// Optional title displayed above the group.
   final String? title;
 
-  /// Optional background color.
-  final Color? backgroundColor;
-
   @override
   Widget build(BuildContext context) {
-    final Color tileColor =
-        backgroundColor ?? Theme.of(context).colorScheme.surfaceContainerLow;
+    final Color tileColor = Theme.of(context).colorScheme.surfaceBright;
     final bool enabled = notifier.targetWeightEnabled;
     final bool maintaining = notifier.weightGoal == WeightGoal.maintain;
     final MeasurementDatabase db = MeasurementDatabase();
@@ -217,7 +212,7 @@ Future<bool> showTargetWeightDateDialog({required BuildContext context}) async {
   // ── Build dialog content ────────────────────────────────────────
   final Widget content = StatefulBuilder(
     builder: (BuildContext context, StateSetter setState) {
-      final Color tileColor = Theme.of(context).colorScheme.surfaceContainerLow;
+      final Color tileColor = Theme.of(context).colorScheme.surfaceBright;
 
       final String targetDateStr = targetDate != null
           ? notifier.dateFormat(context).format(targetDate!)
@@ -302,10 +297,7 @@ Future<bool> showTargetWeightDateDialog({required BuildContext context}) async {
                       '${context.l10n.targetWeightRate} '
                       '(${notifier.unit.name}'
                       '${context.l10n.perWeek})',
-                      style: Theme.of(context)
-                          .textTheme
-                          .emphasized
-                          .headlineSmall
+                      style: Theme.of(context).textTheme.sporty.headlineSmall
                           ?.apply(
                             color: Theme.of(context).colorScheme.onSecondary,
                           ),

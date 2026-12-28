@@ -19,7 +19,6 @@ class RulerPicker extends StatefulWidget {
     required this.value,
     this.marker,
     this.height = 90,
-    this.backgroundColor = Colors.white,
     this.controller,
     super.key,
   });
@@ -32,9 +31,6 @@ class RulerPicker extends StatefulWidget {
 
   /// Number of ticks per integer step.
   final int ticksPerStep;
-
-  /// Background colour of the picker.
-  final Color backgroundColor;
 
   /// Optional custom marker widget.
   final Widget? marker;

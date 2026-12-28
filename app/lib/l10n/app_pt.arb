@@ -1056,5 +1056,63 @@
     "healthConnectBusy": "Já está em curso uma sincronização. Por favor, tente novamente dentro de momentos.",
     "@healthConnectBusy": {
         "description": "Message shown when a sync or import is triggered while another one is still running"
+    },
+    "profileAndTarget": "Perfil e meta",
+    "@profileAndTarget": {
+        "description": "Title of the settings page for the name, the height and the target weight"
+    },
+    "profileAndTargetSubtitle": "Seu nome, altura e peso alvo",
+    "@profileAndTargetSubtitle": {
+        "description": "Subtitle of the profile and target settings"
+    },
+    "trendAndChart": "Tendência e gráfico",
+    "@trendAndChart": {
+        "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
+    },
+    "trendAndChartSubtitle": "Defina a suavização e o gráfico",
+    "@trendAndChartSubtitle": {
+        "description": "Subtitle of the trend and chart settings"
+    },
+    "unitsAndDates": "Unidades e datas",
+    "@unitsAndDates": {
+        "description": "Title of the settings page for the units and the date format"
+    },
+    "unitsAndDatesSubtitle": "Defina unidades e formato da data",
+    "@unitsAndDatesSubtitle": {
+        "description": "Subtitle of the units and dates settings"
+    },
+    "statsBasisHint": "As estatísticas são baseadas em {sourceName}. Você pode alterar isso nas configurações, em “{page}”.",
+    "@statsBasisHint": {
+        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
+        "placeholders": {
+            "sourceName": {
+                "type": "String",
+                "example": "interpolation"
+            },
+            "page": {
+                "type": "String",
+                "example": "Trend & chart"
+            }
+        }
+    },
+    "animatedMeasurements": "Medições animadas",
+    "@animatedMeasurements": {
+        "description": "Title of the setting that lets a wave run through the measurements in the line chart now and then"
+    },
+    "animatedMeasurementsSubtitle": "Deixe o gráfico um pouco mais divertido.",
+    "@animatedMeasurementsSubtitle": {
+        "description": "Subtitle of the animated measurements setting"
+    },
+    "expressiveShapes": "Formas expressivas",
+    "@expressiveShapes": {
+        "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
+    },
+    "expressiveShapesSubtitle": "Formas giratórias em vez de pontos ao ampliar.",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
+    },
+    "needsAnimatedMeasurements": "Disponível apenas com as medições animadas.",
+    "@needsAnimatedMeasurements": {
+        "description": "Line under a setting that is greyed out because the animated measurements are off"
     }
 }

@@ -67,6 +67,36 @@ const double amplitudePriorCentre = 0.0042;
 /// factor either way: the spread between people.
 const double priorWidthFactor = 2;
 
+/// Rate of the tissue trend, as a fraction of body weight per day, from which
+/// the automatic strength reads a change: 0.5 % a week.
+const double changeOnRate = 0.005 / 7;
+
+/// Days the rate stays at [changeOnRate] or more before a change is read.
+const int changeOnDays = 3;
+
+/// Days before the rate rose that a change is dated back to, as a diet needs
+/// about a week to show in the rate.
+const int changeBackDays = 7;
+
+/// Rate below which the automatic strength reads calm: 0.25 % a week.
+const double changeOffRate = 0.0025 / 7;
+
+/// Days the rate stays below [changeOffRate] before a change is read as over.
+const int changeOffDays = 7;
+
+/// Measurements before the first change can be read.
+const int changeFirstMeasurements = 3;
+
+/// Smallest distance of a goal's target in its direction, as a fraction of
+/// body weight, that lets the trend follow a change: 0.5 %, what a diet of
+/// 0.25 % a week covers in [goalChangeDays].
+const double goalSmallestChange = 0.005;
+
+/// Days from setting a goal in which the trend follows a change: long enough
+/// for a diet that starts a few days late, short enough not to show a change
+/// that never comes.
+const int goalChangeDays = 14;
+
 /// Days with measurements before the first refit of the amplitudes and the
 /// scale error.
 const int firstRefitDays = 5;
@@ -77,8 +107,52 @@ const int refitEveryDayUpTo = 60;
 /// New days with measurements between two refits after that.
 const int refitIntervalDays = 7;
 
+/// Fewest days with measurements for the predictive band.
+///
+/// On fewer days the noise estimate is too uncertain for a band.
+const int minimumDaysForBand = 7;
+
+/// Two-sided z of the 95 % band.
+const double z95 = 1.959963984540054;
+
 /// App name a backup file is marked with.
 const String backupApp = 'trale';
 
 /// Version of the backup format; every change to the format raises it.
 const int backupVersion = 1;
+
+/// Longest note of a measurement, in characters: one line of the list.
+const int maxNoteLength = 20;
+
+/// BMI from which a weight counts as underweight rather than severe (WHO).
+const double bmiUnderweightMin = 17;
+
+/// BMI from which a weight counts as normal (WHO).
+const double bmiNormalMin = 18.5;
+
+/// BMI from which a weight counts as overweight (WHO).
+const double bmiOverweightMin = 25;
+
+/// BMI from which a weight counts as obese (WHO).
+const double bmiObeseMin = 30;
+
+/// Fewest measurements on a weekday for the weekday pattern to show it.
+const int minMeasurementsPerWeekday = 2;
+
+/// Decimals of a trend relative to body weight: a few tenths of a percent.
+const int trendPercentDecimals = 2;
+
+/// Decimals of the measurements per week.
+const int measurementFrequencyDecimals = 2;
+
+/// Short stats the layouts above the chart pick from, shared between them so
+/// that a layout keeps its stats while another one is tried.
+const int homeShortSlots = 4;
+
+/// Long stats the layouts above the chart pick from, see [homeShortSlots].
+const int homeLongSlots = 2;
+
+/// Widest the stat cards above the chart get in windows wider than a phone,
+/// in dp: a large phone's width, as the bento cells are square and wider
+/// cards would also grow taller.
+const double homeStatsMaxWidth = 412;

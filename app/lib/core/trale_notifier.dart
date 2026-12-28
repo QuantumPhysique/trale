@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/backup_interval.dart';
 import 'package:trale/core/first_day.dart';
+import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
@@ -31,6 +32,9 @@ class TraleNotifier extends QPNotifier {
 
   /// Typed access to trale's own [Preferences] subclass.
   Preferences get _prefs => prefs as Preferences;
+
+  /// Whether a recompute for a changed goal is already scheduled.
+  bool _goalRecomputePending = false;
 
   @override
   Future<void> factoryReset() async {

@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:trale/core/backup_interval.dart';
+import 'package:trale/core/constants.dart';
+import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/language.dart';
 import 'package:trale/core/smoothing.dart';
@@ -71,6 +73,9 @@ class Preferences extends QPPreferences {
   /// Default for userTargetWeightSetDate (not set).
   final DateTime? defaultUserTargetWeightSetDate = null;
 
+  /// Default for weightGoalChangedDate (never changed).
+  final DateTime? defaultWeightGoalChangedDate = null;
+
   /// Default weight goal.
   final WeightGoal defaultWeightGoal = WeightGoal.lose;
 
@@ -102,9 +107,12 @@ class Preferences extends QPPreferences {
   /// Default interpolation strength.
   final InterpolStrength defaultInterpolStrength = InterpolStrength.medium;
 
-  /// Default for physiologicalModel: the Gaussian interpolation until users
-  /// have tried the physiological model.
-  final bool defaultPhysiologicalModel = false;
+  /// Default for physiologicalModel: the physiological model.
+  final bool defaultPhysiologicalModel = true;
+
+  /// Default for autoStrength: the chosen strength until the automatic one
+  /// has proven itself.
+  final bool defaultAutoStrength = false;
 
   /// Default for smoothingState, nothing learned yet.
   final SmoothingState? defaultSmoothingState = null;
@@ -114,6 +122,22 @@ class Preferences extends QPPreferences {
 
   /// Default zoom level.
   final ZoomLevel defaultZoomLevel = ZoomLevel.all;
+
+  /// Default for animatedMeasurements.
+  final bool defaultAnimatedMeasurements = true;
+
+  /// Default for expressiveShapes: plain dots.
+  final bool defaultExpressiveShapes = false;
+
+  /// Default for chartStripes.
+  final bool defaultChartStripes = false;
+
+  /// Default for scientificChart: the shaded curve.
+  final bool defaultScientificChart = false;
+
+  /// Default layout of the stats above the chart: the two cards shown before
+  /// the layout could be chosen.
+  final HomeLayout defaultHomeLayout = HomeLayout.thirdLeft;
 
   /// Default backup interval.
   final BackupInterval defaultBackupInterval = BackupInterval.monthly;
@@ -176,6 +200,15 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('physiologicalModel')) {
       physiologicalModel = defaultPhysiologicalModel;
     }
+    if (!physiologicalModelMigrated) {
+      // Released versions stored the Gaussian interpolation as everyone's
+      // default, so every install moves to the new default once.
+      physiologicalModel = defaultPhysiologicalModel;
+      physiologicalModelMigrated = true;
+    }
+    if (override || !prefs.containsKey('autoStrength')) {
+      autoStrength = defaultAutoStrength;
+    }
     if (override) {
       smoothingState = defaultSmoothingState;
     }
@@ -197,6 +230,9 @@ class Preferences extends QPPreferences {
     if (override || !prefs.containsKey('userTargetWeightSetDate')) {
       userTargetWeightSetDate = defaultUserTargetWeightSetDate;
     }
+    if (override || !prefs.containsKey('weightGoalChangedDate')) {
+      weightGoalChangedDate = defaultWeightGoalChangedDate;
+    }
     if (override || !prefs.containsKey('weightGoal')) {
       // Released versions stored only lose or gain, as the bool 'looseWeight'.
       weightGoal = !override && prefs.containsKey('looseWeight')
@@ -209,6 +245,27 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('zoomLevel')) {
       zoomLevel = defaultZoomLevel;
+    }
+    if (override || !prefs.containsKey('animatedMeasurements')) {
+      animatedMeasurements = defaultAnimatedMeasurements;
+    }
+    if (override || !prefs.containsKey('expressiveShapes')) {
+      expressiveShapes = defaultExpressiveShapes;
+    }
+    if (override || !prefs.containsKey('chartStripes')) {
+      chartStripes = defaultChartStripes;
+    }
+    if (override || !prefs.containsKey('scientificChart')) {
+      scientificChart = defaultScientificChart;
+    }
+    if (override || !prefs.containsKey('homeLayout')) {
+      homeLayout = defaultHomeLayout;
+    }
+    if (override || !prefs.containsKey('homeShortStats')) {
+      homeShortStats = List<HomeStat?>.filled(homeShortSlots, null);
+    }
+    if (override || !prefs.containsKey('homeLongStats')) {
+      homeLongStats = List<HomeLongStat?>.filled(homeLongSlots, null);
     }
     if (override || !prefs.containsKey('backupInterval')) {
       backupInterval = defaultBackupInterval;
@@ -258,4 +315,91 @@ class Preferences extends QPPreferences {
       prefs.remove('interpolation_cache');
     }
   }
+
+  // ---------------------------------------------------------------------------
+  // Backup
+  // ---------------------------------------------------------------------------
+
+  @override
+  Map<String, QPBackupSetting<Object>> get backupSettings =>
+      <String, QPBackupSetting<Object>>{
+        ...super.backupSettings,
+        'unit': QPBackupSetting<String>(
+          defaultUnit.name,
+          isValid: (String value) => value.toTraleUnit() != null,
+        ),
+        'unitPrecision': QPBackupSetting<String>(
+          defaultUnitPrecision.name,
+          isValid: (String value) => value.toTraleUnitPrecision() != null,
+        ),
+        'heightUnit': QPBackupSetting<String>(
+          defaultHeightUnit.name,
+          isValid: (String value) => value.toTraleUnitHeight() != null,
+        ),
+        'interpolStrength': QPBackupSetting<String>(
+          defaultInterpolStrength.name,
+          isValid: (String value) => value.toInterpolStrength() != null,
+        ),
+        'physiologicalModel': QPBackupSetting<bool>(defaultPhysiologicalModel),
+        'autoStrength': QPBackupSetting<bool>(defaultAutoStrength),
+        'statsUseInterpolation': QPBackupSetting<bool>(
+          defaultStatsUseInterpolation,
+        ),
+        'chartStripes': QPBackupSetting<bool>(defaultChartStripes),
+        'scientificChart': QPBackupSetting<bool>(defaultScientificChart),
+        'backupInterval': QPBackupSetting<String>(
+          defaultBackupInterval.name,
+          isValid: (String value) => value.toBackupInterval() != null,
+        ),
+        'animatedMeasurements': QPBackupSetting<bool>(
+          defaultAnimatedMeasurements,
+        ),
+        'expressiveShapes': QPBackupSetting<bool>(defaultExpressiveShapes),
+        'homeLayout': QPBackupSetting<String>(
+          defaultHomeLayout.name,
+          isValid: (String value) => value.toHomeLayout() != null,
+        ),
+        'homeShortStats': QPBackupSetting<String>(
+          emptyHomeShortSlots,
+          isValid: (String value) =>
+              isHomeSlots(value, HomeStat.values, homeShortSlots),
+        ),
+        'homeLongStats': QPBackupSetting<String>(
+          emptyHomeLongSlots,
+          isValid: (String value) =>
+              isHomeSlots(value, HomeLongStat.values, homeLongSlots),
+        ),
+      };
+
+  /// Settings of the user a backup restores, by preference key.
+  Map<String, QPBackupSetting<Object>>
+  get userBackupSettings => <String, QPBackupSetting<Object>>{
+    'userName': QPBackupSetting<String>(defaultUserName),
+    'userHeight': QPBackupSetting<double>(defaultUserHeight ?? -1),
+    'targetWeightEnabled': QPBackupSetting<bool>(defaultTargetWeightEnabled),
+    'userTargetWeight': QPBackupSetting<double>(defaultUserTargetWeight ?? -1),
+    'userTargetWeightDate': QPBackupSetting<String>(
+      (defaultUserTargetWeightDate ?? DateTime.fromMillisecondsSinceEpoch(0))
+          .toIso8601String(),
+      isValid: _isStoredDate,
+    ),
+    'userTargetWeightSetDate': QPBackupSetting<String>(
+      (defaultUserTargetWeightSetDate ?? DateTime.fromMillisecondsSinceEpoch(0))
+          .toIso8601String(),
+      isValid: _isStoredDate,
+    ),
+    'weightGoalChangedDate': QPBackupSetting<String>(
+      (defaultWeightGoalChangedDate ?? DateTime.fromMillisecondsSinceEpoch(0))
+          .toIso8601String(),
+      isValid: _isStoredDate,
+    ),
+    'weightGoal': QPBackupSetting<String>(
+      defaultWeightGoal.name,
+      isValid: (String value) => value.toWeightGoal() != null,
+    ),
+  };
+
+  /// Whether the target date getters can read [value].
+  static bool _isStoredDate(String value) =>
+      value.isEmpty || DateTime.tryParse(value) != null;
 }

@@ -9,8 +9,10 @@ CHANGELOG_SRC := ../CHANGELOG.md
 CHANGELOG_GEN := lib/core/changelog.g.dart
 
 # Screenshot tour settings (override on the command line, e.g.
-# `make screenshots THEMES=water DEVICE=emulator-5556`).
+# `make screenshots FORM_FACTOR=tablet THEMES=water DEVICE=emulator-5556`).
+# FORM_FACTOR is phone, foldable or tablet and must match the device.
 DEVICE ?= emulator-5554
+FORM_FACTOR ?= phone
 THEMES ?= water,berry,forest,amber
 
 # ── Code generation ───────────────────────────────────────────────────
@@ -98,7 +100,8 @@ coverage: $(CHANGELOG_GEN)
 # ── Screenshots ───────────────────────────────────────────────────────
 
 ## Capture app screenshots for every theme in light and dark mode.
-## Output goes to ../screenshots/<theme>/<light|dark>/<NN_screen>.png.
+## Output goes to
+## ../screenshots/<form factor>/<theme>/<light|dark>/<NN_screen>.png.
 ## Built in profile mode so the debug banner stays out of the images.  The
 ## capture is a PixelCopy of the app window, so no Android system chrome
 ## (status bar, navigation bar) ends up in the result.
@@ -109,8 +112,9 @@ screenshots: $(CHANGELOG_GEN)
 		--driver=test_driver/screenshot_driver.dart \
 		--target=integration_test/screenshots_test.dart \
 		--device-id=$(DEVICE) \
+		--dart-define=SCREENSHOT_FORM_FACTOR=$(FORM_FACTOR) \
 		--dart-define=SCREENSHOT_THEMES=$(THEMES)
-	@echo "Screenshots written to ../screenshots/"
+	@echo "Screenshots written to ../screenshots/$(FORM_FACTOR)/"
 
 .PHONY: format
 format:

@@ -11,15 +11,21 @@ class Measurement {
     required double weight,
     required this.date,
     this.isMeasured = false,
+    String? note,
   }) : assert(weight.isFinite, 'weight must be a finite number'),
        assert(weight > 0, 'weight must be positive'),
        weight =
            (weight * weightRoundingFactor).roundToDouble() /
-           weightRoundingFactor;
+           weightRoundingFactor,
+       note = switch (note?.trim()) {
+         final String trimmed when trimmed.isNotEmpty => trimmed,
+         _ => null,
+       };
 
   /// Parses a [Measurement] from an entry written by [toJson].
   ///
-  /// Throws a [FormatException] if the date or weight is missing or invalid.
+  /// Throws a [FormatException] if the date or weight is missing or invalid,
+  /// or the note is no text.
   factory Measurement.fromJson(Map<String, dynamic> json) {
     if (json case {
       'date': final String dateString,
@@ -27,8 +33,14 @@ class Measurement {
     }) {
       final DateTime? date = DateTime.tryParse(dateString);
       final double weight = weightKg.toDouble();
-      if (date != null && weight.isFinite && weight > 0) {
-        return Measurement(weight: weight, date: date, isMeasured: true);
+      final Object? note = json['note'];
+      if (date != null && weight.isFinite && weight > 0 && note is String?) {
+        return Measurement(
+          weight: weight,
+          date: date,
+          isMeasured: true,
+          note: note,
+        );
       }
     }
     throw FormatException('Invalid measurement in backup: $json');
@@ -42,16 +54,25 @@ class Measurement {
   @HiveField(1)
   final DateTime date;
 
+  /// Note of the user, trimmed, null if there is none.
+  @HiveField(2)
+  final String? note;
+
   /// to store if measured
   final bool isMeasured;
 
   /// copy with applying change
-  Measurement apply({double? weight, DateTime? date, bool? isMeasured}) =>
-      Measurement(
-        weight: weight ?? this.weight,
-        date: date ?? this.date,
-        isMeasured: isMeasured ?? this.isMeasured,
-      );
+  Measurement apply({
+    double? weight,
+    DateTime? date,
+    bool? isMeasured,
+    String? note,
+  }) => Measurement(
+    weight: weight ?? this.weight,
+    date: date ?? this.date,
+    isMeasured: isMeasured ?? this.isMeasured,
+    note: note ?? this.note,
+  );
 
   /// implement sorting entries by date
   /// comparator method
@@ -83,6 +104,7 @@ class Measurement {
       isUtc: date.isUtc,
     ).toIso8601String(),
     'weight_kg': weight,
+    'note': ?note,
   };
 
   /// Parses a [Measurement] from a line of a legacy `.txt` backup.

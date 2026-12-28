@@ -416,6 +416,8 @@ Map<String, Object> demoPrefs({
     // dataset is all six months.  Two months gives the home screenshot enough
     // room to show individual measurements instead of a dense band.
     'zoomLevel': ZoomLevel.two.index,
+    // A wave passing at the moment of a capture would swell some of the dots.
+    'animatedMeasurements': false,
     'qp_theme': themeName,
     'qp_nightMode': nightMode,
     // User profile: height drives the BMI card, name the user dialog.

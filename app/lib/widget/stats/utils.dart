@@ -15,3 +15,6 @@ String weightToString(BuildContext context, double? d) {
 String doubleToString(double? d) {
   return d == null ? '--' : d.toStringAsFixed(1);
 }
+
+/// Label and value of a stat with a single value.
+typedef StatText = ({String label, String value});

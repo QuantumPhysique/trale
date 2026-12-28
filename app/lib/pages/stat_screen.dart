@@ -198,8 +198,9 @@ class _StatsScreen extends State<StatsScreen>
                                     SizedBox(width: QPTheme.of(ctx)!.padding),
                                     Expanded(
                                       child: Text(
-                                        l10n.statsHintBanner(
+                                        l10n.statsBasisHint(
                                           sourceName: sourceName,
+                                          page: l10n.trendAndChart,
                                         ),
                                         style: Theme.of(ctx)
                                             .textTheme
@@ -229,7 +230,7 @@ class _StatsScreen extends State<StatsScreen>
                 child: Center(
                   child: Text(
                     l10n.stats,
-                    style: Theme.of(context).textTheme.emphasized.displaySmall,
+                    style: Theme.of(context).textTheme.sporty.displaySmall,
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -285,7 +286,7 @@ class _StatsScreen extends State<StatsScreen>
                 child: Center(
                   child: Text(
                     l10n.allTimeStats,
-                    style: Theme.of(context).textTheme.emphasized.displaySmall,
+                    style: Theme.of(context).textTheme.sporty.displaySmall,
                     textAlign: TextAlign.center,
                   ),
                 ),

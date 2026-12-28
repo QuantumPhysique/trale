@@ -318,6 +318,10 @@
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
     },
+    "restoreSettings": "Restore settings",
+    "@restoreSettings": {
+        "description": "Switch in the import dialog to restore the settings included in a backup."
+    },
     "home": "Home",
     "@home": {
         "description": "home screen"
@@ -408,6 +412,36 @@
     "@addWeight": {
         "description": "Enter your weight"
     },
+    "note": "Note",
+    "@note": {
+        "description": "Label of the optional note field of a measurement."
+    },
+    "measuredWeight": "measured {weight}",
+    "@measuredWeight": {
+        "description": "Line in the chart's tooltip with the measured weight of the day, below its trend weight.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "72.8 kg"
+            }
+        }
+    },
+    "animatedMeasurements": "animated measurements",
+    "@animatedMeasurements": {
+        "description": "Title of the setting that lets a wave run through the measurements in the line chart now and then"
+    },
+    "animatedMeasurementsSubtitle": "Make the chart a little more playful.",
+    "@animatedMeasurementsSubtitle": {
+        "description": "Subtitle of the animated measurements setting"
+    },
+    "expressiveShapes": "Expressive shapes",
+    "@expressiveShapes": {
+        "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
+    },
+    "expressiveShapesSubtitle": "Spinning shapes instead of dots once you zoom in.",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
+    },
     "enterWeightManually": "Tap to type the weight",
     "@enterWeightManually": {
         "description": "Accessibility label of the weight bar in the add weight dialog, which turns into a text field when tapped."
@@ -440,9 +474,25 @@
     "@showUserData": {
         "description": "Toggle label to show user's own data in the interpolation preview"
     },
-    "personalization": "personalization",
-    "@personalization": {
-        "description": "personalization"
+    "chart": "Chart",
+    "@chart": {
+        "description": "Title of the personalization section that customizes the chart."
+    },
+    "chartStripes": "Horizontal stripes",
+    "@chartStripes": {
+        "description": "Toggle label for faint horizontal stripes in the chart between the weights of its axis."
+    },
+    "chartStripesSubtitle": "Make weights easier to read off the chart.",
+    "@chartStripesSubtitle": {
+        "description": "Subtitle of the chart stripes toggle."
+    },
+    "scientificChart": "Scientific chart",
+    "@scientificChart": {
+        "description": "Toggle label for drawing the trend as a line with the range the measurements are expected in; only available with the physiological AI model."
+    },
+    "scientificChartSubtitle": "Show the trend as a line with the range in which about 95 of 100 measurements are expected, once you have measured on seven days.",
+    "@scientificChartSubtitle": {
+        "description": "Subtitle of the scientific chart toggle."
     },
     "strength": "strength",
     "@strength": {
@@ -664,9 +714,15 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "left to reach target weight",
+    "targetWeightReachedIn": "left to reach {weight}",
     "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
+        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...' and ends with the target weight and its unit.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "81 kg"
+            }
+        }
     },
     "maxStreak": "longest streak",
     "@maxStreak": {
@@ -709,14 +765,6 @@
     "customization": "Customization",
     "@customization": {
         "description": "Customization section title"
-    },
-    "personalizationTitle": "Personalization",
-    "@personalizationTitle": {
-        "description": "Personalization settings title"
-    },
-    "personalizationSubtitle": "Customize your experience",
-    "@personalizationSubtitle": {
-        "description": "Personalization settings subtitle"
     },
     "themeSubtitle": "Set the color scheme",
     "@themeSubtitle": {
@@ -774,9 +822,53 @@
     "@physiologicalModel": {
         "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
     },
-    "physiologicalModelSubtitle": "Experimental. Learns from your data how your weight varies, entirely on your device.",
+    "physiologicalModelSubtitle": "Learns from your data how your weight varies, entirely on your device.",
     "@physiologicalModelSubtitle": {
         "description": "Subtitle of the physiological AI model setting"
+    },
+    "autoStrength": "automatic strength",
+    "@autoStrength": {
+        "description": "Title of the setting that lets the physiological AI model choose its strength by whether the weight holds or changes"
+    },
+    "autoStrengthSubtitle": "Calm while your weight holds, quicker while it changes or after you set a goal.",
+    "@autoStrengthSubtitle": {
+        "description": "Subtitle of the automatic strength setting"
+    },
+    "autoStrengthCalm": "Calm since {date}.",
+    "@autoStrengthCalm": {
+        "description": "Line under the automatic strength setting while the trend reads the weight as holding",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/03/2026"
+            }
+        }
+    },
+    "autoStrengthFollowing": "Following a change since {date}.",
+    "@autoStrengthFollowing": {
+        "description": "Line under the automatic strength setting while the trend follows a change of the weight",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/03/2026"
+            }
+        }
+    },
+    "needsAnimatedMeasurements": "Only available with animated measurements.",
+    "@needsAnimatedMeasurements": {
+        "description": "Line under a setting that is greyed out because the animated measurements are off"
+    },
+    "needsPhysiologicalModel": "Only available with the physiological AI model.",
+    "@needsPhysiologicalModel": {
+        "description": "Line under a setting that is greyed out because the physiological AI model is off"
+    },
+    "needsSmoothing": "Not available without smoothing.",
+    "@needsSmoothing": {
+        "description": "Line under a setting that is greyed out because the smoothing strength is set to none"
+    },
+    "strengthIsAutomatic": "Set automatically.",
+    "@strengthIsAutomatic": {
+        "description": "Line under the strength slider while it is greyed out because the automatic strength is on"
     },
     "unitTitle": "Unit",
     "@unitTitle": {
@@ -918,13 +1010,17 @@
     "@statsSourceExplanation": {
         "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
     },
-    "statsHintBanner": "Statistics are based on {sourceName}. You can change this in the personalization settings.",
-    "@statsHintBanner": {
-        "description": "Hint banner on the stats screen telling the user what the stats are based on.",
+    "statsBasisHint": "Statistics are based on {sourceName}. You can change this in the settings under “{page}”.",
+    "@statsBasisHint": {
+        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
         "placeholders": {
             "sourceName": {
                 "type": "String",
                 "example": "interpolation"
+            },
+            "page": {
+                "type": "String",
+                "example": "Trend & chart"
             }
         }
     },
@@ -1166,5 +1262,79 @@
     "healthConnectBusy": "A sync is already running. Please try again in a moment.",
     "@healthConnectBusy": {
         "description": "Message shown when a sync or import is triggered while another one is still running"
+    },
+    "trend": "trend",
+    "@trend": {
+        "description": "Current speed of the weight trend, as in 'trend / week'"
+    },
+    "dailyFluctuation": "daily fluctuation",
+    "@dailyFluctuation": {
+        "description": "Typical difference of a measurement from the weight trend"
+    },
+    "targetProgress": "progress",
+    "@targetProgress": {
+        "description": "Share of the way to the target weight already covered"
+    },
+    "weekdayPattern": "weekday pattern",
+    "@weekdayPattern": {
+        "description": "Mean difference of the measurements from the trend on each weekday"
+    },
+    "longestGap": "longest gap",
+    "@longestGap": {
+        "description": "Longest run of days without a measurement"
+    },
+    "profileAndTarget": "Profile & target",
+    "@profileAndTarget": {
+        "description": "Title of the settings page for the name, the height and the target weight"
+    },
+    "profileAndTargetSubtitle": "Your name, height and target weight",
+    "@profileAndTargetSubtitle": {
+        "description": "Subtitle of the profile and target settings"
+    },
+    "trendAndChart": "Trend & chart",
+    "@trendAndChart": {
+        "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
+    },
+    "trendAndChartSubtitle": "Set the smoothing and chart style",
+    "@trendAndChartSubtitle": {
+        "description": "Subtitle of the trend and chart settings"
+    },
+    "unitsAndDates": "Units & dates",
+    "@unitsAndDates": {
+        "description": "Title of the settings page for the units and the date format"
+    },
+    "unitsAndDatesSubtitle": "Set the units and the date format",
+    "@unitsAndDatesSubtitle": {
+        "description": "Subtitle of the units and dates settings"
+    },
+    "homeScreen": "Home screen",
+    "@homeScreen": {
+        "description": "Title of the settings page for the stat cards above the chart"
+    },
+    "homeScreenSubtitle": "Choose the stats above the chart",
+    "@homeScreenSubtitle": {
+        "description": "Subtitle of the home screen settings"
+    },
+    "homeLayout": "Layout",
+    "@homeLayout": {
+        "description": "Heading of the layouts the stat cards above the chart can take"
+    },
+    "homeStatsHint": "Tap a card to choose what it shows.",
+    "@homeStatsHint": {
+        "description": "Hint below the preview of the stat cards above the chart"
+    },
+    "timeToTarget": "Time to target",
+    "@timeToTarget": {
+        "description": "Name of the stat with the time until the target weight is reached"
+    },
+    "defaultHomeStat": "Default: {stat}",
+    "@defaultHomeStat": {
+        "description": "Entry for a stat card left to its default, which follows after the colon",
+        "placeholders": {
+            "stat": {
+                "type": "String",
+                "example": "Monthly trend"
+            }
+        }
     }
 }

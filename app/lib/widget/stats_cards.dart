@@ -188,7 +188,6 @@ class _DefaultStatCardState extends State<DefaultStatCard> {
               widget.secondRow,
               style: Theme.of(context).textTheme.emphasized.bodyLarge!.copyWith(
                 color: Theme.of(context).colorScheme.onSurface,
-                fontWeight: FontWeight.w700,
               ),
               maxLines: 1,
             ),

@@ -13,6 +13,8 @@ class _InterpolationPayload {
     required this.counts,
     required this.physiological,
     required this.slopeSd,
+    required this.autoStrength,
+    required this.goal,
     required this.state,
     required this.stepKg,
     required this.refit,
@@ -41,6 +43,13 @@ class _InterpolationPayload {
 
   /// Slope sd of the strength, see [InterpolStrengthExtension.slopeSd].
   final double slopeSd;
+
+  /// Whether the strength follows the phase instead of [slopeSd]: strong,
+  /// looser in the windows of [changeWindows].
+  final bool autoStrength;
+
+  /// The goal that opens a window for the automatic strength, or null.
+  final GoalStart? goal;
 
   /// The amplitudes and the scale error the curve is drawn with.
   final SmoothingState state;
@@ -77,12 +86,16 @@ class _InterpolationPayload {
   final int displayEnd;
 }
 
-/// The displayed curve and its rate, one entry per displayed day.
+/// The displayed curve, its rate and the band around it, one entry per
+/// displayed day.
 class _InterpolationResult {
   _InterpolationResult({
     required this.weights,
     required this.slopes,
     required this.refitted,
+    this.bandLower = const <double>[],
+    this.bandUpper = const <double>[],
+    this.windows,
   });
 
   /// The curve in kg.
@@ -91,8 +104,17 @@ class _InterpolationResult {
   /// The rate in kg/day that the cards show and the forecasts continue.
   final List<double> slopes;
 
+  /// Lower edge in kg of the 95 % predictive band, empty without one.
+  final List<double> bandLower;
+
+  /// Upper edge in kg of the 95 % predictive band, empty without one.
+  final List<double> bandUpper;
+
   /// The state after a refit, null without one.
   final SmoothingState? refitted;
+
+  /// The windows of the automatic strength, null without it.
+  final List<ChangeWindow>? windows;
 }
 
 /// The curve of the model chosen in [_InterpolationPayload.physiological].
@@ -101,10 +123,13 @@ _InterpolationResult _computeInterpolation(_InterpolationPayload p) =>
     p.physiological ? _computePhysiological(p) : _computeGaussian(p);
 
 /// Smooths the logarithm of the measured days with [smoothingModel], after
-/// refitting its state when that is due.
+/// refitting its state when that is due. With the automatic strength the
+/// trend is strong, and follows changes in the windows that the medium
+/// model's rates, as known on each measured day, and the goal open.
 ///
 /// Past the last measurement the curve continues its rate in a straight
-/// line, as the forecasts do.
+/// line, as the forecasts do. The predictive band is centred on that curve,
+/// from [minimumDaysForBand] days with measurements on and not for `none`.
 _InterpolationResult _computePhysiological(_InterpolationPayload p) {
   final List<double> grid = <double>[
     for (int idx = p.displayStart; idx < p.displayEnd; idx++) idx.toDouble(),
@@ -116,18 +141,43 @@ _InterpolationResult _computePhysiological(_InterpolationPayload p) {
     p.weightsMeasured,
     p.counts,
   );
+  final double slopeSd = p.autoStrength
+      ? InterpolStrength.strong.slopeSd
+      : p.slopeSd;
+  final double mediumSlopeSd = InterpolStrength.medium.slopeSd;
+  final List<double> days = <double>[
+    for (final Observation observation in observations) observation.time,
+  ];
+  LooserWindows? looserFor(SmoothingState state) => p.autoStrength
+      ? (
+          windows: changeWindows(
+            days: days,
+            rates: smoothingModel(
+              state: state,
+              slopeSd: mediumSlopeSd,
+              stepKg: p.stepKg,
+            ).filter(observations).trendSlope!,
+            goal: p.goal,
+          ),
+          slopeSd: mediumSlopeSd,
+        )
+      : null;
   final SmoothingState? refitted = p.refit
       ? refitSmoothing(
           observations: observations,
           state: p.state,
-          slopeSd: p.slopeSd,
+          slopeSd: slopeSd,
           stepKg: p.stepKg,
+          looser: looserFor(p.state),
         )
       : null;
+  final SmoothingState state = refitted ?? p.state;
+  final LooserWindows? looser = looserFor(state);
   final StructuralModel model = smoothingModel(
-    state: refitted ?? p.state,
-    slopeSd: p.slopeSd,
+    state: state,
+    slopeSd: slopeSd,
     stepKg: p.stepKg,
+    looser: looser,
   );
   final SmoothingResult posterior = model.smooth(
     observations,
@@ -145,16 +195,40 @@ _InterpolationResult _computePhysiological(_InterpolationPayload p) {
     for (int i = 0; i < curve.length; i++) posterior.trendSlope![i] * curve[i],
   ], levels);
   final int last = p.idxsMeasurements.last - p.displayStart;
+  final List<double> weights = p.isNone
+      ? _polyline(p, rates[last])
+      : <double>[
+          for (int i = 0; i < curve.length; i++)
+            i <= last ? curve[i] : curve[last] + rates[last] * (i - last),
+        ];
+  final bool hasBand =
+      !p.isNone && p.idxsMeasurements.length >= minimumDaysForBand;
+  // Water is left out of the curve, so all of its variance goes into the
+  // band, besides the curve's own and a single reading's.
+  final double water = state.waterAmplitude * state.waterAmplitude;
+  final double reading = readingVarianceKg(state.scaleErrorKg, p.stepKg);
+  final List<double> halfWidths = <double>[
+    if (hasBand)
+      for (int i = 0; i < curve.length; i++)
+        z95 *
+            math.sqrt(
+              posterior.variance[i] + water + reading / (curve[i] * curve[i]),
+            ),
+  ];
 
   return _InterpolationResult(
-    weights: p.isNone
-        ? _polyline(p, rates[last])
-        : <double>[
-            for (int i = 0; i < curve.length; i++)
-              i <= last ? curve[i] : curve[last] + rates[last] * (i - last),
-          ],
+    weights: weights,
     slopes: rates,
     refitted: refitted,
+    bandLower: <double>[
+      for (int i = 0; i < halfWidths.length; i++)
+        weights[i] * math.exp(-halfWidths[i]),
+    ],
+    bandUpper: <double>[
+      for (int i = 0; i < halfWidths.length; i++)
+        weights[i] * math.exp(halfWidths[i]),
+    ],
+    windows: looser?.windows,
   );
 }
 

@@ -12,10 +12,51 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
     version: 'Unreleased',
     sections: <ChangelogSection, List<String>>{
       ChangelogSection.addedFeatures: <String>[
-        'Backups are now saved as JSON, older backups can still be imported',
+        'Adapted to tablets and foldables, with the navigation at the side, settings next to their pages, more statistics at a glance, the measurement list beside the chart and as many chart labels as fit',
+        'The Health Connect settings now look like the other settings',
+        'True black now also covers the settings and the navigation bar',
+        'New stats: monthly trend, weekly trend relative to body weight, progress to the target weight, daily fluctuation, weekday pattern and longest gap',
+        'Clearer labels for the trend, the time to the target weight and the changes over the last days',
+        'Choose the layout and the stats of the cards above the chart in the new home screen settings',
+        'The chart fills the free space of the home screen, which scrolls on short screens',
+        'Refreshed fonts and buttons in the Material 3 Expressive style',
+        'Automatic smoothing strength for the AI model: calm while your weight holds, quicker while it changes or after you set a goal',
+        'The AI model now draws your weight trend by default; the classic curve stays available in the interpolation settings',
+        'Clearer settings: your profile, the chart and the units have their own pages, and the chart stays in view while you change it',
+        'A gentle wave now animates the measurements in the chart; the spinning shapes have their own setting',
+        'Scientific chart for the AI model: the trend as a line with the range your measurements are expected in',
+      ],
+      ChangelogSection.bugfix: <String>[
+        'Fixed cards in the settings and dialogs looking darker than the page in dark mode',
+        'Fixed the total change counting from the highest weight instead of the start of the range',
+        'Fixed the stats counting forecast days, such as a minimum weight dated in the future',
+        'Fixed the target weight showing as not reached with only one measurement',
+        'Fixed the app declaring internet and storage permissions it never uses',
+      ],
+      ChangelogSection.otherChanges: <String>[
+        'Upgraded deps',
+        'Minor improvements to the code base',
+      ],
+    },
+  ),
+  ChangelogEntry(
+    version: '1.7.0',
+    dateString: '2026-12-10',
+    summary: 'A fresh round of new features: you can finally add notes to your measurements, and backups now include your settings as well 🎉',
+    sections: <ChangelogSection, List<String>>{
+      ChangelogSection.addedFeatures: <String>[
+        'Measurements can now have a short note, shown in the list and on the chart (#145)',
+        'Backups are now saved as JSON and include your settings, older backups can still be imported (#380)',
+        'Optional horizontal stripes make weights easier to read off the chart (#520)',
+        'Optional animated measurements make the chart a little more playful',
+        'Reworked the chart\'s labels, which now scroll smoothly and are easier to read',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed duplicate measurements when importing a backup again in lb or st',
+      ],
+      ChangelogSection.otherChanges: <String>[
+        'Improved translation',
+        'Scrolling the chart now also shows the measured weight of the day',
       ],
     },
   ),

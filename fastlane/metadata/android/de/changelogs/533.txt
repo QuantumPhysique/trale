@@ -1,0 +1,6 @@
+Eine frische Runde neuer Funktionen: Du kannst deinen Messungen endlich Notizen hinzufügen, und Backups enthalten jetzt auch deine Einstellungen 🎉
+
+- Optionale horizontale Streifen und animierte Messungen im Diagramm
+- Überarbeitete Diagrammbeschriftung, flüssiger und leichter abzulesen
+- Verbesserte Übersetzung
+- Doppelte Messungen beim erneuten Import eines Backups in lb oder st behoben

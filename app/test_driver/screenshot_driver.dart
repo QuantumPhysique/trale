@@ -2,8 +2,9 @@
 //
 // Mirrors test_driver/integration_test.dart but writes to the repo-root
 // screenshots/ directory instead of app/screenshots/, and treats slashes in a
-// screenshot name as directories so the tour can group its output by theme and
-// brightness (e.g. `berry/dark/02_stats` → screenshots/berry/dark/02_stats.png).
+// screenshot name as directories so the tour can group its output by form
+// factor, theme and brightness (e.g. `tablet/berry/dark/02_stats` →
+// screenshots/tablet/berry/dark/02_stats.png).
 //
 // Usage (from app/):
 //   flutter drive \

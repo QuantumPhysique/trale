@@ -239,7 +239,7 @@
     "@export": {
         "description": "Export all measurements"
     },
-    "exportSubtitle": "ข้อมูลการวัดทั้งหมดจะถูกเปิดเผยไปยังทุกแอป.",
+    "exportSubtitle": "ข้อมูลการวัดทั้งหมดจะถูกเปิดเผยไปยังทุกแอป",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
     },
@@ -259,7 +259,7 @@
     "@import": {
         "description": "Import backup."
     },
-    "importSubtitle": "นำเข้าข้อมูลการวัดจากไฟล์สำรองข้อมูล .txt หรือ .csv",
+    "importSubtitle": "นำเข้าข้อมูลการวัดจากไฟล์สำรองข้อมูลหรือไฟล์ .csv",
     "@importSubtitle": {
         "description": "Import measurements from txt backup or .csv file."
     },
@@ -381,7 +381,7 @@
     "@changelog": {
         "description": "changelog"
     },
-    "openIssue": "เปิดประเด็น",
+    "openIssue": "เปิดประเด็น Github",
     "@openIssue": {
         "description": "open an issue"
     },
@@ -579,7 +579,7 @@
     "@faq_q1": {
         "description": "The feature/function X is missing. When will it be implemented?"
     },
-    "faq_a1": "แอปนี้ได้รับการพัฒนาดูแลในเวลาว่างของเรา และเราพยายามทำให้แอปดูเรียบง่ายและทันสมัย เราเชื่อว่าการเพิ่มคุณสมบัติมากเกินไปจะทำให้การใช้งานแอปลดลง หากคุณเชื่อว่าเรากำลังพลาดคุณสมบัติสำคัญใดไป คุณสามารถเปิดประเด็นหรือสร้างคำขอได้เลย",
+    "faq_a1": "แอปนี้ได้รับการพัฒนาดูแลในเวลาว่างของเรา และเราพยายามทำให้แอปดูเรียบง่ายและทันสมัย เราเชื่อว่าการเพิ่มคุณสมบัติมากเกินไปจะทำให้การใช้งานแอปลดลง หากคุณเชื่อว่าเรากำลังพลาดคุณสมบัติสำคัญใดไป คุณสามารถเปิดประเด็นหรือสร้างคำขอบน Github ได้เลย",
     "@faq_a1": {
         "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
     },
@@ -663,7 +663,7 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "จนถึงน้ำหนักเป้าหมาย",
+    "targetWeightReachedIn": "{weight} จนถึงน้ำหนักเป้าหมาย",
     "@targetWeightReachedIn": {
         "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
     },
@@ -693,7 +693,7 @@
     "@userDialogTitle": {
         "description": "User settings"
     },
-    "importLongDescription": "คุณสามารถนำเข้าข้อมูลได้ วิธีนี้จะไม่ลบข้อมูลที่มีอยู่ของคุณ และรายการซ้ำจะถูกละเลย แอปนี้รองรับไฟล์ 'txt' จาก trale และ 'csv' จาก OpenScales ในไฟล์ 'csv' คอลัมน์จะต้องมีชื่อว่า 'weight' และ 'datetime' มิฉะนั้นคอลัมน์แรกจะถูกวิเคราะห์เป็นวันที่ และคอลัมน์ที่สองจะถูกวิเคราะห์เป็นน้ำหนัก หากคุณกำลังใช้ไฟล์ 'txt' แบบกำหนดเอง ไฟล์ดังกล่าวควรจะมีรูปแบบดังต่อไปนี้:",
+    "importLongDescription": "คุณสามารถนำเข้าข้อมูลได้ วิธีนี้จะไม่ลบข้อมูลที่มีอยู่ของคุณ และรายการซ้ำจะถูกละเลย แอปนี้รองรับไฟล์ 'json' และ 'txt' จาก trale รวมไปถึง 'csv' จาก OpenScales ในไฟล์ 'csv' คอลัมน์จะต้องมีชื่อว่า 'weight' และ 'datetime' มิฉะนั้นคอลัมน์แรกจะถูกวิเคราะห์เป็นวันที่ และคอลัมน์ที่สองจะถูกวิเคราะห์เป็นน้ำหนัก หากคุณกำลังใช้ไฟล์ 'txt' แบบกำหนดเอง ไฟล์ดังกล่าวควรจะมีรูปแบบดังต่อไปนี้:",
     "@importLongDescription": {
         "description": "Explanation of which files are supported by import."
     },
@@ -787,15 +787,15 @@
     "@starOnGithubSubtitle": {
         "description": "Star banner subtitle"
     },
-    "aboutDescription1": "บันทึกน้ำหนักที่เรียบง่ายด้วยการประมาณค่านอกช่วงระยะสั้น",
+    "aboutDescription1": "บันทึกน้ำหนักอย่างง่ายดายด้วยการประมาณค่านอกในช่วงระยะสั้น",
     "@aboutDescription1": {
         "description": "About page first paragraph"
     },
-    "aboutDescription2": "เราเคารพความเป็นส่วนตัวของคุณ แอปนี้ไม่มีแหล่งรายได้ และไม่มีการส่งบันทึกข้อผิดพลาด กรุณาเปิดประเด็นหากคุณมีปัญหา",
+    "aboutDescription2": "เราเคารพความเป็นส่วนตัวของคุณ แอปนี้ไม่มีแหล่งรายได้ และไม่มีการส่งบันทึกข้อผิดพลาด กรุณาเปิดประเด็น Github หากคุณมีปัญหา",
     "@aboutDescription2": {
         "description": "About page second paragraph"
     },
-    "aboutDescription3": "สร้างโดยผู้พัฒนาสองคนที่มีเวลาว่างน้อย ลองพิจารณามีส่วนร่วมหรือบริจาค",
+    "aboutDescription3": "สร้างโดยผู้พัฒนาสองคนที่มีเวลาว่างนิดเดียว ทำไมไม่ลองพิจารณาให้ความมีส่วนร่วมหรือบริจาคสักนิดดูหล่ะ",
     "@aboutDescription3": {
         "description": "About page third paragraph"
     },
@@ -1147,5 +1147,111 @@
     "healthConnectBusy": "กำลังซิงค์อยู่ กรุณาลองใหม่อีกครั้งในสักครู่",
     "@healthConnectBusy": {
         "description": "Message shown when a sync or import is triggered while another one is still running"
+    },
+    "interpolationExplanationPhysiological": "โมเดล AI ทางสรีรวิทยาจะค้นหาแนวโน้มเบื้องหลังความขึ้นลงในแต่ละวันของคุณด้วยตัวกรองคาลมานที่คํานวณบนอุปกรณ์ของคุณ เรียนรู้จากการวัดของคุณว่าน้ําหนักของคุณเปลี่ยนแปลงไปมากแค่ไหนในแต่ละวันและในแต่ละสัปดาห์ ความเข้มข้นที่สูงขึ้นจะช่วยปรับความผันผวนในแต่ละวันให้เรียบเนียนมากขึ้น แต่จะตามมาด้วยการเปลี่ยนแปลงจริงที่ช้ากว่า เลือก '{noneInterpol}' เพื่อเชื่อมค่าการวัดของคุณด้วยเส้นตรง อัตราการคาดคะเนยังคงมาจากค่าเรียบเนียนปานกลาง",
+    "@interpolationExplanationPhysiological": {
+        "description": "Explanation text for interpolation settings when the physiological AI model is on",
+        "placeholders": {
+            "noneInterpol": {
+                "type": "String",
+                "example": "none"
+            }
+        }
+    },
+    "physiologicalModel": "โมเดล AI ทางสรีรวิทยา",
+    "@physiologicalModel": {
+        "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
+    },
+    "physiologicalModelSubtitle": "เรียนรู้จากข้อมูลของคุณว่าน้ำหนักของคุณเปลี่ยนแปลงอย่างไร การประมวลผลทั้งหมดจะเกิดขึ้นแค่บนอุปกรณ์ของคุณ",
+    "@physiologicalModelSubtitle": {
+        "description": "Subtitle of the physiological AI model setting"
+    },
+    "restoreSettings": "คืนค่าการตั้งค่า",
+    "@restoreSettings": {
+        "description": "Switch in the import dialog to restore the settings included in a backup."
+    },
+    "note": "บันทึก",
+    "@note": {
+        "description": "Label of the optional note field of a measurement."
+    },
+    "measuredWeight": "ค่าที่วัด {weight}",
+    "@measuredWeight": {
+        "description": "Line in the chart's tooltip with the measured weight of the day, below its trend weight.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "72.8 kg"
+            }
+        }
+    },
+    "animatedMeasurements": "ค่าการวัดแบบเคลื่อนไหวได้",
+    "@animatedMeasurements": {
+        "description": "Title of the setting that animates the measurements in the line chart"
+    },
+    "animatedMeasurementsSubtitle": "ทําให้แผนภูมิดูสนุกสนานขึ้นหน่อย",
+    "@animatedMeasurementsSubtitle": {
+        "description": "Subtitle of the animated measurements setting"
+    },
+    "chart": "แผนภูมิ",
+    "@chart": {
+        "description": "Title of the personalization section that customizes the chart."
+    },
+    "chartStripes": "ลายเส้นแนวนอน",
+    "@chartStripes": {
+        "description": "Toggle label for faint horizontal stripes in the chart between the weights of its axis."
+    },
+    "chartStripesSubtitle": "ทำให้ค่าน้ำหนักในแผนภูมิอ่านง่ายขึ้น",
+    "@chartStripesSubtitle": {
+        "description": "Subtitle of the chart stripes toggle."
+    },
+    "trend": "แนวโน้ม",
+    "@trend": {
+        "description": "Current speed of the weight trend, as in 'trend / week'"
+    },
+    "dailyFluctuation": "ความผันผวนรายวัน",
+    "@dailyFluctuation": {
+        "description": "Typical difference of a measurement from the weight trend"
+    },
+    "targetProgress": "ความคืบหน้า",
+    "@targetProgress": {
+        "description": "Share of the way to the target weight already covered"
+    },
+    "weekdayPattern": "รูปแบบวันธรรมดา",
+    "@weekdayPattern": {
+        "description": "Mean difference of the measurements from the trend on each weekday"
+    },
+    "longestGap": "ช่องว่างที่ยาวที่สุด",
+    "@longestGap": {
+        "description": "Longest run of days without a measurement"
+    },
+    "homeScreen": "หน้าจอหลัก",
+    "@homeScreen": {
+        "description": "Title of the settings page for the stat cards above the chart"
+    },
+    "homeScreenSubtitle": "เลือกสถิติที่อยู่เหนือแผนภูมิ",
+    "@homeScreenSubtitle": {
+        "description": "Subtitle of the home screen settings"
+    },
+    "homeLayout": "รูปแบบ",
+    "@homeLayout": {
+        "description": "Heading of the layouts the stat cards above the chart can take"
+    },
+    "homeStatsHint": "แตะที่การ์ดเพื่อเลือกสิ่งที่จะแสดง",
+    "@homeStatsHint": {
+        "description": "Hint below the preview of the stat cards above the chart"
+    },
+    "timeToTarget": "เวลาที่จะถึงเป้าหมาย",
+    "@timeToTarget": {
+        "description": "Name of the stat with the time until the target weight is reached"
+    },
+    "defaultHomeStat": "ค่าเริ่มต้น: {stat}",
+    "@defaultHomeStat": {
+        "description": "Entry for a stat card left to its default, which follows after the colon",
+        "placeholders": {
+            "stat": {
+                "type": "String",
+                "example": "Monthly trend"
+            }
+        }
     }
 }
