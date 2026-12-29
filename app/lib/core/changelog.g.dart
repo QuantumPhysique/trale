@@ -39,6 +39,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Fixed the new date of a measurement not showing after closing the time picker',
         'Fixed the target date dialog reaching beyond short screens, suggesting dates in the past and not opening its calendar for dates far away',
         'Fixed the backup interval and the default first day of the week showing in English in every language',
+        'Fixed dates below the chart that were cut off or ran into each other',
       ],
       ChangelogSection.otherChanges: <String>[
         'Upgraded deps',

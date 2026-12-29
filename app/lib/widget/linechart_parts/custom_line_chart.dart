@@ -81,11 +81,6 @@ String _truncateNote(String note) => note.characters.length > _tooltipNoteLength
     ? '${note.characters.take(_tooltipNoteLength)}…'
     : note;
 
-/// Widest visible time range, in ms, over which the year label of the x-axis
-/// sticks to the centre; wider ranges, from the two-year zoom on, show each
-/// year over its middle.
-const int _maxStickyYearRange = 3 * 365 * dayInMs ~/ 2;
-
 /// Share of the shown weight span added as room above and below the data.
 const double _yPadding = 0.1;
 
@@ -679,7 +674,7 @@ class _CustomLineChartState extends State<CustomLineChart>
           (_curMaxX - date.millisecondsSinceEpoch <
               const Duration(days: 1).inMilliseconds)) {
         return const SizedBox.shrink();
-      } else if (date.day % dayStep == 0 && date.day - dayStep ~/ 1.5 > 0) {
+      } else if (date.day % dayStep == 0 && date.day > 0.75 * dayStep + 1) {
         return Align(
           alignment: Alignment.bottomCenter,
           child: AutoSizeText(date.day.toString(), style: labelTextStyle),
@@ -727,7 +722,6 @@ class _CustomLineChartState extends State<CustomLineChart>
       final String locale = Localizations.localeOf(context).languageCode;
       final TextStyle style = theme.textTheme.emphasized.monospace.bodySmall!
           .apply(color: labelTextStyle.color);
-      final bool sticky = maxX - minX <= _maxStickyYearRange;
       double pixelOf(DateTime date) =>
           (date.millisecondsSinceEpoch - minX) / (maxX - minX) * plotWidth;
 
@@ -738,19 +732,18 @@ class _CustomLineChartState extends State<CustomLineChart>
           context: context,
           style: style,
         ).width;
-        final double start = pixelOf(DateTime(year));
-        final double end = pixelOf(DateTime(year + 1));
-        // Kept within its year, so that the next year's label pushes it out.
-        final double center = sticky
-            ? max(
-                start + QPLayout.smallPadding + width / 2,
-                min(plotWidth / 2, end - QPLayout.smallPadding - width / 2),
-              )
-            : (start + end) / 2;
+        // Over the middle of the part of the year in view, and faded out where
+        // that part gets too narrow for it.
+        final double start = max(0, pixelOf(DateTime(year)));
+        final double end = min(plotWidth, pixelOf(DateTime(year + 1)));
+        final double room = end - start - width;
         return Positioned(
-          left: center - width / 2,
+          left: (start + end - width) / 2,
           bottom: textSize.height,
-          child: Text(text, style: style, maxLines: 1, softWrap: false),
+          child: Opacity(
+            opacity: (room / QPLayout.padding).clamp(0, 1),
+            child: Text(text, style: style, maxLines: 1, softWrap: false),
+          ),
         );
       }
 
