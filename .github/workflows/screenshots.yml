@@ -1,22 +1,28 @@
 name: 📸 Regenerate screenshots
 
+# On a release branch, the screenshots land on it, so that the tag of the release
+# holds them: F-Droid reads the store listing there.  A run by hand opens a PR.
 on:
-  release:
-    types: [published]
+  push:
+    branches: ['release/**']
+    # What this workflow pushes itself.
+    paths-ignore:
+      - 'screenshots/**'
+      - 'fastlane/metadata/android/*/images/**'
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   screenshots:
     name: 📸 Screenshot tour (${{ matrix.form_factor }})
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    # Patch releases (vX.Y.Z with Z > 0) leave the screens unchanged.
-    if: >-
-      github.event_name != 'release' ||
-      endsWith(github.event.release.tag_name, '.0')
     strategy:
       # A failing device leaves the shots of the others for inspection.
       fail-fast: false
@@ -83,7 +89,10 @@ jobs:
           # Flutter maps a zero animation scale to disableAnimations, which
           # would make the shots differ from a local run.
           disable-animations: false
-          script: cd app && make screenshots FORM_FACTOR=${{ matrix.form_factor }}
+          # Every line runs in a shell of its own.
+          script: |
+            cd app && make screenshots FORM_FACTOR=${{ matrix.form_factor }}
+            ${{ matrix.form_factor == 'phone' && 'cd app && make store-screenshots' || 'true' }}
       - name: ⬆️ Upload screenshots
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -94,9 +103,17 @@ jobs:
           path: screenshots/${{ matrix.form_factor }}/
           if-no-files-found: error
           retention-days: 7
+      - name: ⬆️ Upload store screenshots
+        if: ${{ matrix.form_factor == 'phone' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: store
+          path: fastlane/metadata/android/*/images/phoneScreenshots/
+          if-no-files-found: error
+          retention-days: 7
 
-  pull-request:
-    name: ⬆️ Open screenshots PR
+  commit:
+    name: ⬆️ Commit screenshots
     needs: screenshots
     runs-on: ubuntu-latest
     steps:
@@ -110,33 +127,40 @@ jobs:
       - name: ⬇️ Download screenshots
         uses: actions/download-artifact@v8
         with:
+          pattern: '{phone,foldable,tablet}'
           path: screenshots
-      # The app, unlike GITHUB_TOKEN, opens a PR that triggers the required
-      # checks.
+      - name: ⬇️ Download store screenshots
+        uses: actions/download-artifact@v8
+        with:
+          name: store
+          path: fastlane/metadata/android
+      # What the app pushes, unlike GITHUB_TOKEN, triggers the required checks.
       - name: 🔑 Create bot token
         id: bot
         uses: actions/create-github-app-token@v3
         with:
           client-id: ${{ vars.BOT_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
-      - name: ⬆️ Open screenshots PR
+      - name: ⬆️ Commit screenshots
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
           BOT: ${{ steps.bot.outputs.app-slug }}[bot]
-          BASE: ${{ github.event_name == 'release' && 'main' || github.ref_name }}
-          BRANCH: chore/screenshots_${{ github.event.release.tag_name || github.run_id }}
-          SOURCE: ${{ github.event.release.tag_name || github.sha }}
         run: |
-          git add screenshots
+          git add screenshots fastlane/metadata/android
           if git diff --cached --quiet; then
             echo "Screenshots are unchanged." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git switch -c "$BRANCH"
           git -c user.name="$BOT" \
             -c user.email="$(gh api "/users/$BOT" --jq .id)+$BOT@users.noreply.github.com" \
             commit -m "chore: regenerate screenshots"
-          git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "$BRANCH"
-          gh pr create --base "$BASE" --head "$BRANCH" \
+          REMOTE="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          if [[ "$GITHUB_REF_NAME" == release/* ]]; then
+            git push "$REMOTE" "HEAD:$GITHUB_REF"
+            exit 0
+          fi
+          BRANCH="chore/screenshots_$GITHUB_RUN_ID"
+          git push "$REMOTE" "HEAD:refs/heads/$BRANCH"
+          gh pr create --base "$GITHUB_REF_NAME" --head "$BRANCH" \
             --title "chore: regenerate screenshots" \
-            --body "Screenshot tour of $SOURCE."
+            --body "Screenshot tour of $GITHUB_SHA."
