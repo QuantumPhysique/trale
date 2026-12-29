@@ -311,7 +311,7 @@ class MeasurementInterpolationBaseclass {
       _isMeasurementDisplay ??= _createIsMeasurementDisplay();
 
   Vector _createIsMeasurementDisplay() => _n == 0
-      ? _isMeasurement
+      ? Vector.empty()
       : _isMeasurement.subvector(_displayStart, _displayEnd);
 
   Vector? _timesDisplay;
@@ -341,29 +341,30 @@ class MeasurementInterpolationBaseclass {
     return (start, end);
   }
 
-  /// Subvector of [times] between [from] and [to].
-  Vector timesInRange({DateTime? from, DateTime? to}) {
+  /// The part of the display vector [values] between [from] and [to].
+  Vector _inRange(Vector values, {DateTime? from, DateTime? to}) {
+    if (_n == 0) {
+      return values;
+    }
     final (int start, int end) = _displayRange(from: from, to: to);
-    return times.subvector(start, end);
+    return values.subvector(start, end);
   }
+
+  /// Subvector of [times] between [from] and [to].
+  Vector timesInRange({DateTime? from, DateTime? to}) =>
+      _inRange(times, from: from, to: to);
 
   /// Subvector of [weights] between [from] and [to].
-  Vector weightsInRange({DateTime? from, DateTime? to}) {
-    final (int start, int end) = _displayRange(from: from, to: to);
-    return weights.subvector(start, end);
-  }
+  Vector weightsInRange({DateTime? from, DateTime? to}) =>
+      _inRange(weights, from: from, to: to);
 
   /// Subvector of [measurements] between [from] and [to].
-  Vector measurementsInRange({DateTime? from, DateTime? to}) {
-    final (int start, int end) = _displayRange(from: from, to: to);
-    return measurements.subvector(start, end);
-  }
+  Vector measurementsInRange({DateTime? from, DateTime? to}) =>
+      _inRange(measurements, from: from, to: to);
 
   /// Subvector of [isMeasurement] between [from] and [to].
-  Vector isMeasurementInRange({DateTime? from, DateTime? to}) {
-    final (int start, int end) = _displayRange(from: from, to: to);
-    return isMeasurement.subvector(start, end);
-  }
+  Vector isMeasurementInRange({DateTime? from, DateTime? to}) =>
+      _inRange(isMeasurement, from: from, to: to);
 
   /// Return only the actual measurement data points (filtering
   /// out interpolated days) within the optional date range.

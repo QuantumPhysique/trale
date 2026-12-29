@@ -85,7 +85,7 @@ class MeasurementStats {
   /// Start of the stats range, at the earliest the first measurement: before
   /// it the interpolation only leads in.
   DateTime get fromDate {
-    final DateTime first = db.firstDate;
+    final DateTime first = db.isEmpty ? DateTime.now() : db.firstDate;
     final DateTime? from = _dates.from;
     return from == null || from.isBefore(first) ? first : from;
   }
@@ -202,16 +202,18 @@ class MeasurementStats {
   }
 
   /// get mean weight
-  double? get meanWeight => measurements.mean();
+  double? get meanWeight => measurements.isEmpty ? null : measurements.mean();
 
   /// get mean interpolated weight in stats range
-  double? get meanInterpolatedWeight => weights.mean();
+  double? get meanInterpolatedWeight => weights.isEmpty ? null : weights.mean();
 
   /// get median weight
-  double? get medianWeight => measurements.median();
+  double? get medianWeight =>
+      measurements.isEmpty ? null : measurements.median();
 
   /// get median weight
-  double? get medianInterpolatedWeight => weights.median();
+  double? get medianInterpolatedWeight =>
+      weights.isEmpty ? null : weights.median();
 
   /// get current BMI
   double? currentBMI(BuildContext context) {
@@ -257,7 +259,8 @@ class MeasurementStats {
   int get globalNMeasurements => db.nMeasurements;
 
   /// the start of the first measurement until now (all time)
-  Duration get globalDeltaTime => DateTime.now().difference(db.firstDate);
+  Duration get globalDeltaTime =>
+      db.isEmpty ? Duration.zero : DateTime.now().difference(db.firstDate);
 
   Vector? _globalStreakList;
 
@@ -298,6 +301,9 @@ class MeasurementStats {
 
   /// get frequency of taking measurements (all time) [/week]
   double? get globalFrequency {
+    if (db.isEmpty) {
+      return null;
+    }
     final Duration span = DateUtils.dateOnly(
       DateTime.now(),
     ).difference(DateUtils.dateOnly(db.firstDate));
