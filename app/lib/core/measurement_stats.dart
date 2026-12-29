@@ -510,6 +510,9 @@ class MeasurementStats {
 
   /// Days until the diary spans the [constants.minTrendDays] a trend needs.
   int get daysUntilTrend {
+    if (db.isEmpty) {
+      return constants.minTrendDays;
+    }
     final Duration span = DateUtils.dateOnly(
       db.lastDate,
     ).difference(DateUtils.dateOnly(db.firstDate));

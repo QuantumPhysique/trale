@@ -152,7 +152,12 @@ void main() {
   });
 
   test('there is no trend before the diary spans a week', () async {
-    for (final (int days, int left) in <(int, int)>[(1, 6), (5, 2), (7, 0)]) {
+    for (final (int days, int left) in <(int, int)>[
+      (0, 7),
+      (1, 6),
+      (5, 2),
+      (7, 0),
+    ]) {
       await setUpWidgetTestDependencies(
         measurements: dailyMeasurements(
           (int daysAgo) => 80 + 0.2 * daysAgo,
