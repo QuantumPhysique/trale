@@ -43,6 +43,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Fixed the settings closing when an import is cancelled',
         'Fixed the chart getting harder to read with a raised contrast',
         'Fixed the wave on the about page moving with animations turned off',
+        'Fixed the Health Connect actions only reacting to a tap on their icon',
       ],
       ChangelogSection.otherChanges: <String>[
         'Upgraded deps',

@@ -81,9 +81,41 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
     );
   }
 
+  /// Imports and exports what is new, and reports the outcome.
+  Future<void> _sync() async {
+    final HealthConnectSyncResult result = await _behindSpinner(
+      HealthConnectService().sync,
+    );
+    if (!mounted) {
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(healthConnectSyncMessage(context.l10n, result))),
+    );
+  }
+
+  /// Exports the full history and reports how much it was.
+  Future<void> _exportFullHistory() async {
+    final int exported = await _behindSpinner(
+      HealthConnectService().exportAllMeasurements,
+    );
+    if (!mounted) {
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(context.l10n.healthConnectExportSuccess(count: exported)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
+    final bool imports =
+        notifier.healthConnectEnabled && notifier.healthConnectImportEnabled;
+    final bool exports =
+        notifier.healthConnectEnabled && notifier.healthConnectExportEnabled;
     final QPTheme? qpTheme = QPTheme.of(context);
     final double pad = qpTheme!.padding;
     final double bpad = qpTheme.bentoPadding;
@@ -279,86 +311,32 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
                       QPGroupedListTile(
                         color: Theme.of(context).colorScheme.surfaceBright,
                         title: Text(context.l10n.healthConnectSyncNow),
-                        enabled:
-                            notifier.healthConnectEnabled &&
-                            (notifier.healthConnectImportEnabled ||
-                                notifier.healthConnectExportEnabled),
+                        enabled: imports || exports,
                         contentPadding: EdgeInsets.symmetric(horizontal: pad),
-                        trailing: IconButton(
-                          icon: PPIcon(
-                            PhosphorIconsDuotone.arrowsClockwise,
-                            context,
-                          ),
-                          onPressed:
-                              (notifier.healthConnectEnabled &&
-                                  (notifier.healthConnectImportEnabled ||
-                                      notifier.healthConnectExportEnabled))
-                              ? () async {
-                                  final HealthConnectSyncResult result =
-                                      await _behindSpinner(
-                                        HealthConnectService().sync,
-                                      );
-                                  if (context.mounted) {
-                                    final String msg = healthConnectSyncMessage(
-                                      context.l10n,
-                                      result,
-                                    );
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(content: Text(msg)),
-                                    );
-                                  }
-                                }
-                              : null,
+                        trailing: PPIcon(
+                          PhosphorIconsDuotone.arrowsClockwise,
+                          context,
                         ),
+                        onTap: _sync,
                       ),
                       QPGroupedListTile(
                         color: Theme.of(context).colorScheme.surfaceBright,
                         title: Text(context.l10n.healthConnectImportHistory),
-                        enabled:
-                            notifier.healthConnectEnabled &&
-                            notifier.healthConnectImportEnabled,
+                        enabled: imports,
                         contentPadding: EdgeInsets.symmetric(horizontal: pad),
-                        trailing: IconButton(
-                          icon: PPIcon(
-                            PhosphorIconsDuotone.downloadSimple,
-                            context,
-                          ),
-                          onPressed:
-                              (notifier.healthConnectEnabled &&
-                                  notifier.healthConnectImportEnabled)
-                              ? _importFullHistory
-                              : null,
+                        trailing: PPIcon(
+                          PhosphorIconsDuotone.downloadSimple,
+                          context,
                         ),
+                        onTap: _importFullHistory,
                       ),
                       QPGroupedListTile(
                         color: Theme.of(context).colorScheme.surfaceBright,
                         title: Text(context.l10n.healthConnectExportHistory),
-                        enabled:
-                            notifier.healthConnectEnabled &&
-                            notifier.healthConnectExportEnabled,
+                        enabled: exports,
                         contentPadding: EdgeInsets.symmetric(horizontal: pad),
-                        trailing: IconButton(
-                          icon: PPIcon(PhosphorIconsDuotone.export, context),
-                          onPressed:
-                              (notifier.healthConnectEnabled &&
-                                  notifier.healthConnectExportEnabled)
-                              ? () async {
-                                  final int exported = await _behindSpinner(
-                                    HealthConnectService()
-                                        .exportAllMeasurements,
-                                  );
-                                  if (context.mounted) {
-                                    final String msg = context.l10n
-                                        .healthConnectExportSuccess(
-                                          count: exported,
-                                        );
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(content: Text(msg)),
-                                    );
-                                  }
-                                }
-                              : null,
-                        ),
+                        trailing: PPIcon(PhosphorIconsDuotone.export, context),
+                        onTap: _exportFullHistory,
                       ),
                     ],
                   ),
