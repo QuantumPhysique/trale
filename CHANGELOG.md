@@ -35,6 +35,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the total change counting from the highest weight instead of the start of the range
 - Fixed the stats counting days outside your measurements, such as a minimum weight dated in the future
 - Fixed the target weight showing as not reached with only one measurement
+- Fixed the achievements showing the distance to your plan as the distance to your target weight
 - Fixed the app declaring internet and storage permissions it never uses
 - Fixed the forecast and the trend showing an earlier day as today when the stats range ended in the past
 - Fixed the measurements per week counting too few days

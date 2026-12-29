@@ -768,10 +768,6 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "calorieDeficit": "熱量赤字",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
-    },
     "diffFromTarget": "與目標差距",
     "@diffFromTarget": {
         "description": "Label for the difference from target weight stat"

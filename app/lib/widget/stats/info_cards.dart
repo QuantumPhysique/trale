@@ -124,18 +124,22 @@ StatText calorieBalanceText(BuildContext context, MeasurementStats stats) => (
   value: withMinusSign('${stats.dailyDeficit}'),
 );
 
-/// Text card: estimated daily calorie deficit.
-QPBentoCard calorieDeficitCard({
+/// Text card: estimated daily calorie balance.
+QPBentoCard calorieBalanceCard({
   required BuildContext context,
   required MeasurementStats stats,
   int delayInMilliseconds = 0,
-}) => QPBentoCard.textInline(
-  columnSpan: 8,
-  rowSpan: 2,
-  label: '${context.l10n.calorieDeficit}\n(kcal/day)',
-  value: '${stats.dailyDeficit}',
-  delayInMilliseconds: delayInMilliseconds,
-);
+}) {
+  final StatText text = calorieBalanceText(context, stats);
+  return QPBentoCard.stat(
+    columnSpan: 8,
+    rowSpan: 2,
+    name: text.name,
+    unit: text.unit,
+    value: text.value,
+    delayInMilliseconds: delayInMilliseconds,
+  );
+}
 
 /// Weight left to the target weight, or on the way to a target date the
 /// distance from the planned weight of the day.
@@ -163,21 +167,18 @@ StatText diffFromTargetText(BuildContext context, MeasurementStats stats) {
   );
 }
 
-/// Text card: difference from target weight.
+/// Text card: distance from the target weight or from the plan to it.
 QPBentoCard diffFromTargetCard({
   required BuildContext context,
   required MeasurementStats stats,
   int delayInMilliseconds = 0,
 }) {
-  final String unit = Provider.of<TraleNotifier>(
-    context,
-    listen: false,
-  ).unit.name;
+  final StatText text = diffFromTargetText(context, stats);
   return QPBentoCard.textEmphasized(
     columnSpan: 4,
     rowSpan: 5,
-    label: '${context.l10n.diffFromTarget} ($unit)',
-    value: weightToString(context, stats.currentDifference),
+    label: '${text.name} (${text.unit})',
+    value: text.value,
     textColor: Theme.of(context).colorScheme.onTertiaryContainer,
     backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
     delayInMilliseconds: delayInMilliseconds,

@@ -764,10 +764,6 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "calorieDeficit": "deficit kalorish",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
-    },
     "diffFromTarget": "Diferencë nga objektivi",
     "@diffFromTarget": {
         "description": "Label for the difference from target weight stat"

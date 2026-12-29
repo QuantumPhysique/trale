@@ -750,10 +750,6 @@
     "@median": {
         "description": "The mathematical quantity (median)"
     },
-    "calorieDeficit": "kaloripuudus",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
-    },
     "diffFromTarget": "Erinevus eesmärgist",
     "@diffFromTarget": {
         "description": "Label for the difference from target weight stat"

@@ -768,10 +768,6 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "calorieDeficit": "déficit calórico",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
-    },
     "diffFromTarget": "Dif. da meta",
     "@diffFromTarget": {
         "description": "Label for the difference from target weight stat"
