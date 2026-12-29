@@ -45,6 +45,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed dates below the chart that were cut off or ran into each other
 - Fixed the settings closing when an import is cancelled
 - Fixed the chart getting harder to read with a raised contrast
+- Fixed the wave on the about page moving with animations turned off
 
 ### Other Changes:
 - Upgraded deps
