@@ -106,6 +106,25 @@ void main() {
     expect(MeasurementStats().targetProgress, 0);
   });
 
+  test('a goal set before weighing in starts at the last weight', () async {
+    final DateTime now = DateTime.now();
+    final TraleNotifier notifier = await setUpWidgetTestDependencies(
+      measurements: <Measurement>[
+        for (int daysAgo = 1; daysAgo < 30; daysAgo++)
+          Measurement(
+            weight: 80,
+            date: DateTime(now.year, now.month, now.day - daysAgo, 8),
+          ),
+      ],
+    );
+    notifier.targetWeightEnabled = true;
+    notifier.userTargetWeight = 70;
+    notifier.userTargetWeightSetDate = now;
+
+    expect(notifier.userTargetWeightSetWeight, closeTo(80, 0.01));
+    expect(MeasurementStats().targetProgress, closeTo(0, 0.01));
+  });
+
   test('the longest gap counts the days between two measurements', () async {
     final DateTime now = DateTime.now();
     await setUpWidgetTestDependencies(

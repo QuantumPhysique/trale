@@ -132,19 +132,24 @@ extension UserStateExtension on TraleNotifier {
     }
   }
 
-  /// getter for date when target weight was set.
-  /// Returns null if the stored date has no measurement (e.g. it was deleted).
+  /// Day the goal starts from: the one the target weight was set on, or without
+  /// a measurement on it the last day before with one; null without either.
   DateTime? get userTargetWeightSetDate {
     final DateTime? date = _prefs.userTargetWeightSetDate;
-    if (date == null) {
-      return null;
+    if (date == null || MeasurementInterpolation().hasMeasurementOnDay(date)) {
+      return date;
     }
-    return MeasurementInterpolation().hasMeasurementOnDay(date) ? date : null;
+    for (final Measurement measurement in MeasurementDatabase().measurements) {
+      if (measurement.date.isBefore(date)) {
+        return measurement.date;
+      }
+    }
+    return null;
   }
 
   /// setter for date when target weight was set
   set userTargetWeightSetDate(DateTime? newDate) {
-    if (userTargetWeightSetDate != newDate) {
+    if (_prefs.userTargetWeightSetDate != newDate) {
       _prefs.userTargetWeightSetDate = newDate;
       notify;
     }
@@ -152,7 +157,7 @@ extension UserStateExtension on TraleNotifier {
 
   /// getter for weight at time of setting target weight (in kg).
   /// Dynamically looks up the measurement on [userTargetWeightSetDate].
-  /// Returns null if no set date or no measurement on that day.
+  /// Returns null without such a day.
   double? get userTargetWeightSetWeight {
     final DateTime? date = userTargetWeightSetDate;
     if (date == null) {
