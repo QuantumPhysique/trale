@@ -2,14 +2,14 @@
 
 <b>Why trale?</b>
 * <b>Your real weight, not the water</b>: a physiological AI model, built from scratch on published research, shows the trend behind your daily readings and estimates when you will reach your goal
-* <b>Honest about uncertainty</b>: the scientific mode shows the band your next reading will most likely fall in
+* <b>Honest about uncertainty</b>: the scientific chart shows the band your next reading will most likely fall in
 * <b>Private by design</b>: no account, no ads, no tracking. Your data and the model stay on your phone
 * <b>Gratis and libre</b>: every feature for free, <a href="https://github.com/QuantumPhysique/trale/blob/main/LICENSE">copylefted</a> under the AGPLv3+
 * <b>Your goal, your way</b>: lose, gain or maintain your weight, with an optional target date, a stats overview and your BMI
-* <b>Made to fit you</b>: customizable main page, colour themes or Material You, dark mode, and kg, lb or st, all in Material 3 Expressive
+* <b>Made to fit you</b>: customizable main page, colour themes or Material You, dark mode, and kg, lb or st, all in Material 3 Expressive, on phones, foldables and tablets
 * <b>Works with what you have</b>: Health Connect sync, CSV import (e.g. from openScale) and JSON backups
 * <b>Never miss a weigh-in</b>: daily reminders and a shortcut on the app icon
-* Translated into more than 25 languages by the community
+* Available in more than 20 languages, translated by the community
 
 <b>Join the community</b>
 Questions, ideas and bug reports are welcome on <a href="https://github.com/QuantumPhysique/trale">GitHub</a>. Help translate trale on <a href="https://hosted.weblate.org/engage/trale/">Weblate</a>.
