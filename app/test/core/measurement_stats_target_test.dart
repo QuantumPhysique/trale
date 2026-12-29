@@ -1,9 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trale/core/interpolation.dart';
 import 'package:trale/core/measurement.dart';
+import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/measurement_stats.dart';
 import 'package:trale/core/preferences.dart';
+import 'package:trale/core/stats_range.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/weight_goal.dart';
 
@@ -132,6 +135,26 @@ void main() {
     expect(deviation.first, greaterThan(0.5));
     for (final double? other in deviation.skip(1)) {
       expect(other, lessThan(0));
+    }
+  });
+
+  test('the range stats start with the first measurement', () async {
+    await setUpWidgetTestDependencies(
+      measurements: dailyMeasurements((int daysAgo) => 80 + 0.1 * daysAgo),
+    );
+    final DateTime first = MeasurementDatabase().firstDate;
+
+    for (final StatsRange range in <StatsRange>[
+      StatsRange.all,
+      StatsRange.lastYear,
+    ]) {
+      Preferences().statsRange = range;
+      MeasurementStats().reinit();
+
+      final DateTime? highest =
+          MeasurementStats().maxInterpolatedWeightDate.date;
+      expect(DateUtils.isSameDay(highest, first), isTrue, reason: range.name);
+      expect(MeasurementStats().totalChange, lessThan(0), reason: range.name);
     }
   });
 
