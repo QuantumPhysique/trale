@@ -5,6 +5,7 @@ import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/unit_precision.dart';
 import 'package:trale/core/weight_goal.dart';
 import 'package:trale/widget/add_weight_dialog.dart';
+import 'package:trale/widget/user_dialog.dart';
 
 import '../helpers/widget_test_helper.dart';
 
@@ -94,5 +95,37 @@ void main() {
     await tapInDialog(tester, find.text('Save'));
 
     expect(notifier.userTargetWeightSetDate, start);
+  });
+
+  testWidgets('a target date suggested for an old target is still to come', (
+    WidgetTester tester,
+  ) async {
+    final DateTime now = DateTime.now();
+    final DateTime start = now.subtract(const Duration(days: 200));
+    notifier = await setUpWidgetTestDependencies(
+      measurements: <Measurement>[
+        Measurement(weight: 84, date: start),
+        Measurement(weight: 82, date: now),
+      ],
+    );
+    notifier.userTargetWeight = 80;
+    notifier.userTargetWeightSetDate = start;
+    await tester.pumpWidget(
+      buildTestApp(
+        notifier: notifier,
+        child: Builder(
+          builder: (BuildContext context) => TextButton(
+            onPressed: () => showTargetWeightDateDialog(context: context),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tapInDialog(tester, find.text('Save'));
+
+    // 2 kg at the suggested 0.5 kg a week.
+    expect(notifier.userTargetWeightDate!.difference(now).inDays, 28);
   });
 }
