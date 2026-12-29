@@ -48,6 +48,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the wave on the about page moving with animations turned off
 - Fixed the Health Connect actions only reacting to a tap on their icon
 - Fixed typos and capital letters on the FAQ and about pages
+- Fixed the missing icon of the add weight shortcut on the app icon
 
 ### Other Changes:
 - Upgraded deps
