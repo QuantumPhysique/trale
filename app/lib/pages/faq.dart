@@ -12,7 +12,7 @@ class FAQ extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     return QPFAQPage(
-      title: l10n.faq.allInCaps,
+      title: l10n.faq,
       entries: <QPFAQEntry>[
         QPFAQEntry(question: l10n.faq_q1, answer: l10n.faq_a1),
         QPFAQEntry(question: l10n.faq_q4, answer: l10n.faq_a4),
@@ -20,7 +20,7 @@ class FAQ extends StatelessWidget {
       ],
       headerWidget: QPSettingsBanner(
         leadingIcon: PhosphorIconsBold.githubLogo,
-        title: l10n.openIssue.allInCaps,
+        title: l10n.openIssue,
         subtitle: l10n.openIssueSubtitle,
         url: 'https://github.com/quantumphysique/trale/',
       ),
