@@ -63,27 +63,32 @@ class MeasurementStats {
 
   /// get measurements in stats range
   Vector get measurements =>
-      _measurements ??= ip.measured(from: _dates.from, to: toDate).measurements;
+      _measurements ??= ip.measured(from: fromDate, to: toDate).measurements;
 
   /// cached diff in stats range
   Vector? _diff;
 
   /// get measurements in stats range
   Vector get diff =>
-      _diff ??= ip.measuredDiff(from: _dates.from, to: toDate).difference;
+      _diff ??= ip.measuredDiff(from: fromDate, to: toDate).difference;
 
   /// cached weights in stats range
   Vector? _weights;
 
   /// get weights in stats range
   Vector get weights =>
-      _weights ??= ip.weightsInRange(from: _dates.from, to: toDate);
+      _weights ??= ip.weightsInRange(from: fromDate, to: toDate);
 
   /// get toDate, default to now if null
   DateTime get toDate => _dates.to ?? DateTime.now();
 
-  /// get fromDate, default to first measurement date if null
-  DateTime get fromDate => _dates.from ?? db.firstDate;
+  /// Start of the stats range, at the earliest the first measurement: before
+  /// it the interpolation only leads in.
+  DateTime get fromDate {
+    final DateTime first = db.firstDate;
+    final DateTime? from = _dates.from;
+    return from == null || from.isBefore(first) ? first : from;
+  }
 
   /// get number of measurements in stats range
   int get nMeasurements => measurements.length;
@@ -143,7 +148,7 @@ class MeasurementStats {
       return (weight: null, date: null);
     }
     final ({Vector times, Vector measurements}) data = ip.measured(
-      from: _dates.from,
+      from: fromDate,
       to: toDate,
     );
     final int maxIndex = data.measurements.argmax();
@@ -159,7 +164,7 @@ class MeasurementStats {
       return (weight: null, date: null);
     }
     final ({Vector times, Vector measurements}) data = ip.measured(
-      from: _dates.from,
+      from: fromDate,
       to: toDate,
     );
     final int minIndex = data.measurements.argmin();
@@ -174,7 +179,7 @@ class MeasurementStats {
     if (nMeasurements == 0) {
       return (weight: null, date: null);
     }
-    final Vector dates = ip.timesInRange(from: _dates.from, to: toDate);
+    final Vector dates = ip.timesInRange(from: fromDate, to: toDate);
     final int maxIndex = weights.argmax();
     return (
       weight: weights[maxIndex],
@@ -187,7 +192,7 @@ class MeasurementStats {
     if (nMeasurements == 0) {
       return (weight: null, date: null);
     }
-    final Vector dates = ip.timesInRange(from: _dates.from, to: toDate);
+    final Vector dates = ip.timesInRange(from: fromDate, to: toDate);
     final int minIndex = weights.argmin();
     return (
       weight: weights[minIndex],
@@ -524,7 +529,7 @@ class MeasurementStats {
   /// fewer than [constants.minMeasurementsPerWeekday] measurements.
   List<double?> get weekdayDeviation {
     final ({Vector times, Vector difference}) data = ip.measuredDiff(
-      from: _dates.from,
+      from: fromDate,
       to: toDate,
     );
     final List<double> sums = List<double>.filled(DateTime.daysPerWeek, 0);
