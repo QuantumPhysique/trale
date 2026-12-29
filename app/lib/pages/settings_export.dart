@@ -151,7 +151,7 @@ class BackupIntervalListTile extends StatelessWidget {
           for (final BackupInterval interval in BackupInterval.values)
             DropdownMenuEntry<BackupInterval>(
               value: interval,
-              label: interval.name,
+              label: interval.nameLong(context).inCaps,
             ),
         ],
         onSelected: (BackupInterval? newInterval) async {
