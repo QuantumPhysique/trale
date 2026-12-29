@@ -117,6 +117,13 @@ QPBentoCard bmiCard({
   );
 }
 
+/// Name, unit and value of the estimated daily calorie balance.
+StatText calorieBalanceText(BuildContext context, MeasurementStats stats) => (
+  name: context.l10n.calorieBalanceShort,
+  unit: 'kcal / ${context.l10n.dayUnit(count: 1)}',
+  value: withMinusSign('${stats.dailyDeficit}'),
+);
+
 /// Text card: estimated daily calorie deficit.
 QPBentoCard calorieDeficitCard({
   required BuildContext context,
@@ -129,6 +136,32 @@ QPBentoCard calorieDeficitCard({
   value: '${stats.dailyDeficit}',
   delayInMilliseconds: delayInMilliseconds,
 );
+
+/// Weight left to the target weight, or on the way to a target date the
+/// distance from the planned weight of the day.
+StatText diffFromTargetText(BuildContext context, MeasurementStats stats) {
+  final TraleNotifier notifier = Provider.of<TraleNotifier>(
+    context,
+    listen: false,
+  );
+  final AppLocalizations l10n = context.l10n;
+  final String unit = notifier.unit.name;
+  final double? difference = stats.currentDifference;
+  if (difference == null) {
+    return (name: l10n.toTarget, unit: unit, value: noStatValue);
+  }
+  final double left = notifier.weightGoal == WeightGoal.gain
+      ? -difference
+      : difference;
+  if (stats.referenceAtDay(stats.toDate) == notifier.effectiveTargetWeight) {
+    return (name: l10n.toTarget, unit: unit, value: statWeight(context, left));
+  }
+  return (
+    name: left < 0 ? l10n.aheadOfPlan : l10n.behindPlan,
+    unit: unit,
+    value: statWeight(context, left.abs()),
+  );
+}
 
 /// Text card: difference from target weight.
 QPBentoCard diffFromTargetCard({
@@ -151,8 +184,28 @@ QPBentoCard diffFromTargetCard({
   );
 }
 
+/// Name, unit and value of the progress towards the target weight.
+StatText targetProgressText(BuildContext context, MeasurementStats stats) {
+  final TraleNotifier notifier = Provider.of<TraleNotifier>(
+    context,
+    listen: false,
+  );
+  final AppLocalizations l10n = context.l10n;
+  final double? target = notifier.effectiveTargetWeight;
+  final double? progress = stats.targetProgress;
+  return (
+    name: l10n.targetProgress.inCaps,
+    unit: target == null
+        ? ''
+        : l10n.progressTo(weight: targetToString(notifier, target)),
+    value: progress == null
+        ? noStatValue
+        : NumberFormat.percentPattern(l10n.localeName).format(progress),
+  );
+}
+
 /// Full-width card: progress towards the target weight, as a bar between its
-/// label and its value.
+/// name and its value.
 QPBentoCard targetProgressCard({
   required BuildContext context,
   required MeasurementStats stats,
@@ -161,38 +214,17 @@ QPBentoCard targetProgressCard({
   Color? backgroundColor,
   VoidCallback? onTap,
 }) {
-  final double? progress = stats.targetProgress;
-  final TextStyle style = Theme.of(context).textTheme.emphasized.bodyLarge!
-      .onSurface(context)
-      .copyWith(color: textColor);
-  return QPBentoCard(
+  final StatText text = targetProgressText(context, stats);
+  return QPBentoCard.stat(
     columnSpan: 12,
     rowSpan: 2,
+    name: text.name,
+    unit: text.unit,
+    value: text.value,
+    progress: stats.targetProgress ?? 0,
     delayInMilliseconds: delayInMilliseconds,
+    textColor: textColor,
     backgroundColor: backgroundColor,
     onTap: onTap,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
-      child: Row(
-        children: <Widget>[
-          Text(context.l10n.targetProgress, style: style),
-          const SizedBox(width: QPLayout.padding),
-          Expanded(
-            child: FractionallySizedBox(
-              heightFactor: 0.5,
-              child: LinearProgressIndicator(
-                value: progress ?? 0,
-                borderRadius: BorderRadius.circular(QPLayout.borderRadius),
-              ),
-            ),
-          ),
-          const SizedBox(width: QPLayout.padding),
-          Text(
-            progress == null ? '--' : '${(100 * progress).round()} %',
-            style: style,
-          ),
-        ],
-      ),
-    ),
   );
 }

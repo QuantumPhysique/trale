@@ -3,7 +3,7 @@ import 'package:trale/core/weight_goal.dart';
 
 /// Shape of a card above the chart, in cells of the 12-column bento grid.
 enum HomeCardShape {
-  /// Half the width, two rows high.
+  /// Half the width, three rows high.
   half,
 
   /// Two thirds of the width, two rows high.
@@ -27,17 +27,19 @@ extension HomeCardShapeExtension on HomeCardShape {
   }[this]!;
 
   /// Rows of the bento grid the card spans.
-  int get rowSpan => this == HomeCardShape.third ? 4 : 2;
+  int get rowSpan => <HomeCardShape, int>{
+    HomeCardShape.half: 3,
+    HomeCardShape.twoThirds: 2,
+    HomeCardShape.third: 4,
+    HomeCardShape.full: 2,
+  }[this]!;
 
   /// Whether the card shows a [HomeLongStat] rather than a [HomeStat].
   bool get isLong => this == HomeCardShape.full;
 }
 
-/// A card of a [HomeLayout]: its shape, the slot of its kind it shows, and
-/// whether an inline card reads its value before its label, on its left.
-///
-/// The third and the full-width cards arrange their text themselves.
-typedef HomeCard = ({HomeCardShape shape, int slot, bool valueFirst});
+/// A card of a [HomeLayout]: its shape and the slot of its kind it shows.
+typedef HomeCard = ({HomeCardShape shape, int slot});
 
 /// Arrangement of the stat cards above the chart, in the order they are
 /// offered in: the default first, the likeliest choices next.
@@ -76,43 +78,41 @@ extension HomeLayoutExtension on HomeLayout {
   List<HomeCard> get cards => <HomeLayout, List<HomeCard>>{
     HomeLayout.none: <HomeCard>[],
     HomeLayout.halves: <HomeCard>[
-      (shape: HomeCardShape.half, slot: 0, valueFirst: true),
-      (shape: HomeCardShape.half, slot: 1, valueFirst: false),
+      (shape: HomeCardShape.half, slot: 0),
+      (shape: HomeCardShape.half, slot: 1),
     ],
-    HomeLayout.full: <HomeCard>[
-      (shape: HomeCardShape.full, slot: 0, valueFirst: false),
-    ],
+    HomeLayout.full: <HomeCard>[(shape: HomeCardShape.full, slot: 0)],
     HomeLayout.halvesOverFull: <HomeCard>[
-      (shape: HomeCardShape.half, slot: 0, valueFirst: true),
-      (shape: HomeCardShape.half, slot: 1, valueFirst: false),
-      (shape: HomeCardShape.full, slot: 0, valueFirst: false),
+      (shape: HomeCardShape.half, slot: 0),
+      (shape: HomeCardShape.half, slot: 1),
+      (shape: HomeCardShape.full, slot: 0),
     ],
     HomeLayout.fullOverHalves: <HomeCard>[
-      (shape: HomeCardShape.full, slot: 0, valueFirst: false),
-      (shape: HomeCardShape.half, slot: 0, valueFirst: true),
-      (shape: HomeCardShape.half, slot: 1, valueFirst: false),
+      (shape: HomeCardShape.full, slot: 0),
+      (shape: HomeCardShape.half, slot: 0),
+      (shape: HomeCardShape.half, slot: 1),
     ],
     HomeLayout.quarters: <HomeCard>[
-      (shape: HomeCardShape.half, slot: 0, valueFirst: false),
-      (shape: HomeCardShape.half, slot: 1, valueFirst: true),
-      (shape: HomeCardShape.half, slot: 2, valueFirst: true),
-      (shape: HomeCardShape.half, slot: 3, valueFirst: false),
+      (shape: HomeCardShape.half, slot: 0),
+      (shape: HomeCardShape.half, slot: 1),
+      (shape: HomeCardShape.half, slot: 2),
+      (shape: HomeCardShape.half, slot: 3),
     ],
     HomeLayout.fullOverFull: <HomeCard>[
-      (shape: HomeCardShape.full, slot: 0, valueFirst: false),
-      (shape: HomeCardShape.full, slot: 1, valueFirst: false),
+      (shape: HomeCardShape.full, slot: 0),
+      (shape: HomeCardShape.full, slot: 1),
     ],
     HomeLayout.thirdLeft: <HomeCard>[
-      (shape: HomeCardShape.third, slot: 0, valueFirst: false),
-      (shape: HomeCardShape.twoThirds, slot: 1, valueFirst: true),
-      (shape: HomeCardShape.twoThirds, slot: 2, valueFirst: false),
+      (shape: HomeCardShape.third, slot: 0),
+      (shape: HomeCardShape.twoThirds, slot: 1),
+      (shape: HomeCardShape.twoThirds, slot: 2),
     ],
     // The grid fills the top left first, so the third, still the first
-    // slot, comes second; the two others mirror those of [thirdLeft].
+    // slot, comes second.
     HomeLayout.thirdRight: <HomeCard>[
-      (shape: HomeCardShape.twoThirds, slot: 1, valueFirst: false),
-      (shape: HomeCardShape.third, slot: 0, valueFirst: false),
-      (shape: HomeCardShape.twoThirds, slot: 2, valueFirst: true),
+      (shape: HomeCardShape.twoThirds, slot: 1),
+      (shape: HomeCardShape.third, slot: 0),
+      (shape: HomeCardShape.twoThirds, slot: 2),
     ],
   }[this]!;
 
@@ -141,7 +141,7 @@ enum HomeStat {
   /// Trend per week relative to body weight.
   weeklyTrend,
 
-  /// Estimated daily calorie deficit.
+  /// Estimated daily calorie balance.
   calorieBalance,
 
   /// Change of the trend over the stats range.
@@ -192,6 +192,12 @@ enum HomeStat {
 
 /// Extend [HomeStat].
 extension HomeStatExtension on HomeStat {
+  /// Whether the stat says how far away the target weight is.
+  bool get isAboutTarget =>
+      this == HomeStat.timeToTarget ||
+      this == HomeStat.diffFromTarget ||
+      this == HomeStat.targetProgress;
+
   /// Whether the stat covers all measurements rather than the stats range.
   bool get isAllTime => switch (this) {
     HomeStat.currentStreak ||

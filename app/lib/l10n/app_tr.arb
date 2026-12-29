@@ -417,10 +417,6 @@
     "@currentStreak": {
         "description": "The current streak of measurements"
     },
-    "targetWeightReachedIn": "hedef kiloya ulaşmak için kalan gün sayısı",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "mean": "ortalama",
     "@mean": {
         "description": "The mathematical quantity (arithmetic mean)"

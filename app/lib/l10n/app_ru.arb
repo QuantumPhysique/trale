@@ -403,10 +403,6 @@
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
-    "targetWeightReachedIn": "осталось до достижения цели",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "experimentalFeatures": "Экспериментальные возможности",
     "@experimentalFeatures": {
         "description": "Label for experimental features section"

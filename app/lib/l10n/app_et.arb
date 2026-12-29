@@ -271,10 +271,6 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "on jäänud {weight} kaalueesmärgi saavutamiseni",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "maxStreak": "pikim andmejada",
     "@maxStreak": {
         "description": "The longest streak of measurements"
@@ -978,35 +974,9 @@
     "@targetRange": {
         "description": "Label of the target weight range of the maintain goal."
     },
-    "targetRangeDaysIn": "on kaal püsinud samana",
-    "@targetRangeDaysIn": {
-        "description": "Shown after 'x days' while the trend has stayed in the target range for less than four weeks."
-    },
-    "targetRangeDaysInLong": "on kaal järkuvalt püsinud samana",
-    "@targetRangeDaysInLong": {
-        "description": "Shown after 'x weeks/months' while the trend has stayed in the target range for four weeks or more, praising the streak."
-    },
-    "targetRangeBackIn": "{unit} kuni jõuad tagasi sihtkaaluni",
-    "@targetRangeBackIn": {
-        "description": "Shown after the number of days/weeks while the trend heads back into the target range.",
-        "placeholders": {
-            "unit": {
-                "type": "String",
-                "example": "weeks"
-            }
-        }
-    },
-    "outsideTargetRange": "pole rihtimas sihtkaalu suunas",
-    "@outsideTargetRange": {
-        "description": "Shown while the trend is outside the target range and not heading back."
-    },
     "inTargetRangeShort": "sihtkaalu vahemikus",
     "@inTargetRangeShort": {
         "description": "Short note that the trend is inside the target range."
-    },
-    "targetWeightIn": ", jäänud veel",
-    "@targetWeightIn": {
-        "description": "Follows the target weight, before the time left to reach it, e.g. '75 kg in' / '3 weeks'."
     },
     "starOnGithub": "Märgi GitHubis tärniga",
     "@starOnGithub": {

@@ -1,50 +1,57 @@
 part of '../stats_widgets.dart';
 
-/// From this many days on, a maintain streak is praised as an achievement.
-const int _longMaintainStreakDays = 28;
+/// Width of the target weight in the shape of its card, relative to it.
+const double _reachedTextWidth = 0.7;
 
-/// Label and value of the time until the target weight is reached, or for
-/// the maintain goal of the days within the target range.
+/// Whether the trend is in the target range [timeToTarget] is counted to.
+bool _isInRange(Duration? timeToTarget) => timeToTarget?.inDays == -1;
+
+/// Whether a target weight to lose or gain towards is reached.
+bool isTargetReached(BuildContext context, MeasurementStats stats) {
+  final TraleNotifier notifier = Provider.of<TraleNotifier>(
+    context,
+    listen: false,
+  );
+  return notifier.weightGoal != WeightGoal.maintain &&
+      _isInRange(stats.timeToTargetRange(notifier.effectiveTargetRange));
+}
+
+/// Name, unit and value of the time until the target weight is reached, or
+/// for the maintain goal of the time within the target range.
 StatText timeToTargetText(BuildContext context, MeasurementStats stats) {
   final TraleNotifier notifier = Provider.of<TraleNotifier>(
     context,
     listen: false,
   );
-  final TargetRange? range = notifier.effectiveTargetRange;
-  final Duration? timeToRange = stats.timeToTargetRange(range);
-  final bool maintaining =
-      range != null && notifier.weightGoal == WeightGoal.maintain;
-  final bool inRange = timeToRange?.inDays == -1;
   final AppLocalizations l10n = context.l10n;
-  final Duration? shown = maintaining && inRange
-      ? Duration(days: stats.daysInTargetRange(range))
-      : timeToRange;
-  final List<String> labels =
-      (shown?.durationToString(context) ?? '-- ${l10n.days}').split(' ');
+  final TargetRange? range = notifier.effectiveTargetRange;
   final double? target = notifier.effectiveTargetWeight;
-  final String subtext;
-  if (target == null) {
-    subtext = l10n.timeToTarget;
-  } else if (!maintaining) {
-    final String weight = notifier.unit.weightToString(
-      target,
-      notifier.unitPrecision,
-      trailingZeros: false,
-    );
-    subtext = labels.length == 1
-        ? l10n.targetWeightReached
-        : '${labels[1]} ${l10n.targetWeightReachedIn(weight: weight)}';
-  } else if (inRange) {
-    subtext = shown!.inDays >= _longMaintainStreakDays
-        ? '${labels[1]} ${l10n.targetRangeDaysInLong}'
-        : '${labels[1]} ${l10n.targetRangeDaysIn}';
-  } else if (timeToRange == null) {
-    subtext = l10n.outsideTargetRange;
-  } else {
-    subtext = l10n.targetRangeBackIn(unit: labels[1]);
+  if (range == null || target == null) {
+    return (name: l10n.timeToTarget, unit: '', value: noStatValue);
   }
-
-  return (label: subtext, value: labels[0]);
+  final String weight = targetToString(notifier, target);
+  final Duration? timeToRange = stats.timeToTargetRange(range);
+  if (isTargetReached(context, stats)) {
+    return (name: l10n.targetWeightShort, unit: weight, value: '🥳');
+  }
+  if (timeToRange == null) {
+    return (
+      name: l10n.targetIn(weight: weight),
+      unit: l10n.noForecast,
+      value: noStatValue,
+    );
+  }
+  final bool held = _isInRange(timeToRange);
+  final ({String value, String unit}) time =
+      (held ? Duration(days: stats.daysInTargetRange(range)) : timeToRange)
+          .durationParts(context);
+  return (
+    name: held
+        ? l10n.targetHeld(weight: weight)
+        : l10n.targetIn(weight: weight),
+    unit: time.unit,
+    value: time.value,
+  );
 }
 
 /// Inline card: days until target weight is reached, or for the maintain goal
@@ -55,17 +62,56 @@ QPBentoCard reachingTargetWeightCard({
   int delayInMilliseconds = 0,
 }) {
   final StatText text = timeToTargetText(context, stats);
-  return QPBentoCard.textInline(
+  return QPBentoCard.stat(
     columnSpan: 8,
     rowSpan: 3,
-    label: text.label,
+    name: text.name,
+    unit: text.unit,
     value: text.value,
-    reversed: true,
-    // German needs four lines for the way back into the target range.
-    labelMaxLines: 4,
+    progress: stats.targetProgress,
     textColor: Theme.of(context).colorScheme.onPrimaryContainer,
     backgroundColor: Theme.of(context).colorScheme.primaryContainer,
     delayInMilliseconds: delayInMilliseconds,
+  );
+}
+
+/// Card for the target weight [target] once it is reached.
+QPBentoCard targetReachedCard({
+  required BuildContext context,
+  required double target,
+  int delayInMilliseconds = 0,
+  VoidCallback? onTap,
+}) {
+  final ColorScheme colorScheme = Theme.of(context).colorScheme;
+  return QPBentoCard.shaped(
+    span: 4,
+    m3eShape: MaterialShapes.cookie9Sided,
+    backgroundColor: colorScheme.primary,
+    delayInMilliseconds: delayInMilliseconds,
+    onTap: onTap,
+    child: Semantics(
+      label: context.l10n.targetWeightReached,
+      excludeSemantics: true,
+      child: FractionallySizedBox(
+        widthFactor: _reachedTextWidth,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Icon(PhosphorIconsFill.trophy, color: colorScheme.onPrimary),
+            const SizedBox(height: QPLayout.space * 2),
+            AutoSizeText(
+              targetToString(
+                Provider.of<TraleNotifier>(context, listen: false),
+                target,
+              ),
+              style: Theme.of(context).textTheme.sporty.headlineMedium!
+                  .copyWith(color: colorScheme.onPrimary, height: 1),
+              maxLines: 1,
+            ),
+          ],
+        ),
+      ),
+    ),
   );
 }
 

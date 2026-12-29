@@ -18,6 +18,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'New stats: monthly trend, weekly trend relative to body weight, progress to the target weight, daily fluctuation, weekday pattern and longest gap',
         'Clearer labels for the trend, the time to the target weight and the changes over the last days',
         'Choose the layout and the stats of the cards above the chart in the new home screen settings',
+        'New look for the cards above the chart: the outline of a card shows the way to your target weight, numbers stand out and texts are no longer cut off',
         'The chart fills the free space of the home screen, which scrolls on short screens',
         'Refreshed fonts and buttons in the Material 3 Expressive style',
         'Automatic smoothing strength for the AI model: calm while your weight holds, quicker while it changes or after you set a goal',

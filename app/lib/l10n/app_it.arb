@@ -409,10 +409,6 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "mancanti per raggiungere l'obiettivo peso",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "maxStreak": "serie più lunga",
     "@maxStreak": {
         "description": "The longest streak of measurements"

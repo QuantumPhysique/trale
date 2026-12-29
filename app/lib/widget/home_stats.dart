@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
@@ -7,11 +8,11 @@ import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement_stats.dart';
 import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/core/units.dart';
 import 'package:trale/widget/stats_widgets.dart';
 
-/// Most lines of the label of an inline card above the chart: German needs
-/// four for the way back into the target range.
-const int _labelMaxLines = 4;
+/// Text scale from which the half-width cards are a row higher.
+const double _largeTextScale = 1.15;
 
 /// Extend [HomeStat] with its name and what its cards show.
 extension HomeStatCard on HomeStat {
@@ -24,7 +25,7 @@ extension HomeStatCard on HomeStat {
       HomeStat.targetProgress => l10n.targetProgress.inCaps,
       HomeStat.monthlyTrend => '${l10n.trend.inCaps} / ${l10n.month}',
       HomeStat.weeklyTrend => '${l10n.trend.inCaps} / ${l10n.week} (%bw)',
-      HomeStat.calorieBalance => l10n.calorieDeficit.inCaps,
+      HomeStat.calorieBalance => l10n.calorieBalance,
       HomeStat.totalChange => l10n.totalChange.inCaps,
       HomeStat.dailyFluctuation => l10n.dailyFluctuation.inCaps,
       HomeStat.minWeight || HomeStat.allTimeMinWeight => l10n.min.inCaps,
@@ -41,7 +42,7 @@ extension HomeStatCard on HomeStat {
     };
   }
 
-  /// Label and value the cards of the stat show.
+  /// Name, unit and value the cards of the stat show.
   StatText text(BuildContext context, MeasurementStats stats) {
     final AppLocalizations l10n = context.l10n;
     final TraleNotifier notifier = Provider.of<TraleNotifier>(
@@ -51,146 +52,123 @@ extension HomeStatCard on HomeStat {
     final String unit = notifier.unit.name;
     final bool interpolated = notifier.statsUseInterpolation;
 
-    StatText weightOn(String name, ({double? weight, DateTime? date}) at) {
-      final String date = at.date == null
-          ? '--'
-          : notifier.dateFormat(context).format(at.date!);
+    StatText weight(String name, double? weight) =>
+        (name: name, unit: unit, value: statWeight(context, weight));
+
+    StatText record(String name, ({double? weight, DateTime? date}) at) {
+      final DateTime? date = at.date;
       return (
-        label: '$name ($unit)\n$date',
-        value: weightToString(context, at.weight),
+        name: name,
+        unit: date == null
+            ? unit
+            : '$unit · ${_recordDate(context, notifier, date)}',
+        value: statWeight(context, at.weight),
       );
     }
+
+    StatText days(String name, Duration time) => (
+      name: name,
+      unit: l10n.dayUnit(count: time.inDays),
+      value: '${time.inDays}',
+    );
 
     switch (this) {
       case HomeStat.timeToTarget:
         return timeToTargetText(context, stats);
       case HomeStat.diffFromTarget:
-        return (
-          label: '${l10n.diffFromTarget} ($unit)',
-          value: weightToString(context, stats.currentDifference),
-        );
+        return diffFromTargetText(context, stats);
       case HomeStat.targetProgress:
-        final double? progress = stats.targetProgress;
-        return (
-          label: l10n.targetProgress,
-          value: progress == null ? '--' : '${(100 * progress).round()} %',
-        );
+        return targetProgressText(context, stats);
       case HomeStat.monthlyTrend:
         return (
-          label: '${l10n.trend} / ${l10n.month} ($unit)',
-          value: weightToString(context, stats.monthlyTrend),
+          name: l10n.trend.inCaps,
+          unit: '$unit / ${l10n.month}',
+          value: statWeight(context, stats.monthlyTrend),
         );
       case HomeStat.weeklyTrend:
+        final double? percent = stats.weeklyTrendPercent;
         return (
-          label: '${l10n.trend} / ${l10n.week} (%bw)',
-          value:
-              stats.weeklyTrendPercent?.toStringAsFixed(trendPercentDecimals) ??
-              '--',
+          name: l10n.trend.inCaps,
+          unit: '% / ${l10n.week}',
+          value: percent == null
+              ? noStatValue
+              : withMinusSign(percent.toStringAsFixed(trendPercentDecimals)),
         );
       case HomeStat.calorieBalance:
-        return (
-          label: '${l10n.calorieDeficit}\n(kcal/day)',
-          value: '${stats.dailyDeficit}',
-        );
+        return calorieBalanceText(context, stats);
       case HomeStat.totalChange:
-        return (
-          label: '${l10n.totalChange}\n($unit)',
-          value: weightToString(context, stats.totalChange),
-        );
+        return weight(l10n.change.inCaps, stats.totalChange);
       case HomeStat.dailyFluctuation:
         final double? fluctuation = stats.std;
         return (
-          label: '${l10n.dailyFluctuation}\n($unit)',
+          name: l10n.fluctuation,
+          unit: unit,
           value: fluctuation == null
-              ? '--'
-              : '±${weightToString(context, fluctuation)}',
+              ? noStatValue
+              : '±${statWeight(context, fluctuation)}',
         );
       case HomeStat.minWeight:
-        return weightOn(
-          l10n.min,
+        return record(
+          l10n.lowestWeight,
           interpolated ? stats.minInterpolatedWeightDate : stats.minWeightDate,
         );
       case HomeStat.maxWeight:
-        return weightOn(
-          l10n.max,
+        return record(
+          l10n.highestWeight,
           interpolated ? stats.maxInterpolatedWeightDate : stats.maxWeightDate,
         );
       case HomeStat.meanWeight:
-        return (
-          label: '${l10n.mean} ($unit)',
-          value: weightToString(
-            context,
-            interpolated ? stats.meanInterpolatedWeight : stats.meanWeight,
-          ),
+        return weight(
+          l10n.mean.inCaps,
+          interpolated ? stats.meanInterpolatedWeight : stats.meanWeight,
         );
       case HomeStat.medianWeight:
-        return (
-          label: '${l10n.median} ($unit)',
-          value: weightToString(
-            context,
-            interpolated ? stats.medianInterpolatedWeight : stats.medianWeight,
-          ),
+        return weight(
+          l10n.median.inCaps,
+          interpolated ? stats.medianInterpolatedWeight : stats.medianWeight,
         );
       case HomeStat.bmi:
         final double? bmi = stats.currentBMI(context);
         return (
-          label: bmi == null
-              ? l10n.bmi
-              : '${l10n.bmi}\n${bmiCategory(bmi, l10n).category}',
-          value: doubleToString(bmi),
+          name: l10n.bmi,
+          unit: bmi == null ? '' : bmiCategory(bmi, l10n).category,
+          value: bmi == null ? noStatValue : doubleToString(bmi),
         );
       case HomeStat.currentStreak:
-        return (
-          label: '${l10n.currentStreak}\n(/ ${l10n.days})',
-          value: stats.globalCurrentStreak.streakToStringDays(
-            context,
-            addLabel: false,
-          ),
-        );
+        return days(l10n.streak, stats.globalCurrentStreak);
       case HomeStat.maxStreak:
-        return (
-          label: l10n.maxStreak,
-          value: stats.globalMaxStreak.streakToStringDays(context),
-        );
+        return days(l10n.maxStreak.inCaps, stats.globalMaxStreak);
       case HomeStat.longestGap:
-        return (
-          label: l10n.longestGap,
-          value: stats.globalLongestGap.streakToStringDays(context),
-        );
+        return days(l10n.longestGap.inCaps, stats.globalLongestGap);
       case HomeStat.measurementCount:
         return (
-          label: '# ${l10n.measurements.toLowerCase()}',
+          name: l10n.measurements,
+          unit: '',
           value: '${stats.globalNMeasurements}',
         );
       case HomeStat.measurementFrequency:
+        final double? frequency = stats.globalFrequency;
         return (
-          label: '${l10n.measurementFrequency}\n(/ ${l10n.week})',
-          value:
-              stats.globalFrequency?.toStringAsFixed(
-                measurementFrequencyDecimals,
-              ) ??
-              '--',
+          name: l10n.measurements,
+          unit: '/ ${l10n.week}',
+          value: frequency == null
+              ? noStatValue
+              : frequency.toStringAsFixed(measurementFrequencyDecimals),
         );
       case HomeStat.timeSinceFirst:
-        final List<String> parts = stats.globalDeltaTime
-            .durationToString(context)
-            .split(' ');
-        return (
-          label:
-              '${l10n.timeSinceFirstMeasurement}\n'
-              '(${parts.skip(1).join(' ')})',
-          value: parts.first,
-        );
+        final ({String value, String unit}) time = stats.globalDeltaTime
+            .durationParts(context);
+        return (name: l10n.tracked, unit: time.unit, value: time.value);
       case HomeStat.allTimeMinWeight:
-        return weightOn(
-          l10n.min,
+        return record(
+          l10n.allTimeLow,
           interpolated
               ? stats.globalMinInterpolatedWeightDate
               : stats.globalMinWeightDate,
         );
       case HomeStat.allTimeMaxWeight:
-        return weightOn(
-          l10n.max,
+        return record(
+          l10n.allTimeHigh,
           interpolated
               ? stats.globalMaxInterpolatedWeightDate
               : stats.globalMaxWeightDate,
@@ -198,6 +176,15 @@ extension HomeStatCard on HomeStat {
     }
   }
 }
+
+/// Day of a record in this year, or else its month and year.
+String _recordDate(
+  BuildContext context,
+  TraleNotifier notifier,
+  DateTime date,
+) => date.year == DateTime.now().year
+    ? notifier.dayFormat(context).format(date)
+    : DateFormat.yMMM(context.l10n.localeName).format(date);
 
 /// Extend [HomeLongStat] with its name and its card.
 extension HomeLongStatCard on HomeLongStat {
@@ -289,6 +276,9 @@ class HomeStatsGrid extends StatelessWidget {
         ? double.infinity
         : homeStatsMaxWidth;
 
+    final bool largeText =
+        MediaQuery.textScalerOf(context).scale(1) > _largeTextScale;
+
     QPBentoCard cardOf(int index, HomeCard card) {
       final VoidCallback? tap = onTap == null ? null : () => onTap!(card);
       final int delayInMilliseconds = index * delay;
@@ -307,30 +297,35 @@ class HomeStatsGrid extends StatelessWidget {
           onTap: tap,
         );
       }
-      final StatText text = (shortStats[card.slot] ?? shortDefaults[card.slot])
-          .text(context, stats);
-      return card.shape == HomeCardShape.third
-          ? QPBentoCard.hero(
-              span: card.shape.columnSpan,
-              label: text.label,
-              value: text.value,
-              textColor: textColor,
-              backgroundColor: backgroundColor,
-              delayInMilliseconds: delayInMilliseconds,
-              onTap: tap,
-            )
-          : QPBentoCard.textInline(
-              columnSpan: card.shape.columnSpan,
-              rowSpan: card.shape.rowSpan,
-              label: text.label,
-              value: text.value,
-              reversed: card.valueFirst,
-              labelMaxLines: _labelMaxLines,
-              textColor: textColor,
-              backgroundColor: backgroundColor,
-              delayInMilliseconds: delayInMilliseconds,
-              onTap: tap,
-            );
+      final HomeStat stat = shortStats[card.slot] ?? shortDefaults[card.slot];
+      final bool third = card.shape == HomeCardShape.third;
+      final double? target = notifier.effectiveTargetWeight;
+      if (third &&
+          stat == HomeStat.timeToTarget &&
+          target != null &&
+          isTargetReached(context, stats)) {
+        return targetReachedCard(
+          context: context,
+          target: target,
+          delayInMilliseconds: delayInMilliseconds,
+          onTap: tap,
+        );
+      }
+      final StatText text = stat.text(context, stats);
+      return QPBentoCard.stat(
+        columnSpan: card.shape.columnSpan,
+        rowSpan:
+            card.shape.rowSpan +
+            (card.shape == HomeCardShape.half && largeText ? 1 : 0),
+        name: text.name,
+        unit: text.unit,
+        value: text.value,
+        progress: third && stat.isAboutTarget ? stats.targetProgress : null,
+        textColor: textColor,
+        backgroundColor: backgroundColor,
+        delayInMilliseconds: delayInMilliseconds,
+        onTap: tap,
+      );
     }
 
     return Padding(
