@@ -99,6 +99,9 @@ const List<int> _xLabelDaySteps = <int>[1, 2, 5, 10, 15];
 /// widest of [_xLabelDaySteps] gives too many labels.
 const List<int> _xLabelMonthSteps = <int>[1, 2, 3, 6, 12];
 
+/// Spacings of the year labels of the x-axis, in years.
+const List<int> _xLabelYearSteps = <int>[1, 2, 5, 10];
+
 /// Mean length of a month, in days.
 const double _daysPerMonth = 365.25 / 12;
 
@@ -725,35 +728,60 @@ class _CustomLineChartState extends State<CustomLineChart>
       double pixelOf(DateTime date) =>
           (date.millisecondsSinceEpoch - minX) / (maxX - minX) * plotWidth;
 
+      final int firstYear = dayOf(minX).year;
+      final int lastYear = dayOf(maxX).year;
+      String textOf(int year) =>
+          DateFormat('yyyy', locale).format(DateTime(year));
+      // Monospace, so that every year is this wide.
+      final double width = sizeOfText(
+        text: textOf(lastYear),
+        context: context,
+        style: style,
+      ).width;
+      final double yearWidth =
+          12 * _daysPerMonth * dayInMs / (maxX - minX) * plotWidth;
+      final int step = _xLabelYearSteps.firstWhere(
+        (int step) => step * yearWidth >= width + QPLayout.padding,
+        orElse: () => _xLabelYearSteps.last,
+      );
+
       Widget yearLabel(int year) {
-        final String text = DateFormat('yyyy', locale).format(DateTime(year));
-        final double width = sizeOfText(
-          text: text,
-          context: context,
-          style: style,
-        ).width;
-        // Over the middle of the part of the year in view, and faded out where
-        // that part gets too narrow for it.
-        final double start = max(0, pixelOf(DateTime(year)));
-        final double end = min(plotWidth, pixelOf(DateTime(year + 1)));
-        final double room = end - start - width;
+        final double start = pixelOf(DateTime(year));
+        final double end = pixelOf(DateTime(year + 1));
+        final double left;
+        final double opacity;
+        if (step == 1) {
+          // Over the middle of the part of the year in view, and faded out
+          // where that part gets too narrow for it.
+          final double from = max(0, start);
+          final double to = min(plotWidth, end);
+          left = (from + to - width) / 2;
+          opacity = (to - from - width) / QPLayout.padding;
+        } else {
+          // Over the middle of the year, and faded out where it would have to
+          // move far to stay on the plot.
+          final double centred = (start + end - width) / 2;
+          left = centred.clamp(0, plotWidth - width);
+          opacity = 2 * (1 - (centred - left).abs() / QPLayout.padding);
+        }
         return Positioned(
-          left: (start + end - width) / 2,
+          left: left,
           bottom: textSize.height,
           child: Opacity(
-            opacity: (room / QPLayout.padding).clamp(0, 1),
-            child: Text(text, style: style, maxLines: 1, softWrap: false),
+            opacity: opacity.clamp(0, 1),
+            child: Text(
+              textOf(year),
+              style: style,
+              maxLines: 1,
+              softWrap: false,
+            ),
           ),
         );
       }
 
       return <Widget>[
-        for (
-          int year = DateTime.fromMillisecondsSinceEpoch(minX.toInt()).year;
-          year <= DateTime.fromMillisecondsSinceEpoch(maxX.toInt()).year;
-          year++
-        )
-          yearLabel(year),
+        for (int year = firstYear; year <= lastYear; year++)
+          if (year % step == 0) yearLabel(year),
       ];
     }
 
