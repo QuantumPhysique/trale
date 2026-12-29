@@ -1,1 +1,1 @@
-Privacy-first weight diary with an AI model that never leaves your phone
+A body weight diary that shows your trend and keeps your data on your phone

@@ -33,14 +33,14 @@ trale needs Android 8.0 or newer. Every build is signed with the same key, so yo
 ## Why trale?
 
 - **Your real weight, not the water.** A physiological AI model shows the trend behind your daily readings and estimates when you will reach your goal.
-- **Honest about uncertainty.** The scientific mode shows the band your next reading will most likely fall in.
+- **Honest about uncertainty.** The scientific chart shows the band your next reading will most likely fall in.
 - **Private by design.** No account, no ads, no tracking. Your data and the model stay on your phone. Permissions are optional: only reminders and Health Connect ask for one.
 - **Gratis and libre.** Every feature for free, [copylefted](LICENSE) under the AGPLv3+.
 - **Your goal, your way.** Lose, gain or maintain your weight, with an optional target date, a stats overview and your BMI.
-- **Made to fit you.** Customize the main page, pick a colour theme or your Material You colours, dark mode, and kg, lb or st. All in Material 3 Expressive.
+- **Made to fit you.** Customize the main page, pick a colour theme or your Material You colours, dark mode, and kg, lb or st. All in Material 3 Expressive, on phones, foldables and tablets.
 - **Works with what you have.** Sync with Health Connect, import CSV files from other apps such as openScale, and keep JSON backups.
 - **Never miss a weigh-in.** Daily reminders, and a shortcut on the app icon to log your weight in a second.
-- **In your language.** Translated into more than 25 languages by the community.
+- **In your language.** Available in more than 20 languages, translated by the community.
 
 ## Community
 
