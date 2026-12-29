@@ -153,11 +153,13 @@ Future<bool> showTargetWeightDateDialog({required BuildContext context}) async {
   // ── Initialise from notifier or latest measurement ──────────────
   final MeasurementInterpolation ip = MeasurementInterpolation();
   final Measurement latestMeasurement = db.latestMeasurement;
-  DateTime initDate =
-      notifier.userTargetWeightSetDate ?? latestMeasurement.date;
+  DateTime? targetDate = notifier.userTargetWeightDate;
+  // A new plan starts now, however long ago the target was set.
+  DateTime initDate = targetDate == null
+      ? latestMeasurement.date
+      : notifier.userTargetWeightSetDate ?? latestMeasurement.date;
   double initWeight =
       ip.measurementForDay(initDate) ?? latestMeasurement.weight;
-  DateTime? targetDate = notifier.userTargetWeightDate;
 
   // ── Helpers ─────────────────────────────────────────────────────
   double snapToStep(double v) {
@@ -398,12 +400,21 @@ Future<bool> showTargetWeightDateDialog({required BuildContext context}) async {
                   ),
                   onTap: () async {
                     final DateTime now = DateTime.now();
+                    final DateTime last = now.add(
+                      const Duration(days: 365 * 5),
+                    );
+                    final DateTime date =
+                        targetDate ?? now.add(const Duration(days: 90));
                     final DateTime? selected = await showDatePicker(
                       context: context,
-                      initialDate:
-                          targetDate ?? now.add(const Duration(days: 90)),
+                      // The date may be overdue, or years away at a slow rate.
+                      initialDate: date.isBefore(now)
+                          ? now
+                          : date.isAfter(last)
+                          ? last
+                          : date,
                       firstDate: now,
-                      lastDate: now.add(const Duration(days: 365 * 5)),
+                      lastDate: last,
                     );
                     if (selected != null) {
                       setState(() {
@@ -456,7 +467,7 @@ Future<bool> showTargetWeightDateDialog({required BuildContext context}) async {
         builder: (BuildContext context) {
           return QPDialog(
             title: context.l10n.targetWeightDate,
-            content: content,
+            content: SingleChildScrollView(child: content),
             actions: <Widget>[
               QPDialogAction(
                 onPressed: () => Navigator.pop(context, false),
