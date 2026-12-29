@@ -81,11 +81,6 @@ String _truncateNote(String note) => note.characters.length > _tooltipNoteLength
     ? '${note.characters.take(_tooltipNoteLength)}…'
     : note;
 
-/// Widest visible time range, in ms, over which the year label of the x-axis
-/// sticks to the centre; wider ranges, from the two-year zoom on, show each
-/// year over its middle.
-const int _maxStickyYearRange = 3 * 365 * dayInMs ~/ 2;
-
 /// Share of the shown weight span added as room above and below the data.
 const double _yPadding = 0.1;
 
@@ -103,6 +98,9 @@ const List<int> _xLabelDaySteps = <int>[1, 2, 5, 10, 15];
 /// Spacings of the month labels of the x-axis, in months, once even the
 /// widest of [_xLabelDaySteps] gives too many labels.
 const List<int> _xLabelMonthSteps = <int>[1, 2, 3, 6, 12];
+
+/// Spacings of the year labels of the x-axis, in years.
+const List<int> _xLabelYearSteps = <int>[1, 2, 5, 10];
 
 /// Mean length of a month, in days.
 const double _daysPerMonth = 365.25 / 12;
@@ -679,7 +677,7 @@ class _CustomLineChartState extends State<CustomLineChart>
           (_curMaxX - date.millisecondsSinceEpoch <
               const Duration(days: 1).inMilliseconds)) {
         return const SizedBox.shrink();
-      } else if (date.day % dayStep == 0 && date.day - dayStep ~/ 1.5 > 0) {
+      } else if (date.day % dayStep == 0 && date.day > 0.75 * dayStep + 1) {
         return Align(
           alignment: Alignment.bottomCenter,
           child: AutoSizeText(date.day.toString(), style: labelTextStyle),
@@ -727,40 +725,63 @@ class _CustomLineChartState extends State<CustomLineChart>
       final String locale = Localizations.localeOf(context).languageCode;
       final TextStyle style = theme.textTheme.emphasized.monospace.bodySmall!
           .apply(color: labelTextStyle.color);
-      final bool sticky = maxX - minX <= _maxStickyYearRange;
       double pixelOf(DateTime date) =>
           (date.millisecondsSinceEpoch - minX) / (maxX - minX) * plotWidth;
 
+      final int firstYear = dayOf(minX).year;
+      final int lastYear = dayOf(maxX).year;
+      String textOf(int year) =>
+          DateFormat('yyyy', locale).format(DateTime(year));
+      // Monospace, so that every year is this wide.
+      final double width = sizeOfText(
+        text: textOf(lastYear),
+        context: context,
+        style: style,
+      ).width;
+      final double yearWidth =
+          12 * _daysPerMonth * dayInMs / (maxX - minX) * plotWidth;
+      final int step = _xLabelYearSteps.firstWhere(
+        (int step) => step * yearWidth >= width + QPLayout.padding,
+        orElse: () => _xLabelYearSteps.last,
+      );
+
       Widget yearLabel(int year) {
-        final String text = DateFormat('yyyy', locale).format(DateTime(year));
-        final double width = sizeOfText(
-          text: text,
-          context: context,
-          style: style,
-        ).width;
         final double start = pixelOf(DateTime(year));
         final double end = pixelOf(DateTime(year + 1));
-        // Kept within its year, so that the next year's label pushes it out.
-        final double center = sticky
-            ? max(
-                start + QPLayout.smallPadding + width / 2,
-                min(plotWidth / 2, end - QPLayout.smallPadding - width / 2),
-              )
-            : (start + end) / 2;
+        final double left;
+        final double opacity;
+        if (step == 1) {
+          // Over the middle of the part of the year in view, and faded out
+          // where that part gets too narrow for it.
+          final double from = max(0, start);
+          final double to = min(plotWidth, end);
+          left = (from + to - width) / 2;
+          opacity = (to - from - width) / QPLayout.padding;
+        } else {
+          // Over the middle of the year, and faded out where it would have to
+          // move far to stay on the plot.
+          final double centred = (start + end - width) / 2;
+          left = centred.clamp(0, plotWidth - width);
+          opacity = 2 * (1 - (centred - left).abs() / QPLayout.padding);
+        }
         return Positioned(
-          left: center - width / 2,
+          left: left,
           bottom: textSize.height,
-          child: Text(text, style: style, maxLines: 1, softWrap: false),
+          child: Opacity(
+            opacity: opacity.clamp(0, 1),
+            child: Text(
+              textOf(year),
+              style: style,
+              maxLines: 1,
+              softWrap: false,
+            ),
+          ),
         );
       }
 
       return <Widget>[
-        for (
-          int year = DateTime.fromMillisecondsSinceEpoch(minX.toInt()).year;
-          year <= DateTime.fromMillisecondsSinceEpoch(maxX.toInt()).year;
-          year++
-        )
-          yearLabel(year),
+        for (int year = firstYear; year <= lastYear; year++)
+          if (year % step == 0) yearLabel(year),
       ];
     }
 
