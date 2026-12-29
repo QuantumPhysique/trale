@@ -32,6 +32,8 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Fixed the stats counting days outside your measurements, such as a minimum weight dated in the future',
         'Fixed the target weight showing as not reached with only one measurement',
         'Fixed the app declaring internet and storage permissions it never uses',
+        'Fixed the forecast and the trend showing an earlier day as today when the stats range ended in the past',
+        'Fixed the measurements per week counting too few days',
       ],
       ChangelogSection.otherChanges: <String>[
         'Upgraded deps',

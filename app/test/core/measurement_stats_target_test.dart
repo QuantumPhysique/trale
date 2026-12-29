@@ -172,4 +172,39 @@ void main() {
       isFalse,
     );
   });
+
+  test(
+    'a range that ended earlier leaves the current stats on today',
+    () async {
+      await setUpWidgetTestDependencies(
+        measurements: dailyMeasurements((int daysAgo) => 70 + 0.1 * daysAgo),
+      );
+      final MeasurementStats stats = MeasurementStats();
+      final double today = stats.weightToday!;
+      final DateTime now = DateTime.now();
+      Preferences().statsRange = StatsRange.custom;
+      Preferences().statsRangeFrom = now.subtract(const Duration(days: 20));
+      Preferences().statsRangeTo = now.subtract(const Duration(days: 10));
+      stats.reinit();
+
+      expect(stats.weightToday, today);
+      expect(stats.totalChange, closeTo(-1, 0.1));
+    },
+  );
+
+  test('the frequency counts the days, not the hours', () async {
+    final DateTime now = DateTime.now();
+    await setUpWidgetTestDependencies(
+      measurements: <Measurement>[
+        for (int daysAgo = 0; daysAgo < 4; daysAgo++)
+          Measurement(
+            weight: 70,
+            // The first one late in the evening, less than 4 days ago.
+            date: DateTime(now.year, now.month, now.day - daysAgo, 23, 59),
+          ),
+      ],
+    );
+
+    expect(MeasurementStats().globalFrequency, closeTo(7, 0.01));
+  });
 }

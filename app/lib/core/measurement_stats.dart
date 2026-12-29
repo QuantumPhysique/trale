@@ -120,9 +120,10 @@ class MeasurementStats {
 
   /// return difference of smoothed weights over last [nDays]
   double? deltaWeightLastNDays(int nDays) {
-    final double? weight = ip.interpolationForDay(toDate);
+    final DateTime today = DateTime.now();
+    final double? weight = ip.interpolationForDay(today);
     final double? weightLastN = ip.interpolationForDay(
-      toDate.subtract(Duration(days: nDays)),
+      today.subtract(Duration(days: nDays)),
     );
     if (weight == null || weightLastN == null) {
       return null;
@@ -221,7 +222,7 @@ class MeasurementStats {
     if (notifier.userHeight == null) {
       return null;
     }
-    final double? weight = ip.interpolationForDay(toDate);
+    final double? weight = weightToday;
     if (weight == null) {
       return null;
     }
@@ -234,7 +235,7 @@ class MeasurementStats {
   /// Change of the trend over the stats range [kg]; negative for a loss.
   double? get totalChange {
     final double? start = weightAtStart;
-    final double? end = weightToday;
+    final double? end = ip.interpolationForDay(toDate);
     if (start == null || end == null) {
       return null;
     }
@@ -291,8 +292,14 @@ class MeasurementStats {
   }
 
   /// get frequency of taking measurements (all time) [/week]
-  double? get globalFrequency =>
-      7 * globalNMeasurements / (globalDeltaTime.inDays + 1);
+  double? get globalFrequency {
+    final Duration span = DateUtils.dateOnly(
+      DateTime.now(),
+    ).difference(DateUtils.dateOnly(db.firstDate));
+    // Rounded, as a day is an hour shorter or longer when the clocks change.
+    final int days = (span.inHours / Duration.hoursPerDay).round() + 1;
+    return DateTime.daysPerWeek * globalNMeasurements / days;
+  }
 
   /// get global max weight with date
   ({double? weight, DateTime? date}) get globalMaxWeightDate {
@@ -405,17 +412,17 @@ class MeasurementStats {
       return null;
     }
 
-    final double? weight = ip.interpolationForDay(toDate);
-    // if no interpolation value for toDate, no prediction
+    final double? weight = weightToday;
+    // if no interpolation value for today, no prediction
     if (weight == null) {
       return null;
     }
     return range.timeToEnter(weight: weight, slope: rate);
   }
 
-  /// get number of days up to [toDate] on which the trend stayed in [range]
+  /// get number of days up to today on which the trend stayed in [range]
   int daysInTargetRange(TargetRange range) {
-    final int? idxTo = ip.indexForDay(toDate);
+    final int? idxTo = ip.indexForDay(DateTime.now());
     if (idxTo == null || db.isEmpty) {
       return 0;
     }
@@ -483,12 +490,12 @@ class MeasurementStats {
     return interpolation - reference;
   }
 
-  /// Return the difference between the interpolated weight and the
-  double? get currentDifference => differenceAtDay(toDate);
+  /// Difference between the trend and the target-weight reference today.
+  double? get currentDifference => differenceAtDay(DateTime.now());
 
   /// The rate in kg/day the cards show and the forecasts continue, see
   /// [MeasurementInterpolationBaseclass.slopeAtDay].
-  double get rate => ip.slopeAtDay(toDate);
+  double get rate => ip.slopeAtDay(DateTime.now());
 
   /// get daily calorie deficit based on [rate] [kcal/day]
   /// give in precision of 10 kcal/day
@@ -551,7 +558,7 @@ class MeasurementStats {
   }
 
   /// get interpolated weight today [kg]
-  double? get weightToday => ip.interpolationForDay(toDate);
+  double? get weightToday => ip.interpolationForDay(DateTime.now());
 
   /// get forecast weight in n days [kg], continued at [rate]
   double? weightInNDays(int nDays) {
