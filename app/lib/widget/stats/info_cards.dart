@@ -121,7 +121,10 @@ QPBentoCard bmiCard({
 StatText calorieBalanceText(BuildContext context, MeasurementStats stats) => (
   name: context.l10n.calorieBalanceShort,
   unit: 'kcal / ${context.l10n.dayUnit(count: 1)}',
-  value: withMinusSign('${stats.dailyDeficit}'),
+  value: switch (stats.dailyDeficit) {
+    final int balance => withSign('$balance'),
+    null => noStatValue,
+  },
 );
 
 /// Text card: estimated daily calorie balance.
@@ -141,8 +144,8 @@ QPBentoCard calorieBalanceCard({
   );
 }
 
-/// Weight left to the target weight, or on the way to a target date the
-/// distance from the planned weight of the day.
+/// Weight left to the target weight or the distance past it, or on the way to
+/// a target date the distance from the planned weight of the day.
 StatText diffFromTargetText(BuildContext context, MeasurementStats stats) {
   final TraleNotifier notifier = Provider.of<TraleNotifier>(
     context,
@@ -154,17 +157,17 @@ StatText diffFromTargetText(BuildContext context, MeasurementStats stats) {
   if (difference == null) {
     return (name: l10n.toTarget, unit: unit, value: noStatValue);
   }
-  final double left = notifier.weightGoal == WeightGoal.gain
-      ? -difference
-      : difference;
-  if (stats.referenceAtDay(stats.toDate) == notifier.effectiveTargetWeight) {
-    return (name: l10n.toTarget, unit: unit, value: statWeight(context, left));
+  final WeightGoal goal = notifier.weightGoal;
+  final double left = goal == WeightGoal.gain ? -difference : difference;
+  final String name;
+  if (stats.referenceAtDay(stats.toDate) != notifier.effectiveTargetWeight) {
+    name = left < 0 ? l10n.aheadOfPlan : l10n.behindPlan;
+  } else if (goal != WeightGoal.maintain && left > 0) {
+    name = l10n.toTarget;
+  } else {
+    name = difference < 0 ? l10n.belowTarget : l10n.aboveTarget;
   }
-  return (
-    name: left < 0 ? l10n.aheadOfPlan : l10n.behindPlan,
-    unit: unit,
-    value: statWeight(context, left.abs()),
-  );
+  return (name: name, unit: unit, value: statWeight(context, difference.abs()));
 }
 
 /// Text card: distance from the target weight or from the plan to it.
@@ -185,7 +188,8 @@ QPBentoCard diffFromTargetCard({
   );
 }
 
-/// Name, unit and value of the progress towards the target weight.
+/// Name, unit and value of the progress towards the target weight, or for the
+/// maintain goal of the time within the target range.
 StatText targetProgressText(BuildContext context, MeasurementStats stats) {
   final TraleNotifier notifier = Provider.of<TraleNotifier>(
     context,
@@ -194,9 +198,13 @@ StatText targetProgressText(BuildContext context, MeasurementStats stats) {
   final AppLocalizations l10n = context.l10n;
   final double? target = notifier.effectiveTargetWeight;
   final double? progress = stats.targetProgress;
+  final bool maintain =
+      target != null && notifier.weightGoal == WeightGoal.maintain;
   return (
-    name: l10n.targetProgress.inCaps,
-    unit: target == null
+    name: maintain ? l10n.inTargetRange : l10n.targetProgress.inCaps,
+    unit: maintain
+        ? l10n.lastNDays(count: targetRangeDays)
+        : target == null
         ? ''
         : l10n.progressTo(weight: targetToString(notifier, target)),
     value: progress == null

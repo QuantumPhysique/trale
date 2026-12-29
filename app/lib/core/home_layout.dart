@@ -192,12 +192,6 @@ enum HomeStat {
 
 /// Extend [HomeStat].
 extension HomeStatExtension on HomeStat {
-  /// Whether the stat says how far away the target weight is.
-  bool get isAboutTarget =>
-      this == HomeStat.timeToTarget ||
-      this == HomeStat.diffFromTarget ||
-      this == HomeStat.targetProgress;
-
   /// Whether the stat covers all measurements rather than the stats range.
   bool get isAllTime => switch (this) {
     HomeStat.currentStreak ||

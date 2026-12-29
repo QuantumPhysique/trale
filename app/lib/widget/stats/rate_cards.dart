@@ -19,7 +19,7 @@ QPBentoCard changeRatesCard({
     values: <QPStatValue>[
       for (final int days in _changeRateDays)
         (
-          value: statWeight(context, stats.deltaWeightLastNDays(days)),
+          value: statChange(context, stats.deltaWeightLastNDays(days)),
           label: '$days ${l10n.dayUnit(count: days)}',
         ),
     ],

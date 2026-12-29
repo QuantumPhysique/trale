@@ -42,6 +42,15 @@ extension HomeStatCard on HomeStat {
     };
   }
 
+  /// Progress the outline of the stat's card shows, null for none.
+  double? progress(BuildContext context, MeasurementStats stats) =>
+      switch (this) {
+        HomeStat.timeToTarget => timeToTargetProgress(context, stats),
+        HomeStat.diffFromTarget ||
+        HomeStat.targetProgress => stats.targetProgress,
+        _ => null,
+      };
+
   /// Name, unit and value the cards of the stat show.
   StatText text(BuildContext context, MeasurementStats stats) {
     final AppLocalizations l10n = context.l10n;
@@ -83,7 +92,7 @@ extension HomeStatCard on HomeStat {
         return (
           name: l10n.trend.inCaps,
           unit: '$unit / ${l10n.month}',
-          value: statWeight(context, stats.monthlyTrend),
+          value: statChange(context, stats.monthlyTrend),
         );
       case HomeStat.weeklyTrend:
         final double? percent = stats.weeklyTrendPercent;
@@ -92,12 +101,16 @@ extension HomeStatCard on HomeStat {
           unit: '% / ${l10n.week}',
           value: percent == null
               ? noStatValue
-              : withMinusSign(percent.toStringAsFixed(trendPercentDecimals)),
+              : withSign(percent.toStringAsFixed(trendPercentDecimals)),
         );
       case HomeStat.calorieBalance:
         return calorieBalanceText(context, stats);
       case HomeStat.totalChange:
-        return weight(l10n.change.inCaps, stats.totalChange);
+        return (
+          name: l10n.change.inCaps,
+          unit: unit,
+          value: statChange(context, stats.totalChange),
+        );
       case HomeStat.dailyFluctuation:
         final double? fluctuation = stats.std;
         return (
@@ -320,7 +333,7 @@ class HomeStatsGrid extends StatelessWidget {
         name: text.name,
         unit: text.unit,
         value: text.value,
-        progress: third && stat.isAboutTarget ? stats.targetProgress : null,
+        progress: third ? stat.progress(context, stats) : null,
         textColor: textColor,
         backgroundColor: backgroundColor,
         delayInMilliseconds: delayInMilliseconds,

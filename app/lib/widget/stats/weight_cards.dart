@@ -18,6 +18,9 @@ bool isTargetReached(BuildContext context, MeasurementStats stats) {
 
 /// Name, unit and value of the time until the target weight is reached, or
 /// for the maintain goal of the time within the target range.
+///
+/// While the trend leads elsewhere, of the weight left to the target instead,
+/// and in a new diary, of the days until there is a trend.
 StatText timeToTargetText(BuildContext context, MeasurementStats stats) {
   final TraleNotifier notifier = Provider.of<TraleNotifier>(
     context,
@@ -30,28 +33,47 @@ StatText timeToTargetText(BuildContext context, MeasurementStats stats) {
     return (name: l10n.timeToTarget, unit: '', value: noStatValue);
   }
   final String weight = targetToString(notifier, target);
-  final Duration? timeToRange = stats.timeToTargetRange(range);
   if (isTargetReached(context, stats)) {
     return (name: l10n.targetWeightShort, unit: weight, value: '🥳');
   }
-  if (timeToRange == null) {
-    return (
-      name: l10n.targetIn(weight: weight),
-      unit: l10n.noForecast,
-      value: noStatValue,
+  StatText of(String name, Duration time) {
+    final ({String value, String unit}) parts = time.durationParts(context);
+    return (name: name, unit: parts.unit, value: parts.value);
+  }
+
+  final Duration? timeToRange = stats.timeToTargetRange(range);
+  if (_isInRange(timeToRange)) {
+    return of(
+      l10n.targetHeld(weight: weight),
+      Duration(days: stats.daysInTargetRange(range)),
     );
   }
-  final bool held = _isInRange(timeToRange);
-  final ({String value, String unit}) time =
-      (held ? Duration(days: stats.daysInTargetRange(range)) : timeToRange)
-          .durationParts(context);
+  if (timeToRange != null) {
+    return of(l10n.targetIn(weight: weight), timeToRange);
+  }
+  if (!stats.hasTrend) {
+    return of(l10n.forecastIn, Duration(days: stats.daysUntilTrend));
+  }
+  final double? today = stats.weightToday;
   return (
-    name: held
-        ? l10n.targetHeld(weight: weight)
-        : l10n.targetIn(weight: weight),
-    unit: time.unit,
-    value: time.value,
+    name: l10n.targetAway(weight: weight),
+    unit: notifier.unit.name,
+    value: statWeight(context, today == null ? null : (today - target).abs()),
   );
+}
+
+/// Progress on the card of [timeToTargetText]: towards the target, or in a new
+/// diary towards the first forecast.
+double? timeToTargetProgress(BuildContext context, MeasurementStats stats) {
+  final TargetRange? range = Provider.of<TraleNotifier>(
+    context,
+    listen: false,
+  ).effectiveTargetRange;
+  return stats.hasTrend ||
+          range == null ||
+          _isInRange(stats.timeToTargetRange(range))
+      ? stats.targetProgress
+      : 1 - stats.daysUntilTrend / minTrendDays;
 }
 
 /// Inline card: days until target weight is reached, or for the maintain goal
@@ -68,7 +90,7 @@ QPBentoCard reachingTargetWeightCard({
     name: text.name,
     unit: text.unit,
     value: text.value,
-    progress: stats.targetProgress,
+    progress: timeToTargetProgress(context, stats),
     textColor: Theme.of(context).colorScheme.onPrimaryContainer,
     backgroundColor: Theme.of(context).colorScheme.primaryContainer,
     delayInMilliseconds: delayInMilliseconds,

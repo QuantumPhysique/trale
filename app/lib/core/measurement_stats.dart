@@ -428,7 +428,7 @@ class MeasurementStats {
     if (weight == null) {
       return null;
     }
-    return range.timeToEnter(weight: weight, slope: rate);
+    return range.timeToEnter(weight: weight, slope: hasTrend ? rate : 0);
   }
 
   /// get number of days up to today on which the trend stayed in [range]
@@ -508,38 +508,66 @@ class MeasurementStats {
   /// [MeasurementInterpolationBaseclass.slopeAtDay].
   double get rate => ip.slopeAtDay(DateTime.now());
 
+  /// Days until the diary spans the [constants.minTrendDays] a trend needs.
+  int get daysUntilTrend {
+    final Duration span = DateUtils.dateOnly(
+      db.lastDate,
+    ).difference(DateUtils.dateOnly(db.firstDate));
+    // Rounded, as a day is an hour shorter or longer when the clocks change.
+    final int days = (span.inHours / Duration.hoursPerDay).round() + 1;
+    return max(0, constants.minTrendDays - days);
+  }
+
+  /// Whether the diary is long enough for its [rate] to say something.
+  bool get hasTrend => daysUntilTrend == 0;
+
   /// get daily calorie deficit based on [rate] [kcal/day]
   /// give in precision of 10 kcal/day
-  int get dailyDeficit => (rate * constants.kcalPerKg / 10).round() * 10;
+  int? get dailyDeficit =>
+      hasTrend ? (rate * constants.kcalPerKg / 10).round() * 10 : null;
 
   /// Trend [kg/week], see [rate].
-  double get weeklyTrend => rate * DateTime.daysPerWeek;
+  double? get weeklyTrend => hasTrend ? rate * DateTime.daysPerWeek : null;
 
   /// [weeklyTrend] relative to [weightToday] [%/week].
   double? get weeklyTrendPercent {
     final double? weight = weightToday;
-    return weight == null ? null : 100 * weeklyTrend / weight;
+    final double? trend = weeklyTrend;
+    return weight == null || trend == null ? null : 100 * trend / weight;
   }
 
   /// Trend [kg/month], see [rate].
-  double get monthlyTrend => rate * 30;
+  double? get monthlyTrend => hasTrend ? rate * 30 : null;
 
   /// Share of the way from the weight the target was set at to the target
-  /// that the trend has covered, from 0 to 1; null for the maintain goal and
-  /// without a target.
+  /// that the trend has covered, or for the maintain goal of the last
+  /// [constants.targetRangeDays] days it was within the target range, from 0
+  /// to 1; null without a target.
   double? get targetProgress {
     final TraleNotifier notifier = TraleNotifier();
     final double? target = notifier.effectiveTargetWeight;
     final double? start = notifier.userTargetWeightSetWeight;
     final double? weight = weightToday;
-    if (notifier.weightGoal == WeightGoal.maintain ||
-        target == null ||
-        start == null ||
-        weight == null ||
-        start == target) {
+    if (notifier.weightGoal == WeightGoal.maintain && target != null) {
+      return _shareInRange(notifier.weightGoal.range(target));
+    }
+    if (target == null || start == null || weight == null || start == target) {
       return null;
     }
     return ((start - weight) / (start - target)).clamp(0, 1);
+  }
+
+  /// Share of the last [constants.targetRangeDays] days, or of all days of a
+  /// shorter diary, on which the trend was within [range].
+  double _shareInRange(TargetRange range) {
+    final DateTime from = toDate.subtract(
+      const Duration(days: constants.targetRangeDays - 1),
+    );
+    final Vector weights = ip.weightsInRange(
+      from: from.isBefore(db.firstDate) ? db.firstDate : from,
+      to: toDate,
+    );
+    return weights.where(range.contains).length / weights.length;
   }
 
   /// Mean difference of the measurements from the trend in the stats range
@@ -574,10 +602,7 @@ class MeasurementStats {
   /// get forecast weight in n days [kg], continued at [rate]
   double? weightInNDays(int nDays) {
     final double? today = weightToday;
-    if (today == null) {
-      return null;
-    }
-    return today + rate * nDays;
+    return today == null || !hasTrend ? null : today + rate * nDays;
   }
 
   /// get forecast weight in 1 week [kg], continued at [rate]

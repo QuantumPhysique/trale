@@ -22,13 +22,24 @@ const String noStatValue = '–';
 /// Name, unit and value of a stat with a single value.
 typedef StatText = ({String name, String unit, String value});
 
-/// [number] with a minus sign as wide as its digits.
-String withMinusSign(String number) => number.replaceFirst('-', '−');
+/// [number] with a minus sign as wide as its digits, and zero without one.
+String withMinusSign(String number) {
+  final String digits = number.replaceFirst('-', '');
+  return digits == number || double.parse(digits) == 0 ? digits : '−$digits';
+}
+
+/// [number] as a change, with a sign for both directions.
+String withSign(String number) =>
+    double.parse(number) > 0 ? '+$number' : withMinusSign(number);
 
 /// [weight] in the user's unit, without the unit, as the stat cards show it.
 String statWeight(BuildContext context, double? weight) => weight == null
     ? noStatValue
     : withMinusSign(weightToString(context, weight));
+
+/// [change] of the weight in the user's unit, with its sign.
+String statChange(BuildContext context, double? change) =>
+    change == null ? noStatValue : withSign(weightToString(context, change));
 
 /// Target weight [target] with its unit, kept on one line.
 String targetToString(TraleNotifier notifier, double target) => notifier.unit
