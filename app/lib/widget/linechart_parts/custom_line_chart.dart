@@ -154,6 +154,10 @@ typedef _Stripe = ({double lower, double upper, Color color});
 /// that they darken or lighten whatever lies below them.
 const double _stripeOpacity = 0.04;
 
+/// How much of the area below the trend fades per contrast level: raised
+/// contrast brings its color close to that of the measurements.
+const double _areaContrastFade = 1.4;
+
 /// Time constant with which the y-axis follows its target range; it settles
 /// in about three of them.
 const Duration _yAxisLag = Duration(milliseconds: 80);
@@ -532,7 +536,10 @@ class _CustomLineChartState extends State<CustomLineChart>
         widget.interpolationLineColor ??
         (scientific ? colorScheme.secondary : Colors.transparent);
     final Color interpolationBelowAreaColor =
-        widget.interpolationBelowAreaColor ?? colorScheme.secondaryContainer;
+        widget.interpolationBelowAreaColor ??
+        colorScheme.secondaryContainer.withValues(
+          alpha: 1 - _areaContrastFade * notifier.contrastLevel.contrast,
+        );
     final Color measurementLineColor =
         widget.measurementLineColor ?? colorScheme.primary;
     final Color measurementDotStrokeColor =

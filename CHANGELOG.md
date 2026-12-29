@@ -44,6 +44,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the backup interval and the default first day of the week showing in English in every language
 - Fixed dates below the chart that were cut off or ran into each other
 - Fixed the settings closing when an import is cancelled
+- Fixed the chart getting harder to read with a raised contrast
 
 ### Other Changes:
 - Upgraded deps
