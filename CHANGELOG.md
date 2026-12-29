@@ -37,6 +37,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the app declaring internet and storage permissions it never uses
 - Fixed the forecast and the trend showing an earlier day as today when the stats range ended in the past
 - Fixed the measurements per week counting too few days
+- Fixed the current streak showing as lost in the morning, before the measurement of the day
 
 ### Other Changes:
 - Upgraded deps

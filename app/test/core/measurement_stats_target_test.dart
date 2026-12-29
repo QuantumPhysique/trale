@@ -207,4 +207,24 @@ void main() {
 
     expect(MeasurementStats().globalFrequency, closeTo(7, 0.01));
   });
+
+  test('the streak lasts until a day passes without a measurement', () async {
+    final DateTime now = DateTime.now();
+    Future<int> streakEnding(int daysAgo) async {
+      await setUpWidgetTestDependencies(
+        measurements: <Measurement>[
+          for (int day = daysAgo; day < daysAgo + 5; day++)
+            Measurement(
+              weight: 70,
+              date: DateTime(now.year, now.month, now.day - day, 8),
+            ),
+        ],
+      );
+      return MeasurementStats().globalCurrentStreak.inDays;
+    }
+
+    expect(await streakEnding(0), 5);
+    expect(await streakEnding(1), 5);
+    expect(await streakEnding(2), 0);
+  });
 }
