@@ -153,10 +153,12 @@ class FirstDayListTile extends StatelessWidget {
               for (final TraleFirstDay firstDay in TraleFirstDay.values)
                 DropdownMenuEntry<TraleFirstDay>(
                   value: firstDay,
-                  label: TraleFirstDayExtension.getLocalizedName(
-                    firstDay,
-                    locale,
-                  ),
+                  label: firstDay == TraleFirstDay.Default
+                      ? context.l10n.defaultFormat
+                      : TraleFirstDayExtension.getLocalizedName(
+                          firstDay,
+                          locale,
+                        ),
                 ),
             ],
             onSelected: (TraleFirstDay? newFirstDay) async {

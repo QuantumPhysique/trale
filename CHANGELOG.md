@@ -41,6 +41,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the time of a measurement ignoring whether your phone uses the 12-hour or the 24-hour clock
 - Fixed the new date of a measurement not showing after closing the time picker
 - Fixed the target date dialog reaching beyond short screens, suggesting dates in the past and not opening its calendar for dates far away
+- Fixed the backup interval and the default first day of the week showing in English in every language
 
 ### Other Changes:
 - Upgraded deps
