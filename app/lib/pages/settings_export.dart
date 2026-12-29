@@ -223,11 +223,9 @@ class ImportListTile extends StatelessWidget {
       trailing: IconButton(
         icon: PPIcon(PhosphorIconsDuotone.download, context),
         onPressed: () async {
-          await importBackup(context);
-          if (!context.mounted) {
-            return;
+          if (await importBackup(context) && context.mounted) {
+            _leaveSettings(context);
           }
-          _leaveSettings(context);
         },
       ),
     );

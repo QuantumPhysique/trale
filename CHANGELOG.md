@@ -43,6 +43,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the target date dialog reaching beyond short screens, suggesting dates in the past and not opening its calendar for dates far away
 - Fixed the backup interval and the default first day of the week showing in English in every language
 - Fixed dates below the chart that were cut off or ran into each other
+- Fixed the settings closing when an import is cancelled
 
 ### Other Changes:
 - Upgraded deps
