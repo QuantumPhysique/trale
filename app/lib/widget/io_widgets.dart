@@ -260,7 +260,7 @@ List<Measurement> _parseOpenScaleSplitDatetime(
   return result;
 }
 
-/// Import backup
+/// Imports a file the user picks; false when nothing was imported.
 Future<bool> importBackup(BuildContext context) async {
   final PlatformFile? pickerResult = await FilePicker.pickFile(
     type: FileType.custom,
@@ -454,5 +454,5 @@ Future<bool> importBackup(BuildContext context) async {
       ),
     );
   }
-  return true;
+  return accepted;
 }
