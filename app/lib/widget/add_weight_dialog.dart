@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
@@ -139,6 +138,7 @@ Future<bool> showAddWeightDialog({
                     currentTime.hour,
                     currentTime.minute,
                   );
+                  setState(() {});
 
                   if (!context.mounted) {
                     return;
@@ -166,7 +166,7 @@ Future<bool> showAddWeightDialog({
                 title: Text(context.l10n.time),
                 leading: PPIcon(PhosphorIconsDuotone.clock, context),
                 trailing: Text(
-                  DateFormat.Hm().format(currentDate),
+                  TimeOfDay.fromDateTime(currentDate).format(context),
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 onTap: () async {

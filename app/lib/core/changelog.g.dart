@@ -35,6 +35,8 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Fixed the forecast and the trend showing an earlier day as today when the stats range ended in the past',
         'Fixed the measurements per week counting too few days',
         'Fixed the current streak showing as lost in the morning, before the measurement of the day',
+        'Fixed the time of a measurement ignoring whether your phone uses the 12-hour or the 24-hour clock',
+        'Fixed the new date of a measurement not showing after closing the time picker',
       ],
       ChangelogSection.otherChanges: <String>[
         'Upgraded deps',
