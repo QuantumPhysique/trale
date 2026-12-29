@@ -24,7 +24,7 @@ class GithubStarBanner extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(padding, 0, padding, padding),
               child: QPSettingsBanner(
                 leadingIcon: PhosphorIconsBold.star,
-                title: l10n.starOnGithub.allInCaps,
+                title: l10n.starOnGithub,
                 subtitle: l10n.starOnGithubSubtitle,
                 url: 'https://github.com/quantumphysique/trale',
                 onTap: () => notifier.showGithubStarBanner = false,

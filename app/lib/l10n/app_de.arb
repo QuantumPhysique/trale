@@ -30,7 +30,7 @@
     "exportSubtitle": "Danach haben alle Apps Zugriff auf alle exportierten Messwerte.",
     "faq": "FAQ",
     "faqtext": "Hier findest du Anworten zu den häufigsten Fragen. Falls du weitere Fragen haben solltest kannst du diese gerne in einem Github Issue an uns stellen.",
-    "faq_a1": "Wir warten die App in unserer Freizeit und versuchen sie simple und funktional zu halten. Wir glauben, dass zu viele Funktionen die App unhandlich machen. Falls du glaubst, dass eine Hauptfunktionalität fehlt, kannst du gerne ein Ticket auf Github eröffnen.",
+    "faq_a1": "Wir warten die App in unserer Freizeit und versuchen, sie simpel und funktional zu halten. Wir glauben, dass zu viele Funktionen die App unhandlich machen. Falls du glaubst, dass eine Hauptfunktionalität fehlt, kannst du gerne ein Ticket auf GitHub eröffnen.",
     "faq_a2": "Ja klar! Klick einfach das folgende Icon.",
     "faq_a2_widget": "Zum Introscreen zurück kehren",
     "faq_a3": "Ein heulender Wolf, sitzend, sein Schwanz teilweise von den Buchstaben „t“ und „r“ verdeckt.",
@@ -62,7 +62,7 @@
     "onBoarding2Title": "Stil",
     "onBoarding3Title": "Privatsphäre",
     "open": "Öffnen",
-    "openIssue": "Eröffne Ticket",
+    "openIssue": "Ticket eröffnen",
     "packages": "Pakete",
     "reset": "Zurücksetzen",
     "save": "Speichern",
@@ -303,7 +303,7 @@
     "@name": {
         "description": "Name"
     },
-    "faq_q4": "Kann ich ein Zielgewicht unter 50kg / 110 lb / 7,9 st eintragen?",
+    "faq_q4": "Kann ich ein Zielgewicht unter 50 kg / 110 lb / 7,9 st eintragen?",
     "@faq_q4": {
         "description": "Can I enter a target weight below 50kg / 110 lb / 7.9 st?"
     },
@@ -470,7 +470,7 @@
     "@defaultFormat": {
         "description": "Default format option"
     },
-    "openIssueSubtitle": "Hilf, die Anwendunge zu verbessern, indem du uns Feedback zukommen lässt.",
+    "openIssueSubtitle": "Hilf, die Anwendung zu verbessern, indem du uns Feedback zukommen lässt.",
     "@openIssueSubtitle": {
         "description": "Open issue subtitle for feedback"
     },
@@ -486,7 +486,7 @@
     "@aboutDescription1": {
         "description": "About page first paragraph"
     },
-    "aboutDescription2": "Deine Privatssphäre wird respektiert. Keine Einkommensquellen in der Anwendung und keine versendeten Protokolle. Bitte erstelle ein Ticket, falls du Probleme hast.",
+    "aboutDescription2": "Deine Privatsphäre wird respektiert. Keine Einkommensquellen in der Anwendung und keine versendeten Protokolle. Bitte erstelle ein Ticket, falls du Probleme hast.",
     "@aboutDescription2": {
         "description": "About page second paragraph"
     },
@@ -606,7 +606,7 @@
     "@targetWeightPrompt": {
         "description": "Explanation shown when prompting the user to add a weight for target date/rate."
     },
-    "targetWeightRateAdvice": "Wähle eine moderate Rate. Zu niedrig, und Dein Fortschritt wird schwer zu bemerken sein. Zu hoch, und Du riskierts es, Muskelmasse statt Fett zu verlieren.",
+    "targetWeightRateAdvice": "Wähle eine moderate Rate. Zu niedrig, und Dein Fortschritt wird schwer zu bemerken sein. Zu hoch, und Du riskierst, Muskelmasse statt Fett zu verlieren.",
     "@targetWeightRateAdvice": {
         "description": "Advice text shown in the rate picker dialog."
     },
