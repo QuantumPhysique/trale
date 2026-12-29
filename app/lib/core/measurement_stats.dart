@@ -264,10 +264,15 @@ class MeasurementStats {
   /// get list of all streaks (all time)
   Vector get globalStreakList => _globalStreakList ??= _estimateStreakList();
 
-  /// get current streak (all time)
-  Duration get globalCurrentStreak => ip.hasMeasurementOnDay(DateTime.now())
-      ? Duration(days: globalStreakList.last.round())
-      : Duration.zero;
+  /// Days in a row with a measurement, up to today, or to yesterday while
+  /// today's is still to come.
+  Duration get globalCurrentStreak {
+    final DateTime now = DateTime.now();
+    final DateTime yesterday = DateTime(now.year, now.month, now.day - 1);
+    return ip.hasMeasurementOnDay(now) || ip.hasMeasurementOnDay(yesterday)
+        ? Duration(days: globalStreakList.last.round())
+        : Duration.zero;
+  }
 
   /// get max streak (all time)
   Duration get globalMaxStreak =>
