@@ -39,16 +39,17 @@ extension HomeCardShapeExtension on HomeCardShape {
 /// The third and the full-width cards arrange their text themselves.
 typedef HomeCard = ({HomeCardShape shape, int slot, bool valueFirst});
 
-/// Arrangement of the stat cards above the chart.
+/// Arrangement of the stat cards above the chart, in the order they are
+/// offered in: the default first, the likeliest choices next.
 enum HomeLayout {
-  /// No cards.
-  none,
+  /// A third left of two cards of two thirds.
+  thirdLeft,
+
+  /// A third right of two cards of two thirds.
+  thirdRight,
 
   /// Two halves side by side.
   halves,
-
-  /// One card across the full width.
-  full,
 
   /// Two halves over a full-width card.
   halvesOverFull,
@@ -59,14 +60,14 @@ enum HomeLayout {
   /// Two rows of two halves.
   quarters,
 
+  /// One card across the full width.
+  full,
+
   /// Two full-width cards.
   fullOverFull,
 
-  /// A third, two rows high, left of two cards of two thirds.
-  thirdLeft,
-
-  /// A third, two rows high, right of two cards of two thirds.
-  thirdRight,
+  /// No cards.
+  none,
 }
 
 /// Extend [HomeLayout].
