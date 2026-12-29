@@ -73,6 +73,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   hive_ce_generator: ^1.12.1
+  image: ^4.13.1
   integration_test:
     sdk: flutter
   translations_cleaner: ^0.2.2
