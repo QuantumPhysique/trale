@@ -390,7 +390,7 @@
     "@openIssue": {
         "description": "open an issue"
     },
-    "undertpl": "© {years} by {author} under {licence} licence",
+    "undertpl": "© {years} by {author} under {licence} license",
     "@undertpl": {
         "description": "String to show third-party license.",
         "placeholders": {
