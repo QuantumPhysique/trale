@@ -181,12 +181,9 @@ class _WeightValueFieldState extends State<_WeightValueField>
   @override
   Widget build(BuildContext context) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
-    final TextStyle valueStyle = Theme.of(context)
-        .textTheme
-        .emphasized
-        .monospace
-        .headlineLarge!
-        .apply(color: colorScheme.onSecondary);
+    final TextStyle valueStyle = Theme.of(
+      context,
+    ).textTheme.sporty.displaySmall!.apply(color: colorScheme.onSecondary);
 
     final Widget bar = Material(
       type: MaterialType.transparency,
@@ -206,10 +203,13 @@ class _WeightValueFieldState extends State<_WeightValueField>
           ),
           child: widget.editing
               ? _input(context, colorScheme, valueStyle)
-              : Text(
-                  '${widget.value.toStringAsFixed(_decimals)} '
-                  '${_notifier.unit.name}',
-                  style: valueStyle,
+              : FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '${widget.value.toStringAsFixed(_decimals)} '
+                    '${_notifier.unit.name}',
+                    style: valueStyle,
+                  ),
                 ),
         ),
       ),

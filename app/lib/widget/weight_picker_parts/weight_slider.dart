@@ -156,17 +156,8 @@ class _WeightSliderState extends State<_WeightSlider> {
                                 -0.5 * tickWidth * (widget.ticksPerStep - 0.75),
                             child: Container(
                               alignment: Alignment.center,
-                              child: Transform(
-                                alignment: Alignment.topCenter,
-                                origin: Offset(
-                                  0,
-                                  -(1 - scaley) * heightLargeTick,
-                                ),
-                                transform: Matrix4.diagonal3Values(
-                                  scalex,
-                                  scalex,
-                                  1.0,
-                                ),
+                              child: Opacity(
+                                opacity: scalex,
                                 child: Text(
                                   (index / widget.ticksPerStep).toStringAsFixed(
                                     0,

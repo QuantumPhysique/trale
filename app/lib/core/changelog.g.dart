@@ -35,6 +35,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Zoom the chart with two fingers and tap a day to see its weight; the chart now follows your finger when you swipe',
         'A warmer welcome: until your first measurement, every page lets you enter your weight or import your data',
         'The list of measurements shows the weekday and the change since the last measurement, and its filter starts with the newest month',
+        'Plus and minus now sit right beside the weight you enter',
         'Screen readers now sum up the chart instead of reading out its axes',
       ],
       ChangelogSection.bugfix: <String>[
