@@ -106,6 +106,25 @@ void main() {
     expect(MeasurementStats().targetProgress, 0);
   });
 
+  test('a goal set before weighing in starts at the last weight', () async {
+    final DateTime now = DateTime.now();
+    final TraleNotifier notifier = await setUpWidgetTestDependencies(
+      measurements: <Measurement>[
+        for (int daysAgo = 1; daysAgo < 30; daysAgo++)
+          Measurement(
+            weight: 80,
+            date: DateTime(now.year, now.month, now.day - daysAgo, 8),
+          ),
+      ],
+    );
+    notifier.targetWeightEnabled = true;
+    notifier.userTargetWeight = 70;
+    notifier.userTargetWeightSetDate = now;
+
+    expect(notifier.userTargetWeightSetWeight, closeTo(80, 0.01));
+    expect(MeasurementStats().targetProgress, closeTo(0, 0.01));
+  });
+
   test('the longest gap counts the days between two measurements', () async {
     final DateTime now = DateTime.now();
     await setUpWidgetTestDependencies(
@@ -226,5 +245,19 @@ void main() {
     expect(await streakEnding(0), 5);
     expect(await streakEnding(1), 5);
     expect(await streakEnding(2), 0);
+  });
+
+  test('an empty diary has stats without a value', () async {
+    await setUpWidgetTestDependencies(measurements: <Measurement>[]);
+    final MeasurementStats stats = MeasurementStats();
+
+    expect(stats.totalChange, isNull);
+    expect(stats.std, isNull);
+    expect(stats.minInterpolatedWeightDate.weight, isNull);
+    expect(stats.meanInterpolatedWeight, isNull);
+    expect(stats.globalFrequency, isNull);
+    expect(stats.globalDeltaTime, Duration.zero);
+    expect(stats.globalMaxStreak, Duration.zero);
+    expect(stats.globalLongestGap, Duration.zero);
   });
 }
