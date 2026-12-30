@@ -34,7 +34,7 @@ Never force-add that file: no other checkout has the path, so CI and F-Droid wou
 | Changelog check (as CI) | `dart run quantumphysique:generate_changelog --check` |
 | Newer quantumphysique | `flutter pub upgrade quantumphysique` (`--major-versions` across a breaking release) |
 | Hive adapters | `make hive` (after editing `measurement.dart`) |
-| Store screenshots | `make store-screenshots DEVICE=<phone emulator>`; `make store-frames` after editing only the layout and headlines in `tool/store_screenshots.dart` or the artwork in `tool/store/` |
+| Store screenshots and feature graphic | `make store-screenshots DEVICE=<phone emulator>`; `make store-frames` after editing only the layout and headlines in `tool/store_screenshots.dart` or the artwork in `tool/store/` |
 | Release APK | `make build` |
 | Accrescent APK set | `make build-apks` (needs bundletool + `android/key.properties`) |
 
@@ -47,7 +47,7 @@ CI (`build-flutter.yml`) runs `dart format --set-exit-if-changed`, `dart analyze
 - `main` is the only long-lived branch; feature branches `feat/<topic>`, `fix/<topic>`, `ci/<topic>`, `chore/<topic>` off `main`, back by merge commit. Never commit to `main` directly.
 - Every commit lands on `main` as it is (no squash), so every commit is a conventional commit — see `/commit`. The PR title uses the same format.
 - Versions are prepared with `/release`: a `release/prepare_vX.Y.Z` branch with one `chore: prepare vX.Y.Z` commit that turns `[Unreleased]` in `CHANGELOG.md` into `[X.Y.Z] - <date>`, bumps `version:` in `pubspec.yaml` (name and build number), adds `fastlane/metadata/android/{en-US,de}/changelogs/<build>3.txt` (build number followed by the arm64 ABI digit) and regenerates `changelog.g.dart`. Only after merge: a GitHub release tagged `vX.Y.Z` with the changelog section as body; `flutter-release.yml` builds and uploads the APKs, the AAB and the Accrescent `.apks`. Never create tags by hand.
-- Every push to a `release/**` branch runs `screenshots.yml`: it retakes `screenshots/<phone|foldable|tablet>/` on `pixel_10`, `pixel_10_pro_fold` and `pixel_tablet` emulators, and from the phone also the store screenshots in `fastlane/`, and commits what changed to the branch through the org's bot app (`BOT_CLIENT_ID`, `BOT_PRIVATE_KEY`), so that the tag holds it. Started by hand on another branch, it opens a PR instead. The clock of the device is set to `demoDay`, so only a change of the app changes a shot.
+- Every push to a `release/**` branch runs `screenshots.yml`: it retakes `screenshots/<phone|foldable|tablet>/` on `pixel_10`, `pixel_10_pro_fold` and `pixel_tablet` emulators, and from the phone also the store screenshots and the feature graphic in `fastlane/`, and commits what changed to the branch through the org's bot app (`BOT_CLIENT_ID`, `BOT_PRIVATE_KEY`), so that the tag holds it. Started by hand on another branch, it opens a PR instead. The clock of the device is set to `demoDay`, so only a change of the app changes a shot.
 
 ## Changelog
 

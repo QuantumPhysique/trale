@@ -108,7 +108,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: store
-          path: fastlane/metadata/android/*/images/phoneScreenshots/
+          path: |
+            fastlane/metadata/android/*/images/phoneScreenshots/
+            fastlane/metadata/android/*/images/featureGraphic.png
           if-no-files-found: error
           retention-days: 7
 

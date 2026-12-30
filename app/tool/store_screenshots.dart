@@ -1,6 +1,6 @@
-// Composes the phone screenshots of the store listing: headlines and the
-// artwork in tool/store/ around the shots captured by the store mode of
-// integration_test/screenshots_test.dart.
+// Composes the images of the store listing: the phone screenshots, which are
+// headlines and the artwork in tool/store/ around the shots captured by the
+// store mode of integration_test/screenshots_test.dart, and the feature graphic.
 //
 // A test only because that renders widgets without a device. Run via
 // `make store-screenshots`, or `make store-frames` to skip the capture.
@@ -25,14 +25,20 @@ final String _shotsDir = Platform.environment['SCREENSHOT_DIR']!;
 /// Where the artwork lies.
 const String _artDir = 'tool/store';
 
-/// Folder of the store listing of [language].
+/// Where the images of the listing in [language] lie.
 String _listingDir(String language) =>
-    '../fastlane/metadata/android/$language/images/phoneScreenshots';
+    '../fastlane/metadata/android/$language/images';
 
 /// Size of a page; with [_pixelRatio], 1080 × 1920 px.
 const Size _pageSize = Size(360, 640);
 
 const double _pixelRatio = 3;
+
+/// Size of the feature graphic; with [_featurePixelRatio], the 1024 × 500 px
+/// that Google Play insists on.
+const Size _featureSize = Size(512, 250);
+
+const double _featurePixelRatio = 2;
 
 /// Space the stores leave between two pages, which what runs on from one to
 /// the next passes behind.
@@ -77,6 +83,10 @@ typedef _Texts = ({
   List<_Line> more,
   List<String> settings,
   List<String> thanks,
+  String diaryName,
+  String roomForCake,
+  String hike,
+  String run,
 });
 
 const Map<String, _Texts> _texts = <String, _Texts>{
@@ -115,6 +125,10 @@ const Map<String, _Texts> _texts = <String, _Texts>{
     more: <_Line>[(y: 82, plain: '', bold: 'Uniquely yours')],
     settings: <String>['Language', 'Unit', 'Date settings'],
     thanks: <String>['Made with love', 'by two devs', 'in their free time'],
+    diaryName: 'body weight diary',
+    roomForCake: 'with room for cake',
+    hike: 'hike with Grandpa',
+    run: 'first 5 km!',
   ),
   'de': (
     trend: <_Line>[
@@ -158,6 +172,10 @@ const Map<String, _Texts> _texts = <String, _Texts>{
       'von zwei Entwicklern',
       'in ihrer Freizeit',
     ],
+    diaryName: 'Gewichtstagebuch',
+    roomForCake: 'mit Platz für Kuchen',
+    hike: 'Wandern mit Opa',
+    run: 'erste 5 km!',
   ),
 };
 
@@ -223,6 +241,8 @@ Future<_Sources> _loadSources(String language) async {
     'languages',
     'units',
     'dates',
+    'feature',
+    'postmark',
   ]) {
     art[name] = (await vg.loadPicture(
       SvgStringLoader(File('$_artDir/$name.svg').readAsStringSync()),
@@ -456,6 +476,7 @@ class _Remark extends StatelessWidget {
   const _Remark(
     this.text, {
     required this.at,
+    this.size = 25,
     this.angle = -4,
     this.arrow,
     this.icon,
@@ -463,6 +484,7 @@ class _Remark extends StatelessWidget {
 
   final String text;
   final Offset at;
+  final double size;
   final double angle;
   final (Offset, Offset, Offset)? arrow;
 
@@ -486,8 +508,13 @@ class _Remark extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 6,
             children: <Widget>[
-              Text(text, textAlign: TextAlign.center, style: _hand),
-              if (icon != null) Icon(icon, size: 28, color: _hand.color),
+              Text(
+                text,
+                textAlign: TextAlign.center,
+                style: _hand.copyWith(fontSize: size),
+              ),
+              if (icon != null)
+                Icon(icon, size: size * 1.12, color: _hand.color),
             ],
           ),
         ),
@@ -627,32 +654,47 @@ class _Postcard extends StatelessWidget {
   );
 }
 
-/// Draws a stamp with the [logo] of the app.
+/// Draws a stamp with the [logo] of the app, on [paper] with a white edge.
 class _StampPainter extends CustomPainter {
-  const _StampPainter(this.logo);
+  const _StampPainter(this.logo, {this.paper = false});
 
   final PictureInfo logo;
+  final bool paper;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const double step = 5;
+    final double step = paper ? 6 : 5;
     final Path holes = Path();
     for (double x = 0; x <= size.width; x += step) {
       for (double y = 0; y <= size.height; y += step) {
         if (x == 0 || y == 0 || x == size.width || y == size.height) {
-          holes.addOval(Rect.fromCircle(center: Offset(x, y), radius: 1.5));
+          holes.addOval(
+            Rect.fromCircle(center: Offset(x, y), radius: step * 0.3),
+          );
         }
       }
     }
-    canvas.drawPath(
-      Path.combine(
-        PathOperation.difference,
-        Path()..addRect(Offset.zero & size),
-        holes,
-      ),
-      Paint()..color = _theme.colorScheme.primaryContainer,
+    final Path sheet = Path.combine(
+      PathOperation.difference,
+      Path()..addRect(Offset.zero & size),
+      holes,
     );
-    final double scale = size.width * 0.72 / logo.size.width;
+    final Paint print = Paint()..color = _theme.colorScheme.primaryContainer;
+    if (paper) {
+      canvas
+        ..drawShadow(sheet, _theme.colorScheme.secondary, 2, false)
+        ..drawPath(sheet, Paint()..color = _theme.colorScheme.surface)
+        ..drawRRect(
+          RRect.fromRectAndRadius(
+            (Offset.zero & size).deflate(step),
+            const Radius.circular(3),
+          ),
+          print,
+        );
+    } else {
+      canvas.drawPath(sheet, print);
+    }
+    final double scale = size.width * (paper ? 0.8 : 0.72) / logo.size.width;
     canvas
       ..translate(
         (size.width - logo.size.width * scale) / 2,
@@ -919,27 +961,132 @@ List<List<Widget>> _pages(_Sources sources) {
   ];
 }
 
-/// The PNG of what [boundary] shows, without the alpha channel that dart:ui
-/// always writes and the stores do not take.
-Future<Uint8List> _toPng(RenderRepaintBoundary boundary) async {
-  final ui.Image image = await boundary.toImage(pixelRatio: _pixelRatio);
-  final ByteData bytes = (await image.toByteData())!;
-  return img.encodePng(
-    img.Image.fromBytes(
-      width: image.width,
-      height: image.height,
-      bytes: bytes.buffer,
-      numChannels: 4,
-    ).convert(numChannels: 3),
-    level: 9,
+/// The feature graphic, without its background: a postcard with a chart whose
+/// days have a story.
+List<Widget> _feature(_Sources sources) {
+  final _Texts texts = sources.texts;
+
+  Widget line(String text, Offset at, TextStyle style) => Positioned(
+    left: at.dx,
+    top: 0,
+    child: Baseline(
+      baseline: at.dy,
+      baselineType: TextBaseline.alphabetic,
+      child: Text(text, softWrap: false, style: style),
+    ),
   );
+
+  return <Widget>[
+    line(
+      'trale',
+      const Offset(38, 88),
+      _theme.textTheme.sporty.displayLarge!.copyWith(
+        color: _ink,
+        fontSize: 98,
+        letterSpacing: 0,
+      ),
+    ),
+    line(
+      texts.diaryName,
+      const Offset(43, 116),
+      _plain.copyWith(fontSize: 23.5),
+    ),
+    Positioned(
+      left: 408,
+      top: 15,
+      child: Transform.rotate(
+        angle: 5 * pi / 180,
+        child: CustomPaint(
+          size: const Size(78, 90),
+          painter: _StampPainter(sources.logo, paper: true),
+        ),
+      ),
+    ),
+    Positioned(
+      left: 301,
+      top: 34,
+      child: CustomPaint(
+        size: const Size(120, 64),
+        painter: _ArtPainter(sources.art['postmark']!),
+      ),
+    ),
+    _Remark(
+      texts.roomForCake,
+      size: 28,
+      icon: PhosphorIconsBold.cake,
+      at: const Offset(349, 136),
+      arrow: const (Offset(449, 147), Offset(438, 160), Offset(409, 159)),
+    ),
+    _Remark(
+      texts.hike,
+      size: 21,
+      icon: PhosphorIconsBold.mountains,
+      at: const Offset(143, 206),
+      arrow: const (Offset(82, 200), Offset(80, 186), Offset(96, 174)),
+    ),
+    _Remark(
+      texts.run,
+      size: 21,
+      at: const Offset(308, 225),
+      arrow: const (Offset(262, 226), Offset(246, 222), Offset(251, 200)),
+    ),
+  ];
+}
+
+/// Writes [children] in front of [background] to [file], as a PNG without the
+/// alpha channel that dart:ui always writes and the stores do not take.
+Future<void> _compose(
+  WidgetTester tester,
+  String file, {
+  required _ArtPainter background,
+  required List<Widget> children,
+  required Size size,
+  required double pixelRatio,
+}) async {
+  tester.view
+    ..physicalSize = size * pixelRatio
+    ..devicePixelRatio = pixelRatio;
+  final GlobalKey key = GlobalKey();
+  await tester.pumpWidget(
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: RepaintBoundary(
+        key: key,
+        child: DefaultTextStyle(
+          style: const TextStyle(
+            fontFamily: 'packages/quantumphysique/RobotoFlex',
+          ),
+          child: CustomPaint(
+            painter: background,
+            child: Stack(fit: StackFit.expand, children: children),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.runAsync(() async {
+    final ui.Image image =
+        await (key.currentContext!.findRenderObject()! as RenderRepaintBoundary)
+            .toImage(pixelRatio: pixelRatio);
+    final ByteData bytes = (await image.toByteData())!;
+    File(file).writeAsBytesSync(
+      img.encodePng(
+        img.Image.fromBytes(
+          width: image.width,
+          height: image.height,
+          bytes: bytes.buffer,
+          numChannels: 4,
+        ).convert(numChannels: 3),
+        level: 9,
+      ),
+    );
+  });
 }
 
 void main() {
-  testWidgets('compose the store screenshots', (WidgetTester tester) async {
-    tester.view
-      ..physicalSize = _pageSize * _pixelRatio
-      ..devicePixelRatio = _pixelRatio;
+  testWidgets('compose the images of the store listing', (
+    WidgetTester tester,
+  ) async {
     // Shadows are drawn as outlines in tests.
     debugDisableShadows = false;
     await tester.runAsync(_loadFonts);
@@ -949,35 +1096,26 @@ void main() {
         () => _loadSources(language),
       ))!;
       for (final (int index, List<Widget> page) in _pages(sources).indexed) {
-        final GlobalKey key = GlobalKey();
-        await tester.pumpWidget(
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: RepaintBoundary(
-              key: key,
-              child: DefaultTextStyle(
-                style: const TextStyle(
-                  fontFamily: 'packages/quantumphysique/RobotoFlex',
-                ),
-                child: CustomPaint(
-                  painter: _ArtPainter(
-                    sources.art['shapes']!,
-                    skip: index * (_pageSize.width + _pageGap),
-                  ),
-                  child: Stack(fit: StackFit.expand, children: page),
-                ),
-              ),
-            ),
+        await _compose(
+          tester,
+          '${_listingDir(language)}/phoneScreenshots/${index + 1}.png',
+          background: _ArtPainter(
+            sources.art['shapes']!,
+            skip: index * (_pageSize.width + _pageGap),
           ),
+          children: page,
+          size: _pageSize,
+          pixelRatio: _pixelRatio,
         );
-        await tester.runAsync(() async {
-          File('${_listingDir(language)}/${index + 1}.png').writeAsBytesSync(
-            await _toPng(
-              key.currentContext!.findRenderObject()! as RenderRepaintBoundary,
-            ),
-          );
-        });
       }
+      await _compose(
+        tester,
+        '${_listingDir(language)}/featureGraphic.png',
+        background: _ArtPainter(sources.art['feature']!),
+        children: _feature(sources),
+        size: _featureSize,
+        pixelRatio: _featurePixelRatio,
+      );
     }
     debugDisableShadows = true;
   });
