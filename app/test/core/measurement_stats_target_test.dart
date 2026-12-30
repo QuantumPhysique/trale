@@ -137,6 +137,41 @@ void main() {
     expect(MeasurementStats().globalLongestGap, const Duration(days: 10));
   });
 
+  test('the maintain goal counts the last days in its range', () async {
+    final TraleNotifier notifier = await setUpWidgetTestDependencies(
+      measurements: dailyMeasurements((int daysAgo) => daysAgo < 12 ? 75 : 80),
+    );
+    Preferences().interpolStrength = InterpolStrength.none;
+    MeasurementInterpolation.resetInstance();
+    notifier
+      ..weightGoal = WeightGoal.maintain
+      ..targetWeightEnabled = true
+      ..userTargetWeight = 75;
+
+    expect(MeasurementStats().targetProgress, closeTo(12 / 30, 0.01));
+  });
+
+  test('there is no trend before the diary spans a week', () async {
+    for (final (int days, int left) in <(int, int)>[
+      (0, 7),
+      (1, 6),
+      (5, 2),
+      (7, 0),
+    ]) {
+      await setUpWidgetTestDependencies(
+        measurements: dailyMeasurements(
+          (int daysAgo) => 80 + 0.2 * daysAgo,
+          days: days,
+        ),
+      );
+      final MeasurementStats stats = MeasurementStats();
+
+      expect(stats.daysUntilTrend, left);
+      expect(stats.monthlyTrend, left == 0 ? lessThan(0) : isNull);
+      expect(stats.weightInOneWeek, left == 0 ? isNotNull : isNull);
+    }
+  });
+
   test('the weekday pattern shows the weekday above the trend', () async {
     final DateTime now = DateTime.now();
     await setUpWidgetTestDependencies(

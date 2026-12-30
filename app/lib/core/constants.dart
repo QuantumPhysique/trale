@@ -136,6 +136,12 @@ const double bmiOverweightMin = 25;
 /// BMI from which a weight counts as obese (WHO).
 const double bmiObeseMin = 30;
 
+/// Days a diary has to span for its trend to be shown and continued.
+const int minTrendDays = 7;
+
+/// Days over which the time within the target range is counted.
+const int targetRangeDays = 30;
+
 /// Fewest measurements on a weekday for the weekday pattern to show it.
 const int minMeasurementsPerWeekday = 2;
 

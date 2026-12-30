@@ -1317,9 +1317,41 @@
             }
         }
     },
-    "noForecast": "no forecast",
-    "@noForecast": {
-        "description": "Shown in place of the time left to the target weight while the trend does not lead there"
+    "forecastIn": "Forecast in",
+    "@forecastIn": {
+        "description": "Name of the card of the target weight in a new diary, above the number of days until there is a forecast, e.g. 'Forecast in / 5 / days'. As short as possible."
+    },
+    "targetAway": "To {weight}",
+    "@targetAway": {
+        "description": "Name of the card of the target weight while the trend does not lead to it, above the weight left, e.g. 'To 68 kg / 7.3 / kg'. As short as possible.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "68 kg"
+            }
+        }
+    },
+    "belowTarget": "Below target",
+    "@belowTarget": {
+        "description": "Name of the distance from the target weight once the weight is below it. As short as possible."
+    },
+    "aboveTarget": "Above target",
+    "@aboveTarget": {
+        "description": "Name of the distance from the target weight once the weight is above it. As short as possible."
+    },
+    "inTargetRange": "In range",
+    "@inTargetRange": {
+        "description": "Name of the share of the last days on which the weight stayed close to the target weight, next to a percentage. As short as possible."
+    },
+    "lastNDays": "last {count} days",
+    "@lastNDays": {
+        "description": "Below 'In range': the days the percentage counts.",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "30"
+            }
+        }
     },
     "toTarget": "To target",
     "@toTarget": {

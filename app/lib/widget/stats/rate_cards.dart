@@ -19,7 +19,7 @@ QPBentoCard changeRatesCard({
     values: <QPStatValue>[
       for (final int days in _changeRateDays)
         (
-          value: statWeight(context, stats.deltaWeightLastNDays(days)),
+          value: statChange(context, stats.deltaWeightLastNDays(days)),
           label: '$days ${l10n.dayUnit(count: days)}',
         ),
     ],
@@ -76,7 +76,7 @@ QPBentoCard monthlyTrendCard({
     columnSpan: 8,
     rowSpan: 2,
     label: '${l10n.trend} / ${l10n.month} ($unit)',
-    value: weightToString(context, stats.monthlyTrend),
+    value: statChange(context, stats.monthlyTrend),
     delayInMilliseconds: delayInMilliseconds,
   );
 }
@@ -88,14 +88,11 @@ QPBentoCard weeklyTrendPercentCard({
   int delayInMilliseconds = 0,
 }) {
   final AppLocalizations l10n = context.l10n;
-  final double? percent = stats.weeklyTrendPercent;
   return QPBentoCard.textInline(
     columnSpan: 8,
     rowSpan: 2,
     label: '${l10n.trend} / ${l10n.week} (%bw)',
-    value: percent == null
-        ? '--'
-        : percent.toStringAsFixed(trendPercentDecimals),
+    value: statPercentChange(stats.weeklyTrendPercent),
     reversed: true,
     delayInMilliseconds: delayInMilliseconds,
   );

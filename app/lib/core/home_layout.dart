@@ -192,12 +192,6 @@ enum HomeStat {
 
 /// Extend [HomeStat].
 extension HomeStatExtension on HomeStat {
-  /// Whether the stat says how far away the target weight is.
-  bool get isAboutTarget =>
-      this == HomeStat.timeToTarget ||
-      this == HomeStat.diffFromTarget ||
-      this == HomeStat.targetProgress;
-
   /// Whether the stat covers all measurements rather than the stats range.
   bool get isAllTime => switch (this) {
     HomeStat.currentStreak ||
@@ -237,15 +231,25 @@ enum HomeLongStat {
 }
 
 /// Short stats shown in empty slots, by slot, for whether a target weight
-/// [hasTarget] and for the weight [goal].
+/// [hasTarget] and for the weight [goal]; [isDistanceShown] when the card of
+/// the target weight already gives the distance to it.
 List<HomeStat> homeStatDefaults({
   required bool hasTarget,
   required WeightGoal goal,
+  required bool isDistanceShown,
 }) {
   if (!hasTarget) {
     return const <HomeStat>[
       HomeStat.monthlyTrend,
       HomeStat.weeklyTrend,
+      HomeStat.calorieBalance,
+      HomeStat.currentStreak,
+    ];
+  }
+  if (isDistanceShown) {
+    return const <HomeStat>[
+      HomeStat.timeToTarget,
+      HomeStat.monthlyTrend,
       HomeStat.calorieBalance,
       HomeStat.currentStreak,
     ];
