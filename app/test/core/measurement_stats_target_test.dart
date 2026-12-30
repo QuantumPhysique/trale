@@ -227,4 +227,18 @@ void main() {
     expect(await streakEnding(1), 5);
     expect(await streakEnding(2), 0);
   });
+
+  test('an empty diary has stats without a value', () async {
+    await setUpWidgetTestDependencies(measurements: <Measurement>[]);
+    final MeasurementStats stats = MeasurementStats();
+
+    expect(stats.totalChange, isNull);
+    expect(stats.std, isNull);
+    expect(stats.minInterpolatedWeightDate.weight, isNull);
+    expect(stats.meanInterpolatedWeight, isNull);
+    expect(stats.globalFrequency, isNull);
+    expect(stats.globalDeltaTime, Duration.zero);
+    expect(stats.globalMaxStreak, Duration.zero);
+    expect(stats.globalLongestGap, Duration.zero);
+  });
 }

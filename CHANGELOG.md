@@ -49,6 +49,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the Health Connect actions only reacting to a tap on their icon
 - Fixed typos and capital letters on the FAQ and about pages
 - Fixed the outdated list of third-party licenses on the about page
+- Fixed the home screen settings failing for some stats while there are no measurements
 
 ### Other Changes:
 - Upgraded deps
