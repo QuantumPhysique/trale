@@ -46,6 +46,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Your profile shows whether you want to lose, gain or maintain weight
 - Screen readers now sum up the chart instead of reading out its axes
 - Importing a file first shows how many measurements it holds and from when
+- The smoothing strength in the settings now names its level
 
 ### Bugfix 🐛:
 - Fixed cards in the settings and dialogs looking darker than the page in dark mode
