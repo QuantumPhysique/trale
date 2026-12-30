@@ -129,8 +129,8 @@ screenshots: $(CHANGELOG_GEN)
 		--dart-define=SCREENSHOT_THEMES=$(THEMES)
 	@echo "Screenshots written to ../screenshots/$(FORM_FACTOR)/"
 
-## Regenerate the phone screenshots of the store listing, in every language of
-## its texts: captured on DEVICE, then composed with their headlines.
+## Regenerate the phone screenshots and the feature graphic of the store listing,
+## in every language of its texts: captured on DEVICE, then composed.
 .PHONY: store-screenshots
 store-screenshots: $(CHANGELOG_GEN)
 	rm -rf $(STORE_SHOTS)
@@ -144,7 +144,8 @@ store-screenshots: $(CHANGELOG_GEN)
 		--dart-define=SCREENSHOT_STORE=true
 	$(MAKE) store-frames
 
-## Compose the store screenshots from the shots captured last.
+## Compose the store screenshots from the shots captured last, and the feature
+## graphic.
 .PHONY: store-frames
 store-frames:
 	SCREENSHOT_DIR=$(STORE_SHOTS) flutter test tool/store_screenshots.dart
@@ -177,7 +178,7 @@ help:
 	@echo "  make test       – generate + flutter test"
 	@echo "  make coverage   – generate + flutter test --coverage"
 	@echo "  make screenshots – capture screenshots into ../screenshots/"
-	@echo "  make store-screenshots – capture and compose the store screenshots"
+	@echo "  make store-screenshots – capture and compose the images of the store listing"
 	@echo "  make format     – dart format ."
 	@echo "  make format-check – dart format --set-exit-if-changed"
 	@echo "  make install-hooks – install git pre-commit hooks"
