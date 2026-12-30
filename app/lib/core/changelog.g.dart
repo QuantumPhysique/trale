@@ -45,6 +45,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Fixed the wave on the about page moving with animations turned off',
         'Fixed the Health Connect actions only reacting to a tap on their icon',
         'Fixed typos and capital letters on the FAQ and about pages',
+        'Fixed the missing icon of the add weight shortcut on the app icon',
         'Fixed the outdated list of third-party licenses on the about page',
         'Fixed the home screen settings failing for some stats while there are no measurements',
         'Fixed the progress and the plan to the target weight missing after setting a target on a day without a measurement',
