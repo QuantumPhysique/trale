@@ -339,9 +339,9 @@ void main() {
       );
     }
 
-    /// Puts the logo of the stats page, which starts in a random shape and
-    /// turns slowly, into the same pose every time.
-    Future<void> poseLogo() async {
+    /// Puts the shapes of the stats page, which turn slowly, into the same pose
+    /// every time, and the logo, which starts in a random one, into a clover.
+    Future<void> poseShapes() async {
       final Finder turning = find.descendant(
         of: find.byType(StatsWidgetsList),
         matching: find.byType(RotationTransition),
@@ -364,9 +364,16 @@ void main() {
           tester.widget<GestureDetector>(card.first).onTap,
         );
       }
-      (tester.widget<RotationTransition>(turning).turns as AnimationController)
-        ..stop()
-        ..value = 0;
+      for (final RotationTransition shape
+          in tester.widgetList<RotationTransition>(
+            find.byType(RotationTransition),
+          )) {
+        if (shape.turns case final AnimationController turns) {
+          turns
+            ..stop()
+            ..value = 0;
+        }
+      }
     }
 
     /// Switches to the home tab at [index] and captures it.
@@ -377,7 +384,7 @@ void main() {
     Future<void> captureTab(String name, int index) async {
       await live(const Duration(seconds: 3), () => tabs.animateTo(index));
       if (index == 1) {
-        await poseLogo();
+        await poseShapes();
       }
       await shoot(name);
     }
@@ -567,8 +574,14 @@ void main() {
         notifier.userTargetWeight = _reachedTarget;
         await captureTab('$dir/stats', 1);
         await live(const Duration(seconds: 3), () => tabs.animateTo(0));
+        await poseShapes();
         await shootCards('$dir/reached', <Finder>[
-          find.ancestor(of: find.text('🥳'), matching: find.byType(Card)),
+          find
+              .descendant(
+                of: find.byType(HomeStatsGrid),
+                matching: find.byType(QPBentoCard),
+              )
+              .first,
         ]);
 
         // Holding the weight has no progress to show.

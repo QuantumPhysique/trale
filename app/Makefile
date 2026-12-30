@@ -127,6 +127,7 @@ screenshots: $(CHANGELOG_GEN)
 		--device-id=$(DEVICE) \
 		--dart-define=SCREENSHOT_FORM_FACTOR=$(FORM_FACTOR) \
 		--dart-define=SCREENSHOT_THEMES=$(THEMES)
+	dart run tool/keep_unchanged_shots.dart ../screenshots/$(FORM_FACTOR)
 	@echo "Screenshots written to ../screenshots/$(FORM_FACTOR)/"
 
 ## Regenerate the phone screenshots and the feature graphic of the store listing,
@@ -149,6 +150,7 @@ store-screenshots: $(CHANGELOG_GEN)
 .PHONY: store-frames
 store-frames:
 	SCREENSHOT_DIR=$(STORE_SHOTS) flutter test tool/store_screenshots.dart
+	dart run tool/keep_unchanged_shots.dart ../fastlane/metadata/android
 
 .PHONY: format
 format:
