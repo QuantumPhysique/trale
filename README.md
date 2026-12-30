@@ -9,9 +9,11 @@
 
 # trale
 
-**A privacy-first body-weight diary for Android.**
+**A private weight diary for Android. Free, without ads, and made with love by two physicists.**
 
-Your scale shows water, food and noise. trale shows you. Its physiological AI model separates your real trend from the day-to-day swings, learns how your body behaves, and tells you how sure it is. Built from scratch on published research, running entirely on your phone.
+When the gyms closed in the 2020 lockdown, the kilos came. We looked for an app to keep an eye on our weight, but everything we tried was either full of ads or looked like a tax form. So we built our own, and learned Flutter on the way.
+
+It turned out to be a problem we really like. Your weight jumps up and down every day, and most of that is just water and food. trale finds the trend behind it and estimates when you will reach your goal.
 
 <div align="center">
     <img width="250" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" />
@@ -30,27 +32,31 @@ Or download the APK from the [latest release](https://github.com/QuantumPhysique
 
 trale needs Android 8.0 or newer. Every build is signed with the same key, so you can switch between stores without losing your data.
 
-## Why trale?
+## What trale does
 
-- **Your real weight, not the water.** A physiological AI model shows the trend behind your daily readings and estimates when you will reach your goal.
-- **Honest about uncertainty.** The scientific chart shows the band your next reading will most likely fall in.
-- **Private by design.** No account, no ads, no tracking. Your data and the model stay on your phone. Permissions are optional: only reminders and Health Connect ask for one.
-- **Gratis and libre.** Every feature for free, [copylefted](LICENSE) under the AGPLv3+.
-- **Your goal, your way.** Lose, gain or maintain your weight, with an optional target date, a stats overview and your BMI.
-- **Made to fit you.** Customize the main page, pick a colour theme or your Material You colours, dark mode, and kg, lb or st. All in Material 3 Expressive, on phones, foldables and tablets.
-- **Works with what you have.** Sync with Health Connect, import CSV files from other apps such as openScale, and keep JSON backups.
-- **Never miss a weigh-in.** Daily reminders, and a shortcut on the app icon to log your weight in a second.
-- **In your language.** Available in more than 20 languages, translated by the community.
+- It doesn't panic about **birthday cake**. The scale jumps the next morning, your trend hardly moves. trale learns from your measurements how much your weight swings from day to day. The AI model behind it is our own work, based on published research, and it runs on your phone.
+- It keeps an eye on **your goal**: lose, gain or just hold your weight, with a target date if you like.
+- It tells you **how sure it is**. The scientific chart shows the range in which about 95 of 100 measurements should land.
+- Lots of **statistics**, from your monthly trend to your BMI. You choose which ones you see on the home screen.
+- **Reminders** that stay quiet if you have already logged your weight that day.
+- **Health Connect** sync, CSV import (for example from openScale) and JSON backups.
+- Many colour **themes**, Material You and dark mode. In kg, lb or st, on phones, foldables and tablets.
+- More than **20 languages**, thanks to our volunteers on Weblate.
 
-## Community
+## Can I trust you with my weight?
 
-trale is made in our free time and grows with its community.
+You don't have to. trale has no internet permission, so it couldn't send us your weight even if we wanted it to. There is no account, no tracking and no ads. Only reminders and Health Connect ask for a permission, and both are optional. If you want to check: all the code is here, [copylefted](LICENSE) under the AGPLv3+.
 
-- **Questions and ideas:** start a [discussion](https://github.com/QuantumPhysique/trale/discussions)
-- **Bugs:** open an [issue](https://github.com/QuantumPhysique/trale/issues)
-- **Translations:** help translate trale on [Hosted Weblate](https://hosted.weblate.org/engage/trale/)
-- **Support:** buy us a coffee on [Ko-fi](https://ko-fi.com/quantumphysique), or star the repository
-- **Spread the word:** share trale with your friends
+There is no company and no investor behind trale either. It's the two of us, our free time, and a lot of people who send us bug reports, ideas and translations.
+
+## Join us
+
+- **Found a bug?** Please open an [issue](https://github.com/QuantumPhysique/trale/issues).
+- **Got an idea or a question?** Start a [discussion](https://github.com/QuantumPhysique/trale/discussions).
+- **Your language is missing?** Help us translate on [Hosted Weblate](https://hosted.weblate.org/engage/trale/).
+- **You like trale?** Share it with your friends :) A star or a [coffee](https://ko-fi.com/quantumphysique) makes us happy too.
+
+We do this in our free time, so an answer sometimes takes a few days.
 
 <a href="https://hosted.weblate.org/engage/trale/">
 <img src="https://hosted.weblate.org/widget/trale/horizontal-auto.svg" alt="Translation status per language" />
@@ -61,17 +67,17 @@ trale is made in our free time and grows with its community.
 ##### Will trale stay gratis?
 trale is gratis with all features in every store, and on F-Droid it always will be.
 
-##### Does the AI model send my data anywhere?
-No. The model is no chatbot and no cloud service. It runs entirely on your phone and learns from your readings there. We have no server that could receive your data.
+##### AI? Really?
+Yes, but no chatbot. It is a model of how body weight behaves, and it learns from your measurements how much yours swings. It runs completely on your phone.
 
-##### Can you add feature X?
-We keep trale simple on purpose, because too many features make an app harder to use. If you miss something important, start a [discussion](https://github.com/QuantumPhysique/trale/discussions) or open a pull request.
+##### Could you please add feature X?
+Maybe! We try to keep trale simple, because every extra feature makes an app a bit harder to use. Tell us about your idea in a [discussion](https://github.com/QuantumPhysique/trale/discussions), or open a pull request.
 
 ##### Why can't I set a lower target weight?
-Anorexia is a serious disease, and the many negative examples on social media make it a growing problem for society as a whole. As our contribution to prevention, trale accepts no target weight below 50 kg / 110 lb / 7.9 st. Once you enter your height, the limit is a BMI of 18.5 instead.
+Anorexia is a serious disease, and social media is full of bad examples. We don't want trale to add to that. So it accepts no target weight below 50 kg / 110 lb / 7.9 st. Once you enter your height, the limit is a BMI of 18.5 instead.
 
 ##### Is trale medical advice?
-No. trale is a diary, not a medical device. Its trend and predictions are estimates, not a diagnosis. Please talk to a doctor before you set out to lose or gain a lot of weight.
+No. We are physicists, not doctors. trale is a diary and not a medical device, and its trend and forecast are only estimates. Please talk to a doctor before you set out to lose or gain a lot of weight.
 
 ## Build from source
 
@@ -88,6 +94,8 @@ make run
 Pull requests are welcome. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 
 ## Contributors
+
+A big thank you to everyone who has helped so far!
 
 <a href="https://github.com/QuantumPhysique/trale/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=QuantumPhysique/trale" />
