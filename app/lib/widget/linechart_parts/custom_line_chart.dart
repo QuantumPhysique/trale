@@ -7,17 +7,7 @@ class CustomLineChart extends StatefulWidget {
     required this.loadedFirst,
     required this.ip,
     this.isPreview = false,
-    this.axisLabelColor,
-    this.interpolationLineColor,
-    this.interpolationBelowAreaColor,
-    this.measurementLineColor,
-    this.measurementDotStrokeColor,
-    this.targetWeightLineColor,
-    this.targetWeightLabelTextColor,
-    this.targetWeightLabelBackgroundColor,
-    this.targetRangeColor,
     this.backgroundColor,
-    this.chartPadding,
     this.chartMargin,
     super.key,
   });
@@ -31,39 +21,8 @@ class CustomLineChart extends StatefulWidget {
   /// Measurement interpolation data.
   final MeasurementInterpolationBaseclass ip;
 
-  /// Axis label color.
-  final Color? axisLabelColor;
-
-  /// Interpolation line color.
-  final Color? interpolationLineColor;
-
-  /// Area color below interpolation.
-  final Color? interpolationBelowAreaColor;
-
-  /// Measurement line color.
-  final Color? measurementLineColor;
-
-  /// Measurement dot stroke color.
-  final Color? measurementDotStrokeColor;
-
-  /// Target weight line color.
-  final Color? targetWeightLineColor;
-
-  /// Target weight label text color.
-  final Color? targetWeightLabelTextColor;
-
-  /// Target weight label background color.
-  final Color? targetWeightLabelBackgroundColor;
-
-  /// Maintain range band color.
-  final Color? targetRangeColor;
-
   /// Chart background color.
   final Color? backgroundColor;
-
-  /// Custom padding inside the chart card. Defaults to
-  /// `EdgeInsets.fromLTRB(margin, 2*margin, margin, margin)`.
-  final EdgeInsetsGeometry? chartPadding;
 
   /// Custom margin around the chart card. Defaults to
   /// `EdgeInsets.symmetric(horizontal: padding)`.
@@ -154,9 +113,37 @@ typedef _Stripe = ({double lower, double upper, Color color});
 /// that they darken or lighten whatever lies below them.
 const double _stripeOpacity = 0.04;
 
+/// Strength of the measurements' color, which is fainter than the trend's but
+/// opaque, so that dots which overlap get no darker.
+const double _measurementColorStrength = 0.7;
+
+/// Opacity of the target range, which lies above the trend's area.
+const double _targetRangeOpacity = 0.12;
+
 /// How much of the area below the trend fades per contrast level: raised
 /// contrast brings its color close to that of the measurements.
 const double _areaContrastFade = 1.4;
+
+/// Width of the trend line.
+const double _trendWidth = 3;
+
+/// Radius of the point at which the trend ends and the forecast starts.
+const double _trendEndRadius = 6.5;
+
+/// Lengths of the dashes of the forecast and the gaps between them.
+const List<int> _forecastDashes = <int>[2, 6];
+
+/// Slowest drag, in pixels per second, that keeps the days moving.
+const double _minFlingVelocity = 50;
+
+/// Seconds a fling carries on at the speed of the drag.
+const double _flingSeconds = 0.3;
+
+/// Smallest distance between two fingers that counts for a pinch.
+const double _minPinchSpan = 24;
+
+/// Narrowest time span that can be pinched to.
+const double _minPinchRangeInMs = 14.0 * dayInMs;
 
 /// Time constant with which the y-axis follows its target range; it settles
 /// in about three of them.
@@ -189,6 +176,18 @@ class _CustomLineChartState extends State<CustomLineChart>
 
   bool _showTooltip = false;
   Timer? _tooltipTimer;
+
+  // Tapped time the tooltip shows, null for the centre of the view.
+  double? _tooltipTime;
+
+  // Width of the plot, right of the weight labels.
+  double _plotWidth = 1;
+
+  // Horizontal position of each finger on the chart.
+  final Map<int, double> _pointers = <int, double>{};
+
+  // View and fingers at the start of a pinch.
+  ({double range, double span, double time})? _pinchStart;
 
   // The range the y-axis shows, null before the first build, and the one it
   // eases towards.
@@ -490,7 +489,7 @@ class _CustomLineChartState extends State<CustomLineChart>
         : ip.weights;
 
     final TextStyle labelTextStyle = theme.textTheme.monospace.bodySmall!.apply(
-      color: widget.axisLabelColor ?? colorScheme.onSurface,
+      color: colorScheme.onSurface,
     );
     final Size textSize = sizeOfText(
       text: '1234',
@@ -504,9 +503,6 @@ class _CustomLineChartState extends State<CustomLineChart>
       style: labelTextStyle,
     ).width;
     const double margin = QPLayout.padding;
-    final EdgeInsetsGeometry chartPadding =
-        widget.chartPadding ??
-        const EdgeInsets.fromLTRB(margin, 2 * margin, margin, margin);
 
     List<FlSpot> vectorsToFlSpot(ml.Vector times, ml.Vector weights) {
       return <FlSpot>[
@@ -532,27 +528,19 @@ class _CustomLineChartState extends State<CustomLineChart>
         ? notifier.userTargetWeightSetWeight
         : null;
 
-    final Color interpolationLineColor =
-        widget.interpolationLineColor ??
-        (scientific ? colorScheme.secondary : Colors.transparent);
-    final Color interpolationBelowAreaColor =
-        widget.interpolationBelowAreaColor ??
-        colorScheme.secondaryContainer.withValues(
-          alpha: 1 - _areaContrastFade * notifier.contrastLevel.contrast,
-        );
-    final Color measurementLineColor =
-        widget.measurementLineColor ?? colorScheme.primary;
-    final Color measurementDotStrokeColor =
-        widget.measurementDotStrokeColor ?? Colors.transparent;
-    final Color targetWeightLineColor =
-        widget.targetWeightLineColor ?? colorScheme.tertiary;
-    final Color targetWeightLabelTextColor =
-        widget.targetWeightLabelTextColor ?? colorScheme.onSurface;
-    final Color targetWeightLabelBackgroundColor =
-        widget.targetWeightLabelBackgroundColor ??
-        colorScheme.surfaceContainerLow;
-    final Color targetRangeColor =
-        widget.targetRangeColor ?? colorScheme.surfaceContainerHigh;
+    final Color trendColor = colorScheme.primary;
+    final Color trendAreaColor = colorScheme.secondaryContainer.withValues(
+      alpha: 1 - _areaContrastFade * notifier.contrastLevel.contrast,
+    );
+    final Color measurementColor = Color.lerp(
+      colorScheme.secondaryContainer,
+      colorScheme.primary,
+      _measurementColorStrength,
+    )!;
+    final Color targetWeightLineColor = colorScheme.tertiary;
+    final Color targetRangeColor = targetWeightLineColor.withValues(
+      alpha: _targetRangeOpacity,
+    );
     final Color tooltipLineColor = colorScheme.tertiary;
 
     final List<FlSpot> measurements = vectorsToFlSpot(msTimes, ms);
@@ -582,6 +570,27 @@ class _CustomLineChartState extends State<CustomLineChart>
         if (m.note case final String note)
           DateTime(m.date.year, m.date.month, m.date.day): note,
     };
+
+    // Beyond the last measurement the trend is a forecast, once the diary is
+    // long enough for one; before the first one there is nothing to show.
+    final List<FlSpot> trend = <FlSpot>[
+      for (final FlSpot spot in measurementsInterpol)
+        if (!dayOf(spot.x).isBefore(dayOf(msTimes.first)) &&
+            !dayOf(spot.x).isAfter(dayOf(msTimes.last)))
+          spot,
+    ];
+    final bool showsForecast =
+        ip is! MeasurementInterpolation || MeasurementStats().hasTrend;
+    final List<FlSpot> forecast = <FlSpot>[
+      if (showsForecast)
+        for (final FlSpot spot in measurementsInterpol)
+          if (!dayOf(spot.x).isBefore(dayOf(msTimes.last))) spot,
+    ];
+
+    final bool showsTarget =
+        targetWeight != null &&
+        !widget.isPreview &&
+        ip.db.measurements.isNotEmpty;
 
     bool isVisible(FlSpot spot) => spot.x >= _curMinX && spot.x <= _curMaxX;
     // The band counts only between the first and the last measurement: beyond
@@ -672,7 +681,7 @@ class _CustomLineChartState extends State<CustomLineChart>
         if (monthStep != null && (date.month - 1) % monthStep == 0) {
           return Align(
             alignment: Alignment.bottomCenter,
-            child: AutoSizeText(
+            child: Text(
               DateFormat('MMM', locale).format(date),
               style: labelTextStyle,
             ),
@@ -687,7 +696,7 @@ class _CustomLineChartState extends State<CustomLineChart>
       } else if (date.day % dayStep == 0 && date.day > 0.75 * dayStep + 1) {
         return Align(
           alignment: Alignment.bottomCenter,
-          child: AutoSizeText(date.day.toString(), style: labelTextStyle),
+          child: Text(date.day.toString(), style: labelTextStyle),
         );
       }
       return const SizedBox.shrink();
@@ -811,10 +820,7 @@ class _CustomLineChartState extends State<CustomLineChart>
                 : steps.fading!;
             final Widget label;
             if (_isMultipleOf(weight, 1)) {
-              label = AutoSizeText(
-                weight.round().toString(),
-                style: labelTextStyle,
-              );
+              label = Text(weight.round().toString(), style: labelTextStyle);
             } else if (step < _halfStep) {
               // The point takes only [_labelPointWidth] of a character: it
               // and the digit before it give up the rest in equal parts,
@@ -825,7 +831,7 @@ class _CustomLineChartState extends State<CustomLineChart>
               final TextStyle tight = labelTextStyle.copyWith(
                 letterSpacing: -labelCharWidth * (1 - _labelPointWidth) / 2,
               );
-              label = AutoSizeText.rich(
+              label = Text.rich(
                 TextSpan(
                   children: <TextSpan>[
                     TextSpan(text: digits.substring(0, digits.length - 2)),
@@ -848,7 +854,7 @@ class _CustomLineChartState extends State<CustomLineChart>
                     context: context,
                     style: labelTextStyle,
                   ).width,
-                  child: AutoSizeText(
+                  child: Text(
                     '½',
                     style: labelTextStyle,
                     textAlign: TextAlign.center,
@@ -871,11 +877,11 @@ class _CustomLineChartState extends State<CustomLineChart>
       double plotHeight,
     ) {
       final _YLabelSteps steps = yLabelSteps(plotHeight);
-      // centerX is derived directly from the animated viewport values, so
-      // the tooltip spot is always in sync with the visible chart centre.
+      // Without a tapped day, the tooltip stays at the centre while the days
+      // are dragged below it.
       int centerInterpolIdx = 0;
       if (measurementsInterpol.isNotEmpty) {
-        final double centerX = (minX + maxX) / 2;
+        final double centerX = _tooltipTime ?? (minX + maxX) / 2;
         double minDist = double.infinity;
         for (int i = 0; i < measurementsInterpol.length; i++) {
           final double dist = (measurementsInterpol[i].x - centerX).abs();
@@ -914,8 +920,7 @@ class _CustomLineChartState extends State<CustomLineChart>
         ],
       ];
 
-      // Build the interpolation bar once so we can reference it in both
-      // lineBarsData and showingTooltipIndicators.
+      // Holds the tooltip, so it covers the measured days and the forecast.
       final LineChartBarData interpolBarData = LineChartBarData(
         spots: measurementsInterpol,
         showingIndicators:
@@ -925,14 +930,8 @@ class _CustomLineChartState extends State<CustomLineChart>
             ? <int>[centerInterpolIdx]
             : <int>[],
         isCurved: true,
-        color: interpolationLineColor,
-        barWidth: 3,
-        isStrokeCapRound: true,
+        color: Colors.transparent,
         dotData: const FlDotData(show: false),
-        belowBarData: BarAreaData(
-          show: !scientific,
-          color: interpolationBelowAreaColor,
-        ),
       );
 
       LineChartBarData bandEdge(List<FlSpot> spots) => LineChartBarData(
@@ -943,8 +942,20 @@ class _CustomLineChartState extends State<CustomLineChart>
         dotData: const FlDotData(show: false),
       );
 
-      // fl_chart paints range annotations before it clips to the plot area,
-      // so they have to be cut to the visible y-range here.
+      /// [stripe] over the whole width, above the bars before it.
+      LineChartBarData stripeBar(_Stripe stripe) => LineChartBarData(
+        spots: <FlSpot>[FlSpot(minX, stripe.upper), FlSpot(maxX, stripe.upper)],
+        color: Colors.transparent,
+        barWidth: 0,
+        dotData: const FlDotData(show: false),
+        belowBarData: BarAreaData(
+          show: true,
+          color: stripe.color,
+          cutOffY: stripe.lower,
+          applyCutOffY: true,
+        ),
+      );
+
       final double bandLower = max(
         (maintainRange?.lower ?? 0) / unitScaling,
         minY,
@@ -1078,13 +1089,9 @@ class _CustomLineChartState extends State<CustomLineChart>
           clipData: const FlClipData.all(),
           rangeAnnotations: RangeAnnotations(
             horizontalRangeAnnotations: <HorizontalRangeAnnotation>[
-              if (showTargetRange)
-                HorizontalRangeAnnotation(
-                  y1: bandLower,
-                  y2: bandUpper,
-                  color: targetRangeColor,
-                ),
-              // Range annotations lie below the predictive band.
+              // Range annotations lie below the predictive band; fl_chart
+              // paints them before it clips to the plot area, so they are cut
+              // to the visible y-range here.
               if (scientific)
                 for (final _Stripe stripe in shownStripes)
                   HorizontalRangeAnnotation(
@@ -1097,50 +1104,21 @@ class _CustomLineChartState extends State<CustomLineChart>
           extraLinesData: ExtraLinesData(
             extraLinesOnTop: true,
             horizontalLines: <HorizontalLine>[
-              if (targetWeight != null &&
-                  !widget.isPreview &&
-                  ip.db.measurements.isNotEmpty) ...<HorizontalLine>[
-                // Visible dashed line when no target date is set
-                if (targetWeightDate == null || effectiveSetWeight == null)
-                  HorizontalLine(
-                    y: targetWeight / unitScaling,
-                    color: targetWeightLineColor,
-                    strokeWidth: 2,
-                    dashArray: <int>[8, 6],
-                    label: HorizontalLineLabel(show: false),
-                  ),
-                // Label clamped to visible y-range so it never disappears
+              // With a target date, the plan is drawn as bars instead.
+              if (showsTarget &&
+                  (targetWeightDate == null || effectiveSetWeight == null))
                 HorizontalLine(
-                  y: (targetWeight / unitScaling).clamp(minY, maxY),
-                  color: Colors.transparent,
-                  strokeWidth: 0,
-                  label: HorizontalLineLabel(
-                    show: true,
-                    alignment: ip.db.measurements.first.weight > targetWeight
-                        ? Alignment.bottomRight
-                        : Alignment.topRight,
-                    padding: const EdgeInsets.symmetric(vertical: 1),
-                    style: theme.textTheme.bodySmall!.apply(
-                      color: targetWeightLabelTextColor,
-                      // Blend the label into the band it sits on.
-                      backgroundColor: showTargetRange
-                          ? targetRangeColor
-                          : targetWeightLabelBackgroundColor,
-                    ),
-                    labelResolver: (HorizontalLine line) =>
-                        ' ${context.l10n.targetWeightShort}',
-                  ),
+                  y: targetWeight / unitScaling,
+                  color: targetWeightLineColor,
+                  strokeWidth: 2,
+                  dashArray: <int>[8, 6],
+                  label: HorizontalLineLabel(show: false),
                 ),
-              ],
             ],
           ),
           betweenBarsData: <BetweenBarsData>[
             if (showBand)
-              BetweenBarsData(
-                fromIndex: 1,
-                toIndex: 2,
-                color: interpolationBelowAreaColor,
-              ),
+              BetweenBarsData(fromIndex: 1, toIndex: 2, color: trendAreaColor),
           ],
           lineBarsData: <LineChartBarData>[
             // First, so that the tooltip's spot can name it by index 0.
@@ -1149,29 +1127,28 @@ class _CustomLineChartState extends State<CustomLineChart>
               bandEdge(predictiveLower),
               bandEdge(predictiveUpper),
             ],
-            // Between the estimate's area and the dots, so that the stripes
-            // show below the curve too.
             if (!scientific)
-              for (final _Stripe stripe in shownStripes)
-                LineChartBarData(
-                  spots: <FlSpot>[
-                    FlSpot(minX, stripe.upper),
-                    FlSpot(maxX, stripe.upper),
-                  ],
-                  color: Colors.transparent,
-                  barWidth: 0,
-                  dotData: const FlDotData(show: false),
-                  belowBarData: BarAreaData(
-                    show: true,
-                    color: stripe.color,
-                    cutOffY: stripe.lower,
-                    applyCutOffY: true,
-                  ),
-                ),
+              LineChartBarData(
+                spots: <FlSpot>[...trend, ...forecast.skip(1)],
+                isCurved: true,
+                color: Colors.transparent,
+                dotData: const FlDotData(show: false),
+                belowBarData: BarAreaData(show: true, color: trendAreaColor),
+              ),
+            // Between the trend's area and the dots, so that the stripes show
+            // below the trend too.
+            if (!scientific)
+              for (final _Stripe stripe in shownStripes) stripeBar(stripe),
+            if (showTargetRange)
+              stripeBar((
+                lower: bandLower,
+                upper: bandUpper,
+                color: targetRangeColor,
+              )),
             LineChartBarData(
               spots: measurements,
               isCurved: false,
-              color: measurementLineColor,
+              color: measurementColor,
               barWidth: 0,
               isStrokeCapRound: true,
               dotData: FlDotData(
@@ -1198,8 +1175,8 @@ class _CustomLineChartState extends State<CustomLineChart>
                         if (_showsShapes) {
                           return _ExpressiveDotPainter(
                             dotRadius: dotRadius,
-                            color: measurementLineColor,
-                            strokeColor: measurementDotStrokeColor,
+                            color: measurementColor,
+                            strokeColor: Colors.transparent,
                             frame: dot.frameAt(
                               _shapeSeconds,
                               _shapeCycle,
@@ -1213,11 +1190,44 @@ class _CustomLineChartState extends State<CustomLineChart>
                       }
                       return FlDotCirclePainter(
                         radius: dotRadius * scale,
-                        color: measurementLineColor,
-                        strokeColor: measurementDotStrokeColor,
+                        color: measurementColor,
+                        strokeColor: Colors.transparent,
                         strokeWidth: _dotStrokeWidth,
                       );
                     },
+              ),
+            ),
+            if (showsForecast)
+              LineChartBarData(
+                spots: forecast,
+                isCurved: true,
+                color: trendColor,
+                barWidth: _trendWidth,
+                isStrokeCapRound: true,
+                dashArray: _forecastDashes,
+                dotData: const FlDotData(show: false),
+              ),
+            LineChartBarData(
+              spots: trend,
+              isCurved: true,
+              color: trendColor,
+              barWidth: _trendWidth,
+              isStrokeCapRound: true,
+              dotData: FlDotData(
+                show: !widget.isPreview,
+                checkToShowDot: (FlSpot spot, LineChartBarData barData) =>
+                    spot == trend.last,
+                getDotPainter:
+                    (
+                      FlSpot spot,
+                      double percent,
+                      LineChartBarData barData,
+                      int index,
+                    ) => FlDotCirclePainter(
+                      radius: _trendEndRadius,
+                      color: trendColor,
+                      strokeWidth: 0,
+                    ),
               ),
             ),
             // Target weight line segments
@@ -1253,88 +1263,160 @@ class _CustomLineChartState extends State<CustomLineChart>
       );
     }
 
-    // void scaleUpdate(ScaleUpdateDetails details) {
-    //   if (!widget.isPreview) {
-    //     setState(() {
-    //       final double scale = (1 - details.horizontalScale) / 50;
-    //       if (scale.isNegative) {
-    //         if (maxX - minX > 1000 * 3600 * 24 * 7 * 2) {
-    //           minX -= (maxX - minX) * scale;
-    //           maxX += (maxX - minX) * scale;
-    //         }
-    //       } else {
-    //         if (maxX - minX < 1000 * 3600 * 24 * 7 * 12) {
-    //           if (minX - (maxX - minX) * scale > msTimes.first) {
-    //             minX -= (maxX - minX) * scale;
-    //           }
-    //           if (maxX + (maxX - minX) * scale <
-    //               DateTime.now().millisecondsSinceEpoch.toDouble()) {
-    //             maxX += (maxX - minX) * scale;
-    //           }
-    //         }
-    //       }
-    //     });
-    //   }
-    // }
+    /// The label of the target weight, on the side where the trend is farther
+    /// from it.
+    Widget targetLabel() {
+      final double target = targetWeight! / unitScaling;
+      final bool startsNearer =
+          (trend.first.y - target).abs() < (trend.last.y - target).abs();
+      return CustomSingleChildLayout(
+        delegate: _TargetLabelLayout(
+          atEnd: startsNearer,
+          height: (maxY - target) / (maxY - minY),
+        ),
+        child: _TargetLabel(
+          weight: notifier.unit.weightToString(
+            targetWeight,
+            notifier.unitPrecision,
+            trailingZeros: false,
+          ),
+          place: target > maxY
+              ? _TargetPlace.above
+              : target < minY
+              ? _TargetPlace.below
+              : _TargetPlace.inside,
+        ),
+      );
+    }
 
-    void dragUpdate(DragUpdateDetails dragUpdDet) {
-      if (!widget.isPreview) {
-        _tooltipTimer?.cancel();
-        _showTooltip = true;
-        final double primDelta =
-            (dragUpdDet.primaryDelta ?? 0.0) * (maxX - minX) / 100;
-        final double range = maxX - minX;
-        final double dataMaxX =
-            interpolTimes.last > DateTime.now().millisecondsSinceEpoch
-            ? interpolTimes.last
-            : DateTime.now().millisecondsSinceEpoch.toDouble();
-        // Allow scrolling until the first/last interpolation point is
-        // centred in the visible window.
-        final double allowedMaxX = dataMaxX + range / 2;
-        final double allowedMinX = interpolTimes.first - range / 2;
-        final double newMaxX = (maxX - primDelta).clamp(
-          allowedMinX + range,
-          allowedMaxX,
-        );
-        _snapTo(newMaxX - range, newMaxX);
-        setState(() {});
+    /// Hides the tooltip after a while without a touch.
+    void hideTooltipLater() {
+      _tooltipTimer?.cancel();
+      _tooltipTimer = Timer(const Duration(seconds: 3), () {
+        if (mounted) {
+          setState(() => _showTooltip = false);
+        }
+      });
+    }
+
+    /// [newMaxX] within the days that can be scrolled to: until the first or
+    /// the last one is centred.
+    double withinDays(double newMaxX, double range) {
+      final double lastX = max(
+        interpolTimes.last,
+        DateTime.now().millisecondsSinceEpoch.toDouble(),
+      );
+      return newMaxX.clamp(interpolTimes.first + range / 2, lastX + range / 2);
+    }
+
+    void dragUpdate(DragUpdateDetails details) {
+      // Two fingers pinch.
+      if (_pointers.length > 1) {
+        return;
       }
+      _tooltipTimer?.cancel();
+      final double range = maxX - minX;
+      final double newMaxX = withinDays(
+        maxX - details.primaryDelta! * range / _plotWidth,
+        range,
+      );
+      setState(() {
+        _tooltipTime = null;
+        _showTooltip = true;
+        _snapTo(newMaxX - range, newMaxX);
+      });
     }
 
     void dragEnd(DragEndDetails details) {
-      if (!widget.isPreview) {
-        final double velocity = details.primaryVelocity ?? 0.0;
-        if (velocity.abs() > 50) {
-          final double range = maxX - minX;
-          final double dataMaxX =
-              interpolTimes.last > DateTime.now().millisecondsSinceEpoch
-              ? interpolTimes.last
-              : DateTime.now().millisecondsSinceEpoch.toDouble();
-          final double allowedMaxX = dataMaxX + range / 2;
-          final double allowedMinX = interpolTimes.first - range / 2;
-          // Convert pixel velocity to chart-coordinate fling distance.
-          // Uses the same scale factor as dragUpdate (range / 100 per pixel).
-          final double flingDelta = -velocity * (range / 100) * 0.3;
-          final double newMaxX = (maxX + flingDelta).clamp(
-            allowedMinX + range,
-            allowedMaxX,
-          );
-          _animateTo(newMaxX - range, newMaxX);
-        }
-        _tooltipTimer?.cancel();
-        _tooltipTimer = Timer(const Duration(seconds: 3), () {
-          if (mounted) {
-            setState(() => _showTooltip = false);
-          }
-        });
+      final double velocity = details.primaryVelocity!;
+      if (velocity.abs() > _minFlingVelocity) {
+        final double range = maxX - minX;
+        final double newMaxX = withinDays(
+          maxX - velocity * _flingSeconds * range / _plotWidth,
+          range,
+        );
+        _animateTo(newMaxX - range, newMaxX);
+      }
+      hideTooltipLater();
+    }
+
+    /// Zooms with two fingers around the time between them.
+    void pinch() {
+      final List<double> xs = _pointers.values.toList();
+      final double span = max((xs[0] - xs[1]).abs(), _minPinchSpan);
+      final double focus = ((xs[0] + xs[1]) / 2 - textSize.width) / _plotWidth;
+      final ({double range, double span, double time}) start = _pinchStart ??= (
+        range: maxX - minX,
+        span: span,
+        time: minX + focus * (maxX - minX),
+      );
+      final double range = (start.range * start.span / span).clamp(
+        min(_minPinchRangeInMs, start.range),
+        max(ZoomLevel.all.maxX - ZoomLevel.all.minX, start.range),
+      );
+      final double newMaxX = withinDays(
+        start.time + (1 - focus) * range,
+        range,
+      );
+      setState(() {
+        _showTooltip = false;
+        _snapTo(newMaxX - range, newMaxX);
+      });
+    }
+
+    void pointerDown(PointerDownEvent event) =>
+        _pointers[event.pointer] = event.localPosition.dx;
+
+    void pointerMove(PointerMoveEvent event) {
+      _pointers[event.pointer] = event.localPosition.dx;
+      if (_pointers.length == 2) {
+        pinch();
       }
     }
 
-    void doubleTap() {
-      if (!widget.isPreview) {
-        notifier.nextZoomLevel();
-        _animateTo(notifier.zoomLevel.minX, notifier.zoomLevel.maxX);
+    void pointerUp(PointerEvent event) {
+      _pointers.remove(event.pointer);
+      _pinchStart = null;
+    }
+
+    void selectDay(TapUpDetails details) {
+      final double x = details.localPosition.dx - textSize.width;
+      if (x < 0) {
+        return;
       }
+      setState(() {
+        _tooltipTime = minX + x / _plotWidth * (maxX - minX);
+        _showTooltip = true;
+      });
+      hideTooltipLater();
+    }
+
+    void zoomTo(ZoomLevel level) {
+      _showTooltip = false;
+      notifier.zoomLevel = level;
+      _animateTo(level.minX, level.maxX);
+    }
+
+    final bool isInteractive = !widget.isPreview;
+
+    /// What the chart shows, for screen readers; null without a trend in view.
+    String? summary() {
+      final List<FlSpot> shown = trend.where(isVisible).toList();
+      if (shown.isEmpty) {
+        return null;
+      }
+      final DateFormat format = notifier.dateFormat(context);
+      String day(FlSpot spot) => format.format(dayOf(spot.x));
+      String weight(FlSpot spot) => notifier.unit.weightToString(
+        spot.y * unitScaling,
+        notifier.unitPrecision,
+      );
+      return context.l10n.chartSummary(
+        startWeight: weight(shown.first),
+        startDate: day(shown.first),
+        endWeight: weight(shown.last),
+        endDate: day(shown.last),
+      );
     }
 
     return Column(
@@ -1348,47 +1430,65 @@ class _CustomLineChartState extends State<CustomLineChart>
                 const EdgeInsets.symmetric(horizontal: QPLayout.padding),
             child: Container(
               width: MediaQuery.of(context).size.width,
-              padding: chartPadding,
-              child: GestureDetector(
-                onDoubleTap: doubleTap,
-                //onScaleUpdate: scaleUpdate,
-                onHorizontalDragUpdate: dragUpdate,
-                onHorizontalDragEnd: dragEnd,
-                onHorizontalDragCancel: () {
-                  _tooltipTimer?.cancel();
-                  _tooltipTimer = Timer(const Duration(seconds: 3), () {
-                    if (mounted) {
-                      setState(() => _showTooltip = false);
-                    }
-                  });
-                },
+              padding: const EdgeInsets.fromLTRB(
+                margin,
+                2 * margin,
+                margin,
+                margin,
+              ),
+              child: _interactive(
+                enabled: isInteractive,
+                onPointerDown: pointerDown,
+                onPointerMove: pointerMove,
+                onPointerUp: pointerUp,
+                onTapUp: selectDay,
+                onDoubleTap: () => zoomTo(notifier.zoomLevel.next),
+                onDragUpdate: dragUpdate,
+                onDragEnd: dragEnd,
+                onDragCancel: hideTooltipLater,
                 child: LayoutBuilder(
                   builder: (BuildContext context, BoxConstraints constraints) {
-                    final double plotWidth =
+                    final double plotWidth = _plotWidth =
                         constraints.maxWidth - textSize.width;
                     // Below the plot, the two rows of the x-axis.
                     final double plotHeight =
                         constraints.maxHeight - 2 * textSize.height;
                     return Stack(
                       children: <Widget>[
-                        RepaintBoundary(
-                          key: _chartPaintKey,
-                          child: lineChart(
-                            _curMinX,
-                            _curMaxX,
-                            minY,
-                            maxY,
-                            plotWidth,
-                            plotHeight,
+                        Semantics(
+                          label: summary(),
+                          excludeSemantics: true,
+                          child: RepaintBoundary(
+                            key: _chartPaintKey,
+                            child: lineChart(
+                              _curMinX,
+                              _curMaxX,
+                              minY,
+                              maxY,
+                              plotWidth,
+                              plotHeight,
+                            ),
                           ),
                         ),
                         // Clips the years to the plot's width.
                         Positioned.fill(
                           left: textSize.width,
-                          child: Stack(
-                            children: yearLabels(_curMinX, _curMaxX, plotWidth),
+                          child: ExcludeSemantics(
+                            child: Stack(
+                              children: yearLabels(
+                                _curMinX,
+                                _curMaxX,
+                                plotWidth,
+                              ),
+                            ),
                           ),
                         ),
+                        if (showsTarget)
+                          Positioned.fill(
+                            left: textSize.width,
+                            bottom: 2 * textSize.height,
+                            child: targetLabel(),
+                          ),
                       ],
                     );
                   },
@@ -1397,55 +1497,44 @@ class _CustomLineChartState extends State<CustomLineChart>
             ),
           ),
         ),
-        if (!widget.isPreview)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: <Widget>[
-                QPWidgetGroup(
-                  direction: Axis.horizontal,
-                  children: <Widget>[
-                    QPGroupedWidget(
-                      child: IconButton(
-                        onPressed: notifier.zoomLevel == ZoomLevel.all
-                            ? null
-                            : () {
-                                notifier.zoomOut();
-                                _animateTo(
-                                  notifier.zoomLevel.minX,
-                                  notifier.zoomLevel.maxX,
-                                );
-                              },
-                        icon: PPIcon(
-                          PhosphorIconsDuotone.magnifyingGlassMinus,
-                          context,
-                        ),
-                      ),
-                    ),
-                    QPGroupedWidget(
-                      child: IconButton(
-                        onPressed: notifier.zoomLevel == ZoomLevel.one
-                            ? null
-                            : () {
-                                notifier.zoomIn();
-                                _animateTo(
-                                  notifier.zoomLevel.minX,
-                                  notifier.zoomLevel.maxX,
-                                );
-                              },
-                        icon: PPIcon(
-                          PhosphorIconsDuotone.magnifyingGlassPlus,
-                          context,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+        if (isInteractive)
+          _ZoomButtons(
+            wider: zoomLevelWiderThan(maxX - minX),
+            narrower: zoomLevelNarrowerThan(maxX - minX),
+            onSelected: zoomTo,
           ),
       ],
     );
   }
 }
+
+/// [child] with the gestures of the chart, or as it is unless [enabled].
+Widget _interactive({
+  required bool enabled,
+  required PointerDownEventListener onPointerDown,
+  required PointerMoveEventListener onPointerMove,
+  required ValueChanged<PointerEvent> onPointerUp,
+  required GestureTapUpCallback onTapUp,
+  required VoidCallback onDoubleTap,
+  required GestureDragUpdateCallback onDragUpdate,
+  required GestureDragEndCallback onDragEnd,
+  required VoidCallback onDragCancel,
+  required Widget child,
+}) => !enabled
+    ? child
+    : Listener(
+        onPointerDown: onPointerDown,
+        onPointerMove: onPointerMove,
+        onPointerUp: onPointerUp,
+        onPointerCancel: onPointerUp,
+        child: GestureDetector(
+          // A finger between the weights beside the plot counts too.
+          behavior: HitTestBehavior.opaque,
+          onTapUp: onTapUp,
+          onDoubleTap: onDoubleTap,
+          onHorizontalDragUpdate: onDragUpdate,
+          onHorizontalDragEnd: onDragEnd,
+          onHorizontalDragCancel: onDragCancel,
+          child: child,
+        ),
+      );

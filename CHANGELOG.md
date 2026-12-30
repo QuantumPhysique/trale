@@ -34,6 +34,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Choose the time range of the statistics with a tap, or pick its dates in a calendar
 - The weekday pattern names your heaviest and your lightest day
 - Your current weight now shows above the chart, and with a target date how far you are from your plan
+- The chart now draws your trend as a line and its forecast dotted, and shows where your target weight is even when it is out of view
+- Zoom the chart with two fingers and tap a day to see its weight; the chart now follows your finger when you swipe
+- Screen readers now sum up the chart instead of reading out its axes
 
 ### Bugfix 🐛:
 - Fixed cards in the settings and dialogs looking darker than the page in dark mode
@@ -52,6 +55,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the backup interval and the default first day of the week showing in English in every language
 - Fixed dates below the chart that were cut off or ran into each other
 - Fixed the settings closing when an import is cancelled
+- Fixed the labels of the chart staying small with a larger font size of the system
+- Fixed the range around the weight you maintain hiding behind the trend in the chart
 - Fixed buttons, switches and choices without a name for screen readers
 - Fixed signs behind their numbers and cards in the wrong order in Arabic
 - Fixed the chart getting harder to read with a raised contrast
