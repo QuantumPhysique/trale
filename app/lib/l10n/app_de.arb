@@ -475,7 +475,7 @@
     "@measurementHintTitle": {
         "description": "Title for measurement hint banner"
     },
-    "measurementHintSubtitle": "Tippe einen Messewert länger an, um ihn zu bearbeiten oder zu löschen. Streiche diese Nachricht zur Seite, um sie zu verwerfen.",
+    "measurementHintSubtitle": "Tippe einen Messwert länger an, um ihn zu bearbeiten oder zu löschen. Streiche diese Nachricht zur Seite, um sie zu verwerfen.",
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
