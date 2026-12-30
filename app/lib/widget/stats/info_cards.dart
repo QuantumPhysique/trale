@@ -4,6 +4,9 @@ part of '../stats_widgets.dart';
 /// languages.
 const double _minBmiCategorySize = 8;
 
+/// Size of the icon on its shape, relative to the shape.
+const double _heroIconSize = 0.4;
+
 /// Shapes of [iconHeroCard].
 final List<RoundedPolygon> _heroShapes = <RoundedPolygon>[
   MaterialShapes.sunny,
@@ -25,25 +28,35 @@ RoundedPolygon nextHeroShape([RoundedPolygon? current]) {
   return shapes[Random().nextInt(shapes.length)];
 }
 
-/// Card: the logo of the app on a slowly turning [shape].
+/// Card: [icon], or the logo of the app, on a slowly turning [shape].
 QPBentoCard iconHeroCard({
   required BuildContext context,
   required RoundedPolygon shape,
+  IconData? icon,
   VoidCallback? onTap,
   int delayInMilliseconds = 0,
 }) {
+  final ColorScheme colorScheme = Theme.of(context).colorScheme;
   return QPBentoCard.shaped(
     span: 4,
-    backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
+    backgroundColor: colorScheme.tertiaryContainer,
     delayInMilliseconds: delayInMilliseconds,
     m3eShape: shape,
     rotateDuration: const Duration(seconds: 60),
     onTap: onTap,
     child: LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) => Padding(
-        padding: EdgeInsets.only(bottom: constraints.maxHeight * 0.1),
-        child: const IconHeroStatScreen(),
-      ),
+      builder: (BuildContext context, BoxConstraints constraints) =>
+          switch (icon) {
+            final IconData icon => Icon(
+              icon,
+              size: constraints.maxHeight * _heroIconSize,
+              color: colorScheme.onTertiaryContainer,
+            ),
+            null => Padding(
+              padding: EdgeInsets.only(bottom: constraints.maxHeight * 0.1),
+              child: const IconHeroStatScreen(),
+            ),
+          },
     ),
   );
 }

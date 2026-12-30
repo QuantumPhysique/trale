@@ -36,14 +36,6 @@
     "@strong": {
         "description": "strong interpolation"
     },
-    "intro1": "அழுத்து",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "தொடங்க",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "intro3": "உங்கள் முதல் அளவீட்டுடன் தொடங்க இன்று ஒரு நல்ல நாள்!",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"

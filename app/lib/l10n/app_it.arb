@@ -247,10 +247,6 @@
     "@addTargetWeight": {
         "description": "Press to add a target weight."
     },
-    "intro2": "per iniziare",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "intro3": "Oggi è un buon giorno per iniziare la tua prima misurazione!",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"
@@ -348,10 +344,6 @@
     "change": "variazione",
     "@change": {
         "description": "A short word describing a difference in numbers, i.e. the change of the weight"
-    },
-    "intro1": "Premi",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
     },
     "days": "giorni",
     "dayUnit": "{count, plural, one{giorno} other{giorni}}",

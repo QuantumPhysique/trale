@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 
@@ -8,7 +9,7 @@ import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_stats.dart';
 import 'package:trale/core/trale_notifier.dart';
-import 'package:trale/widget/empty_chart.dart';
+import 'package:trale/widget/empty_diary.dart';
 import 'package:trale/widget/stats_range_picker.dart';
 import 'package:trale/widget/stats_widgets_list.dart';
 
@@ -157,7 +158,10 @@ class _StatsScreen extends State<StatsScreen>
 
     Widget statsScreenWrapper(BuildContext context) {
       return MeasurementDatabase().isEmpty
-          ? defaultEmptyChart(context: context)
+          ? EmptyDiary(
+              title: context.l10n.stats,
+              icon: PhosphorIconsFill.trophy,
+            )
           : statsScreen(context);
     }
 

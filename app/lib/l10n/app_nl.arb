@@ -294,14 +294,6 @@
     "@addTargetWeight": {
         "description": "Press to add a target weight."
     },
-    "intro1": "Druk hier",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "om te starten",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "intro3": "Vandaag is een mooie dag om je eerste meting in te voeren!",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"

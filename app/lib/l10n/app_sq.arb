@@ -471,14 +471,6 @@
     "@startDate": {
         "description": "The starting date from which the target weight timeline begins."
     },
-    "intro1": "Shtyp",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "për të filluar",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "intro3": "Sot është një ditë e mirë për të filluar me matjen tuaj të parë!",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"

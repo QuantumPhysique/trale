@@ -112,10 +112,6 @@
     "@home": {
         "description": "home screen"
     },
-    "intro2": "abyste mohli začít",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "intro3": "Dnešní den je vhodný pro zahájení Vašeho prvního měření!",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"
@@ -285,10 +281,6 @@
     "targetWeightShort": "Cíl",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
-    },
-    "intro1": "Stiskněte",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
     },
     "onBoarding3Title": "Soukromí",
     "@onBoarding3Title": {

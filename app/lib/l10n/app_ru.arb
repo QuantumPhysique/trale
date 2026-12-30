@@ -210,10 +210,6 @@
     "@addTargetWeight": {
         "description": "Press to add a target weight."
     },
-    "intro1": "Нажмите",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
     "faq_q1": "Этой возможности пока что нет. Когда её наконец уже доделают?",
     "@faq_q1": {
         "description": "The feature/function X is missing. When will it be implemented?"
@@ -341,10 +337,6 @@
     "addUserName": "Как мы должны Вас называть?",
     "@addUserName": {
         "description": "How shall we call you?"
-    },
-    "intro2": "чтобы начать",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "intro3": "Сегодня очень хороший день чтобы начать ваше первое измерение веса!",
     "@intro3": {

@@ -121,10 +121,6 @@
     "@medium": {
         "description": "medium interpolation"
     },
-    "intro2": "开始记录",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "none": "无",
     "@none": {
         "description": "no interpolation"
@@ -300,10 +296,6 @@
     "addTargetWeight": "填写目标体重",
     "@addTargetWeight": {
         "description": "Press to add a target weight."
-    },
-    "intro1": "点击",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
     },
     "version": "版本号",
     "@version": {

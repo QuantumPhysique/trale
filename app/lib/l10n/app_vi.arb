@@ -373,14 +373,6 @@
     "@addUserName": {
         "description": "How shall we call you?"
     },
-    "intro1": "Nhấn",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "để bắt đầu",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "faq_q2": "Tôi có thể xem lại màn hình giới thiệu/hướng dẫn không?",
     "@faq_q2": {
         "description": "Can I see once again the intro/onboarding screen?"

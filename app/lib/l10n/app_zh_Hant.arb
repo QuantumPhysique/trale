@@ -376,14 +376,6 @@
     "@addTargetWeight": {
         "description": "Press to add a target weight."
     },
-    "intro1": "點擊",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "開始",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "intro3": "今天適合記錄首次體重測量！",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"

@@ -528,14 +528,6 @@
     "@startDate": {
         "description": "The starting date from which the target weight timeline begins."
     },
-    "intro1": "กด",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "เพื่อเริ่ม",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "intro3": "วันนี้เป็นวันที่ดีที่จะเริ่มการวัดครั้งแรกของคุณ!",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"

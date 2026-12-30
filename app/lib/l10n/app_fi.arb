@@ -149,10 +149,6 @@
     "@addUserName": {
         "description": "How shall we call you?"
     },
-    "intro1": "Paina",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
     "intro3": "Tänään on hyvä päivä aloittaa ensimmäisellä mittauksella!",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"
@@ -304,10 +300,6 @@
     "addTargetWeight": "Lisää tavoitepaino",
     "@addTargetWeight": {
         "description": "Press to add a target weight."
-    },
-    "intro2": "aloittaaksesi",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "faqtext": "Täältä löydät vastaukset joihinkin kysytyimpiin kysymyksiin. Jos sinulla on muita kysymyksiä, voit avata ongelman Githubissa.",
     "@faqtext": {

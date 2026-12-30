@@ -4,6 +4,8 @@ import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/changelog.dart';
 import 'package:trale/core/health_connect_service.dart';
 import 'package:trale/core/l10n_extension.dart';
+import 'package:trale/core/measurement.dart';
+import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/quick_actions_service.dart';
 import 'package:trale/pages/measurement_screen.dart';
@@ -25,6 +27,8 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> with WidgetsBindingObserver {
   bool _popupShown = false;
+  late final Stream<List<Measurement>> _measurementStream =
+      MeasurementDatabase().streamController.stream;
 
   @override
   void initState() {
@@ -84,6 +88,13 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    return StreamBuilder<List<Measurement>>(
+      stream: _measurementStream,
+      builder: (BuildContext context, _) => _homePage(context),
+    );
+  }
+
+  Widget _homePage(BuildContext context) {
     return QPHomePage(
       // No tab has a text field; only dialogs open the keyboard and they
       // float above it, so the tabs must not be squeezed by its inset.
@@ -113,8 +124,13 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
       // of as a tab of its own.
       supportingTabs: const <int, int>{0: 2},
       settingsPageBuilder: (_) => const SettingsOverviewPage(),
+      settingsTooltip: context.l10n.settings,
       onUserPressed: () => showUserDialog(context: context),
-      onFABPressed: _popupShown ? null : _onFABPressed,
+      userTooltip: context.l10n.user,
+      // The empty diary has a button of its own.
+      onFABPressed: _popupShown || MeasurementDatabase().isEmpty
+          ? null
+          : _onFABPressed,
       fabOnFirstTabOnly: true,
       fabTooltip: context.l10n.addWeight,
       onPostInit: _onPostInit,

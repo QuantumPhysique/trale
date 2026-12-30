@@ -401,17 +401,9 @@
     "@licence": {
         "description": "licence"
     },
-    "intro1": "Докоснете",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
     "target_weight_warning": "Анорексията е сериозно заболяване, което се превръща в проблем за обществото, отчасти поради множеството отрицателни примери в социалните медии. За да подкрепим усилията за предотвратяване ѝ, в приложението не е възможно да изберете желано тегло под 50 кг и индекс на телесна маса под 18.5.",
     "@target_weight_warning": {
         "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. As part of our contribution to prevention, no target weight below 50kg / 110 lb / 7.9 st is possible."
-    },
-    "intro2": ", за да започнете",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "onBoarding2": "Изберете една от шестте теми, за да пригодите приложението. Коя от тях изразява най-добре чувствата ви?",
     "@onBoarding2": {

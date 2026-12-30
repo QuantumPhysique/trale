@@ -288,10 +288,6 @@
     "@soft": {
         "description": "soft interpolation"
     },
-    "intro1": "Başlamak için",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
     "faq_a2_widget": "Giriş ekranına geri dön",
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
@@ -299,10 +295,6 @@
     "interpolation": "ara değer hesabı",
     "@interpolation": {
         "description": "interpolation"
-    },
-    "intro2": "tuşuna basın",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "medium": "Orta",
     "@medium": {

@@ -233,7 +233,7 @@
     "@abort": {
         "description": "Abort (action)."
     },
-    "import": "Import backup",
+    "import": "Import data",
     "@import": {
         "description": "Import backup."
     },
@@ -586,14 +586,6 @@
     "startDate": "Start date",
     "@startDate": {
         "description": "The starting date from which the target weight timeline begins."
-    },
-    "intro1": "Press",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "to get started",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "intro3": "Today is a good day to start with your first measurement!",
     "@intro3": {
