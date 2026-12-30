@@ -144,10 +144,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Importowanie przerwane.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "strong": "Mocna",
     "@strong": {
         "description": "strong interpolation"

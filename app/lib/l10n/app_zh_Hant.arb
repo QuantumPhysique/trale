@@ -171,10 +171,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "已取消導入",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "home": "主頁",
     "@home": {
         "description": "home screen"

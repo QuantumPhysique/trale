@@ -260,10 +260,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "การนำเข้าถูกยกเลิก",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importSuccess": "เพิ่ม {count} ข้อมูลการวัดแล้ว",
     "@importSuccess": {
         "description": "Count of measurements successfully imported.",

@@ -40,6 +40,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Setting a target date shows your current trend next to the rate it takes',
         'Your profile shows whether you want to lose, gain or maintain weight',
         'Screen readers now sum up the chart instead of reading out its axes',
+        'Importing a file first shows how many measurements it holds and from when',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed cards in the settings and dialogs looking darker than the page in dark mode',

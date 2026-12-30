@@ -68,10 +68,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Uvoz je prekinut.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Uključiti sva mjerenja u trenutnu bazu podataka. Ova radnja se ne može poništiti!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"

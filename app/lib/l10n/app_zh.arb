@@ -209,10 +209,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "已取消导入。",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "导入所有测量数据。注意：此操作无法撤销！",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"

@@ -269,10 +269,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Import cancelled.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importSuccess": "{count} measurements added",
     "@importSuccess": {
         "description": "Count of measurements successfully imported.",
@@ -291,9 +287,9 @@
     "@importNoMeasurements": {
         "description": "Warning shown when the file was read but no valid measurements were parsed."
     },
-    "importDialog": "Import all measurements to the current database. This can not be undone!",
+    "importDialog": "They are added to yours. Measurements you already have are skipped.",
     "@importDialog": {
-        "description": "Include all measurements to the current database. This can not be undone!"
+        "description": "Below the number and the dates of the measurements in a file, before importing them"
     },
     "restoreSettings": "Restore settings",
     "@restoreSettings": {
@@ -1432,6 +1428,19 @@
     "@smoothed": {
         "description": "Follows the unit of today's weight, which is that of the trend and not of the last measurement, as in 'Weight' / '72.3' / 'kg · smoothed'. As short as possible."
     },
+    "measurementCount": "{count, plural, =1{1 measurement} other{{count} measurements}}",
+    "@measurementCount": {
+        "description": "Number of measurements in a file, before importing them",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "importAction": "Import",
+    "@importAction": {
+        "description": "Button that imports the measurements of a file"
+    },
     "currentTrend": "Current trend",
     "@currentTrend": {
         "description": "In the dialog of the target date, before the weekly change of the weight at present, to compare with the planned rate"
@@ -1457,6 +1466,10 @@
                 "type": "String"
             }
         }
+    },
+    "restoreSettingsSubtitle": "Replaces your current settings and your profile.",
+    "@restoreSettingsSubtitle": {
+        "description": "Below the switch 'Restore settings' of the import dialog"
     },
     "homeLayoutLabel": "Layout {number}: {count, plural, =0{no cards} one{1 card} other{{count} cards}}",
     "@homeLayoutLabel": {

@@ -227,10 +227,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Đã hủy bỏ việc nhập.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Bao gồm tất cả các phép đo vào cơ sở dữ liệu hiện tại. Không thể hoàn tác thao tác này!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"

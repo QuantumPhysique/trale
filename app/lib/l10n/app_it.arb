@@ -56,10 +56,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Importazione interrotta.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "home": "Home",
     "@home": {
         "description": "home screen"

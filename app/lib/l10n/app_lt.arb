@@ -72,10 +72,6 @@
     "@reset": {
         "description": "Factory reset app."
     },
-    "importingAbort": "Importavimas nutrauktas.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Įtraukti visus matavimus į dabartinę duomenų bazę? To bus negalima atšaukti!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"

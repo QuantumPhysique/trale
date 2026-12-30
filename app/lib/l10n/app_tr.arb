@@ -220,10 +220,6 @@
     "@onBoarding3": {
         "description": "Text of 3rd onBoarding screen."
     },
-    "importingAbort": "İçe aktarma iptal edildi.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "loading": "Yükleniyor",
     "@loading": {
         "description": "loading"

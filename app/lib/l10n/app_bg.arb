@@ -147,10 +147,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Внасянето е прекъснато.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "home": "Начало",
     "@home": {
         "description": "home screen"

@@ -306,10 +306,6 @@
     "@factoryResetDialog": {
         "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
     },
-    "importingAbort": "Import on katkestatud.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "ok": "Sobib",
     "@ok": {
         "description": "ok"

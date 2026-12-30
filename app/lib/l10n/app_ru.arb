@@ -131,10 +131,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Импорт данных отменён.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "home": "Домашний экран",
     "@home": {
         "description": "home screen"

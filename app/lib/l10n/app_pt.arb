@@ -244,10 +244,6 @@
     "@factoryResetSubtitle": {
         "description": "Reset all settings and delete all measurements."
     },
-    "importingAbort": "Importação cancelada.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "backup": "Cópia de segurança",
     "@backup": {
         "description": "backup"

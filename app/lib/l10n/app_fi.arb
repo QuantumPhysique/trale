@@ -55,10 +55,6 @@
     "@factoryResetSubtitle": {
         "description": "Reset all settings and delete all measurements."
     },
-    "importingAbort": "Tuonti keskeytetty.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Tuo kaikki mittaukset nykyiseen tietokantaan. Tätä ei voi kumota!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"

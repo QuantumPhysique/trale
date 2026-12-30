@@ -212,10 +212,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Importi u anulua.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importSuccess": "{count} matje të shtuara",
     "@importSuccess": {
         "description": "Count of measurements successfully imported.",

@@ -159,10 +159,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Importeren is geannuleerd",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Alle metingen aan huidige database toevoegen. Dit kan niet ongedaan worden gemaakt!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"

@@ -80,10 +80,6 @@
     "@import": {
         "description": "Import backup."
     },
-    "importingAbort": "Import avbrutt.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "amoled": "Svart",
     "@amoled": {
         "description": "AMOLED"

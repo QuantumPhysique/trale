@@ -31,10 +31,6 @@
     "@reset": {
         "description": "Factory reset app."
     },
-    "importingAbort": "Importación cancelada.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "time": "Hora",
     "@time": {
         "description": "time"

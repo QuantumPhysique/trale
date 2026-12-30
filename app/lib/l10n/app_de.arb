@@ -42,9 +42,8 @@
     "factoryResetSubtitle": "Setzte alle Einstellungen zurück und lösche alle Messwerte.",
     "home": "Start",
     "import": "Daten importieren",
-    "importDialog": "Importiere alle Messwerte in die aktuelle Messreihe. Dies kann nicht rückgängig gemacht werden!",
+    "importDialog": "Sie werden zu deinen hinzugefügt. Schon vorhandene Messwerte werden übersprungen.",
     "importSubtitle": "Messwerte aus einer Sicherung oder einer .csv-Datei importieren.",
-    "importingAbort": "Import abgebrochen.",
     "interpolation": "Interpolation",
     "intro3": "Heute ist ein guter Tag mit dem Wiegen zu starten!",
     "language": "Sprache",
@@ -987,9 +986,12 @@
     "chartSummary": "Gewichtsverlauf von {startWeight} am {startDate} bis {endWeight} am {endDate}",
     "fromTarget": "Vom Ziel",
     "smoothed": "geglättet",
+    "measurementCount": "{count, plural, =1{1 Messwert} other{{count} Messwerte}}",
+    "importAction": "Importieren",
     "currentTrend": "Aktueller Trend",
     "lowestTargetWeight": "Das niedrigste mögliche Zielgewicht ist {weight}.",
     "smoothedValues": "geglättete Werte",
     "overTime": "über {time}",
+    "restoreSettingsSubtitle": "Ersetzt Deine aktuellen Einstellungen und Dein Profil.",
     "homeLayoutLabel": "Aufteilung {number}: {count, plural, =0{keine Karten} one{1 Karte} other{{count} Karten}}"
 }

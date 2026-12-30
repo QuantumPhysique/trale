@@ -43,6 +43,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Setting a target date shows your current trend next to the rate it takes
 - Your profile shows whether you want to lose, gain or maintain weight
 - Screen readers now sum up the chart instead of reading out its axes
+- Importing a file first shows how many measurements it holds and from when
 
 ### Bugfix 🐛:
 - Fixed cards in the settings and dialogs looking darker than the page in dark mode
