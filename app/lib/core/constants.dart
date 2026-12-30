@@ -145,8 +145,11 @@ const int targetRangeDays = 30;
 /// Fewest measurements on a weekday for the weekday pattern to show it.
 const int minMeasurementsPerWeekday = 2;
 
-/// Decimals of a trend relative to body weight: a few tenths of a percent.
-const int trendPercentDecimals = 2;
+/// Text scale from which stat cards get more height.
+const double largeTextScale = 1.15;
+
+/// Decimals of a change per week: a few hundred grams, or tenths of a percent.
+const int weeklyRateDecimals = 2;
 
 /// Decimals of the measurements per week.
 const int measurementFrequencyDecimals = 2;

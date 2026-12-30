@@ -32,7 +32,10 @@ StatText timeToTargetText(BuildContext context, MeasurementStats stats) {
   if (range == null || target == null) {
     return (name: l10n.timeToTarget, unit: '', value: noStatValue);
   }
-  final String weight = targetToString(notifier, target);
+  final String weight = notifier.unit.targetToString(
+    target,
+    notifier.unitPrecision,
+  );
   if (isTargetReached(context, stats)) {
     return (name: l10n.targetWeightShort, unit: weight, value: '🥳');
   }
@@ -105,6 +108,10 @@ QPBentoCard targetReachedCard({
   VoidCallback? onTap,
 }) {
   final ColorScheme colorScheme = Theme.of(context).colorScheme;
+  final TraleNotifier notifier = Provider.of<TraleNotifier>(
+    context,
+    listen: false,
+  );
   return QPBentoCard.shaped(
     span: 4,
     m3eShape: MaterialShapes.cookie9Sided,
@@ -121,14 +128,13 @@ QPBentoCard targetReachedCard({
           children: <Widget>[
             Icon(PhosphorIconsFill.trophy, color: colorScheme.onPrimary),
             const SizedBox(height: QPLayout.space * 2),
-            AutoSizeText(
-              targetToString(
-                Provider.of<TraleNotifier>(context, listen: false),
-                target,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                notifier.unit.targetToString(target, notifier.unitPrecision),
+                style: Theme.of(context).textTheme.sporty.headlineMedium!
+                    .copyWith(color: colorScheme.onPrimary, height: 1),
               ),
-              style: Theme.of(context).textTheme.sporty.headlineMedium!
-                  .copyWith(color: colorScheme.onPrimary, height: 1),
-              maxLines: 1,
             ),
           ],
         ),

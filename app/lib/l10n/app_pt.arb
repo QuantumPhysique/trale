@@ -91,7 +91,6 @@
     "@looseWeightSubtitle": {
         "description": "Switching between loosing or gaining weight."
     },
-    "month": "mês",
     "monthly": "mensal",
     "@monthly": {
         "description": "Frequency of backup interval"
@@ -763,10 +762,6 @@
     "reminderNotificationBody": "Você ainda não registrou seu peso hoje.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "diffFromTarget": "Dif. da meta",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Intervalo de estatísticas",
     "@statsRange": {

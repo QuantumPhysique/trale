@@ -29,7 +29,6 @@
     "monthUnit": "{count, plural, one{месяц} few{месяца} many{месяцев} other{месяца}}",
     "yearUnit": "{count, plural, one{год} few{года} many{лет} other{года}}",
     "week": "Неделя",
-    "month": "Месяц",
     "year": "Год",
     "never": "Никогда",
     "@never": {
@@ -763,10 +762,6 @@
     "reminderNotificationBody": "Вы ещё не записали свой вес сегодня.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "diffFromTarget": "Откл. от цели",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Диапазон статистики",
     "@statsRange": {

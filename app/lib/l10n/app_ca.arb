@@ -25,7 +25,6 @@
     "monthUnit": "{count, plural, one{mes} other{mesos}}",
     "yearUnit": "{count, plural, one{any} other{anys}}",
     "week": "setmana",
-    "month": "mes",
     "year": "any",
     "never": "mai",
     "@never": {

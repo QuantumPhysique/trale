@@ -8,7 +8,6 @@
     "weekUnit": "{count, plural, one{nädal} other{nädalat}}",
     "monthUnit": "{count, plural, one{kuu} other{kuud}}",
     "yearUnit": "{count, plural, one{aasta} other{aastat}}",
-    "month": "kuu",
     "year": "aasta",
     "backupReminderButton": "varunda nüüd",
     "@backupReminderButton": {
@@ -745,10 +744,6 @@
     "median": "aritmeetiline keskmine",
     "@median": {
         "description": "The mathematical quantity (median)"
-    },
-    "diffFromTarget": "Erinevus eesmärgist",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Statistikavahemik",
     "@statsRange": {

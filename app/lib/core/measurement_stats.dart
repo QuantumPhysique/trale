@@ -236,9 +236,10 @@ class MeasurementStats {
   /// get total number of measurements (all time)
   int get globalNMeasurements => db.nMeasurements;
 
-  /// the start of the first measurement until now (all time)
-  Duration get globalDeltaTime =>
-      db.isEmpty ? Duration.zero : DateTime.now().difference(db.firstDate);
+  /// Calendar days from the first measurement to today, both counted.
+  Duration get globalDeltaTime => db.isEmpty
+      ? Duration.zero
+      : Duration(days: _countDays(db.firstDate, DateTime.now()));
 
   Vector? _globalStreakList;
 
@@ -278,17 +279,9 @@ class MeasurementStats {
   }
 
   /// get frequency of taking measurements (all time) [/week]
-  double? get globalFrequency {
-    if (db.isEmpty) {
-      return null;
-    }
-    final Duration span = DateUtils.dateOnly(
-      DateTime.now(),
-    ).difference(DateUtils.dateOnly(db.firstDate));
-    // Rounded, as a day is an hour shorter or longer when the clocks change.
-    final int days = (span.inHours / Duration.hoursPerDay).round() + 1;
-    return DateTime.daysPerWeek * globalNMeasurements / days;
-  }
+  double? get globalFrequency => db.isEmpty
+      ? null
+      : DateTime.daysPerWeek * globalNMeasurements / globalDeltaTime.inDays;
 
   /// get global max weight with date
   ({double? weight, DateTime? date}) get globalMaxWeightDate {
@@ -479,16 +472,17 @@ class MeasurementStats {
   double get rate => ip.slopeAtDay(DateTime.now());
 
   /// Days until the diary spans the [constants.minTrendDays] a trend needs.
-  int get daysUntilTrend {
-    if (db.isEmpty) {
-      return constants.minTrendDays;
-    }
+  int get daysUntilTrend => db.isEmpty
+      ? constants.minTrendDays
+      : max(0, constants.minTrendDays - _countDays(db.firstDate, db.lastDate));
+
+  /// Number of calendar days from [from] to [to], both counted.
+  static int _countDays(DateTime from, DateTime to) {
     final Duration span = DateUtils.dateOnly(
-      db.lastDate,
-    ).difference(DateUtils.dateOnly(db.firstDate));
+      to,
+    ).difference(DateUtils.dateOnly(from));
     // Rounded, as a day is an hour shorter or longer when the clocks change.
-    final int days = (span.inHours / Duration.hoursPerDay).round() + 1;
-    return max(0, constants.minTrendDays - days);
+    return (span.inHours / Duration.hoursPerDay).round() + 1;
   }
 
   /// Whether the diary is long enough for its [rate] to say something.
@@ -508,9 +502,6 @@ class MeasurementStats {
     final double? trend = weeklyTrend;
     return weight == null || trend == null ? null : 100 * trend / weight;
   }
-
-  /// Trend [kg/month], see [rate].
-  double? get monthlyTrend => hasTrend ? rate * 30 : null;
 
   /// Share of the way from the weight the target was set at to the target
   /// that the trend has covered, or for the maintain goal of the last
@@ -533,12 +524,13 @@ class MeasurementStats {
   /// Share of the last [constants.targetRangeDays] days, or of all days of a
   /// shorter diary, on which the trend was within [range].
   double _shareInRange(TargetRange range) {
-    final DateTime from = toDate.subtract(
+    final DateTime today = DateTime.now();
+    final DateTime from = today.subtract(
       const Duration(days: constants.targetRangeDays - 1),
     );
     final Vector weights = ip.weightsInRange(
       from: from.isBefore(db.firstDate) ? db.firstDate : from,
-      to: toDate,
+      to: today,
     );
     return weights.where(range.contains).length / weights.length;
   }

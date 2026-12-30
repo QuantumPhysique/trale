@@ -371,7 +371,6 @@
     "monthUnit": "{count, plural, one{mes} other{meses}}",
     "yearUnit": "{count, plural, one{año} other{años}}",
     "week": "semana",
-    "month": "mes",
     "year": "año",
     "lastBackup": "última copia de seguridad",
     "@lastBackup": {
@@ -763,10 +762,6 @@
     "reminderNotificationBody": "Aún no has registrado tu peso hoy.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "diffFromTarget": "Dif. del objetivo",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Rango de estadísticas",
     "@statsRange": {

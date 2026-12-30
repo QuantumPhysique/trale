@@ -160,6 +160,15 @@ StatText diffFromTargetText(BuildContext context, MeasurementStats stats) {
   final WeightGoal goal = notifier.weightGoal;
   final double left = goal == WeightGoal.gain ? -difference : difference;
   final String name;
+  if (goal == WeightGoal.maintain &&
+      _isInRange(stats.timeToTargetRange(notifier.effectiveTargetRange))) {
+    // Either side is fine, so the name does not judge.
+    return (
+      name: l10n.fromTarget,
+      unit: unit,
+      value: statChange(context, difference),
+    );
+  }
   if (stats.hasPlan) {
     name = left < 0 ? l10n.aheadOfPlan : l10n.behindPlan;
   } else if (goal != WeightGoal.maintain && left > 0) {
@@ -206,7 +215,12 @@ StatText targetProgressText(BuildContext context, MeasurementStats stats) {
         ? l10n.lastNDays(count: targetRangeDays)
         : target == null
         ? ''
-        : l10n.progressTo(weight: targetToString(notifier, target)),
+        : l10n.progressTo(
+            weight: notifier.unit.targetToString(
+              target,
+              notifier.unitPrecision,
+            ),
+          ),
     value: progress == null
         ? noStatValue
         : NumberFormat.percentPattern(l10n.localeName).format(progress),

@@ -335,7 +335,6 @@
     "monthUnit": "{count, plural, other{个月}}",
     "yearUnit": "{count, plural, other{年}}",
     "week": "周",
-    "month": "月",
     "year": "年",
     "monthly": "每月备份",
     "@monthly": {
@@ -759,10 +758,6 @@
     "reminderNotificationBody": "你今天还没有记录体重。",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "diffFromTarget": "距目标差距",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "统计范围",
     "@statsRange": {

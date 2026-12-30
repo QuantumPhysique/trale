@@ -21,7 +21,6 @@
     "monthUnit": "{count, plural, one{maand} other{maanden}}",
     "yearUnit": "{count, plural, other{jaar}}",
     "week": "Week",
-    "month": "Maand",
     "year": "Jaar",
     "never": "Nooit",
     "@never": {
@@ -763,10 +762,6 @@
     "reminderNotificationBody": "Je hebt je gewicht vandaag nog niet genoteerd.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "diffFromTarget": "Versch. met doel",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Statistiekbereik",
     "@statsRange": {

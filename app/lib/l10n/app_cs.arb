@@ -322,7 +322,6 @@
     "@soft": {
         "description": "soft interpolation"
     },
-    "month": "měsíc",
     "year": "rok",
     "biweekly": "jednou za dva týdny",
     "@biweekly": {

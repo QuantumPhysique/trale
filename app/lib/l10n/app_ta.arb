@@ -94,7 +94,6 @@
     "monthUnit": "{count, plural, one{திங்கள்} other{திங்கள்கள்}}",
     "yearUnit": "{count, plural, one{ஆண்டு} other{ஆண்டுகள்}}",
     "week": "வாரம்",
-    "month": "திங்கள்",
     "year": "ஆண்டு",
     "never": "ஒருபோதும்இல்லை",
     "@never": {

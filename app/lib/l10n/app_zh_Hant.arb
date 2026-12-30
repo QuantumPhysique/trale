@@ -21,7 +21,6 @@
     "monthUnit": "{count, plural, other{個月}}",
     "yearUnit": "{count, plural, other{年}}",
     "week": "週",
-    "month": "月",
     "year": "年",
     "never": "從不",
     "@never": {
@@ -763,10 +762,6 @@
     "reminderNotificationBody": "您今天還沒有記錄體重。",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "diffFromTarget": "與目標差距",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "統計範圍",
     "@statsRange": {

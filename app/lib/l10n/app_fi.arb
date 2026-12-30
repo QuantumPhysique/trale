@@ -355,7 +355,6 @@
     "monthUnit": "{count, plural, one{kuukausi} other{kuukautta}}",
     "yearUnit": "{count, plural, one{vuosi} other{vuotta}}",
     "week": "viikko",
-    "month": "kuukausi",
     "year": "vuosi",
     "today": "tänään",
     "weightForecast": "ennuste",
@@ -763,10 +762,6 @@
     "reminderNotificationBody": "Et ole vielä kirjannut painoa tänään.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "diffFromTarget": "Ero tavoitteesta",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Tilastojen aikaväli",
     "@statsRange": {

@@ -91,7 +91,7 @@ class _StatsWidgetsListState extends State<StatsWidgetsList> {
               delayInMilliseconds: delay,
             ),
             dailyFluctuationCard(context: context, stats: stats),
-            monthlyTrendCard(context: context, stats: stats),
+            weeklyTrendCard(context: context, stats: stats),
             weeklyTrendPercentCard(context: context, stats: stats),
             targetProgressCard(context: context, stats: stats),
             bmiCard(context: context, stats: stats),

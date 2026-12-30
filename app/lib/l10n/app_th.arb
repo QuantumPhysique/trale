@@ -73,7 +73,6 @@
         }
     },
     "week": "สัปดาห์",
-    "month": "เดือน",
     "year": "ปี",
     "today": "วันนี้",
     "weightForecast": "พยากรณ์",
@@ -828,10 +827,6 @@
     "reminderNotificationBody": "คุณยังไม่ได้บันทึกน้ำหนักในวันนี้",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "diffFromTarget": "ความต่างจากเป้าหมาย",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "ช่วงสถิติ",
     "@statsRange": {

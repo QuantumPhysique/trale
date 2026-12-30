@@ -171,7 +171,6 @@
     "@measurementFrequency": {
         "description": "The frequency of measurements, i.e., how often the user measures their weight within a day on average"
     },
-    "month": "Monat",
     "year": "Jahr",
     "never": "Nie",
     "@never": {
@@ -632,10 +631,6 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Diff. zum Ziel",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Zeitraum",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
@@ -963,7 +958,6 @@
     "behindPlan": "Hinter Plan",
     "aheadOfPlan": "Vor Plan",
     "progressTo": "bis {weight}",
-    "calorieBalance": "Kalorienbilanz",
     "calorieBalanceShort": "Bilanz",
     "fluctuation": "Schwankung",
     "lowestWeight": "Minimum",
@@ -972,5 +966,9 @@
     "allTimeHigh": "Allzeithoch",
     "streak": "Serie",
     "tracked": "Erfasst",
-    "smoothedValues": "geglättete Werte"
+    "fromTarget": "Vom Ziel",
+    "smoothed": "geglättet",
+    "smoothedValues": "geglättete Werte",
+    "overTime": "über {time}",
+    "homeLayoutLabel": "Aufteilung {number}: {count, plural, =0{keine Karten} one{1 Karte} other{{count} Karten}}"
 }

@@ -366,7 +366,6 @@
         "description": "Frequency of backup interval"
     },
     "week": "semaine",
-    "month": "mois",
     "nextBackup": "prochaine sauvegarde",
     "@nextBackup": {
         "description": "Time of last backup"
@@ -763,10 +762,6 @@
     "reminderNotificationBody": "Vous n'avez pas encore enregistré votre poids aujourd'hui.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "diffFromTarget": "Diff. par rapport à l'objectif",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Plage de statistiques",
     "@statsRange": {

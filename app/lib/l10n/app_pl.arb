@@ -388,7 +388,6 @@
     "monthUnit": "{count, plural, one{miesiąc} few{miesiące} many{miesięcy} other{miesiąca}}",
     "yearUnit": "{count, plural, one{rok} few{lata} many{lat} other{roku}}",
     "week": "tydzień",
-    "month": "miesiąc",
     "backupReminderButton": "wykonaj kopię zapasową",
     "@backupReminderButton": {
         "description": "Back up now"
@@ -763,10 +762,6 @@
     "reminderNotificationBody": "Nie zapisałeś jeszcze dzisiaj swojej wagi.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "diffFromTarget": "Różn. od celu",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Zakres statystyk",
     "@statsRange": {

@@ -25,7 +25,6 @@
     "monthUnit": "{count, plural, other{muaj}}",
     "yearUnit": "{count, plural, one{vit} other{vite}}",
     "week": "javë",
-    "month": "muaj",
     "year": "vite",
     "today": "sot",
     "weightForecast": "parashikim",
@@ -759,10 +758,6 @@
     "reminderNotificationBody": "Nuk e ke regjistruar ende peshën tënde sot.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "diffFromTarget": "Diferencë nga objektivi",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
     },
     "statsRange": "Diapazoni i statistikave",
     "@statsRange": {
