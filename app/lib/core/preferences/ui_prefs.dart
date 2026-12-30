@@ -10,13 +10,6 @@ extension UiPrefsExtension on Preferences {
   set showMeasurementHintBanner(bool show) =>
       prefs.setBool('showMeasurementHintBanner', show);
 
-  /// Get show stats hint banner
-  bool get showStatsHintBanner => prefs.getBool('showStatsHintBanner')!;
-
-  /// Set show stats hint banner
-  set showStatsHintBanner(bool show) =>
-      prefs.setBool('showStatsHintBanner', show);
-
   /// Get show GitHub star banner
   bool get showGithubStarBanner => prefs.getBool('showGithubStarBanner')!;
 

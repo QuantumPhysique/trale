@@ -25,7 +25,6 @@
     "monthUnit": "{count, plural, one{mes} other{mesos}}",
     "yearUnit": "{count, plural, one{any} other{anys}}",
     "week": "setmana",
-    "month": "mes",
     "year": "any",
     "never": "mai",
     "@never": {
@@ -243,10 +242,6 @@
     "sinceTarget": "des de l'objectiu",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "any anterior",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "personalitza",
     "@custom": {

@@ -335,7 +335,6 @@
     "monthUnit": "{count, plural, other{个月}}",
     "yearUnit": "{count, plural, other{年}}",
     "week": "周",
-    "month": "月",
     "year": "年",
     "monthly": "每月备份",
     "@monthly": {
@@ -634,10 +633,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "过去一年",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "自定义",
     "@custom": {
         "description": "Stats range: user-selected date range"
@@ -764,29 +759,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "距目标差距",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "统计范围",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "从",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "到",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "日期",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "长按某个日期即可取消设置。不设置起始日期则从第一条测量数据开始，不设置结束日期则截止到今日。",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "统计依据",
     "@statsSourceTitle": {

@@ -16,17 +16,6 @@ extension UiStateExtension on TraleNotifier {
     }
   }
 
-  /// Whether to show the stats hint banner.
-  bool get showStatsHintBanner => _prefs.showStatsHintBanner;
-
-  /// Sets the stats hint banner flag.
-  set showStatsHintBanner(bool show) {
-    if (show != showStatsHintBanner) {
-      _prefs.showStatsHintBanner = show;
-      notify;
-    }
-  }
-
   /// Whether to show the GitHub star banner.
   bool get showGithubStarBanner => _prefs.showGithubStarBanner;
 

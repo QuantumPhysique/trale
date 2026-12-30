@@ -20,6 +20,9 @@ class MeasurementInterpolationBaseclass {
   bool get _isNone =>
       interpolStrength == InterpolStrength.none && !autoStrength;
 
+  /// Whether the curve differs from the measurements it runs through.
+  bool get isSmoothed => !_isNone;
+
   /// Whether the physiological model draws the curve, otherwise the Gaussian
   /// interpolation.
   bool get physiological => Preferences().physiologicalModel;

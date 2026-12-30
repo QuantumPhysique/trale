@@ -65,9 +65,17 @@ extension TraleUnitExtension on TraleUnit {
     return '$shown$suffix';
   }
 
+  /// target weight given in kg to string, kept on one line
+  String targetToString(double target, TraleUnitPrecision tup) =>
+      weightToString(
+        target,
+        tup,
+        trailingZeros: false,
+      ).replaceAll(' ', '\u00A0');
+
   /// target of the maintain goal given in kg to string, with its tolerance
   String maintainTargetToString(double target, TraleUnitPrecision tup) =>
-      '${weightToString(target, tup)} ± ${(maintainTolerance * 100).round()}%';
+      '${targetToString(target, tup)} ± ${(maintainTolerance * 100).round()}%';
 
   /// round double to given precision
   double doubleToPrecision(double val, TraleUnitPrecision tup) {

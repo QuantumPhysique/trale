@@ -257,7 +257,7 @@ class _StatsBasisGroup extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   _StatsBasisTile(
-                    title: context.l10n.interpolation.inCaps,
+                    title: context.l10n.smoothedValues.inCaps,
                     value: true,
                     selected: notifier.statsUseInterpolation,
                   ),

@@ -167,7 +167,7 @@ void main() {
       final MeasurementStats stats = MeasurementStats();
 
       expect(stats.daysUntilTrend, left);
-      expect(stats.monthlyTrend, left == 0 ? lessThan(0) : isNull);
+      expect(stats.weeklyTrend, left == 0 ? lessThan(0) : isNull);
       expect(stats.weightInOneWeek, left == 0 ? isNotNull : isNull);
     }
   });

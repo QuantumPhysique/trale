@@ -73,7 +73,6 @@
         }
     },
     "week": "สัปดาห์",
-    "month": "เดือน",
     "year": "ปี",
     "today": "วันนี้",
     "weightForecast": "พยากรณ์",
@@ -87,10 +86,6 @@
     "sinceTarget": "ตั้งแต่เป้าหมาย",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "ปีที่แล้ว",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "กำหนดเอง",
     "@custom": {
@@ -833,29 +828,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "ความต่างจากเป้าหมาย",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "ช่วงสถิติ",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "จาก",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "ถึง",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "วันที่",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "กดค้างวันที่เพื่อยกเลิกการตั้งค่า วันที่เริ่มต้นที่ไม่กําหนดหมายถึง ตั้งแต่การวัดครั้งแรก วันที่สิ้นสุดที่ไม่กําหนดหมายถึงจนถึงวันนี้",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "พื้นฐานสถิติ",
     "@statsSourceTitle": {

@@ -159,7 +159,7 @@
     "@change": {
         "description": "A short word describing a difference in numbers, i.e. the change of the weight"
     },
-    "totalChange": "Gesamtveränderung",
+    "totalChange": "Gesamtänderung",
     "@totalChange": {
         "description": "The quantity describing the overall change of body weight"
     },
@@ -171,7 +171,6 @@
     "@measurementFrequency": {
         "description": "The frequency of measurements, i.e., how often the user measures their weight within a day on average"
     },
-    "month": "Monat",
     "year": "Jahr",
     "never": "Nie",
     "@never": {
@@ -485,7 +484,7 @@
     "@weightForecast": {
         "description": "Header for the weight forecast card (today, +1 week, +1 month)"
     },
-    "all": "Gesamter Zeitraum",
+    "all": "Gesamt",
     "@all": {
         "description": "Stats range: use all data"
     },
@@ -493,15 +492,11 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "Vergangenes Jahr",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "Eigener Zeitraum",
     "@custom": {
         "description": "Stats range: user-selected date range"
     },
-    "allTimeStats": "Gesamtstatistik",
+    "allTimeStats": "Insgesamt",
     "@allTimeStats": {
         "description": "Header for all-time statistics section"
     },
@@ -636,29 +631,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Diff. zum Ziel",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
-    "statsRange": "Statistikzeitraum",
+    "statsRange": "Zeitraum",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Von",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Bis",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Zeitraum",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Halte ein Datum lange gedrückt, um es abzuwählen. Ein abgewähltes Startdatum lässt die Statistik vom frühesten Messwert an beginnen. Ein abgewähltes Enddatum lässt sie bis heute laufen.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Datenbasis der Statistik",
     "@statsSourceTitle": {
@@ -668,7 +643,7 @@
     "@statsSourceExplanation": {
         "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
     },
-    "statsBasisHint": "Statistiken basieren auf {sourceName}. Du kannst das in den Einstellungen unter „{page}“ ändern.",
+    "statsBasisHint": "Grundlage der Statistiken: {sourceName}. Du kannst das in den Einstellungen unter „{page}“ ändern.",
     "@statsBasisHint": {
         "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
         "placeholders": {
@@ -925,7 +900,7 @@
     "@trend": {
         "description": "Current speed of the weight trend, as in 'trend / week'"
     },
-    "dailyFluctuation": "tägliche Schwankung",
+    "dailyFluctuation": "Tagesschwankung",
     "@dailyFluctuation": {
         "description": "Typical difference of a measurement from the weight trend"
     },
@@ -936,6 +911,22 @@
     "weekdayPattern": "Wochentagsmuster",
     "@weekdayPattern": {
         "description": "Mean difference of the measurements from the trend on each weekday"
+    },
+    "weekdayExtremes": "{heaviest} am schwersten, {lightest} am leichtesten",
+    "@weekdayExtremes": {
+        "description": "Weekday card: names of the weekdays with the highest and the lowest measurements",
+        "placeholders": {
+            "heaviest": {
+                "type": "String"
+            },
+            "lightest": {
+                "type": "String"
+            }
+        }
+    },
+    "weekdaysAlike": "Kein Tag sticht heraus",
+    "@weekdaysAlike": {
+        "description": "Weekday card: the measurements do not differ between the weekdays"
     },
     "longestGap": "längste Pause",
     "@longestGap": {
@@ -983,7 +974,6 @@
     "behindPlan": "Hinter Plan",
     "aheadOfPlan": "Vor Plan",
     "progressTo": "bis {weight}",
-    "calorieBalance": "Kalorienbilanz",
     "calorieBalanceShort": "Bilanz",
     "fluctuation": "Schwankung",
     "lowestWeight": "Minimum",
@@ -991,5 +981,10 @@
     "allTimeLow": "Allzeittief",
     "allTimeHigh": "Allzeithoch",
     "streak": "Serie",
-    "tracked": "Erfasst"
+    "tracked": "Erfasst",
+    "fromTarget": "Vom Ziel",
+    "smoothed": "geglättet",
+    "smoothedValues": "geglättete Werte",
+    "overTime": "über {time}",
+    "homeLayoutLabel": "Aufteilung {number}: {count, plural, =0{keine Karten} one{1 Karte} other{{count} Karten}}"
 }

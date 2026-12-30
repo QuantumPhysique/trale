@@ -8,7 +8,6 @@
     "weekUnit": "{count, plural, one{nädal} other{nädalat}}",
     "monthUnit": "{count, plural, one{kuu} other{kuud}}",
     "yearUnit": "{count, plural, one{aasta} other{aastat}}",
-    "month": "kuu",
     "year": "aasta",
     "backupReminderButton": "varunda nüüd",
     "@backupReminderButton": {
@@ -718,10 +717,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "eelmisel aastal",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "kohandatud",
     "@custom": {
         "description": "Stats range: user-selected date range"
@@ -750,29 +745,9 @@
     "@median": {
         "description": "The mathematical quantity (median)"
     },
-    "diffFromTarget": "Erinevus eesmärgist",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Statistikavahemik",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Alates",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Kuni",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Kuupäevad",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Kuupäeva tühistamiseks vajuta tal pikalt. Kui alguskuupäev on tühistatud, tähendab see, et arvestus algab esimesest mõõtmisest; kui lõppkuupäev on tühistatud, tähendab see, et arvestus kestab tänaseni.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Statistiline alus",
     "@statsSourceTitle": {

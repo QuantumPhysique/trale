@@ -405,7 +405,6 @@ Map<String, Object> demoPrefs({
     'qp_showChangelog': false,
     'qp_lastBuildNumber': 999999,
     // Hint banners that slide in on a 3 s timer.
-    'showStatsHintBanner': false,
     'showMeasurementHintBanner': false,
     // Backup reminder snackbar — fires for any dataset larger than 5 entries.
     'backupInterval': 'never',

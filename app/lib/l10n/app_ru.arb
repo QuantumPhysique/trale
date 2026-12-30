@@ -29,7 +29,6 @@
     "monthUnit": "{count, plural, one{месяц} few{месяца} many{месяцев} other{месяца}}",
     "yearUnit": "{count, plural, one{год} few{года} many{лет} other{года}}",
     "week": "Неделя",
-    "month": "Месяц",
     "year": "Год",
     "never": "Никогда",
     "@never": {
@@ -450,10 +449,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "последний год",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "произвольно",
     "@custom": {
         "description": "Stats range: user-selected date range"
@@ -768,29 +763,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Откл. от цели",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Диапазон статистики",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "С",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "По",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Даты",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Нажмите и удерживайте дату, чтобы сбросить её. Не заданная дата начала означает «с первого измерения», не заданная дата окончания означает «до сегодняшнего дня».",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Основа статистики",
     "@statsSourceTitle": {

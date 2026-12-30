@@ -91,7 +91,6 @@
     "@looseWeightSubtitle": {
         "description": "Switching between loosing or gaining weight."
     },
-    "month": "mês",
     "monthly": "mensal",
     "@monthly": {
         "description": "Frequency of backup interval"
@@ -479,10 +478,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "último ano",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "personalizado",
     "@custom": {
         "description": "Stats range: user-selected date range"
@@ -768,29 +763,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Dif. da meta",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Intervalo de estatísticas",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "De",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Até",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Datas",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Mantenha pressionada uma data para desmarcá-la. Uma data de início não definida significa desde a primeira medição; uma data de fim não definida significa até hoje.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Base das estatísticas",
     "@statsSourceTitle": {

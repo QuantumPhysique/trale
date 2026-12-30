@@ -6,9 +6,11 @@ import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/l10n_extension.dart';
+import 'package:trale/core/measurement_stats.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/widget/custom_scroll_view_snapping.dart';
 import 'package:trale/widget/home_stats.dart';
+import 'package:trale/widget/stats_widgets.dart';
 
 /// Columns of the bento grid the layouts are drawn on.
 const int _gridColumns = 12;
@@ -41,7 +43,13 @@ class HomeScreenSettingsPage extends StatelessWidget {
                   isSelected: (HomeLayout item) => item == layout,
                   onSelected: (HomeLayout item) => notifier.homeLayout = item,
                   previewBuilder: (BuildContext context, HomeLayout item) =>
-                      _LayoutSketch(layout: item),
+                      Semantics(
+                        label: context.l10n.homeLayoutLabel(
+                          number: item.index + 1,
+                          count: item.cards.length,
+                        ),
+                        child: _LayoutSketch(layout: item),
+                      ),
                 ),
               ),
             ],
@@ -82,6 +90,7 @@ Future<void> _chooseStat(BuildContext context, HomeCard card) {
     context,
     listen: false,
   );
+  final MeasurementStats stats = MeasurementStats();
   final int slot = card.slot;
   if (card.shape.isLong) {
     return _showStatDialog<HomeLongStat>(
@@ -91,31 +100,30 @@ Future<void> _chooseStat(BuildContext context, HomeCard card) {
       ],
       selected: notifier.homeLongStats[slot],
       defaultStat: notifier.defaultHomeLongStats[slot],
-      title: (HomeLongStat stat) => stat.title(context),
+      text: (HomeLongStat stat) => stat.text(context, stats),
       onSelected: (HomeLongStat? stat) => notifier.setHomeLongStat(slot, stat),
     );
   }
   return _showStatDialog<HomeStat>(
     context: context,
     groups: <({String? title, List<HomeStat> stats})>[
-      (
-        title: null,
-        stats: <HomeStat>[
-          for (final HomeStat stat in HomeStat.values)
-            if (!stat.isAllTime) stat,
-        ],
-      ),
-      (
-        title: context.l10n.allTimeStats,
-        stats: <HomeStat>[
-          for (final HomeStat stat in HomeStat.values)
-            if (stat.isAllTime) stat,
-        ],
-      ),
+      for (final (String? title, HomeStatTime time)
+          in <(String?, HomeStatTime)>[
+            (null, HomeStatTime.current),
+            (context.l10n.statsRange, HomeStatTime.range),
+            (context.l10n.allTimeStats, HomeStatTime.allTime),
+          ])
+        (
+          title: title,
+          stats: <HomeStat>[
+            for (final HomeStat stat in HomeStat.values)
+              if (stat.time == time) stat,
+          ],
+        ),
     ],
     selected: notifier.homeShortStats[slot],
     defaultStat: notifier.defaultHomeShortStats[slot],
-    title: (HomeStat stat) => stat.title(context),
+    text: (HomeStat stat) => stat.text(context, stats),
     onSelected: (HomeStat? stat) => notifier.setHomeShortStat(slot, stat),
   );
 }
@@ -127,12 +135,32 @@ Future<void> _showStatDialog<T extends Enum>({
   required List<({String? title, List<T> stats})> groups,
   required T? selected,
   required T defaultStat,
-  required String Function(T stat) title,
+  required StatText Function(T stat) text,
   required void Function(T? stat) onSelected,
 }) => showDialog<void>(
   context: context,
   builder: (BuildContext context) {
-    final Color tileColor = Theme.of(context).colorScheme.surfaceBright;
+    final ThemeData theme = Theme.of(context);
+
+    // Each entry shows what its card would, without the value where large text
+    // needs the width for the name.
+    Widget tile(T? stat) {
+      final StatText shown = text(stat ?? defaultStat);
+      return QPGroupedRadioListTile<T?>(
+        color: theme.colorScheme.surfaceBright,
+        title: Text(
+          stat == null
+              ? context.l10n.defaultHomeStat(stat: shown.name)
+              : shown.name,
+        ),
+        subtitle: shown.unit.isEmpty ? null : Text(shown.unit),
+        secondary: shown.value.isEmpty || hasLargeText(context)
+            ? null
+            : Text(shown.value, style: theme.textTheme.sporty.titleLarge),
+        value: stat,
+      );
+    }
+
     return QPDialog(
       title: context.l10n.stats,
       content: SizedBox(
@@ -152,22 +180,8 @@ Future<void> _showStatDialog<T extends Enum>({
                   QPWidgetGroup(
                     title: group.title,
                     children: <Widget>[
-                      if (index == 0)
-                        QPGroupedRadioListTile<T?>(
-                          color: tileColor,
-                          title: Text(
-                            context.l10n.defaultHomeStat(
-                              stat: title(defaultStat),
-                            ),
-                          ),
-                          value: null,
-                        ),
-                      for (final T stat in group.stats)
-                        QPGroupedRadioListTile<T?>(
-                          color: tileColor,
-                          title: Text(title(stat)),
-                          value: stat,
-                        ),
+                      if (index == 0) tile(null),
+                      for (final T stat in group.stats) tile(stat),
                     ],
                   ),
               ],
@@ -216,8 +230,8 @@ class _LayoutSketch extends StatelessWidget {
               return Stack(
                 children: <Widget>[
                   for (final (int index, HomeCard card) in cards.indexed)
-                    Positioned(
-                      left: cells[index].column * cellWidth,
+                    PositionedDirectional(
+                      start: cells[index].column * cellWidth,
                       top: cells[index].row * cellHeight,
                       width: card.shape.columnSpan * cellWidth,
                       height: card.shape.rowSpan * cellHeight,

@@ -371,7 +371,6 @@
     "monthUnit": "{count, plural, one{mes} other{meses}}",
     "yearUnit": "{count, plural, one{año} other{años}}",
     "week": "semana",
-    "month": "mes",
     "year": "año",
     "lastBackup": "última copia de seguridad",
     "@lastBackup": {
@@ -634,10 +633,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "último año",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "personalizado",
     "@custom": {
         "description": "Stats range: user-selected date range"
@@ -768,29 +763,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Dif. del objetivo",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Rango de estadísticas",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Desde",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Hasta",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Fechas",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Mantén pulsada una fecha para anularla. Una fecha de inicio sin definir significa desde la primera medición; una fecha de fin sin definir significa hasta hoy.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Base de las estadísticas",
     "@statsSourceTitle": {

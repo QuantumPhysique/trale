@@ -322,7 +322,6 @@
     "@soft": {
         "description": "soft interpolation"
     },
-    "month": "měsíc",
     "year": "rok",
     "biweekly": "jednou za dva týdny",
     "@biweekly": {
@@ -475,10 +474,6 @@
     "sinceTarget": "od gólu",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "minulý rok",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "vlastní",
     "@custom": {

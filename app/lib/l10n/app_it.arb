@@ -341,7 +341,6 @@
     "@backupReminderButton": {
         "description": "Back up now"
     },
-    "month": "mese",
     "totalChange": "variazione totale",
     "@totalChange": {
         "description": "The quantity describing the overall change of body weight"
@@ -449,10 +448,6 @@
     "sinceTarget": "dall'obiettivo",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "ultimo anno",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "personalizzato",
     "@custom": {
@@ -768,29 +763,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Diff. dall'obiettivo",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Intervallo statistiche",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Da",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "A",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Date",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Tieni premuto su una data per annullarla. Una data di inizio non impostata indica dalla prima misurazione, una data di fine non impostata indica fino a oggi.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Base delle statistiche",
     "@statsSourceTitle": {

@@ -25,7 +25,6 @@
     "monthUnit": "{count, plural, other{muaj}}",
     "yearUnit": "{count, plural, one{vit} other{vite}}",
     "week": "javë",
-    "month": "muaj",
     "year": "vite",
     "today": "sot",
     "weightForecast": "parashikim",
@@ -39,10 +38,6 @@
     "sinceTarget": "që nga goli",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "vitin e kaluar",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "porosi",
     "@custom": {
@@ -764,29 +759,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Diferencë nga objektivi",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Diapazoni i statistikave",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Nga",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Për",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Datat",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Shtypni gjatë një datë për ta çaktivizuar atë. Një datë fillimi e pacaktuar do të thotë që nga matja e parë, një datë mbarimi e pacaktuar do të thotë deri më sot.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Baza e statistikave",
     "@statsSourceTitle": {

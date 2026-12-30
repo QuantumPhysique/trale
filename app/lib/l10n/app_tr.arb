@@ -335,7 +335,6 @@
     "weekUnit": "{count, plural, other{hafta}}",
     "monthUnit": "{count, plural, other{ay}}",
     "yearUnit": "{count, plural, other{yıl}}",
-    "month": "ay",
     "year": "yıl",
     "never": "hiç",
     "@never": {

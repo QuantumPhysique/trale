@@ -355,7 +355,6 @@
     "monthUnit": "{count, plural, one{kuukausi} other{kuukautta}}",
     "yearUnit": "{count, plural, one{vuosi} other{vuotta}}",
     "week": "viikko",
-    "month": "kuukausi",
     "year": "vuosi",
     "today": "tänään",
     "weightForecast": "ennuste",
@@ -369,10 +368,6 @@
     "sinceTarget": "tavoitteesta lähtien",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "viime vuosi",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "mukautettu",
     "@custom": {
@@ -768,29 +763,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Ero tavoitteesta",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Tilastojen aikaväli",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Päivästä",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Päivään",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Päivämäärät",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Nollaa päivämäärä painamalla pitkään. Nollattu aloituspäivämäärä tarkoittaa ensimmäisestä mittauksesta, nollattu loppumispäivämäärä tarkoittaa tähän päivään.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Tilastojen perusta",
     "@statsSourceTitle": {

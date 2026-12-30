@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:quantumphysique/quantumphysique.dart';
 
+import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/preferences.dart';
-import 'package:trale/l10n-gen/app_localizations.dart';
 
 /// Enum with all available ranges used for the statistics page
 enum StatsRange {
@@ -22,10 +23,10 @@ enum StatsRange {
 extension StatsRangeExtension on StatsRange {
   /// get international name
   String nameLong(BuildContext context) => <StatsRange, String>{
-    StatsRange.all: AppLocalizations.of(context)!.all,
-    StatsRange.sinceTarget: AppLocalizations.of(context)!.sinceTarget,
-    StatsRange.lastYear: AppLocalizations.of(context)!.lastYear,
-    StatsRange.custom: AppLocalizations.of(context)!.custom,
+    StatsRange.all: context.l10n.all.inCaps,
+    StatsRange.sinceTarget: context.l10n.sinceTarget.inCaps,
+    StatsRange.lastYear: '1 ${context.l10n.yearUnit(count: 1)}',
+    StatsRange.custom: context.l10n.custom.inCaps,
   }[this]!;
 
   /// get international name

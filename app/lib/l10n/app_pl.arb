@@ -388,7 +388,6 @@
     "monthUnit": "{count, plural, one{miesiąc} few{miesiące} many{miesięcy} other{miesiąca}}",
     "yearUnit": "{count, plural, one{rok} few{lata} many{lat} other{roku}}",
     "week": "tydzień",
-    "month": "miesiąc",
     "backupReminderButton": "wykonaj kopię zapasową",
     "@backupReminderButton": {
         "description": "Back up now"
@@ -457,10 +456,6 @@
     "sinceTarget": "od celu",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "ostatni rok",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "niestandardowy",
     "@custom": {
@@ -768,29 +763,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Różn. od celu",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Zakres statystyk",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Od",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Do",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Daty",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Naciśnij i przytrzymaj datę, aby ją wyczyścić. Nieustawiona data początkowa oznacza od pierwszego pomiaru, nieustawiona data końcowa oznacza do dzisiaj.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Podstawa statystyk",
     "@statsSourceTitle": {

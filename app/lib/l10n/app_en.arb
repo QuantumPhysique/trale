@@ -74,7 +74,6 @@
         }
     },
     "week": "week",
-    "month": "month",
     "year": "year",
     "today": "today",
     "weightForecast": "forecast",
@@ -88,10 +87,6 @@
     "sinceTarget": "since goal",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "last year",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "custom",
     "@custom": {
@@ -938,29 +933,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Diff. from target",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
-    "statsRange": "Stats range",
+    "statsRange": "Time range",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "From",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "To",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Dates",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Long press a date to unset it. An unset start date means from the first measurement, an unset end date means until today.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Statistics basis",
     "@statsSourceTitle": {
@@ -970,7 +945,7 @@
     "@statsSourceExplanation": {
         "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
     },
-    "statsBasisHint": "Statistics are based on {sourceName}. You can change this in the settings under “{page}”.",
+    "statsBasisHint": "Source of the statistics: {sourceName}. You can change this in the settings under “{page}”.",
     "@statsBasisHint": {
         "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
         "placeholders": {
@@ -1239,6 +1214,22 @@
     "@weekdayPattern": {
         "description": "Mean difference of the measurements from the trend on each weekday"
     },
+    "weekdayExtremes": "Heaviest on {heaviest}, lightest on {lightest}",
+    "@weekdayExtremes": {
+        "description": "Weekday card: names of the weekdays with the highest and the lowest measurements",
+        "placeholders": {
+            "heaviest": {
+                "type": "String"
+            },
+            "lightest": {
+                "type": "String"
+            }
+        }
+    },
+    "weekdaysAlike": "No day stands out",
+    "@weekdaysAlike": {
+        "description": "Weekday card: the measurements do not differ between the weekdays"
+    },
     "longestGap": "longest gap",
     "@longestGap": {
         "description": "Longest run of days without a measurement"
@@ -1375,10 +1366,6 @@
             }
         }
     },
-    "calorieBalance": "Calorie balance",
-    "@calorieBalance": {
-        "description": "Name of the stat with the estimated calories eaten per day less those burnt, negative while losing weight"
-    },
     "calorieBalanceShort": "Balance",
     "@calorieBalanceShort": {
         "description": "Calorie balance, as short as can be, above 'kcal / day'"
@@ -1410,5 +1397,38 @@
     "tracked": "Tracked",
     "@tracked": {
         "description": "Name of a stat card with the time since the first measurement, as in 'Tracked' / '14' / 'months'"
+    },
+    "fromTarget": "From target",
+    "@fromTarget": {
+        "description": "Name of a stat card with the signed distance from the weight to maintain while it is within the target range, as in 'From target' / '+0.3' / 'kg'. As short as possible."
+    },
+    "smoothed": "smoothed",
+    "@smoothed": {
+        "description": "Follows the unit of today's weight, which is that of the trend and not of the last measurement, as in 'Weight' / '72.3' / 'kg · smoothed'. As short as possible."
+    },
+    "smoothedValues": "smoothed values",
+    "@smoothedValues": {
+        "description": "Basis of the statistics: the weights of the trend line, as opposed to 'measurements'. Shown after 'Source of the statistics:' and as an option in the settings."
+    },
+    "overTime": "over {time}",
+    "@overTime": {
+        "description": "Below the number of measurements: the time in which they were taken, as in 'Measurements' / 'over 14 months'",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "homeLayoutLabel": "Layout {number}: {count, plural, =0{no cards} one{1 card} other{{count} cards}}",
+    "@homeLayoutLabel": {
+        "description": "For screen readers: names a sketch in the list of the layouts of the home screen",
+        "placeholders": {
+            "number": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
     }
 }

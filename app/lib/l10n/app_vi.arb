@@ -25,7 +25,6 @@
     "monthUnit": "{count, plural, other{tháng}}",
     "yearUnit": "{count, plural, other{năm}}",
     "week": "tuần",
-    "month": "tháng",
     "year": "năm",
     "never": "không bao giờ",
     "@never": {
