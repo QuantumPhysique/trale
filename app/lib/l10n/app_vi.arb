@@ -171,10 +171,6 @@
     "@faqtext": {
         "description": "Here you find answers to some of the most frequent questions. If you have any other questions, feel free to open an issue on the github repository."
     },
-    "targetWeightMotivation": "Đặt mục tiêu cân nặng là rất quan trọng và là bước đi đúng hướng. Có mục tiêu trong đầu sẽ thúc đẩy bạn làm nhiều hơn để đạt được mục tiêu đó.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "addWeight": "Nhập cân nặng của bạn",
     "@addWeight": {
         "description": "Enter your weight"
@@ -230,10 +226,6 @@
     "delete": "Xóa bỏ",
     "@delete": {
         "description": "delete"
-    },
-    "importingAbort": "Đã hủy bỏ việc nhập.",
-    "@importingAbort": {
-        "description": "Import aborted."
     },
     "importDialog": "Bao gồm tất cả các phép đo vào cơ sở dữ liệu hiện tại. Không thể hoàn tác thao tác này!",
     "@importDialog": {

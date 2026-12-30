@@ -291,10 +291,6 @@
     "@factoryResetSubtitle": {
         "description": "Reset all settings and delete all measurements."
     },
-    "importingAbort": "Importació interrompuda.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importSuccess": "{count} mesures afegides",
     "@importSuccess": {
         "description": "Count of measurements successfully imported.",

@@ -209,10 +209,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "已取消导入。",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "导入所有测量数据。注意：此操作无法撤销！",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
@@ -284,10 +280,6 @@
     "targetWeight": "目标体重",
     "@targetWeight": {
         "description": "Your target weight."
-    },
-    "targetWeightMotivation": "设定目标体重非常重要，是朝着正确方向迈出的一步。有了目标，就会激励自己为实现目标做出更多努力。",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "addUserName": "我们该如何称呼您？",
     "@addUserName": {

@@ -171,10 +171,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "已取消導入",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "home": "主頁",
     "@home": {
         "description": "home screen"
@@ -355,10 +351,6 @@
     "targetWeight": "目標體重",
     "@targetWeight": {
         "description": "Your target weight."
-    },
-    "targetWeightMotivation": "設定目標體重有助於建立清楚的健康管理目標，並持續評估進展。",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "targetWeightShort": "目標",
     "@targetWeightShort": {

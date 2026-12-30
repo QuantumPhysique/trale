@@ -72,10 +72,6 @@
     "@reset": {
         "description": "Factory reset app."
     },
-    "importingAbort": "Importavimas nutrauktas.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Įtraukti visus matavimus į dabartinę duomenų bazę? To bus negalima atšaukti!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
@@ -289,10 +285,6 @@
     "onBoarding1": "Ši paprasta \"Material-You-design\" programėlė padės jums pasiekti svajonių svorį! Nesvarbu, ar norite priaugti, numesti ar tiesiog išlaikyti svorį. Patikimos svorio prognozės ir įvairiapusė statistika padės jums nenukrypti nuo tikslo.\n\nPrisijunkite prie mūsų bendruomenės ir sekite save.\n🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇",
     "@onBoarding1": {
         "description": "Text of 1st onBoarding screen."
-    },
-    "targetWeightMotivation": "Nustatyti siektiną svorį yra labai svarbu ir tai yra žingsnis teisinga linkme. Tikslo turėjimas motyvuoja jus labiau stengtis jį pasiekti.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "faq_a1": "Programėlę prižiūrime laisvalaikiu ir stengiamės, kad ji būtų paprasta ir elegantiška. Manome, kad per daug funkcijų programėlę padaro mažiau patogią naudoti. Jei manote, kad mums trūksta svarbios funkcijos, nedvejodami atidarykite problemą (issue) arba sujungimo užklausą (merge request).",
     "@faq_a1": {

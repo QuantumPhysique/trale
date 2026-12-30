@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trale/core/backup.dart';
@@ -17,8 +16,8 @@ import '../helpers/widget_test_helper.dart';
 // extension decides between the json, txt and csv branches, and what happens
 // when the user backs out.  The parsers themselves are covered by
 // import_parser_test.dart, and the insert path is untouched by the upgrade —
-// every test here stops at the confirmation dialog, which lists exactly what
-// was parsed.
+// every test here stops at the confirmation dialog, which counts what was
+// parsed.
 
 /// Stands in for the picked file without going near the platform channel.
 ///
@@ -130,9 +129,6 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// Number of measurement rows listed in the confirmation dialog.
-  int listedMeasurements() => find.byType(AutoSizeText).evaluate().length;
-
   testWidgets('a picked legacy .txt backup is routed to the txt parser', (
     WidgetTester tester,
   ) async {
@@ -141,7 +137,7 @@ void main() {
     await runImport(tester);
 
     expect(find.byType(Dialog), findsOneWidget);
-    expect(listedMeasurements(), 3);
+    expect(find.text('3 measurements'), findsOneWidget);
   });
 
   testWidgets('a picked .csv backup is routed to the csv parser', (
@@ -152,7 +148,7 @@ void main() {
     await runImport(tester);
 
     expect(find.byType(Dialog), findsOneWidget);
-    expect(listedMeasurements(), 2);
+    expect(find.text('2 measurements'), findsOneWidget);
   });
 
   testWidgets('a file without an extension is refused, not guessed', (
@@ -188,6 +184,6 @@ void main() {
     await runImport(tester);
 
     expect(find.byType(Dialog), findsOneWidget);
-    expect(listedMeasurements(), original.length);
+    expect(find.text('3 measurements'), findsOneWidget);
   });
 }

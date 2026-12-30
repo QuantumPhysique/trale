@@ -68,10 +68,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Uvoz je prekinut.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Uključiti sva mjerenja u trenutnu bazu podataka. Ova radnja se ne može poništiti!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
@@ -273,10 +269,6 @@
     "welcome": "Dobrodošli",
     "@welcome": {
         "description": "welcome"
-    },
-    "targetWeightMotivation": "Postavljanje ciljne težine je vrlo važno i korak u pravom smjeru. Imati cilj na umu motivira vas da učinite više kako biste ga postigli.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "onBoarding1": "Ova jednostavna aplikacija s Material-You-designom pomaže vam da postignete težinu svojih snova! Bilo da se želite udebljati, smršavjeti ili jednostavno održavati svoju težinu: Pouzdana predviđanja težine i svestrana statistika pomažu vam da ostanete na pravom putu. \n\nPridružite se našoj zajednici već danas kako biste se pratili. \n🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇",
     "@onBoarding1": {

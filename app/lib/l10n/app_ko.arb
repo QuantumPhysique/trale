@@ -60,10 +60,6 @@
     "@factoryResetSubtitle": {
         "description": "Reset all settings and delete all measurements."
     },
-    "importingAbort": "가져오기가 중단되었습니다.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "achievements": "업적",
     "@achievements": {
         "description": "achievements"

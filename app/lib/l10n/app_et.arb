@@ -306,10 +306,6 @@
     "@factoryResetDialog": {
         "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
     },
-    "importingAbort": "Import on katkestatud.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "ok": "Sobib",
     "@ok": {
         "description": "ok"
@@ -349,10 +345,6 @@
     "targetWeightShort": "Eesmärk",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
-    },
-    "targetWeightMotivation": "Kaalueesmärgi lisamine on väga oluline ja on sammuke õiges suunas. Kui sul eesmärk on teada, siis on sul lihtsam astuda järgmisi samme selle saavutamiseks.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "never": "mitte kunagi",
     "@never": {

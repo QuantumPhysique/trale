@@ -38,7 +38,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Zoom the chart with two fingers and tap a day to see its weight; the chart now follows your finger when you swipe
 - A warmer welcome: until your first measurement, every page lets you enter your weight or import your data
 - The list of measurements shows the weekday and the change since the last measurement, and its filter starts with the newest month
+- Plus and minus now sit right beside the weight you enter
+- A target weight that is too low is explained right in the dialog, which stays open and names the lowest one possible
+- Setting a target date shows your current trend next to the rate it takes
+- Your profile shows whether you want to lose, gain or maintain weight
 - Screen readers now sum up the chart instead of reading out its axes
+- Importing a file first shows how many measurements it holds and from when
 
 ### Bugfix 🐛:
 - Fixed cards in the settings and dialogs looking darker than the page in dark mode

@@ -56,10 +56,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Importazione interrotta.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "home": "Home",
     "@home": {
         "description": "home screen"
@@ -234,10 +230,6 @@
     "onBoarding2Title": "Stile",
     "@onBoarding2Title": {
         "description": "Title of 2nd onBoarding screen."
-    },
-    "targetWeightMotivation": "Stabilire un obiettivo di peso è molto importante ed è un passo nella giusta direzione. Avere un traguardo da raggiungere ti motiva a fare di più.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "addUserName": "Come ti chiami?",
     "@addUserName": {

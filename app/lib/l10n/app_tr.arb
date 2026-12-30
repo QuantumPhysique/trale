@@ -220,10 +220,6 @@
     "@onBoarding3": {
         "description": "Text of 3rd onBoarding screen."
     },
-    "importingAbort": "İçe aktarma iptal edildi.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "loading": "Yükleniyor",
     "@loading": {
         "description": "loading"
@@ -255,10 +251,6 @@
     "intro3": "Bugün ilk ölçümünüzle başlamak için iyi bir gün!",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"
-    },
-    "targetWeightMotivation": "Bir hedef kilo belirlemek çok önemlidir ve doğru yönde atılmış bir adımdır. Aklınızda bir hedef olması, ona ulaşmak için daha fazlasını yapmanız konusunda sizi motive eder.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "faqtext": "Burada en sık sorulan bazı soruların yanıtlarını bulabilirsiniz. Başka sorularınız varsa, GitHub üzerinden bir sorun bildirmekten çekinmeyin.",
     "@faqtext": {

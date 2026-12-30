@@ -80,10 +80,6 @@
     "@import": {
         "description": "Import backup."
     },
-    "importingAbort": "Import avbrutt.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "amoled": "Svart",
     "@amoled": {
         "description": "AMOLED"
@@ -231,10 +227,6 @@
     "onBoarding1": "Et enkelt program som hjelper deg å legge på deg eller ta av deg vekt, i materiell deig. Pålitelige forespeilinger og sirlig statistikk for å hjelpe deg å følge din plan.\n\nTa del i gemenskapen i dag og finn din idealvekt.\n🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇",
     "@onBoarding1": {
         "description": "Text of 1st onBoarding screen."
-    },
-    "targetWeightMotivation": "Å sette en idealvekt er et viktig steg i rett retning. Å ha et mål motiverer deg mer til å oppnå det.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "faq_a1": "Programmet vedlikeholdes på fritiden og vi prøver å holde det rent og enkelt. Mange funksjoner gjør fort ting mindre brukbart. Hvis du tror noe essensielt mangler kan du fortelle oss om det eller lage en flettingsforespørsel.",
     "@faq_a1": {

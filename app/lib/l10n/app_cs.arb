@@ -144,10 +144,6 @@
     "@factoryResetDialog": {
         "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
     },
-    "importingAbort": "Import zrušen.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Importovat všechna měření do aktuální databáze. Tuto akci nelze vrátit zpět!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
@@ -261,10 +257,6 @@
     "skip": "Přeskočit",
     "@skip": {
         "description": "Skip onboarding screen."
-    },
-    "targetWeightMotivation": "Stanovení cílové hmotnosti je velmi důležité a je to krok správným směrem. Mít na mysli cíl Vás motivuje k tomu, abyste pro jeho dosažení udělali více.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "addUserName": "Jak Vám máme říkat?",
     "@addUserName": {

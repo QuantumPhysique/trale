@@ -55,10 +55,6 @@
     "@factoryResetSubtitle": {
         "description": "Reset all settings and delete all measurements."
     },
-    "importingAbort": "Tuonti keskeytetty.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Tuo kaikki mittaukset nykyiseen tietokantaan. Tätä ei voi kumota!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
@@ -288,10 +284,6 @@
     "skip": "Ohita",
     "@skip": {
         "description": "Skip onboarding screen."
-    },
-    "targetWeightMotivation": "Tavoitepainon asettaminen on erittäin tärkeää ja askel oikeaan suuntaan. Tavoitteen pitäminen mielessä motivoi sinua tekemään enemmän sen saavuttamiseksi.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "targetWeightShort": "Tavoite",
     "@targetWeightShort": {

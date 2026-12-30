@@ -80,10 +80,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Importation annulée.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Ajouter toutes les mesures dans la base de données actuelle. Cette opération est irréversible !",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
@@ -179,10 +175,6 @@
     "targetWeight": "Objectif de poids",
     "@targetWeight": {
         "description": "Your target weight."
-    },
-    "targetWeightMotivation": "Définir un objectif de poids est très important, et c'est un premier pas dans la bonne direction. Avoir un objectif clairement en tête vous motive à faire plus pour l'atteindre.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "addUserName": "Comment devons-nous vous appeler ?",
     "@addUserName": {

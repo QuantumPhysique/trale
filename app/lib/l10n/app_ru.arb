@@ -131,10 +131,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Импорт данных отменён.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "home": "Домашний экран",
     "@home": {
         "description": "home screen"
@@ -325,10 +321,6 @@
     "onBoarding3": "Спасибо за то, что попробовали наше приложение. 🙂\n\nЕсли вам оно понравилось, мы были бы очень рады вашему отзыву или же помощи проекту на Github. Взамен мы предостерегаем вас от назойливых реклам.",
     "@onBoarding3": {
         "description": "Text of 3rd onBoarding screen."
-    },
-    "targetWeightMotivation": "Ставить цель для веса - очень важный этап для правильного пути. Если у вас есть цель, у вас есть больше мотивации для ее достижения.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "targetWeightShort": "Цель",
     "@targetWeightShort": {
