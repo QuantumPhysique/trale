@@ -504,6 +504,16 @@ class MeasurementStats {
   /// Difference between the trend and the target-weight reference today.
   double? get currentDifference => differenceAtDay(DateTime.now());
 
+  /// Whether a target date asks for another weight today than the target.
+  bool get hasPlan =>
+      referenceAtDay(DateTime.now()) != TraleNotifier().effectiveTargetWeight;
+
+  /// Whether the trend leads away from the target weight.
+  bool get isOffTrack {
+    final TargetRange? range = TraleNotifier().effectiveTargetRange;
+    return range != null && hasTrend && timeToTargetRange(range) == null;
+  }
+
   /// The rate in kg/day the cards show and the forecasts continue, see
   /// [MeasurementInterpolationBaseclass.slopeAtDay].
   double get rate => ip.slopeAtDay(DateTime.now());

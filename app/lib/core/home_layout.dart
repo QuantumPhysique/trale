@@ -231,15 +231,25 @@ enum HomeLongStat {
 }
 
 /// Short stats shown in empty slots, by slot, for whether a target weight
-/// [hasTarget] and for the weight [goal].
+/// [hasTarget] and for the weight [goal]; [isDistanceShown] when the card of
+/// the target weight already gives the distance to it.
 List<HomeStat> homeStatDefaults({
   required bool hasTarget,
   required WeightGoal goal,
+  required bool isDistanceShown,
 }) {
   if (!hasTarget) {
     return const <HomeStat>[
       HomeStat.monthlyTrend,
       HomeStat.weeklyTrend,
+      HomeStat.calorieBalance,
+      HomeStat.currentStreak,
+    ];
+  }
+  if (isDistanceShown) {
+    return const <HomeStat>[
+      HomeStat.timeToTarget,
+      HomeStat.monthlyTrend,
       HomeStat.calorieBalance,
       HomeStat.currentStreak,
     ];

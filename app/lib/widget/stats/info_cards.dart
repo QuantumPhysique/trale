@@ -160,7 +160,7 @@ StatText diffFromTargetText(BuildContext context, MeasurementStats stats) {
   final WeightGoal goal = notifier.weightGoal;
   final double left = goal == WeightGoal.gain ? -difference : difference;
   final String name;
-  if (stats.referenceAtDay(stats.toDate) != notifier.effectiveTargetWeight) {
+  if (stats.hasPlan) {
     name = left < 0 ? l10n.aheadOfPlan : l10n.behindPlan;
   } else if (goal != WeightGoal.maintain && left > 0) {
     name = l10n.toTarget;

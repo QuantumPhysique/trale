@@ -128,6 +128,11 @@ extension ThemeStateExtension on TraleNotifier {
   List<HomeStat> get defaultHomeShortStats => homeStatDefaults(
     hasTarget: effectiveTargetWeight != null,
     goal: weightGoal,
+    isDistanceShown:
+        (homeShortStats.first ?? HomeStat.timeToTarget) ==
+            HomeStat.timeToTarget &&
+        MeasurementStats().isOffTrack &&
+        !MeasurementStats().hasPlan,
   );
 
   /// Long stats empty slots show, for the target weight and goal.
