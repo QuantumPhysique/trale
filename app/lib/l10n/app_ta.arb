@@ -52,10 +52,6 @@
     "@faq_a3": {
         "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
     },
-    "targetWeightReachedIn": "இலக்கு எடையை அடைய மீதம்",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "maxStreak": "மிக நீளமான கீற்று",
     "@maxStreak": {
         "description": "The longest streak of measurements"

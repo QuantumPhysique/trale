@@ -584,10 +584,6 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "jäljellä tavoitepainon saavuttamiseen",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "maxStreak": "pisin putki",
     "@maxStreak": {
         "description": "The longest streak of measurements"
@@ -771,10 +767,6 @@
     "reminderNotificationBody": "Et ole vielä kirjannut painoa tänään.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "kalorivaje",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
     },
     "diffFromTarget": "Ero tavoitteesta",
     "@diffFromTarget": {
@@ -1069,35 +1061,9 @@
     "@targetRange": {
         "description": "Label of the target weight range of the maintain goal."
     },
-    "targetRangeDaysIn": "ylläpidät painoasi vakaana",
-    "@targetRangeDaysIn": {
-        "description": "Shown after 'x days' while the trend has stayed in the target range for less than four weeks."
-    },
-    "targetRangeDaysInLong": "ja edelleen ylläpidät painoasi vakaana",
-    "@targetRangeDaysInLong": {
-        "description": "Shown after 'x weeks/months' while the trend has stayed in the target range for four weeks or more, praising the streak."
-    },
-    "targetRangeBackIn": "{unit} kunnes olet taas tavoitepainossasi",
-    "@targetRangeBackIn": {
-        "description": "Shown after the number of days/weeks while the trend heads back into the target range.",
-        "placeholders": {
-            "unit": {
-                "type": "String",
-                "example": "weeks"
-            }
-        }
-    },
-    "outsideTargetRange": "ei ole tavoitepainon sisällä",
-    "@outsideTargetRange": {
-        "description": "Shown while the trend is outside the target range and not heading back."
-    },
     "inTargetRangeShort": "tavoitteen sisällä",
     "@inTargetRangeShort": {
         "description": "Short note that the trend is inside the target range."
-    },
-    "targetWeightIn": "vielä",
-    "@targetWeightIn": {
-        "description": "Follows the target weight, before the time left to reach it, e.g. '75 kg in' / '3 weeks'."
     },
     "starOnGithub": "Anna tähti GitHubissa",
     "@starOnGithub": {

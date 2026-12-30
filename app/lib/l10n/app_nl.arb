@@ -367,10 +367,6 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "over om je streefgewicht te halen",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "maxStreak": "Langste reeks",
     "@maxStreak": {
         "description": "The longest streak of measurements"
@@ -771,10 +767,6 @@
     "reminderNotificationBody": "Je hebt je gewicht vandaag nog niet genoteerd.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "calorietekort",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
     },
     "diffFromTarget": "Versch. met doel",
     "@diffFromTarget": {

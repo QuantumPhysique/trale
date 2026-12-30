@@ -47,7 +47,7 @@ void main() {
     await pumpMaintainCard(tester, (int daysAgo) => 75);
 
     expect(find.text('20'), findsOneWidget);
-    expect(find.text('days holding your weight steady'), findsOneWidget);
+    expect(find.textContaining('Holding 75\u00A0kg'), findsOneWidget);
   });
 
   testWidgets('above the range and falling it counts the way back', (
@@ -56,9 +56,6 @@ void main() {
     await pumpMaintainCard(tester, (int daysAgo) => 78 + 0.1 * daysAgo);
 
     // The smoothed trend lags behind the ramp, so the count may be in weeks.
-    expect(
-      find.textContaining("until you're back at your target weight"),
-      findsOneWidget,
-    );
+    expect(find.textContaining('75\u00A0kg in'), findsOneWidget);
   });
 }

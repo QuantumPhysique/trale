@@ -55,7 +55,7 @@ class _StatsWidgetsListState extends State<StatsWidgetsList> {
           children: <QPBentoCard>[
             changeRatesCard(context: context, stats: stats),
             diffFromTargetCard(context: context, stats: stats),
-            calorieDeficitCard(context: context, stats: stats),
+            calorieBalanceCard(context: context, stats: stats),
             reachingTargetWeightCard(context: context, stats: stats),
             weightForecastCard(context: context, stats: stats),
             minWeightCard(context: context, stats: stats),

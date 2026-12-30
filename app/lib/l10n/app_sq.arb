@@ -576,10 +576,6 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "mbetur për të arritur peshën e synuar",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "maxStreak": "seria më e gjatë",
     "@maxStreak": {
         "description": "The longest streak of measurements"
@@ -767,10 +763,6 @@
     "reminderNotificationBody": "Nuk e ke regjistruar ende peshën tënde sot.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "deficit kalorish",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
     },
     "diffFromTarget": "Diferencë nga objektivi",
     "@diffFromTarget": {

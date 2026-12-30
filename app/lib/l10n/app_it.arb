@@ -409,10 +409,6 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "mancanti per raggiungere l'obiettivo peso",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "maxStreak": "serie più lunga",
     "@maxStreak": {
         "description": "The longest streak of measurements"
@@ -771,10 +767,6 @@
     "reminderNotificationBody": "Non hai ancora registrato il tuo peso oggi.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "deficit calorico",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
     },
     "diffFromTarget": "Diff. dall'obiettivo",
     "@diffFromTarget": {

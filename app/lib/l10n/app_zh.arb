@@ -409,10 +409,6 @@
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
-    "targetWeightReachedIn": "距离目标体重",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "never": "不自动备份",
     "@never": {
         "description": "Frequency of backup interval"
@@ -767,10 +763,6 @@
     "reminderNotificationBody": "你今天还没有记录体重。",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "热量缺口",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
     },
     "diffFromTarget": "距目标差距",
     "@diffFromTarget": {

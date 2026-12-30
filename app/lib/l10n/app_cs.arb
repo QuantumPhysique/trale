@@ -434,10 +434,6 @@
     "@measurementFrequency": {
         "description": "The frequency of measurements, i.e., how often the user measures their weight within a day on average"
     },
-    "targetWeightReachedIn": "zbývá dosáhnout cílové hmotnosti",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "maxStreak": "nejdelší série",
     "@maxStreak": {
         "description": "The longest streak of measurements"

@@ -401,10 +401,6 @@
     "@measurementFrequency": {
         "description": "The frequency of measurements, i.e., how often the user measures their weight within a day on average"
     },
-    "targetWeightReachedIn": "restant(e)s pour atteindre le poids cible",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "maxStreak": "plus longue série",
     "@maxStreak": {
         "description": "The longest streak of measurements"
@@ -772,10 +768,6 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "calorieDeficit": "déficit calorique",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
-    },
     "diffFromTarget": "Diff. par rapport à l'objectif",
     "@diffFromTarget": {
         "description": "Label for the difference from target weight stat"
@@ -1077,35 +1069,9 @@
     "@targetRange": {
         "description": "Label of the target weight range of the maintain goal."
     },
-    "targetRangeDaysIn": "à maintenir votre poids stable",
-    "@targetRangeDaysIn": {
-        "description": "Shown after 'x days' while the trend has stayed in the target range for less than four weeks."
-    },
-    "targetRangeDaysInLong": "et toujours à maintenir votre poids stable",
-    "@targetRangeDaysInLong": {
-        "description": "Shown after 'x weeks/months' while the trend has stayed in the target range for four weeks or more, praising the streak."
-    },
-    "targetRangeBackIn": "{unit} avant de retrouver votre poids cible",
-    "@targetRangeBackIn": {
-        "description": "Shown after the number of days/weeks while the trend heads back into the target range.",
-        "placeholders": {
-            "unit": {
-                "type": "String",
-                "example": "weeks"
-            }
-        }
-    },
-    "outsideTargetRange": "pas à votre poids cible",
-    "@outsideTargetRange": {
-        "description": "Shown while the trend is outside the target range and not heading back."
-    },
     "inTargetRangeShort": "dans la plage",
     "@inTargetRangeShort": {
         "description": "Short note that the trend is inside the target range."
-    },
-    "targetWeightIn": "dans",
-    "@targetWeightIn": {
-        "description": "Follows the target weight, before the time left to reach it, e.g. '75 kg in' / '3 weeks'."
     },
     "interpolationExplanationPhysiological": "Le modèle d'IA physiologique trouve la tendance derrière vos hauts et bas quotidiens grâce à un lisseur de Kalman, calculé sur votre appareil. Il apprend de vos mesures à quel point votre poids varie d'un jour à l'autre et d'une semaine à l'autre. Un lissage plus fort atténue davantage les fluctuations quotidiennes mais suit plus lentement les changements réels. Choisissez '{noneInterpol}' pour relier vos mesures par des lignes droites ; le rythme et la projection proviennent alors toujours du lissage moyen.",
     "@interpolationExplanationPhysiological": {

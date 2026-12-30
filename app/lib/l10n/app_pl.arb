@@ -437,10 +437,6 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "pozostało do osiągnięcia wagi docelowej",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "timeSinceFirstMeasurement": "czas od pierwszego pomiaru",
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
@@ -771,10 +767,6 @@
     "reminderNotificationBody": "Nie zapisałeś jeszcze dzisiaj swojej wagi.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "deficyt kaloryczny",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
     },
     "diffFromTarget": "Różn. od celu",
     "@diffFromTarget": {

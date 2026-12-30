@@ -27,35 +27,9 @@
     "@targetRange": {
         "description": "Label of the target weight range of the maintain goal."
     },
-    "targetRangeDaysIn": "กำลังรักษาน้ำหนักของคุณให้มั่นคง",
-    "@targetRangeDaysIn": {
-        "description": "Shown after 'x days' while the trend has stayed in the target range for less than four weeks."
-    },
-    "targetRangeDaysInLong": "แล้วก็ยังคงรักษาน้ำหนักของคุณให้มั่นคงอยู่",
-    "@targetRangeDaysInLong": {
-        "description": "Shown after 'x weeks/months' while the trend has stayed in the target range for four weeks or more, praising the streak."
-    },
-    "targetRangeBackIn": "{unit} จนกว่าคุณจะถึงน้ำหนักเป้าหมาย",
-    "@targetRangeBackIn": {
-        "description": "Shown after the number of days/weeks while the trend heads back into the target range.",
-        "placeholders": {
-            "unit": {
-                "type": "String",
-                "example": "weeks"
-            }
-        }
-    },
-    "outsideTargetRange": "ไม่ได้อยู่ในน้ำหนักเป้าหมายของคุณ",
-    "@outsideTargetRange": {
-        "description": "Shown while the trend is outside the target range and not heading back."
-    },
     "inTargetRangeShort": "อยู่ในระยะ",
     "@inTargetRangeShort": {
         "description": "Short note that the trend is inside the target range."
-    },
-    "targetWeightIn": "ใน",
-    "@targetWeightIn": {
-        "description": "Follows the target weight, before the time left to reach it, e.g. '75 kg in' / '3 weeks'."
     },
     "days": "วัน",
     "dayUnit": "{count, plural, one{วัน} other{วัน}}",
@@ -663,10 +637,6 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "{weight} จนถึงน้ำหนักเป้าหมาย",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "maxStreak": "สถิติที่ยาวที่สุด",
     "@maxStreak": {
         "description": "The longest streak of measurements"
@@ -862,10 +832,6 @@
     "reminderNotificationBody": "คุณยังไม่ได้บันทึกน้ำหนักในวันนี้",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "แคลอรี่ดีฟิซิต",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
     },
     "diffFromTarget": "ความต่างจากเป้าหมาย",
     "@diffFromTarget": {

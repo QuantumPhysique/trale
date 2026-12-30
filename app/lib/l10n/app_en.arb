@@ -28,35 +28,9 @@
     "@targetRange": {
         "description": "Label of the target weight range of the maintain goal."
     },
-    "targetRangeDaysIn": "holding your weight steady",
-    "@targetRangeDaysIn": {
-        "description": "Shown after 'x days' while the trend has stayed in the target range for less than four weeks."
-    },
-    "targetRangeDaysInLong": "and still holding your weight steady",
-    "@targetRangeDaysInLong": {
-        "description": "Shown after 'x weeks/months' while the trend has stayed in the target range for four weeks or more, praising the streak."
-    },
-    "targetRangeBackIn": "{unit} until you're back at your target weight",
-    "@targetRangeBackIn": {
-        "description": "Shown after the number of days/weeks while the trend heads back into the target range.",
-        "placeholders": {
-            "unit": {
-                "type": "String",
-                "example": "weeks"
-            }
-        }
-    },
-    "outsideTargetRange": "not at your target weight",
-    "@outsideTargetRange": {
-        "description": "Shown while the trend is outside the target range and not heading back."
-    },
     "inTargetRangeShort": "in range",
     "@inTargetRangeShort": {
         "description": "Short note that the trend is inside the target range."
-    },
-    "targetWeightIn": "in",
-    "@targetWeightIn": {
-        "description": "Follows the target weight, before the time left to reach it, e.g. '75 kg in' / '3 weeks'."
     },
     "days": "days",
     "dayUnit": "{count, plural, one{day} other{days}}",
@@ -714,16 +688,6 @@
     "@targetWeightReached": {
         "description": "Message shown when the user reached their target weight."
     },
-    "targetWeightReachedIn": "left to reach {weight}",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...' and ends with the target weight and its unit.",
-        "placeholders": {
-            "weight": {
-                "type": "String",
-                "example": "81 kg"
-            }
-        }
-    },
     "maxStreak": "longest streak",
     "@maxStreak": {
         "description": "The longest streak of measurements"
@@ -973,10 +937,6 @@
     "reminderNotificationBody": "You haven't logged your weight today yet.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "calorie deficit",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
     },
     "diffFromTarget": "Diff. from target",
     "@diffFromTarget": {
@@ -1336,5 +1296,87 @@
                 "example": "Monthly trend"
             }
         }
+    },
+    "targetIn": "{weight} in",
+    "@targetIn": {
+        "description": "Name of a stat card, above the time left, as in '71 kg in' / '4' / 'months'. Must also read right without the number. Translate freely, e.g. 'Until {weight}', and add no case ending to {weight}.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "71 kg"
+            }
+        }
+    },
+    "targetHeld": "Holding {weight}",
+    "@targetHeld": {
+        "description": "Name of a stat card, above the time the weight has stayed at the target, as in 'Holding 71 kg' / '20' / 'days'",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "71 kg"
+            }
+        }
+    },
+    "noForecast": "no forecast",
+    "@noForecast": {
+        "description": "Shown in place of the time left to the target weight while the trend does not lead there"
+    },
+    "toTarget": "To target",
+    "@toTarget": {
+        "description": "Name of a stat card with the weight left to the target weight, as in 'To target' / '6.7' / 'kg'"
+    },
+    "behindPlan": "Behind plan",
+    "@behindPlan": {
+        "description": "Name of a stat card with the distance from the planned weight of the day, for a trend slower than the plan"
+    },
+    "aheadOfPlan": "Ahead of plan",
+    "@aheadOfPlan": {
+        "description": "Name of a stat card with the distance from the planned weight of the day, for a trend faster than the plan"
+    },
+    "progressTo": "to {weight}",
+    "@progressTo": {
+        "description": "Follows 'Progress' in smaller type and names the target weight",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "71 kg"
+            }
+        }
+    },
+    "calorieBalance": "Calorie balance",
+    "@calorieBalance": {
+        "description": "Name of the stat with the estimated calories eaten per day less those burnt, negative while losing weight"
+    },
+    "calorieBalanceShort": "Balance",
+    "@calorieBalanceShort": {
+        "description": "Calorie balance, as short as can be, above 'kcal / day'"
+    },
+    "fluctuation": "Fluctuation",
+    "@fluctuation": {
+        "description": "Name of a stat card with the typical difference of a measurement from the weight trend"
+    },
+    "lowestWeight": "Lowest",
+    "@lowestWeight": {
+        "description": "Name of a stat card with the lowest weight in the stats range"
+    },
+    "highestWeight": "Highest",
+    "@highestWeight": {
+        "description": "Name of a stat card with the highest weight in the stats range"
+    },
+    "allTimeLow": "All-time low",
+    "@allTimeLow": {
+        "description": "Name of a stat card with the lowest weight ever measured"
+    },
+    "allTimeHigh": "All-time high",
+    "@allTimeHigh": {
+        "description": "Name of a stat card with the highest weight ever measured"
+    },
+    "streak": "Streak",
+    "@streak": {
+        "description": "Name of a stat card with the days in a row with a measurement, up to today"
+    },
+    "tracked": "Tracked",
+    "@tracked": {
+        "description": "Name of a stat card with the time since the first measurement, as in 'Tracked' / '14' / 'months'"
     }
 }

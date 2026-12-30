@@ -865,11 +865,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      resolved-ref: c681670a65545a4dca749fbb010148da49428740
+      resolved-ref: b5e0bc730a175863855d70add0fb2808acecd2bf
       tag-pattern: "v{{version}}"
       url: "https://github.com/QuantumPhysique/quantumphysique.git"
     source: git
-    version: "0.10.0"
+    version: "0.11.0"
   quick_actions:
     dependency: "direct main"
     description:

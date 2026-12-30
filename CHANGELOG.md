@@ -21,6 +21,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - New stats: monthly trend, weekly trend relative to body weight, progress to the target weight, daily fluctuation, weekday pattern and longest gap
 - Clearer labels for the trend, the time to the target weight and the changes over the last days
 - Choose the layout and the stats of the cards above the chart in the new home screen settings
+- New look for the cards above the chart: the outline of a card shows the way to your target weight, numbers stand out and texts are no longer cut off
 - The chart fills the free space of the home screen, which scrolls on short screens
 - Refreshed fonts and buttons in the Material 3 Expressive style
 - Automatic smoothing strength for the AI model: calm while your weight holds, quicker while it changes or after you set a goal
@@ -34,6 +35,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the total change counting from the highest weight instead of the start of the range
 - Fixed the stats counting days outside your measurements, such as a minimum weight dated in the future
 - Fixed the target weight showing as not reached with only one measurement
+- Fixed the achievements showing the distance to your plan as the distance to your target weight
 - Fixed the app declaring internet and storage permissions it never uses
 - Fixed the forecast and the trend showing an earlier day as today when the stats range ended in the past
 - Fixed the measurements per week counting too few days

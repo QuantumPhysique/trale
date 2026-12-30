@@ -417,10 +417,6 @@
     "@change": {
         "description": "A short word describing a difference in numbers, i.e. the change of the weight"
     },
-    "targetWeightReachedIn": "Queda por alcanzar el peso objetivo",
-    "@targetWeightReachedIn": {
-        "description": "Message shown when the user has not reached its target weight. Here, the sentence starts with 'x days/weeks/ left...'"
-    },
     "maxStreak": "racha máxima",
     "@maxStreak": {
         "description": "The longest streak of measurements"
@@ -771,10 +767,6 @@
     "reminderNotificationBody": "Aún no has registrado tu peso hoy.",
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
-    },
-    "calorieDeficit": "déficit calórico",
-    "@calorieDeficit": {
-        "description": "Label for the calorie deficit stat"
     },
     "diffFromTarget": "Dif. del objetivo",
     "@diffFromTarget": {
