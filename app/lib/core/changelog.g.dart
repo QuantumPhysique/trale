@@ -28,6 +28,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Clearer settings: your profile, the chart and the units have their own pages, and the chart stays in view while you change it',
         'A gentle wave now animates the measurements in the chart; the spinning shapes have their own setting',
         'Scientific chart for the AI model: the trend as a line with the range your measurements are expected in',
+        'Choose the time range of the statistics with a tap, or pick its dates in a calendar',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed cards in the settings and dialogs looking darker than the page in dark mode',

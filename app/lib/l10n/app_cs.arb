@@ -476,10 +476,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "minulý rok",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "vlastní",
     "@custom": {
         "description": "Stats range: user-selected date range"

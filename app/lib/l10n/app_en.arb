@@ -89,10 +89,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "last year",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "custom",
     "@custom": {
         "description": "Stats range: user-selected date range"
@@ -942,25 +938,9 @@
     "@diffFromTarget": {
         "description": "Label for the difference from target weight stat"
     },
-    "statsRange": "Stats range",
+    "statsRange": "Time range",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "From",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "To",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Dates",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Long press a date to unset it. An unset start date means from the first measurement, an unset end date means until today.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Statistics basis",
     "@statsSourceTitle": {
@@ -970,7 +950,7 @@
     "@statsSourceExplanation": {
         "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
     },
-    "statsBasisHint": "Statistics are based on {sourceName}. You can change this in the settings under “{page}”.",
+    "statsBasisHint": "Source of the statistics: {sourceName}. You can change this in the settings under “{page}”.",
     "@statsBasisHint": {
         "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
         "placeholders": {
@@ -1410,5 +1390,9 @@
     "tracked": "Tracked",
     "@tracked": {
         "description": "Name of a stat card with the time since the first measurement, as in 'Tracked' / '14' / 'months'"
+    },
+    "smoothedValues": "smoothed values",
+    "@smoothedValues": {
+        "description": "Basis of the statistics: the weights of the trend line, as opposed to 'measurements'. Shown after 'Source of the statistics:' and as an option in the settings."
     }
 }

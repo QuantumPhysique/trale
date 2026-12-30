@@ -626,10 +626,6 @@
     "@weightForecast": {
         "description": "Header for the weight forecast card (today, +1 week, +1 month)"
     },
-    "lastYear": "depuis l'année dernière",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "all": "depuis le début",
     "@all": {
         "description": "Stats range: use all data"
@@ -776,18 +772,6 @@
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
     },
-    "from": "Du",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Au",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Dates",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
     "qp_defaultLangLabel": "Valeurs par défaut du système",
     "@qp_defaultLangLabel": {
         "description": "Label for the system-default language option"
@@ -851,10 +835,6 @@
     "qp_firstDayOfWeek": "Premier jour de la semaine",
     "@qp_firstDayOfWeek": {
         "description": "First day of week setting label"
-    },
-    "customDateHint": "Appuyez longuement sur une date pour la réinitialiser. Une date de début non définie correspond à la première mesure, une date de fin non définie correspond à aujourd'hui.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Base des statistiques",
     "@statsSourceTitle": {

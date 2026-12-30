@@ -154,9 +154,6 @@ class Preferences extends QPPreferences {
   /// Default show measurement hint banner.
   final bool defaultShowMeasurementHintBanner = true;
 
-  /// Default show stats hint banner.
-  final bool defaultShowStatsHintBanner = true;
-
   /// Default show GitHub star banner.
   final bool defaultShowGithubStarBanner = true;
 
@@ -278,9 +275,6 @@ class Preferences extends QPPreferences {
     }
     if (override || !prefs.containsKey('showMeasurementHintBanner')) {
       showMeasurementHintBanner = defaultShowMeasurementHintBanner;
-    }
-    if (override || !prefs.containsKey('showStatsHintBanner')) {
-      showStatsHintBanner = defaultShowStatsHintBanner;
     }
     if (override || !prefs.containsKey('showGithubStarBanner')) {
       showGithubStarBanner = defaultShowGithubStarBanner;

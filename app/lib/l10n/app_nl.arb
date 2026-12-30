@@ -458,10 +458,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "afgelopen jaar",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "aangepast",
     "@custom": {
         "description": "Stats range: user-selected date range"
@@ -775,22 +771,6 @@
     "statsRange": "Statistiekbereik",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Van",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Tot",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Datums",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Houd een datum ingedrukt om deze te wissen. Een niet-ingestelde startdatum betekent vanaf de eerste meting, een niet-ingestelde einddatum betekent tot vandaag.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Statistiekbasis",
     "@statsSourceTitle": {

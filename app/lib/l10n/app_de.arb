@@ -485,7 +485,7 @@
     "@weightForecast": {
         "description": "Header for the weight forecast card (today, +1 week, +1 month)"
     },
-    "all": "Gesamter Zeitraum",
+    "all": "Gesamt",
     "@all": {
         "description": "Stats range: use all data"
     },
@@ -493,15 +493,11 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "Vergangenes Jahr",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "Eigener Zeitraum",
     "@custom": {
         "description": "Stats range: user-selected date range"
     },
-    "allTimeStats": "Gesamtstatistik",
+    "allTimeStats": "Insgesamt",
     "@allTimeStats": {
         "description": "Header for all-time statistics section"
     },
@@ -640,25 +636,9 @@
     "@diffFromTarget": {
         "description": "Label for the difference from target weight stat"
     },
-    "statsRange": "Statistikzeitraum",
+    "statsRange": "Zeitraum",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Von",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Bis",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Zeitraum",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Halte ein Datum lange gedrückt, um es abzuwählen. Ein abgewähltes Startdatum lässt die Statistik vom frühesten Messwert an beginnen. Ein abgewähltes Enddatum lässt sie bis heute laufen.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Datenbasis der Statistik",
     "@statsSourceTitle": {
@@ -668,7 +648,7 @@
     "@statsSourceExplanation": {
         "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
     },
-    "statsBasisHint": "Statistiken basieren auf {sourceName}. Du kannst das in den Einstellungen unter „{page}“ ändern.",
+    "statsBasisHint": "Grundlage der Statistiken: {sourceName}. Du kannst das in den Einstellungen unter „{page}“ ändern.",
     "@statsBasisHint": {
         "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
         "placeholders": {
@@ -991,5 +971,6 @@
     "allTimeLow": "Allzeittief",
     "allTimeHigh": "Allzeithoch",
     "streak": "Serie",
-    "tracked": "Erfasst"
+    "tracked": "Erfasst",
+    "smoothedValues": "geglättete Werte"
 }

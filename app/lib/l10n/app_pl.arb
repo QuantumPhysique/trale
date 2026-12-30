@@ -458,10 +458,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "ostatni rok",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "niestandardowy",
     "@custom": {
         "description": "Stats range: user-selected date range"
@@ -775,22 +771,6 @@
     "statsRange": "Zakres statystyk",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Od",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Do",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Daty",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Naciśnij i przytrzymaj datę, aby ją wyczyścić. Nieustawiona data początkowa oznacza od pierwszego pomiaru, nieustawiona data końcowa oznacza do dzisiaj.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Podstawa statystyk",
     "@statsSourceTitle": {

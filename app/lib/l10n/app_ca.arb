@@ -244,10 +244,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "any anterior",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "personalitza",
     "@custom": {
         "description": "Stats range: user-selected date range"

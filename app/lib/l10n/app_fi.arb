@@ -370,10 +370,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "viime vuosi",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "mukautettu",
     "@custom": {
         "description": "Stats range: user-selected date range"
@@ -775,22 +771,6 @@
     "statsRange": "Tilastojen aikaväli",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Päivästä",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Päivään",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Päivämäärät",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Nollaa päivämäärä painamalla pitkään. Nollattu aloituspäivämäärä tarkoittaa ensimmäisestä mittauksesta, nollattu loppumispäivämäärä tarkoittaa tähän päivään.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Tilastojen perusta",
     "@statsSourceTitle": {
