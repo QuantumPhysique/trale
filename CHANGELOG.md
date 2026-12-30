@@ -37,6 +37,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The chart now draws your trend as a line and its forecast dotted, and shows where your target weight is even when it is out of view
 - Zoom the chart with two fingers and tap a day to see its weight; the chart now follows your finger when you swipe
 - A warmer welcome: until your first measurement, every page lets you enter your weight or import your data
+- The list of measurements shows the weekday and the change since the last measurement, and its filter starts with the newest month
 - Screen readers now sum up the chart instead of reading out its axes
 
 ### Bugfix 🐛:
@@ -57,6 +58,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed dates below the chart that were cut off or ran into each other
 - Fixed the settings closing when an import is cancelled
 - Fixed the labels of the chart staying small with a larger font size of the system
+- Fixed the list of measurements cutting off dates with a large font size
 - Fixed the range around the weight you maintain hiding behind the trend in the chart
 - Fixed buttons, switches and choices without a name for screen readers
 - Fixed signs behind their numbers and cards in the wrong order in Arabic

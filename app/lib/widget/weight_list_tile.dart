@@ -1,11 +1,15 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
-import 'package:trale/core/measurement_formatter.dart';
+import 'package:trale/core/trale_notifier.dart';
+import 'package:trale/core/units.dart';
 import 'package:trale/widget/add_weight_dialog.dart';
+import 'package:trale/widget/stats_widgets.dart';
 
 /// A grouped list tile showing a single weight measurement that reveals
 /// edit and delete buttons on long press.
@@ -18,10 +22,13 @@ import 'package:trale/widget/add_weight_dialog.dart';
 @immutable
 class WeightListTile extends StatefulWidget {
   /// Creates a [WeightListTile].
-  const WeightListTile({super.key, required this.measurement});
+  const WeightListTile({super.key, required this.measurement, this.change});
 
   /// The measurement to display.
   final SortedMeasurement measurement;
+
+  /// Change of the weight since the measurement before, in kg.
+  final double? change;
 
   /// Collapses the currently revealed tile, if any.
   ///
@@ -39,7 +46,7 @@ class _WeightListTileState extends State<WeightListTile>
   static const double _kButtonWidth = 56.0;
 
   /// Total width of the revealed action area (delete + gap + edit).
-  static const double _kRevealWidth = 2 * _kButtonWidth + QPLayout.space;
+  static const double _kRevealWidth = 2 * _kButtonWidth + QPLayout.smallPadding;
 
   // M3 Expressive spring used for the reveal/collapse animation.
   static const Cubic _kExpressive = Cubic(0.39, 1.21, 0.22, 1.0);
@@ -58,6 +65,9 @@ class _WeightListTileState extends State<WeightListTile>
   bool _listeningToScroll = false;
 
   final MeasurementDatabase database = MeasurementDatabase();
+
+  // Keeps the tile's ink while it moves beside the buttons.
+  final GlobalKey _tileKey = GlobalKey();
 
   bool get _revealed => _ctrl.value > 0.5;
 
@@ -184,88 +194,220 @@ class _WeightListTileState extends State<WeightListTile>
   @override
   Widget build(BuildContext context) {
     final ColorScheme cs = Theme.of(context).colorScheme;
-    final MeasurementFormatter formatter = MeasurementFormatter.fromContext(
-      context,
+
+    Widget tile({Key? key, required bool isOneLine}) => Material(
+      key: key,
+      type: MaterialType.transparency,
+      child: _MeasurementTile(
+        measurement: widget.measurement.measurement,
+        change: widget.change,
+        isOneLine: isOneLine,
+        onTap: () {
+          if (_revealed) {
+            _reverse();
+          }
+        },
+        onLongPress: _toggle,
+      ),
     );
-    final String? note = widget.measurement.measurement.note;
-    final TextTheme textTheme = Theme.of(context).textTheme.monospace;
 
     return AnimatedBuilder(
       animation: _reveal,
-      builder: (BuildContext context, Widget? child) {
+      builder: (BuildContext context, _) {
         final double t = _reveal.value.clamp(0.0, 1.0);
-        return IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              // The tile shrinks to make room, keeping its content visible.
-              Expanded(child: child!),
-              SizedBox(width: QPLayout.space * t),
-              // The action buttons are revealed from the right like a
-              // curtain.
-              SizedBox(
-                width: _kRevealWidth * t,
-                child: ClipRect(
-                  child: OverflowBox(
-                    alignment: Alignment.centerRight,
-                    minWidth: _kRevealWidth,
-                    maxWidth: _kRevealWidth,
-                    child: SizedBox(
-                      width: _kRevealWidth,
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: _ActionButton(
-                              icon: PhosphorIconsFill.trash,
-                              label: context.l10n.delete,
-                              onTap: _delete,
-                              color: cs.tertiaryContainer,
-                              iconColor: cs.onTertiaryContainer,
-                            ),
+        if (t == 0) {
+          return tile(key: _tileKey, isOneLine: false);
+        }
+        final Widget row = Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            // The tile shrinks to make room, keeping its content visible.
+            Expanded(child: tile(key: _tileKey, isOneLine: true)),
+            SizedBox(width: QPLayout.smallPadding * t),
+            // The action buttons are revealed from the right like a
+            // curtain.
+            SizedBox(
+              width: _kRevealWidth * t,
+              child: ClipRect(
+                child: OverflowBox(
+                  alignment: AlignmentDirectional.centerEnd,
+                  minWidth: _kRevealWidth,
+                  maxWidth: _kRevealWidth,
+                  child: SizedBox(
+                    width: _kRevealWidth,
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: _ActionButton(
+                            icon: PhosphorIconsFill.trash,
+                            label: context.l10n.delete,
+                            onTap: _delete,
+                            color: cs.errorContainer,
+                            iconColor: cs.onErrorContainer,
                           ),
-                          const SizedBox(width: QPLayout.space),
-                          Expanded(
-                            child: _ActionButton(
-                              icon: PhosphorIconsFill.pencilSimple,
-                              label: context.l10n.edit,
-                              onTap: _edit,
-                              color: cs.secondaryContainer,
-                              iconColor: cs.onSecondaryContainer,
-                            ),
+                        ),
+                        const SizedBox(width: QPLayout.smallPadding),
+                        Expanded(
+                          child: _ActionButton(
+                            icon: PhosphorIconsFill.pencilSimple,
+                            label: context.l10n.edit,
+                            onTap: _edit,
+                            color: cs.secondaryContainer,
+                            iconColor: cs.onSecondaryContainer,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
+        );
+        return Stack(
+          children: <Widget>[
+            // Holds the height of the closed tile, however its text would
+            // wrap beside the buttons.
+            Visibility(
+              visible: false,
+              maintainSize: true,
+              maintainAnimation: true,
+              maintainState: true,
+              child: tile(isOneLine: false),
+            ),
+            Positioned.fill(child: row),
+          ],
         );
       },
-      child: Material(
-        type: MaterialType.transparency,
-        child: QPGroupedListTile(
-          title: Text(
-            '${formatter.dayToString(widget.measurement.measurement)} '
-            '${formatter.timeToString(widget.measurement.measurement)}',
-            style: textTheme.bodyLarge,
+    );
+  }
+}
+
+/// Width of the day of the month, room for two digits.
+const double _dayWidth = 32;
+
+/// The day, time and weight of a [measurement], with its whole note unless
+/// [isOneLine].
+class _MeasurementTile extends StatelessWidget {
+  const _MeasurementTile({
+    required this.measurement,
+    required this.change,
+    required this.isOneLine,
+    required this.onTap,
+    required this.onLongPress,
+  });
+
+  final Measurement measurement;
+  final double? change;
+  final bool isOneLine;
+  final VoidCallback onTap;
+  final VoidCallback onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme colorScheme = theme.colorScheme;
+    final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
+    final String locale = Localizations.localeOf(context).toString();
+    final TextStyle detailStyle = theme.textTheme.bodySmall!.copyWith(
+      color: colorScheme.onSurfaceVariant,
+      fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+    );
+    final String time = TimeOfDay.fromDateTime(
+      measurement.date,
+    ).format(context);
+
+    final bool largeText = hasLargeText(context);
+    final DateFormat weekdayFormat = largeText
+        ? DateFormat.E(locale)
+        : DateFormat.EEEE(locale);
+    final String? note = measurement.note;
+
+    Widget text(String text, TextStyle style) => Text(
+      text,
+      style: style,
+      maxLines: isOneLine ? 1 : null,
+      overflow: isOneLine ? TextOverflow.ellipsis : null,
+    );
+
+    final Widget weight = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: <Widget>[
+        Text(
+          notifier.unit.measurementToString(
+            measurement,
+            notifier.unitPrecision,
           ),
-          subtitle: note == null
-              ? null
-              : Text(note, style: textTheme.bodySmall),
-          trailing: Text(
-            formatter.weightToString(widget.measurement.measurement),
-            style: textTheme.bodyLarge,
+          style: theme.textTheme.titleMedium!.copyWith(
+            color: colorScheme.onSurface,
+            fontWeight: FontWeight.bold,
+            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
           ),
-          onTap: () {
-            if (_revealed) {
-              _reverse();
-            }
-          },
-          onLongPress: _toggle,
         ),
-      ),
+        if (change != null)
+          Text(statChange(context, change), style: detailStyle),
+      ],
+    );
+
+    final Widget row = Row(
+      spacing: QPLayout.padding,
+      children: <Widget>[
+        SizedBox(
+          width: MediaQuery.textScalerOf(context).scale(_dayWidth),
+          child: Text(
+            '${measurement.date.day}',
+            style: theme.textTheme.sporty.headlineSmall!.copyWith(
+              color: colorScheme.primary,
+            ),
+            textAlign: TextAlign.center,
+            maxLines: 1,
+          ),
+        ),
+        // Beside the buttons, large text leaves no room for the weekday.
+        if (largeText && isOneLine)
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerEnd,
+              child: weight,
+            ),
+          )
+        else ...<Widget>[
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                text(
+                  weekdayFormat.format(measurement.date).inCaps,
+                  theme.textTheme.bodyLarge!,
+                ),
+                text(
+                  <String>[time, if (!largeText) ?note].join(' · '),
+                  detailStyle,
+                ),
+              ],
+            ),
+          ),
+          weight,
+        ],
+      ],
+    );
+
+    // All in the title, as the tile ignores the height of the other slots.
+    return QPGroupedListTile(
+      onTap: onTap,
+      onLongPress: onLongPress,
+      title: note != null && largeText && !isOneLine
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                row,
+                Text(note, style: detailStyle),
+              ],
+            )
+          : row,
     );
   }
 }
