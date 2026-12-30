@@ -332,10 +332,6 @@
     "@addUserName": {
         "description": "How shall we call you?"
     },
-    "intro2": "para começar",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "intro3": "Hoje é um bom dia para começar com sua primeira medição!",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"
@@ -435,10 +431,6 @@
     "addTargetWeight": "Adicionar meta de peso",
     "@addTargetWeight": {
         "description": "Press to add a target weight."
-    },
-    "intro1": "Pressionar",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
     },
     "min": "min.",
     "@min": {

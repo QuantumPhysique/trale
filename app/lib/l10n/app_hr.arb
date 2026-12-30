@@ -198,14 +198,6 @@
     "@addTargetWeight": {
         "description": "Press to add a target weight."
     },
-    "intro1": "Pritisnite",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "da biste započeli",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "faq_a2": "Naravno! Samo pritisnite ikonu ispod.",
     "@faq_a2": {
         "description": "Yes for sure! Simple press the icon below."

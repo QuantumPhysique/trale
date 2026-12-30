@@ -9,7 +9,7 @@ import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/trale_notifier.dart';
-import 'package:trale/widget/empty_chart.dart';
+import 'package:trale/widget/empty_diary.dart';
 import 'package:trale/widget/home_stats.dart';
 import 'package:trale/widget/io_widgets.dart';
 import 'package:trale/widget/linechart.dart';
@@ -173,7 +173,7 @@ class _OverviewScreen extends State<OverviewScreen>
 
       return measurements.isNotEmpty
           ? overviewScreen(context)
-          : defaultEmptyChart(context: context, overviewScreen: true);
+          : EmptyDiary(title: context.l10n.welcome);
     }
 
     return QPAnimationReplayScope(

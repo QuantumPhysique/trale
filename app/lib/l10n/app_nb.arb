@@ -148,10 +148,6 @@
     "@addTargetWeight": {
         "description": "Press to add a target weight."
     },
-    "intro1": "Trykk",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
     "reset": "Tilbakestill program",
     "@reset": {
         "description": "Factory reset app."
@@ -309,10 +305,6 @@
     "faq_q2": "Kan jeg se oppstartsinstruksen igjen?",
     "@faq_q2": {
         "description": "Can I see once again the intro/onboarding screen?"
-    },
-    "intro2": "Oppstartsinstruks",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "addUserName": "Hva skal vi kalle deg?",
     "@addUserName": {

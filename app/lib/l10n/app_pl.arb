@@ -228,14 +228,6 @@
     "@addTargetWeight": {
         "description": "Press to add a target weight."
     },
-    "intro1": "Kliknij",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "aby zacząć",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "intro3": "Dzisiaj jest dobry dzień na Twój pierwszy pomiar!",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"

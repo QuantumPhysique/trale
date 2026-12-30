@@ -234,10 +234,6 @@
     "@addTargetWeight": {
         "description": "Press to add a target weight."
     },
-    "intro2": "alustamiseks",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "faq_q1": "Funktsionaalsus X on puudu. Millal te selle lisate?",
     "@faq_q1": {
         "description": "The feature/function X is missing. When will it be implemented?"
@@ -357,10 +353,6 @@
     "targetWeightMotivation": "Kaalueesmärgi lisamine on väga oluline ja on sammuke õiges suunas. Kui sul eesmärk on teada, siis on sul lihtsam astuda järgmisi samme selle saavutamiseks.",
     "@targetWeightMotivation": {
         "description": "Explanation to clarify the importance of a target weight."
-    },
-    "intro1": "Vajuta",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
     },
     "never": "mitte kunagi",
     "@never": {

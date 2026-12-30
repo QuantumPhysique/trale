@@ -36,6 +36,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Your current weight now shows above the chart, and with a target date how far you are from your plan
 - The chart now draws your trend as a line and its forecast dotted, and shows where your target weight is even when it is out of view
 - Zoom the chart with two fingers and tap a day to see its weight; the chart now follows your finger when you swipe
+- A warmer welcome: until your first measurement, every page lets you enter your weight or import your data
 - Screen readers now sum up the chart instead of reading out its axes
 
 ### Bugfix 🐛:

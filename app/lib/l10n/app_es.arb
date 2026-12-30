@@ -79,10 +79,6 @@
     "@startApp": {
         "description": "Press to start the app."
     },
-    "intro2": "para comenzar",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "faq_q1": "Echo en falta una característica o función. ¿Cuándo se implementará?",
     "@faq_q1": {
         "description": "The feature/function X is missing. When will it be implemented?"
@@ -300,10 +296,6 @@
     "targetWeightShort": "Objetivo",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
-    },
-    "intro1": "Presionar",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
     },
     "faqtext": "Aquí puedes encontrar respuestas a algunas de las preguntas más frecuentes. Si tienes cualquier otra pregunta no dudes en abrir una incidencia en nuestro repositorio de GitHub.",
     "@faqtext": {
