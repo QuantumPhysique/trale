@@ -58,6 +58,9 @@ const double _phoneWidth = 291;
 /// Corner radius of a phone.
 const double _phoneRadius = 40;
 
+/// Colour behind everything.
+const Color _paper = Color(0xFFFFE6E7);
+
 /// Colour of the headlines.
 const Color _ink = Color(0xFF001C2B);
 
@@ -68,14 +71,77 @@ final ThemeData _theme = QPTheme(
   schemeVariant: DynamicSchemeVariant.expressive,
 ).themeData;
 
-/// A line of a headline: its baseline and its text, which ends in bold.
-typedef _Line = ({double y, String plain, String bold});
+/// A small shape in a heap: its centre, its size, its colours and how far it is
+/// turned.
+typedef _SmallShape = (
+  RoundedPolygon shape,
+  Offset at,
+  double size,
+  _Tone tone,
+  double angle,
+  IconData? icon,
+);
+
+/// Colour of a small shape and of the icon on it.
+enum _Tone {
+  peach,
+  lime,
+  blue,
+  teal,
+  brown;
+
+  Color get fill => switch (this) {
+    peach => _theme.colorScheme.secondaryContainer,
+    lime => _theme.colorScheme.tertiaryContainer,
+    blue => _theme.colorScheme.primaryContainer,
+    teal => _theme.colorScheme.primary,
+    brown => _theme.colorScheme.secondary,
+  };
+
+  Color get icon => switch (this) {
+    peach => _shade(_theme.colorScheme.secondary),
+    lime => _shade(_theme.colorScheme.tertiary),
+    blue => _shade(_theme.colorScheme.primary),
+    teal => _theme.colorScheme.onPrimary,
+    brown => _theme.colorScheme.onSecondary,
+  };
+
+  Color _shade(Color ink) => Color.lerp(fill, ink, 0.4)!;
+}
+
+/// Lays out small shapes. Where they lie comes from a simulation that threw
+/// them into a glass and closed every gap to the same 4 px.
+List<Widget> _scatter(List<_SmallShape> shapes) => <Widget>[
+  for (final (
+        RoundedPolygon shape,
+        Offset at,
+        double size,
+        _Tone tone,
+        double angle,
+        IconData? icon,
+      )
+      in shapes)
+    _Shape(
+      shape,
+      at: at,
+      size: size,
+      color: tone.fill,
+      angle: angle,
+      icon: icon,
+      iconColor: tone.icon,
+    ),
+];
+
+/// Colour of the quietest shapes.
+final Color _peach = _theme.colorScheme.secondaryContainer;
+
+/// A line of a headline: its baseline and its text, with *emphasis*.
+typedef _Line = ({double y, String text});
 
 /// What a page reads, by language of the listing.
 typedef _Texts = ({
   List<_Line> trend,
   String cake,
-  String onTrack,
   List<String> privacy,
   List<_Line> target,
   List<_Line> diary,
@@ -87,32 +153,23 @@ typedef _Texts = ({
   List<_Line> looks,
   List<_Line> more,
   List<String> settings,
-  List<String> thanks,
   String diaryName,
-  String roomForCake,
 });
 
 const Map<String, _Texts> _texts = <String, _Texts>{
   'en-US': (
     trend: <_Line>[
-      (y: 67, plain: '', bold: 'State-of-the-art'),
-      (y: 97, plain: 'weight prediction', bold: ''),
+      (y: 67, text: '*State-of-the-art*'),
+      (y: 97, text: 'weight prediction'),
     ],
-    cake: 'birthday cake',
-    onTrack: 'still on track',
+    cake: 'just cake!',
     privacy: <String>['Ads', 'Tracking', 'Privacy'],
-    target: <_Line>[
-      (y: 59, plain: 'Reach', bold: ''),
-      (y: 99, plain: '', bold: 'your goal'),
-    ],
-    diary: <_Line>[
-      (y: 59, plain: 'More than', bold: ''),
-      (y: 97, plain: 'just ', bold: 'numbers'),
-    ],
+    target: <_Line>[(y: 59, text: 'Reach'), (y: 99, text: '*your goal*')],
+    diary: <_Line>[(y: 59, text: 'More than'), (y: 97, text: 'just *numbers*')],
     worthIt: 'worth it!',
     goals: <_Line>[
-      (y: 59, plain: 'Lose, gain', bold: ''),
-      (y: 97, plain: 'or ', bold: 'maintain'),
+      (y: 59, text: '*Lose*, *gain*'),
+      (y: 97, text: 'or *maintain*'),
     ],
     goalNames: <String>[
       'a little\nlighter',
@@ -120,37 +177,28 @@ const Map<String, _Texts> _texts = <String, _Texts>{
       'just\nright',
     ],
     model: <_Line>[
-      (y: 59, plain: 'Learns from you,', bold: ''),
-      (y: 97, plain: 'stays on ', bold: 'your phone'),
+      (y: 59, text: 'Learns from you,'),
+      (y: 97, text: 'stays on *your phone*'),
     ],
     noCloud: 'no cloud needed',
-    looks: <_Line>[(y: 62, plain: 'Tailored to ', bold: 'your taste')],
-    more: <_Line>[(y: 82, plain: '', bold: 'Uniquely yours')],
+    looks: <_Line>[(y: 62, text: 'Tailored to *your taste*')],
+    more: <_Line>[(y: 82, text: '*Uniquely yours*')],
     settings: <String>['Language', 'Unit', 'Date settings'],
-    thanks: <String>['Made with love', 'by two devs', 'in their free time'],
     diaryName: 'body weight diary',
-    roomForCake: 'with room for cake',
   ),
   'de': (
     trend: <_Line>[
-      (y: 67, plain: '', bold: 'State-of-the-art'),
-      (y: 97, plain: 'Gewichtsvorhersage', bold: ''),
+      (y: 67, text: '*State-of-the-art*'),
+      (y: 97, text: 'Gewichtsvorhersage'),
     ],
-    cake: 'Geburtstagskuchen',
-    onTrack: 'weiter auf Kurs',
+    cake: 'nur Kuchen!',
     privacy: <String>['Werbung', 'Tracking', 'Privatsphäre'],
-    target: <_Line>[
-      (y: 59, plain: 'Erreiche dein', bold: ''),
-      (y: 99, plain: '', bold: 'Ziel'),
-    ],
-    diary: <_Line>[
-      (y: 59, plain: 'Mehr als', bold: ''),
-      (y: 97, plain: 'nur ', bold: 'Zahlen'),
-    ],
+    target: <_Line>[(y: 59, text: 'Erreiche dein'), (y: 99, text: '*Ziel*')],
+    diary: <_Line>[(y: 59, text: 'Mehr als'), (y: 97, text: 'nur *Zahlen*')],
     worthIt: 'war’s wert!',
     goals: <_Line>[
-      (y: 59, plain: 'Abnehmen, zunehmen', bold: ''),
-      (y: 97, plain: 'oder ', bold: 'halten'),
+      (y: 59, text: '*Abnehmen*, *zunehmen*'),
+      (y: 97, text: 'oder *halten*'),
     ],
     goalNames: <String>[
       'ein bisschen\nleichter',
@@ -158,34 +206,23 @@ const Map<String, _Texts> _texts = <String, _Texts>{
       'genau\nrichtig',
     ],
     model: <_Line>[
-      (y: 59, plain: 'Lernt von dir,', bold: ''),
-      (y: 97, plain: 'bleibt ', bold: 'bei dir'),
+      (y: 59, text: 'Lernt von dir,'),
+      (y: 97, text: 'bleibt *bei dir*'),
     ],
     noCloud: 'ganz ohne Cloud',
     looks: <_Line>[
-      (y: 44, plain: '', bold: 'Ganz nach deinem'),
-      (y: 75, plain: '', bold: 'Geschmack'),
+      (y: 44, text: '*Ganz nach deinem*'),
+      (y: 75, text: '*Geschmack*'),
     ],
-    more: <_Line>[(y: 82, plain: '', bold: 'Und vieles mehr')],
+    more: <_Line>[(y: 82, text: '*Und vieles mehr*')],
     settings: <String>['Sprache', 'Einheit', 'Datum'],
-    thanks: <String>[
-      'Mit Liebe gemacht',
-      'von zwei Entwicklern',
-      'in ihrer Freizeit',
-    ],
     diaryName: 'Gewichtstagebuch',
-    roomForCake: 'mit Platz für Kuchen',
   ),
 };
 
 /// Everything the pages of one language are made of.
 class _Sources {
-  const _Sources({
-    required this.texts,
-    required this.shots,
-    required this.art,
-    required this.logo,
-  });
+  const _Sources({required this.texts, required this.shots, required this.art});
 
   final _Texts texts;
 
@@ -194,8 +231,6 @@ class _Sources {
 
   /// The artwork by name.
   final Map<String, ui.Picture> art;
-
-  final PictureInfo logo;
 }
 
 /// Loads the fonts of the app, which tests replace by blocks, and those of the
@@ -214,12 +249,10 @@ Future<void> _loadFonts() async {
     }
     await loader.load();
   }
-  for (final String family in <String>['RobotoSerif', 'Caveat']) {
-    final Uint8List font = File('$_artDir/$family-Bold.ttf').readAsBytesSync();
-    await (FontLoader(
-      family,
-    )..addFont(Future<ByteData>.value(ByteData.sublistView(font)))).load();
-  }
+  final Uint8List hand = File('$_artDir/Caveat-Bold.ttf').readAsBytesSync();
+  await (FontLoader(
+    'Caveat',
+  )..addFont(Future<ByteData>.value(ByteData.sublistView(hand)))).load();
 }
 
 Future<_Sources> _loadSources(String language) async {
@@ -235,42 +268,28 @@ Future<_Sources> _loadSources(String language) async {
   }
   final Map<String, ui.Picture> art = <String, ui.Picture>{};
   for (final String name in <String>[
-    'shapes',
     'confetti',
     'languages',
     'units',
     'dates',
-    'feature',
-    'header',
-    'postmark',
   ]) {
     art[name] = (await vg.loadPicture(
       SvgStringLoader(File('$_artDir/$name.svg').readAsStringSync()),
       null,
     )).picture;
   }
-  return _Sources(
-    texts: _texts[language]!,
-    shots: shots,
-    art: art,
-    logo: await vg.loadPicture(
-      const SvgAssetLoader('assets/trale_icon.svg'),
-      null,
-    ),
-  );
+  return _Sources(texts: _texts[language]!, shots: shots, art: art);
 }
 
-/// Draws a [picture] of the artwork, moved to the left by [skip].
+/// Draws a [picture] of the artwork.
 class _ArtPainter extends CustomPainter {
-  const _ArtPainter(this.picture, {this.skip = 0});
+  const _ArtPainter(this.picture);
 
   final ui.Picture picture;
-  final double skip;
 
   @override
   void paint(Canvas canvas, Size size) => canvas
     ..clipRect(Offset.zero & size)
-    ..translate(-skip, 0)
     ..drawPicture(picture);
 
   @override
@@ -415,6 +434,201 @@ class _CutOut extends StatelessWidget {
   );
 }
 
+/// A shape of Material 3 Expressive around [at], turned by [angle] degrees,
+/// with an [icon] on it.
+class _Shape extends StatelessWidget {
+  const _Shape(
+    this.shape, {
+    required this.at,
+    required this.size,
+    required this.color,
+    this.angle = 0,
+    this.icon,
+    this.iconColor,
+  });
+
+  final RoundedPolygon shape;
+  final Offset at;
+  final double size;
+  final Color color;
+  final double angle;
+  final IconData? icon;
+  final Color? iconColor;
+
+  @override
+  Widget build(BuildContext context) => Positioned.fromRect(
+    rect: Rect.fromCircle(center: at, radius: size / 2),
+    child: Transform.rotate(
+      angle: angle * pi / 180,
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          color: color,
+          shape: MaterialShapeBorder(shape: shape),
+        ),
+        child: icon == null
+            ? null
+            : Icon(icon, size: size * 0.46, color: iconColor),
+      ),
+    ),
+  );
+}
+
+/// The shapes behind the pages, which run on from one page to the next, moved
+/// to the left by [skip].
+List<Widget> _backdrop({required double skip}) {
+  final ColorScheme colors = _theme.colorScheme;
+  return <Widget>[
+    for (final (
+          RoundedPolygon shape,
+          Offset at,
+          double size,
+          Color color,
+          double angle,
+        )
+        in <(RoundedPolygon, Offset, double, Color, double)>[
+          (MaterialShapes.sunny, const Offset(6, 560), 128, _peach, 8),
+          (
+            MaterialShapes.softBurst,
+            const Offset(362, 150),
+            124,
+            colors.tertiaryContainer,
+            10,
+          ),
+          (MaterialShapes.clover4Leaf, const Offset(716, 22), 96, _peach, 20),
+          (
+            MaterialShapes.cookie7Sided,
+            const Offset(722, 292),
+            136,
+            colors.primaryContainer,
+            12,
+          ),
+          (
+            MaterialShapes.cookie4Sided,
+            const Offset(728, 540),
+            120,
+            _peach,
+            24,
+          ),
+          (
+            MaterialShapes.gem,
+            const Offset(1106, 128),
+            112,
+            colors.tertiaryContainer,
+            -14,
+          ),
+          (MaterialShapes.sunny, const Offset(1108, 560), 120, _peach, 0),
+          (
+            MaterialShapes.cookie12Sided,
+            const Offset(1484, 152),
+            128,
+            colors.primaryContainer,
+            0,
+          ),
+          (
+            MaterialShapes.pentagon,
+            const Offset(1482, 470),
+            130,
+            colors.tertiaryContainer,
+            18,
+          ),
+          (
+            MaterialShapes.clover8Leaf,
+            const Offset(1850, 262),
+            112,
+            colors.primaryContainer,
+            0,
+          ),
+          (
+            MaterialShapes.cookie6Sided,
+            const Offset(1846, 540),
+            136,
+            colors.tertiaryContainer,
+            10,
+          ),
+          (MaterialShapes.cookie9Sided, const Offset(2230, 44), 128, _peach, 0),
+          (
+            MaterialShapes.ghostish,
+            const Offset(2226, 300),
+            118,
+            colors.primaryContainer,
+            -24,
+          ),
+          (
+            MaterialShapes.softBurst,
+            const Offset(2594, 18),
+            124,
+            colors.tertiaryContainer,
+            0,
+          ),
+          (MaterialShapes.sunny, const Offset(2598, 330), 116, _peach, 10),
+          (
+            MaterialShapes.cookie7Sided,
+            const Offset(2602, 560),
+            136,
+            colors.primaryContainer,
+            0,
+          ),
+          (
+            MaterialShapes.triangle,
+            const Offset(2946, 44),
+            88,
+            colors.primaryContainer,
+            30,
+          ),
+          (
+            MaterialShapes.clover4Leaf,
+            const Offset(2944, 260),
+            110,
+            _peach,
+            16,
+          ),
+        ])
+      _Shape(
+        shape,
+        at: at.translate(-skip, 0),
+        size: size,
+        color: color,
+        angle: angle,
+      ),
+  ];
+}
+
+/// The red pen, for the day with cake only.
+const Color _red = Color(0xFFF0654A);
+
+/// Draws a ring as a pen does, its end past its start.
+class _RingPainter extends CustomPainter {
+  const _RingPainter({this.width = 3});
+
+  final double width;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Path ring = Path();
+    for (int i = 0; i <= 80; i++) {
+      final double turn = -2.2 + 2 * pi * 1.09 * i / 80;
+      final double reach = 0.5 + 0.045 * i / 80 + 0.012 * sin(3 * turn);
+      final Offset at = Offset(
+        size.width * (0.5 + reach * cos(turn)),
+        size.height * (0.5 + reach * sin(turn) * 0.95),
+      );
+      i == 0 ? ring.moveTo(at.dx, at.dy) : ring.lineTo(at.dx, at.dy);
+    }
+    canvas.drawPath(
+      ring,
+      Paint()
+        ..color = _red
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = width
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter oldDelegate) => false;
+}
+
 /// The lines of a headline, each centred on its baseline.
 class _Headline extends StatelessWidget {
   const _Headline(this.lines);
@@ -436,9 +650,10 @@ class _Headline extends StatelessWidget {
               width: double.infinity,
               child: Text.rich(
                 TextSpan(
-                  text: line.plain,
                   children: <InlineSpan>[
-                    TextSpan(text: line.bold, style: _serif),
+                    for (final (int i, String text)
+                        in line.text.split('*').indexed)
+                      TextSpan(text: text, style: i.isOdd ? _sporty : null),
                   ],
                 ),
                 style: _plain,
@@ -462,10 +677,9 @@ final TextStyle _hand = TextStyle(
   letterSpacing: 0,
 );
 
-const TextStyle _serif = TextStyle(
-  fontFamily: 'RobotoSerif',
-  fontSize: 28,
+final TextStyle _sporty = _theme.textTheme.sporty.displayLarge!.copyWith(
   color: _ink,
+  fontSize: 33,
   letterSpacing: 0,
 );
 
@@ -585,7 +799,7 @@ class _Shares extends StatelessWidget {
                   textAlign: share ? TextAlign.end : TextAlign.start,
                   softWrap: false,
                   style: switch ((i == 2, share)) {
-                    (true, false) => _serif,
+                    (true, false) => _sporty,
                     (final bool all, true) => _plain.copyWith(
                       fontFamily: 'packages/quantumphysique/RobotoMono',
                       fontVariations: <ui.FontVariation>[
@@ -604,108 +818,6 @@ class _Shares extends StatelessWidget {
           ),
     ],
   );
-}
-
-/// A postcard from the makers, stamped with the logo of the app.
-class _Postcard extends StatelessWidget {
-  const _Postcard(this.lines, {required this.logo});
-
-  final List<String> lines;
-  final PictureInfo logo;
-
-  @override
-  Widget build(BuildContext context) => Transform.rotate(
-    angle: -5 * pi / 180,
-    child: Container(
-      width: 262,
-      height: 136,
-      decoration: BoxDecoration(
-        color: _theme.colorScheme.surface,
-        border: Border.all(color: _theme.colorScheme.primary, width: 8),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Stack(
-        children: <Widget>[
-          Positioned(
-            left: 14,
-            top: 14,
-            child: Text(
-              lines.join('\n'),
-              softWrap: false,
-              style: _hand.copyWith(height: 1.18),
-            ),
-          ),
-          Positioned(
-            right: 10,
-            top: 10,
-            child: CustomPaint(
-              size: const Size(40, 45),
-              painter: _StampPainter(logo),
-            ),
-          ),
-          Positioned(
-            right: 20,
-            bottom: 16,
-            child: Icon(PhosphorIconsBold.heart, size: 22, color: _hand.color),
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
-/// Draws a stamp with the [logo] of the app, on [paper] with a white edge.
-class _StampPainter extends CustomPainter {
-  const _StampPainter(this.logo, {this.paper = false});
-
-  final PictureInfo logo;
-  final bool paper;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final double step = paper ? 6 : 5;
-    final Path holes = Path();
-    for (double x = 0; x <= size.width; x += step) {
-      for (double y = 0; y <= size.height; y += step) {
-        if (x == 0 || y == 0 || x == size.width || y == size.height) {
-          holes.addOval(
-            Rect.fromCircle(center: Offset(x, y), radius: step * 0.3),
-          );
-        }
-      }
-    }
-    final Path sheet = Path.combine(
-      PathOperation.difference,
-      Path()..addRect(Offset.zero & size),
-      holes,
-    );
-    final Paint print = Paint()..color = _theme.colorScheme.primaryContainer;
-    if (paper) {
-      canvas
-        ..drawShadow(sheet, _theme.colorScheme.secondary, 2, false)
-        ..drawPath(sheet, Paint()..color = _theme.colorScheme.surface)
-        ..drawRRect(
-          RRect.fromRectAndRadius(
-            (Offset.zero & size).deflate(step),
-            const Radius.circular(3),
-          ),
-          print,
-        );
-    } else {
-      canvas.drawPath(sheet, print);
-    }
-    final double scale = size.width * (paper ? 0.8 : 0.72) / logo.size.width;
-    canvas
-      ..translate(
-        (size.width - logo.size.width * scale) / 2,
-        (size.height - logo.size.height * scale) / 2,
-      )
-      ..scale(scale)
-      ..drawPicture(logo.picture);
-  }
-
-  @override
-  bool shouldRepaint(_StampPainter oldDelegate) => false;
 }
 
 /// The tilted phone that runs on from the first page to the second, placed on
@@ -739,26 +851,30 @@ List<List<Widget>> _pages(_Sources sources) {
       _Remark(
         texts.cake,
         icon: PhosphorIconsBold.cake,
-        at: const Offset(222, 370),
-        arrow: const (Offset(268, 382), Offset(276, 408), Offset(258, 428)),
+        at: const Offset(228, 398),
+        arrow: const (Offset(276, 410), Offset(284, 426), Offset(268, 440)),
       ),
-      _Remark(
-        texts.onTrack,
-        at: const Offset(145, 549),
-        arrow: const (Offset(217, 547), Offset(262, 558), Offset(288, 537)),
+      const Positioned(
+        left: 238,
+        top: 443,
+        child: CustomPaint(size: Size(25, 24), painter: _RingPainter()),
       ),
     ],
     <Widget>[_tiltedPhone(sources, page: 1), _Shares(texts.privacy)],
     <Widget>[
       phone('stats', achieved: true),
+      _Shape(
+        MaterialShapes.cookie9Sided,
+        at: const Offset(242, 404),
+        size: 222,
+        color: _theme.colorScheme.primaryContainer,
+      ),
       Positioned(
         left: 141,
-        top: 302,
-        child: _CutOut(
-          shots['reached']!,
-          width: 191,
-          radius: 50,
-          color: _theme.colorScheme.primary,
+        top: 303,
+        child: CustomPaint(
+          size: const Size.square(202),
+          painter: _ShotPainter(shots['reached']!),
         ),
       ),
       Positioned.fill(
@@ -838,11 +954,7 @@ List<List<Widget>> _pages(_Sources sources) {
         ),
       ),
       _Headline(texts.model),
-      _Remark(
-        texts.noCloud,
-        icon: PhosphorIconsBold.cloudSlash,
-        at: const Offset(222, 206),
-      ),
+      _Remark(texts.noCloud, at: const Offset(222, 206)),
     ],
     <Widget>[
       Positioned(
@@ -923,13 +1035,9 @@ List<List<Widget>> _pages(_Sources sources) {
                       baselineType: TextBaseline.alphabetic,
                       child: Text(
                         texts.settings[i],
-                        style: TextStyle(
+                        style: _sporty.copyWith(
                           color: _theme.colorScheme.primary,
-                          fontSize: 23,
-                          fontVariations: const <ui.FontVariation>[
-                            ui.FontVariation('wght', 800),
-                            ui.FontVariation('slnt', -10),
-                          ],
+                          fontSize: 25,
                         ),
                       ),
                     ),
@@ -952,11 +1060,6 @@ List<List<Widget>> _pages(_Sources sources) {
         ),
       ),
       _Headline(texts.more),
-      Positioned(
-        left: 88,
-        top: 478,
-        child: _Postcard(texts.thanks, logo: sources.logo),
-      ),
     ],
   ];
 }
@@ -988,81 +1091,591 @@ List<Widget> _title(String diaryName, Offset at) => <Widget>[
     ),
 ];
 
-/// The feature graphic, without its background: a chart that does not mind a
-/// day with cake.
-List<Widget> _feature(_Texts texts) => <Widget>[
-  ..._title(texts.diaryName, const Offset(38, 98)),
-  _Remark(
-    texts.roomForCake,
-    size: 28,
-    icon: PhosphorIconsBold.cake,
-    at: const Offset(378, 74),
-    arrow: const (Offset(437, 91), Offset(445, 122), Offset(420, 133)),
-  ),
+/// Draws a [trend] with its band, and around it the [measurements] as the
+/// shapes that the app can draw them in.
+class _TrendPainter extends CustomPainter {
+  const _TrendPainter({
+    required this.trend,
+    required this.measurements,
+    required this.band,
+    required this.dot,
+  });
+
+  final List<Offset> trend;
+  final List<Offset> measurements;
+
+  /// Height of the band.
+  final double band;
+
+  /// Size of a measurement.
+  final double dot;
+
+  static final List<RoundedPolygon> _shapes = <RoundedPolygon>[
+    MaterialShapes.cookie6Sided,
+    MaterialShapes.clover4Leaf,
+    MaterialShapes.gem,
+    MaterialShapes.cookie4Sided,
+    MaterialShapes.pentagon,
+    MaterialShapes.triangle,
+    MaterialShapes.pill,
+    MaterialShapes.softBurst,
+    MaterialShapes.diamond,
+    MaterialShapes.sunny,
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final ColorScheme colors = _theme.colorScheme;
+    final Path curve = Path()..moveTo(trend.first.dx, trend.first.dy);
+    // Catmull-Rom: every point is left in the direction of its neighbours.
+    for (int i = 0; i < trend.length - 1; i++) {
+      final Offset from = trend[i];
+      final Offset to = trend[i + 1];
+      final Offset leave = from + (to - trend[max(0, i - 1)]) / 6;
+      final Offset reach =
+          to - (trend[min(trend.length - 1, i + 2)] - from) / 6;
+      curve.cubicTo(leave.dx, leave.dy, reach.dx, reach.dy, to.dx, to.dy);
+    }
+    canvas
+      ..drawPath(
+        curve,
+        Paint()
+          ..color = colors.secondaryContainer
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = band,
+      )
+      ..drawPath(
+        curve,
+        Paint()
+          ..color = colors.secondary
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4,
+      );
+    for (final (int i, Offset at) in measurements.indexed) {
+      canvas
+        ..save()
+        ..translate(at.dx, at.dy)
+        ..rotate(i * 0.7)
+        ..drawPath(
+          MaterialShapeBorder(
+            shape: _shapes[i % _shapes.length],
+          ).getOuterPath(Rect.fromCircle(center: Offset.zero, radius: dot / 2)),
+          Paint()..color = colors.primary,
+        )
+        ..restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TrendPainter oldDelegate) => false;
+}
+
+/// The feature graphic: the app, next to a heap of shapes.
+List<Widget> _feature(_Sources sources) => <Widget>[
+  ..._scatter(<_SmallShape>[
+    (
+      MaterialShapes.circle,
+      const Offset(249.1, 237.1),
+      18.3,
+      _Tone.peach,
+      0,
+      null,
+    ),
+    (
+      MaterialShapes.softBurst,
+      const Offset(47.6, 233.6),
+      26,
+      _Tone.teal,
+      8,
+      null,
+    ),
+    (
+      MaterialShapes.diamond,
+      const Offset(114.7, 239.2),
+      18,
+      _Tone.peach,
+      69,
+      null,
+    ),
+    (
+      MaterialShapes.clover4Leaf,
+      const Offset(188.9, 232.9),
+      27.8,
+      _Tone.lime,
+      -2,
+      null,
+    ),
+    (MaterialShapes.fan, const Offset(271.3, 237.2), 17.8, _Tone.blue, 2, null),
+    (
+      MaterialShapes.oval,
+      const Offset(85.4, 232),
+      37.3,
+      _Tone.lime,
+      32,
+      PhosphorIconsBold.egg,
+    ),
+    (
+      MaterialShapes.cookie9Sided,
+      const Offset(17.5, 233.2),
+      27.8,
+      _Tone.lime,
+      0,
+      PhosphorIconsBold.bowlFood,
+    ),
+    (
+      MaterialShapes.cookie12Sided,
+      const Offset(79.4, 199.1),
+      32.8,
+      _Tone.blue,
+      2,
+      PhosphorIconsBold.scales,
+    ),
+    (
+      MaterialShapes.cookie6Sided,
+      const Offset(158.9, 233.3),
+      28.3,
+      _Tone.peach,
+      -24,
+      PhosphorIconsBold.trendDown,
+    ),
+    (
+      MaterialShapes.verySunny,
+      const Offset(130.8, 218.4),
+      33,
+      _Tone.blue,
+      9,
+      PhosphorIconsBold.carrot,
+    ),
+    (
+      MaterialShapes.slanted,
+      const Offset(43, 201.2),
+      34.9,
+      _Tone.peach,
+      78,
+      null,
+    ),
+    (
+      MaterialShapes.pentagon,
+      const Offset(168.6, 203.8),
+      33,
+      _Tone.blue,
+      24,
+      PhosphorIconsBold.orangeSlice,
+    ),
+    (
+      MaterialShapes.cookie7Sided,
+      const Offset(259.5, 207.4),
+      38.8,
+      _Tone.lime,
+      -19,
+      PhosphorIconsBold.barbell,
+    ),
+    (
+      MaterialShapes.triangle,
+      const Offset(17.2, 208.7),
+      23.2,
+      _Tone.blue,
+      15,
+      null,
+    ),
+    (
+      MaterialShapes.square,
+      const Offset(220.7, 231.3),
+      29.2,
+      _Tone.blue,
+      -3,
+      PhosphorIconsBold.mountains,
+    ),
+    (
+      MaterialShapes.sunny,
+      const Offset(113.2, 189.8),
+      31.9,
+      _Tone.brown,
+      -5,
+      PhosphorIconsBold.heart,
+    ),
+    (
+      MaterialShapes.bun,
+      const Offset(207, 193.3),
+      41,
+      _Tone.peach,
+      -14,
+      PhosphorIconsBold.bicycle,
+    ),
+    (
+      MaterialShapes.clamShell,
+      const Offset(144.1, 194.6),
+      20.5,
+      _Tone.peach,
+      82,
+      null,
+    ),
+  ]),
+  for (final (
+        String shot,
+        Color statusColor,
+        Offset at,
+        double width,
+        double angle,
+      )
+      in const <(String, Color, Offset, double, double)>[
+        ('home_plum', Colors.white, Offset(376, 46), 132, 9),
+        ('home', Colors.black, Offset(272, 24), 146, -5),
+      ])
+    Positioned(
+      left: at.dx,
+      top: at.dy,
+      width: width,
+      child: Transform.rotate(
+        angle: angle * pi / 180,
+        child: FittedBox(
+          child: _Glow(
+            child: _Phone.shot(sources.shots[shot]!, statusColor: statusColor),
+          ),
+        ),
+      ),
+    ),
+  ..._title(sources.texts.diaryName, const Offset(34, 98)),
 ];
 
-/// The header of the README, without its background: a postcard with a chart
-/// that tells how the app came about.
+/// The header of the README: how the app came about, with a trend that leads
+/// into the app.
 List<Widget> _header(_Sources sources) => <Widget>[
-  ..._title(sources.texts.diaryName, const Offset(40, 100)),
-  Positioned(
-    left: 534,
-    top: 20,
-    child: Transform.rotate(
-      angle: 5 * pi / 180,
-      child: CustomPaint(
-        size: const Size(66, 78),
-        painter: _StampPainter(sources.logo, paper: true),
+  ..._scatter(<_SmallShape>[
+    (
+      MaterialShapes.cookie9Sided,
+      const Offset(250.6, 299.2),
+      33.5,
+      _Tone.lime,
+      -11,
+      PhosphorIconsBold.avocado,
+    ),
+    (
+      MaterialShapes.clover4Leaf,
+      const Offset(405.6, 300),
+      33,
+      _Tone.peach,
+      0,
+      null,
+    ),
+    (
+      MaterialShapes.clover8Leaf,
+      const Offset(156, 302.9),
+      27.6,
+      _Tone.peach,
+      -17,
+      PhosphorIconsBold.personSimpleRun,
+    ),
+    (
+      MaterialShapes.cookie7Sided,
+      const Offset(356.1, 299.9),
+      33.3,
+      _Tone.blue,
+      -9,
+      PhosphorIconsBold.egg,
+    ),
+    (
+      MaterialShapes.triangle,
+      const Offset(381.1, 311.1),
+      18.3,
+      _Tone.lime,
+      1,
+      null,
+    ),
+    (
+      MaterialShapes.oval,
+      const Offset(236.1, 271.3),
+      29.6,
+      _Tone.blue,
+      -5,
+      PhosphorIconsBold.bowlFood,
+    ),
+    (
+      MaterialShapes.pill,
+      const Offset(319, 301.2),
+      34,
+      _Tone.lime,
+      38,
+      PhosphorIconsBold.bicycle,
+    ),
+    (
+      MaterialShapes.verySunny,
+      const Offset(218, 302.5),
+      28.6,
+      _Tone.peach,
+      16,
+      PhosphorIconsBold.orangeSlice,
+    ),
+    (
+      MaterialShapes.gem,
+      const Offset(186.3, 300.6),
+      29.3,
+      _Tone.blue,
+      -60,
+      null,
+    ),
+    (
+      MaterialShapes.slanted,
+      const Offset(284.1, 303),
+      28,
+      _Tone.peach,
+      84,
+      null,
+    ),
+    (
+      MaterialShapes.softBurst,
+      const Offset(53.7, 300.3),
+      32.3,
+      _Tone.peach,
+      -6,
+      PhosphorIconsBold.pizza,
+    ),
+    (
+      MaterialShapes.puffy,
+      const Offset(130.7, 292.9),
+      20.1,
+      _Tone.blue,
+      18,
+      null,
+    ),
+    (
+      MaterialShapes.cookie6Sided,
+      const Offset(85.6, 302.6),
+      28.2,
+      _Tone.lime,
+      -1,
+      PhosphorIconsBold.scales,
+    ),
+    (
+      MaterialShapes.oval,
+      const Offset(19.3, 306.3),
+      26.9,
+      _Tone.teal,
+      46,
+      null,
+    ),
+    (
+      MaterialShapes.square,
+      const Offset(378.9, 272.3),
+      31.5,
+      _Tone.lime,
+      41,
+      PhosphorIconsBold.fish,
+    ),
+    (
+      MaterialShapes.semiCircle,
+      const Offset(204.1, 279.1),
+      27.9,
+      _Tone.lime,
+      -176,
+      null,
+    ),
+    (MaterialShapes.fan, const Offset(113.4, 305), 22, _Tone.peach, 0, null),
+    (
+      MaterialShapes.slanted,
+      const Offset(307.4, 267.1),
+      32,
+      _Tone.blue,
+      80,
+      null,
+    ),
+    (
+      MaterialShapes.cookie6Sided,
+      const Offset(271.8, 270.4),
+      35.1,
+      _Tone.brown,
+      14,
+      PhosphorIconsBold.heart,
+    ),
+    (
+      MaterialShapes.pentagon,
+      const Offset(342, 267.7),
+      33.8,
+      _Tone.peach,
+      7,
+      PhosphorIconsBold.sneakerMove,
+    ),
+    (
+      MaterialShapes.cookie6Sided,
+      const Offset(605.5, 302),
+      31.6,
+      _Tone.lime,
+      -30,
+      null,
+    ),
+    (
+      MaterialShapes.bun,
+      const Offset(616.9, 267.3),
+      35.1,
+      _Tone.peach,
+      11,
+      PhosphorIconsBold.ruler,
+    ),
+    (
+      MaterialShapes.clover4Leaf,
+      const Offset(622.3, 232.8),
+      27.3,
+      _Tone.lime,
+      13,
+      PhosphorIconsBold.barbell,
+    ),
+    (
+      MaterialShapes.clamShell,
+      const Offset(626, 208.8),
+      21.1,
+      _Tone.blue,
+      12,
+      null,
+    ),
+    (
+      MaterialShapes.ghostish,
+      const Offset(592.9, 213.9),
+      35.3,
+      _Tone.peach,
+      24,
+      null,
+    ),
+    (
+      MaterialShapes.oval,
+      const Offset(615.4, 186),
+      30.6,
+      _Tone.peach,
+      42,
+      PhosphorIconsBold.mountains,
+    ),
+    (
+      MaterialShapes.gem,
+      const Offset(619.4, 154),
+      35,
+      _Tone.blue,
+      25,
+      PhosphorIconsBold.carrot,
+    ),
+    (
+      MaterialShapes.pill,
+      const Offset(617, 118.6),
+      36.2,
+      _Tone.peach,
+      33,
+      PhosphorIconsBold.pepper,
+    ),
+    (
+      MaterialShapes.cookie4Sided,
+      const Offset(619.8, 82.9),
+      36.8,
+      _Tone.lime,
+      1,
+      PhosphorIconsBold.trendDown,
+    ),
+    (
+      MaterialShapes.clover8Leaf,
+      const Offset(612.2, 46.3),
+      36.5,
+      _Tone.peach,
+      0,
+      null,
+    ),
+    (
+      MaterialShapes.square,
+      const Offset(629.8, 296.7),
+      10.8,
+      _Tone.blue,
+      3,
+      null,
+    ),
+    (
+      MaterialShapes.cookie6Sided,
+      const Offset(598.1, 244.7),
+      10.1,
+      _Tone.blue,
+      28,
+      null,
+    ),
+  ]),
+  const Positioned.fill(
+    child: CustomPaint(
+      painter: _TrendPainter(
+        trend: <Offset>[
+          Offset(-20, 238),
+          Offset(30, 240),
+          Offset(70, 237),
+          Offset(130, 222),
+          Offset(200, 197),
+          Offset(270, 178),
+          Offset(330, 171),
+          Offset(372, 184),
+          Offset(420, 225),
+        ],
+        measurements: <Offset>[
+          Offset(13, 259),
+          Offset(25, 264),
+          Offset(34, 257),
+          Offset(44, 242),
+          Offset(56, 253),
+          Offset(65, 238),
+          Offset(76, 230),
+          Offset(88, 221),
+          Offset(119, 223),
+          Offset(128, 211),
+          Offset(138, 205),
+          Offset(151, 196),
+          Offset(181, 196),
+          Offset(190, 189),
+          Offset(201, 208),
+          Offset(224, 185),
+          Offset(231, 202),
+          Offset(253, 167),
+          Offset(264, 180),
+          Offset(286, 190),
+          Offset(294, 165),
+          Offset(306, 173),
+          Offset(315, 163),
+          Offset(325, 168),
+          Offset(337, 181),
+          Offset(346, 208),
+          Offset(357, 169),
+          Offset(367, 196),
+          Offset(378, 186),
+          Offset(388, 194),
+          Offset(400, 201),
+        ],
+        band: 48,
+        dot: 13.5,
       ),
     ),
   ),
+  ..._title(sources.texts.diaryName, const Offset(40, 102)),
   Positioned(
-    left: 428,
-    top: 34,
-    child: CustomPaint(
-      size: const Size(120, 64),
-      painter: _ArtPainter(sources.art['postmark']!),
-    ),
+    left: 412,
+    top: 44,
+    width: 190,
+    child: FittedBox(child: _Glow(child: _Phone.shot(sources.shots['home']!))),
   ),
+  const Positioned(
+    left: 542,
+    top: 240,
+    child: CustomPaint(size: Size(22, 21), painter: _RingPainter(width: 2.4)),
+  ),
+  _Remark(sources.texts.cake, size: 21, at: const Offset(552, 217)),
   const _Remark(
     'gyms closed',
-    size: 22,
-    at: Offset(102, 285),
-    arrow: (Offset(46, 284), Offset(32, 276), Offset(38, 258)),
+    size: 24,
+    at: Offset(108, 180),
+    arrow: (Offset(52, 184), Offset(36, 188), Offset(43, 209)),
   ),
   const _Remark(
-    'so we built trale',
-    size: 22,
-    at: Offset(326, 161),
-    arrow: (Offset(254, 167), Offset(232, 163), Offset(222, 181)),
-  ),
-  const _Remark(
-    'hike with Grandpa',
-    size: 22,
-    icon: PhosphorIconsBold.mountains,
-    at: Offset(256, 270),
-    arrow: (Offset(352, 264), Offset(369, 260), Offset(367, 243)),
-  ),
-  const _Remark(
-    'first 5 km!',
-    size: 22,
-    at: Offset(416, 299),
-    arrow: (Offset(464, 295), Offset(488, 294), Offset(491, 273)),
-  ),
-  _Remark(
-    sources.texts.roomForCake,
-    icon: PhosphorIconsBold.cake,
-    at: const Offset(510, 136),
-    arrow: const (Offset(574, 149), Offset(566, 176), Offset(533, 177)),
+    'so we built\ntrale',
+    size: 24,
+    at: Offset(358, 108),
+    arrow: (Offset(385, 128), Offset(389, 144), Offset(369, 158)),
   ),
 ];
 
-/// Writes [children] in front of [background] to [file], as a PNG without the
+/// Writes [children] to [file], as a PNG without the
 /// alpha channel that dart:ui always writes and the stores do not take.
 Future<void> _compose(
   WidgetTester tester,
   String file, {
-  required _ArtPainter background,
   required List<Widget> children,
   required Size size,
   required double pixelRatio,
@@ -1080,8 +1693,8 @@ Future<void> _compose(
           style: const TextStyle(
             fontFamily: 'packages/quantumphysique/RobotoFlex',
           ),
-          child: CustomPaint(
-            painter: background,
+          child: ColoredBox(
+            color: _paper,
             child: Stack(fit: StackFit.expand, children: children),
           ),
         ),
@@ -1123,11 +1736,10 @@ void main() {
         await _compose(
           tester,
           '${_listingDir(language)}/phoneScreenshots/${index + 1}.png',
-          background: _ArtPainter(
-            sources.art['shapes']!,
-            skip: index * (_pageSize.width + _pageGap),
-          ),
-          children: page,
+          children: <Widget>[
+            ..._backdrop(skip: index * (_pageSize.width + _pageGap)),
+            ...page,
+          ],
           size: _pageSize,
           pixelRatio: _pixelRatio,
         );
@@ -1135,8 +1747,7 @@ void main() {
       await _compose(
         tester,
         '${_listingDir(language)}/featureGraphic.png',
-        background: _ArtPainter(sources.art['feature']!),
-        children: _feature(sources.texts),
+        children: _feature(sources),
         size: _featureSize,
         pixelRatio: _featurePixelRatio,
       );
@@ -1147,7 +1758,6 @@ void main() {
     await _compose(
       tester,
       '../.github/readme_header.png',
-      background: _ArtPainter(sources.art['header']!),
       children: _header(sources),
       size: _headerSize,
       pixelRatio: _featurePixelRatio,

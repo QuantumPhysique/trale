@@ -373,16 +373,16 @@ const List<DemoPersona> demoPersonas = <DemoPersona>[
       (
         daysAgo: 3,
         text: <String, String>{
-          'en': 'First 5 km run 🏃',
-          'de': 'Erster 5-km-Lauf 🏃',
+          'en': 'Back at the gym 🏋️',
+          'de': 'Endlich wieder Gym 🏋️',
         },
         gain: 0,
       ),
       (
         daysAgo: 1,
         text: <String, String>{
-          'en': 'Hike with Grandpa ⛰️',
-          'de': 'Wandern mit Opa ⛰️',
+          'en': 'Coded all night 💻',
+          'de': 'Nachts programmiert 💻',
         },
         gain: 0,
       ),

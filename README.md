@@ -1,5 +1,5 @@
 <div align="center">
-    <img src=".github/readme_header.png" alt="trale, a body weight diary with room for cake" />
+    <img src=".github/readme_header.png" alt="trale, a body weight diary: gyms closed, so we built trale" />
     <a href="https://www.gnu.org/licenses/agpl-3.0"><img src="https://img.shields.io/badge/License-AGPL%20v3-blue.svg" alt="License: AGPLv3+" /></a>
     <a href="https://github.com/QuantumPhysique/trale/releases"><img src="https://img.shields.io/github/release/QuantumPhysique/trale.svg" alt="Latest release" /></a>
     <a href="https://hosted.weblate.org/engage/trale/"><img src="https://hosted.weblate.org/widget/trale/localizations/svg-badge.svg" alt="Translation status" /></a>

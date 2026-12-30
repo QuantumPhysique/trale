@@ -45,6 +45,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -339,6 +340,20 @@ void main() {
       );
     }
 
+    /// Stops the slowly turning shapes, all in the same pose.
+    void stopShapes() {
+      for (final RotationTransition shape
+          in tester.widgetList<RotationTransition>(
+            find.byType(RotationTransition),
+          )) {
+        if (shape.turns case final AnimationController turns) {
+          turns
+            ..stop()
+            ..value = 0;
+        }
+      }
+    }
+
     /// Puts the shapes of the stats page, which turn slowly, into the same pose
     /// every time, and the logo, which starts in a random one, into a clover.
     Future<void> poseShapes() async {
@@ -364,16 +379,7 @@ void main() {
           tester.widget<GestureDetector>(card.first).onTap,
         );
       }
-      for (final RotationTransition shape
-          in tester.widgetList<RotationTransition>(
-            find.byType(RotationTransition),
-          )) {
-        if (shape.turns case final AnimationController turns) {
-          turns
-            ..stop()
-            ..value = 0;
-        }
-      }
+      stopShapes();
     }
 
     /// Switches to the home tab at [index] and captures it.
@@ -574,14 +580,15 @@ void main() {
         notifier.userTargetWeight = _reachedTarget;
         await captureTab('$dir/stats', 1);
         await live(const Duration(seconds: 3), () => tabs.animateTo(0));
-        await poseShapes();
+        stopShapes();
         await shootCards('$dir/reached', <Finder>[
-          find
-              .descendant(
-                of: find.byType(HomeStatsGrid),
-                matching: find.byType(QPBentoCard),
-              )
-              .first,
+          find.ancestor(
+            of: find.descendant(
+              of: find.byType(HomeStatsGrid),
+              matching: find.byIcon(PhosphorIconsFill.trophy),
+            ),
+            matching: find.byType(QPBentoCard),
+          ),
         ]);
 
         // Holding the weight has no progress to show.
