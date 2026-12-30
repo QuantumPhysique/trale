@@ -34,7 +34,7 @@ Never force-add that file: no other checkout has the path, so CI and F-Droid wou
 | Changelog check (as CI) | `dart run quantumphysique:generate_changelog --check` |
 | Newer quantumphysique | `flutter pub upgrade quantumphysique` (`--major-versions` across a breaking release) |
 | Hive adapters | `make hive` (after editing `measurement.dart`) |
-| Store screenshots and feature graphic | `make store-screenshots DEVICE=<phone emulator>`; `make store-frames` after editing only the layout and headlines in `tool/store_screenshots.dart` or the artwork in `tool/store/` |
+| Store screenshots, feature graphic and README header | `make store-screenshots DEVICE=<phone emulator>`; `make store-frames` after editing only the layout and headlines in `tool/store_screenshots.dart` or the artwork in `tool/store/` |
 | Release APK | `make build` |
 | Accrescent APK set | `make build-apks` (needs bundletool + `android/key.properties`) |
 

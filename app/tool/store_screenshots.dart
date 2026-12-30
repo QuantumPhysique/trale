@@ -1,6 +1,7 @@
 // Composes the images of the store listing: the phone screenshots, which are
 // headlines and the artwork in tool/store/ around the shots captured by the
-// store mode of integration_test/screenshots_test.dart, and the feature graphic.
+// store mode of integration_test/screenshots_test.dart, the feature graphic, and
+// the header of the README.
 //
 // A test only because that renders widgets without a device. Run via
 // `make store-screenshots`, or `make store-frames` to skip the capture.
@@ -37,6 +38,10 @@ const double _pixelRatio = 3;
 /// Size of the feature graphic; with [_featurePixelRatio], the 1024 × 500 px
 /// that Google Play insists on.
 const Size _featureSize = Size(512, 250);
+
+/// Size of the header of the README; with [_featurePixelRatio], the 1280 × 640
+/// px that GitHub recommends for a social preview.
+const Size _headerSize = Size(640, 320);
 
 const double _featurePixelRatio = 2;
 
@@ -85,8 +90,6 @@ typedef _Texts = ({
   List<String> thanks,
   String diaryName,
   String roomForCake,
-  String hike,
-  String run,
 });
 
 const Map<String, _Texts> _texts = <String, _Texts>{
@@ -127,8 +130,6 @@ const Map<String, _Texts> _texts = <String, _Texts>{
     thanks: <String>['Made with love', 'by two devs', 'in their free time'],
     diaryName: 'body weight diary',
     roomForCake: 'with room for cake',
-    hike: 'hike with Grandpa',
-    run: 'first 5 km!',
   ),
   'de': (
     trend: <_Line>[
@@ -174,8 +175,6 @@ const Map<String, _Texts> _texts = <String, _Texts>{
     ],
     diaryName: 'Gewichtstagebuch',
     roomForCake: 'mit Platz für Kuchen',
-    hike: 'Wandern mit Opa',
-    run: 'erste 5 km!',
   ),
 };
 
@@ -242,6 +241,7 @@ Future<_Sources> _loadSources(String language) async {
     'units',
     'dates',
     'feature',
+    'header',
     'postmark',
   ]) {
     art[name] = (await vg.loadPicture(
@@ -961,77 +961,101 @@ List<List<Widget>> _pages(_Sources sources) {
   ];
 }
 
-/// The feature graphic, without its background: a postcard with a chart whose
-/// days have a story.
-List<Widget> _feature(_Sources sources) {
-  final _Texts texts = sources.texts;
-
-  Widget line(String text, Offset at, TextStyle style) => Positioned(
-    left: at.dx,
-    top: 0,
-    child: Baseline(
-      baseline: at.dy,
-      baselineType: TextBaseline.alphabetic,
-      child: Text(text, softWrap: false, style: style),
-    ),
-  );
-
-  return <Widget>[
-    line(
-      'trale',
-      const Offset(38, 88),
-      _theme.textTheme.sporty.displayLarge!.copyWith(
-        color: _ink,
-        fontSize: 98,
-        letterSpacing: 0,
-      ),
-    ),
-    line(
-      texts.diaryName,
-      const Offset(43, 116),
-      _plain.copyWith(fontSize: 23.5),
-    ),
-    Positioned(
-      left: 408,
-      top: 15,
-      child: Transform.rotate(
-        angle: 5 * pi / 180,
-        child: CustomPaint(
-          size: const Size(78, 90),
-          painter: _StampPainter(sources.logo, paper: true),
+/// The name of the app, on a baseline that starts at [at], and below it the
+/// [diaryName].
+List<Widget> _title(String diaryName, Offset at) => <Widget>[
+  for (final (String text, Offset start, TextStyle style)
+      in <(String, Offset, TextStyle)>[
+        (
+          'trale',
+          at,
+          _theme.textTheme.sporty.displayLarge!.copyWith(
+            color: _ink,
+            fontSize: 100,
+            letterSpacing: 0,
+          ),
         ),
-      ),
-    ),
+        (diaryName, at + const Offset(5, 30), _plain.copyWith(fontSize: 24)),
+      ])
     Positioned(
-      left: 301,
-      top: 34,
-      child: CustomPaint(
-        size: const Size(120, 64),
-        painter: _ArtPainter(sources.art['postmark']!),
+      left: start.dx,
+      top: 0,
+      child: Baseline(
+        baseline: start.dy,
+        baselineType: TextBaseline.alphabetic,
+        child: Text(text, softWrap: false, style: style),
       ),
     ),
-    _Remark(
-      texts.roomForCake,
-      size: 28,
-      icon: PhosphorIconsBold.cake,
-      at: const Offset(349, 136),
-      arrow: const (Offset(449, 147), Offset(438, 160), Offset(409, 159)),
+];
+
+/// The feature graphic, without its background: a chart that does not mind a
+/// day with cake.
+List<Widget> _feature(_Texts texts) => <Widget>[
+  ..._title(texts.diaryName, const Offset(38, 98)),
+  _Remark(
+    texts.roomForCake,
+    size: 28,
+    icon: PhosphorIconsBold.cake,
+    at: const Offset(378, 74),
+    arrow: const (Offset(437, 91), Offset(445, 122), Offset(420, 133)),
+  ),
+];
+
+/// The header of the README, without its background: a postcard with a chart
+/// that tells how the app came about.
+List<Widget> _header(_Sources sources) => <Widget>[
+  ..._title(sources.texts.diaryName, const Offset(40, 100)),
+  Positioned(
+    left: 534,
+    top: 20,
+    child: Transform.rotate(
+      angle: 5 * pi / 180,
+      child: CustomPaint(
+        size: const Size(66, 78),
+        painter: _StampPainter(sources.logo, paper: true),
+      ),
     ),
-    _Remark(
-      texts.hike,
-      size: 21,
-      icon: PhosphorIconsBold.mountains,
-      at: const Offset(143, 206),
-      arrow: const (Offset(82, 200), Offset(80, 186), Offset(96, 174)),
+  ),
+  Positioned(
+    left: 428,
+    top: 34,
+    child: CustomPaint(
+      size: const Size(120, 64),
+      painter: _ArtPainter(sources.art['postmark']!),
     ),
-    _Remark(
-      texts.run,
-      size: 21,
-      at: const Offset(308, 225),
-      arrow: const (Offset(262, 226), Offset(246, 222), Offset(251, 200)),
-    ),
-  ];
-}
+  ),
+  const _Remark(
+    'gyms closed',
+    size: 22,
+    at: Offset(102, 285),
+    arrow: (Offset(46, 284), Offset(32, 276), Offset(38, 258)),
+  ),
+  const _Remark(
+    'so we built trale',
+    size: 22,
+    at: Offset(326, 161),
+    arrow: (Offset(254, 167), Offset(232, 163), Offset(222, 181)),
+  ),
+  const _Remark(
+    'hike with Grandpa',
+    size: 22,
+    icon: PhosphorIconsBold.mountains,
+    at: Offset(256, 270),
+    arrow: (Offset(352, 264), Offset(369, 260), Offset(367, 243)),
+  ),
+  const _Remark(
+    'first 5 km!',
+    size: 22,
+    at: Offset(416, 299),
+    arrow: (Offset(464, 295), Offset(488, 294), Offset(491, 273)),
+  ),
+  _Remark(
+    sources.texts.roomForCake,
+    icon: PhosphorIconsBold.cake,
+    at: const Offset(510, 136),
+    arrow: const (Offset(574, 149), Offset(566, 176), Offset(533, 177)),
+  ),
+];
 
 /// Writes [children] in front of [background] to [file], as a PNG without the
 /// alpha channel that dart:ui always writes and the stores do not take.
@@ -1112,11 +1136,22 @@ void main() {
         tester,
         '${_listingDir(language)}/featureGraphic.png',
         background: _ArtPainter(sources.art['feature']!),
-        children: _feature(sources),
+        children: _feature(sources.texts),
         size: _featureSize,
         pixelRatio: _featurePixelRatio,
       );
     }
+    final _Sources sources = (await tester.runAsync(
+      () => _loadSources('en-US'),
+    ))!;
+    await _compose(
+      tester,
+      '../.github/readme_header.png',
+      background: _ArtPainter(sources.art['header']!),
+      children: _header(sources),
+      size: _headerSize,
+      pixelRatio: _featurePixelRatio,
+    );
     debugDisableShadows = true;
   });
 }
