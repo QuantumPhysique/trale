@@ -1,19 +1,24 @@
-<b>Real science, no cloud: AI that learns your body and never leaves your phone.</b>
+Step on the scale two mornings in a row and you get two different numbers. Most of the difference is just water and food. trale is a weight diary that finds the trend behind it and estimates when you will reach your goal. It is free and has no ads.
 
-<b>Why trale?</b>
-* <b>Your real weight, not the water</b>: a physiological AI model, built from scratch on published research, shows the trend behind your daily readings and estimates when you will reach your goal
-* <b>Honest about uncertainty</b>: the scientific chart shows the band your next reading will most likely fall in
-* <b>Private by design</b>: no account, no ads, no tracking. Your data and the model stay on your phone
-* <b>Gratis and libre</b>: every feature for free, <a href="https://github.com/QuantumPhysique/trale/blob/main/LICENSE">copylefted</a> under the AGPLv3+
-* <b>Your goal, your way</b>: lose, gain or maintain your weight, with an optional target date, a stats overview and your BMI
-* <b>Made to fit you</b>: customizable main page, colour themes or Material You, dark mode, and kg, lb or st, all in Material 3 Expressive, on phones, foldables and tablets
-* <b>Works with what you have</b>: Health Connect sync, CSV import (e.g. from openScale) and JSON backups
-* <b>Never miss a weigh-in</b>: daily reminders and a shortcut on the app icon
-* Available in more than 20 languages, translated by the community
+<b>Who we are</b>
+We are two physicists. When the gyms closed in the 2020 lockdown, the kilos came, and every weight tracker we tried was either full of ads or looked like a tax form. So we built our own. We still make it with love and in our free time. There is no company and no investor behind it.
 
-<b>Join the community</b>
-Questions, ideas and bug reports are welcome on <a href="https://github.com/QuantumPhysique/trale">GitHub</a>. Help translate trale on <a href="https://hosted.weblate.org/engage/trale/">Weblate</a>.
+<b>What trale does</b>
+* It doesn't panic about <b>birthday cake</b>. The scale jumps the next morning, your trend hardly moves. Our AI model learns how much your weight swings from day to day, and it runs on your phone
+* It keeps an eye on <b>your goal</b>: lose, gain or just hold your weight, with a target date if you like
+* It tells you <b>how sure it is</b>. The scientific chart shows the range in which about 95 of 100 measurements should land
+* Lots of <b>statistics</b>, from your monthly trend to your BMI. You choose which ones you see on the home screen
+* <b>Reminders</b> that stay quiet if you have already logged your weight that day
+* <b>Health Connect</b> sync, CSV import (for example from openScale) and JSON backups
+* Many colour <b>themes</b>, Material You and dark mode. In kg, lb or st, on phones, foldables and tablets
+* More than <b>20 languages</b>, thanks to our volunteers
 
-<b>Disclaimer</b>
-trale is a diary, not a medical device. Its trend and predictions are estimates, not a diagnosis.
-Anorexia is a serious disease. As our contribution to prevention, trale accepts no target weight below 50 kg / 110 lb / 7.9 st. Once you enter your height, the limit is a BMI of 18.5 instead.
+<b>Can I trust you with my weight?</b>
+You don't have to. trale has no internet permission, so it couldn't send us your weight even if we wanted it to. No account, no tracking. If you want to check: <a href="https://github.com/QuantumPhysique/trale">all the code is open</a> (AGPLv3+).
+
+<b>Join us</b>
+Found a bug, or got an idea? Tell us on <a href="https://github.com/QuantumPhysique/trale">GitHub</a>. Your language is missing? Help us translate on <a href="https://hosted.weblate.org/engage/trale/">Weblate</a>. And if you like trale, share it with your friends :)
+
+<b>Please note</b>
+We are physicists, not doctors. trale is a diary and not a medical device, and its trend and forecast are only estimates.
+Anorexia is a serious disease, and social media is full of bad examples. We don't want trale to add to that. So it accepts no target weight below 50 kg / 110 lb / 7.9 st. Once you enter your height, the limit is a BMI of 18.5 instead.
