@@ -279,10 +279,20 @@ void main() {
       await live(const Duration(seconds: 2), () => Navigator.of(ctx).pop());
     }
 
-    /// Shows the settings page of the tile titled [title] beside the list.
-    void openSetting(String title) => tester
-        .widget<ListTile>(find.widgetWithText(QPGroupedListTile, title).first)
-        .onTap!();
+    /// Shows the settings page of the tile titled [title] beside the list,
+    /// scrolled to the tile if it is below the screen.
+    void openSetting(String title) {
+      final Finder tile = find
+          .widgetWithText(QPGroupedListTile, title, skipOffstage: false)
+          .first;
+      tester.widget<ListTile>(tile).onTap!();
+      unawaited(
+        Scrollable.ensureVisible(
+          tester.element(tile),
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        ),
+      );
+    }
 
     /// Opens a dialog via [open], captures it, then dismisses it.
     ///
