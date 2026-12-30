@@ -105,9 +105,6 @@ class MeasurementStats {
   /// re initialize database
   void reinit() {
     _globalStreakList = null;
-    _deltaWeightLastWeek = null;
-    _deltaWeightLastMonth = null;
-    _deltaWeightLastYear = null;
     _measurements = null;
     _weights = null;
     _diff = null;
@@ -130,18 +127,6 @@ class MeasurementStats {
     }
     return weight - weightLastN;
   }
-
-  /// get max weight
-  double? get maxWeight => measurements.max();
-
-  /// get max interpolated weight in stats range
-  double? get maxInterpolatedWeight => weights.max();
-
-  /// get min weight
-  double? get minWeight => measurements.min();
-
-  /// get min interpolated weight in stats range
-  double? get minInterpolatedWeight => weights.min();
 
   /// get max measured weight with date in stats range
   ({double? weight, DateTime? date}) get maxWeightDate {
@@ -243,13 +228,6 @@ class MeasurementStats {
     }
     return end - start;
   }
-
-  /// the start of the first measurement until now
-  /// get time of records
-  Duration get deltaTime => toDate.difference(fromDate);
-
-  /// get frequency of taking measurements (in stats range) [/week]
-  double? get frequency => 7 * nMeasurements / (deltaTime.inDays + 1);
 
   ////////////////////////////////////////////////////////////////////
   // Global stats (always computed over the full measurement range) //
@@ -398,24 +376,6 @@ class MeasurementStats {
     }
     return Vector.fromList(streakList);
   }
-
-  double? _deltaWeightLastYear;
-
-  /// get weight change [kg] within last month from last measurement
-  double? get deltaWeightLastYear =>
-      _deltaWeightLastYear ??= deltaWeightLastNDays(365);
-
-  double? _deltaWeightLastMonth;
-
-  /// get weight change [kg] within last month from last measurement
-  double? get deltaWeightLastMonth =>
-      _deltaWeightLastMonth ??= deltaWeightLastNDays(30);
-
-  double? _deltaWeightLastWeek;
-
-  /// get weight change [kg] within last week from last measurement
-  double? get deltaWeightLastWeek =>
-      _deltaWeightLastWeek ??= deltaWeightLastNDays(7);
 
   /// get time until the trend enters [range]
   Duration? timeToTargetRange(TargetRange? range) {
@@ -623,26 +583,6 @@ class MeasurementStats {
 
   /// get forecast weight in 1 month [kg], continued at [rate]
   double? get weightInOneMonth => weightInNDays(30);
-
-  /// get standard deviation from interpolation
-  double? stdLastNDays(int nDays) {
-    final Vector diff = ip
-        .measuredDiff(
-          from: toDate.subtract(Duration(days: nDays)),
-          to: toDate,
-        )
-        .difference;
-    if (diff.isEmpty) {
-      return null;
-    }
-    return sqrt(diff.pow(2).mean());
-  }
-
-  /// get standard deviation from interpolation in last month
-  double? get stdLastMonth => stdLastNDays(30);
-
-  /// get standard deviation from interpolation in last year
-  double? get stdLastYear => stdLastNDays(365);
 
   /// get standard deviation from interpolation in stats range
   double? get std {
