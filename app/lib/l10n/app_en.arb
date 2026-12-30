@@ -527,10 +527,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "Setting a target weight is very important and a step in the right direction. Having a goal in mind motivates you to do more to achieve it.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "Target",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
@@ -578,6 +574,14 @@
     "targetWeightPrompt": "A current weight measurement is needed to calculate the target date and rate. You can also pick an older date to start the target line from that point.",
     "@targetWeightPrompt": {
         "description": "Explanation shown when prompting the user to add a weight for target date/rate."
+    },
+    "decreaseRate": "Lower the rate",
+    "@decreaseRate": {
+        "description": "Tooltip of the minus button beside the weekly rate"
+    },
+    "increaseRate": "Raise the rate",
+    "@increaseRate": {
+        "description": "Tooltip of the plus button beside the weekly rate"
     },
     "targetWeightRateAdvice": "Choose a moderate rate. Too low and progress will be hard to notice; too high and you risk losing muscle mass instead of fat.",
     "@targetWeightRateAdvice": {
@@ -868,6 +872,10 @@
     "aboutDescription3": "Made by two devs with little spare time. Consider contributing or donating.",
     "@aboutDescription3": {
         "description": "About page third paragraph"
+    },
+    "measurementExists": "There already is a measurement at this time.",
+    "@measurementExists": {
+        "description": "Message when a measurement was not saved, as there is one with the same date and time"
     },
     "measurementDeleted": "Measurement was deleted.",
     "@measurementDeleted": {
@@ -1423,6 +1431,19 @@
     "smoothed": "smoothed",
     "@smoothed": {
         "description": "Follows the unit of today's weight, which is that of the trend and not of the last measurement, as in 'Weight' / '72.3' / 'kg · smoothed'. As short as possible."
+    },
+    "currentTrend": "Current trend",
+    "@currentTrend": {
+        "description": "In the dialog of the target date, before the weekly change of the weight at present, to compare with the planned rate"
+    },
+    "lowestTargetWeight": "The lowest possible target is {weight}.",
+    "@lowestTargetWeight": {
+        "description": "Shown when a target weight is refused as too low, before the reason",
+        "placeholders": {
+            "weight": {
+                "type": "String"
+            }
+        }
     },
     "smoothedValues": "smoothed values",
     "@smoothedValues": {

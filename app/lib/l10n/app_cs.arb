@@ -262,10 +262,6 @@
     "@skip": {
         "description": "Skip onboarding screen."
     },
-    "targetWeightMotivation": "Stanovení cílové hmotnosti je velmi důležité a je to krok správným směrem. Mít na mysli cíl Vás motivuje k tomu, abyste pro jeho dosažení udělali více.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "addUserName": "Jak Vám máme říkat?",
     "@addUserName": {
         "description": "How shall we call you?"

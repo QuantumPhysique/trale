@@ -281,10 +281,6 @@
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"
     },
-    "targetWeightMotivation": "Marcarte un peso objetivo es muy importante y un paso en la dirección correcta. Tener un objetivo en mente te motiva a hacer más para conseguirlo.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "addUserName": "¿Cómo deberíamos llamarte?",
     "@addUserName": {
         "description": "How shall we call you?"

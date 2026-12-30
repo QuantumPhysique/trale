@@ -468,10 +468,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "การตั้งเป้าหมายน้ำหนักเป็นขั้นตอนที่สำคัญอย่างยิ่ง และยังเป็นอีกก้าวในหนทางที่ถูกต้อง การมีเป้าหมายในใจจะผลักดันให้คุณลงมือทำมากขึ้นเพื่อบรรลุเป้าหมาย",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "เป้าหมาย",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."

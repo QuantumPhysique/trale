@@ -290,10 +290,6 @@
     "@onBoarding1": {
         "description": "Text of 1st onBoarding screen."
     },
-    "targetWeightMotivation": "Nustatyti siektiną svorį yra labai svarbu ir tai yra žingsnis teisinga linkme. Tikslo turėjimas motyvuoja jus labiau stengtis jį pasiekti.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "faq_a1": "Programėlę prižiūrime laisvalaikiu ir stengiamės, kad ji būtų paprasta ir elegantiška. Manome, kad per daug funkcijų programėlę padaro mažiau patogią naudoti. Jei manote, kad mums trūksta svarbios funkcijos, nedvejodami atidarykite problemą (issue) arba sujungimo užklausą (merge request).",
     "@faq_a1": {
         "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."

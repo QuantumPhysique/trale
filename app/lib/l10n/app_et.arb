@@ -350,10 +350,6 @@
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
     },
-    "targetWeightMotivation": "Kaalueesmärgi lisamine on väga oluline ja on sammuke õiges suunas. Kui sul eesmärk on teada, siis on sul lihtsam astuda järgmisi samme selle saavutamiseks.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "never": "mitte kunagi",
     "@never": {
         "description": "Frequency of backup interval"

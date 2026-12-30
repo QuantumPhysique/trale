@@ -357,10 +357,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "இலக்கு எடையை அமைப்பது மிகவும் முக்கியமானது மற்றும் சரியான திசையில் ஒரு படி. மனதில் ஒரு குறிக்கோளைக் கொண்டிருப்பது அதை அடைய மேலும் செய்ய உங்களைத் தூண்டுகிறது.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "இலக்கு",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."

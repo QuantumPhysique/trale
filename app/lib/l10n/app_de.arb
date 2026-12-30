@@ -72,14 +72,13 @@
     "stats": "Statistik",
     "strong": "stark",
     "targetWeight": "Zielgewicht",
-    "targetWeightMotivation": "Sich ein Zielgewicht zu setzen ist sehr wichtig und ein Schritt in die richtige Richtung. Denn ein Ziel vor Augen zu haben motiviert, mehr dafür zu tun.",
     "targetWeightShort": "Ziel",
     "theme": "Design",
     "time": "Uhrzeit",
     "tpl": "Drittanbieterlizenz",
     "undertpl": "© {years} von {author} unter {licence} Lizenz",
     "unit": "Einheiten",
-    "user": "Nutzer Profil",
+    "user": "Nutzerprofil",
     "userSettings": "Nutzereinstellungen",
     "version": "Version",
     "weight": "Gewicht",
@@ -463,6 +462,7 @@
     "@aboutDescription3": {
         "description": "About page third paragraph"
     },
+    "measurementExists": "Zu dieser Zeit gibt es bereits einen Messwert.",
     "measurementDeleted": "Messwert wurde gelöscht.",
     "@measurementDeleted": {
         "description": "Message shown when a measurement is deleted"
@@ -571,6 +571,8 @@
     "@targetWeightPrompt": {
         "description": "Explanation shown when prompting the user to add a weight for target date/rate."
     },
+    "decreaseRate": "Rate senken",
+    "increaseRate": "Rate erhöhen",
     "targetWeightRateAdvice": "Wähle eine moderate Rate. Zu niedrig, und Dein Fortschritt wird schwer zu bemerken sein. Zu hoch, und Du riskierst, Muskelmasse statt Fett zu verlieren.",
     "@targetWeightRateAdvice": {
         "description": "Advice text shown in the rate picker dialog."
@@ -985,6 +987,8 @@
     "chartSummary": "Gewichtsverlauf von {startWeight} am {startDate} bis {endWeight} am {endDate}",
     "fromTarget": "Vom Ziel",
     "smoothed": "geglättet",
+    "currentTrend": "Aktueller Trend",
+    "lowestTargetWeight": "Das niedrigste mögliche Zielgewicht ist {weight}.",
     "smoothedValues": "geglättete Werte",
     "overTime": "über {time}",
     "homeLayoutLabel": "Aufteilung {number}: {count, plural, =0{keine Karten} one{1 Karte} other{{count} Karten}}"

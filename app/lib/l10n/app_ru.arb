@@ -326,10 +326,6 @@
     "@onBoarding3": {
         "description": "Text of 3rd onBoarding screen."
     },
-    "targetWeightMotivation": "Ставить цель для веса - очень важный этап для правильного пути. Если у вас есть цель, у вас есть больше мотивации для ее достижения.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "Цель",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."

@@ -411,10 +411,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "Vendosja e një peshe të synuar është shumë e rëndësishme dhe një hap në drejtimin e duhur. Të kesh një qëllim në mendje të motivon të bësh më shumë për ta arritur atë.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "Objektiv",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."

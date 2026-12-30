@@ -212,10 +212,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "Ustawienie wagi docelowej jest bardzo ważnym krokiem w dobrą stronę. Posiadanie celu bardziej motywuje Cię do osiągnięcia oczekiwanego efektu.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "Cel",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
