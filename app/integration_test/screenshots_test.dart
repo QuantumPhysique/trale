@@ -619,7 +619,7 @@ void main() {
           () => showAddWeightDialog(
             context: ctx,
             weight: MeasurementDatabase().latestMeasurement.weight,
-            date: DateTime.now(),
+            date: demoDay.add(const Duration(hours: 8)),
           ),
         );
         await captureDialog('$dir/05_user', () => showUserDialog(context: ctx));

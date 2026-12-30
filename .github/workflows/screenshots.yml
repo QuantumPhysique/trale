@@ -78,6 +78,9 @@ jobs:
             | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      # The artifact would take along shots the tour no longer takes.
+      - name: 🧹 Remove previous screenshots
+        run: rm -rf screenshots
       - name: 📸 Capture screenshots on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -123,7 +126,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-      # Shots the tour no longer takes are removed along with the rest.
       - name: 🧹 Remove previous screenshots
         run: rm -rf screenshots
       - name: ⬇️ Download screenshots
