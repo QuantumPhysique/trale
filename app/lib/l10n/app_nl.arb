@@ -15,12 +15,12 @@
     "@looseWeightSubtitle": {
         "description": "Switching between loosing or gaining weight."
     },
-    "days": "Dagen",
+    "days": "dagen",
     "dayUnit": "{count, plural, one{dag} other{dagen}}",
     "weekUnit": "{count, plural, one{week} other{weken}}",
     "monthUnit": "{count, plural, one{maand} other{maanden}}",
     "yearUnit": "{count, plural, other{jaar}}",
-    "week": "Week",
+    "week": "week",
     "year": "Jaar",
     "never": "Nooit",
     "@never": {
@@ -111,7 +111,7 @@
     "@defaultLang": {
         "description": "System default language."
     },
-    "exportSubtitle": "Hierdoor worden alle metingen zichtbaar voor alle apps",
+    "exportSubtitle": "Bewaart je metingen en instellingen in een bestand. Het is niet versleuteld, dus bewaar het waar niemand anders het kan lezen.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
     },
@@ -123,13 +123,13 @@
     "@abort": {
         "description": "Abort (action)."
     },
-    "import": "Back-up importeren",
+    "import": "Gegevens importeren",
     "@import": {
         "description": "Import backup."
     },
-    "importSubtitle": "Metingen uit .txt Back-up bestand importeren",
+    "importSubtitle": "Voegt metingen toe uit een bestand van trale, openScale of Withings.",
     "@importSubtitle": {
-        "description": "Import measurements from txt backup file."
+        "description": "Import measurements from txt backup or .csv file."
     },
     "amoled": "Zwart",
     "@amoled": {
@@ -155,9 +155,9 @@
     "@delete": {
         "description": "delete"
     },
-    "importDialog": "Alle metingen aan huidige database toevoegen. Dit kan niet ongedaan worden gemaakt!",
+    "importDialog": "Ze worden aan die van jou toegevoegd. Metingen die je al hebt, worden overgeslagen.",
     "@importDialog": {
-        "description": "Include all measurements to the current database. This can not be undone!"
+        "description": "Below the number and the dates of the measurements in a file, before importing them"
     },
     "home": "Startscherm",
     "@home": {
@@ -302,7 +302,7 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "target_weight_warning": "Anorexia is een ernstige ziekte die, mede door de vele negatieve voorbeelden op sociale media, steeds meer een probleem wordt voor de samenleving als geheel. Als onderdeel van onze bijdrage aan preventie is een streefgewicht lager dan 50 Kg / 110 lb / 7,9 st niet mogelijk.",
+    "target_weight_warning": "Anorexia is een ernstige ziekte die, mede door de vele negatieve voorbeelden op sociale media, steeds meer een probleem wordt voor de samenleving als geheel. Als onderdeel van onze bijdrage aan preventie is een streefgewicht lager dan 50 kg / 110 lb / 7,9 st of een BMI lager dan 18,5 niet mogelijk.",
     "@target_weight_warning": {
         "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. As part of our contribution to prevention, no target weight below 50kg / 110 lb / 7.9 st is possible."
     },
@@ -376,7 +376,7 @@
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
-    "factoryResetDialog": "Weet je zeker dat je de standaardinstellingen wilt instellen? Hierdoor zullen alle instellingen en metingen verloren gaan en dit kan niet ongedaan gemaakt worden.",
+    "factoryResetDialog": "Alle instellingen en metingen worden verwijderd. Dit kan niet ongedaan worden gemaakt.",
     "@factoryResetDialog": {
         "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
     },
@@ -565,7 +565,7 @@
     "@userDialogTitle": {
         "description": "User settings"
     },
-    "importLongDescription": "Je kunt gegevens importeren. Dit verwijdert je bestaande gegevens niet en eventuele dubbele vermeldingen worden genegeerd. 'txt'-bestanden van trale en 'csv'-bestanden van OpenScales worden ondersteund. In 'csv'-bestanden moeten de kolommen 'weight' en 'datetime' heten; anders wordt de eerste kolom als datum en de tweede als gewicht gelezen. Als je een aangepast 'txt'-bestand gebruikt, moet het een van de volgende indelingen hebben:",
+    "importLongDescription": "Je metingen blijven behouden en dubbele worden overgeslagen. Back-ups van trale zijn “.json”-bestanden; openScale en Withings exporteren “.csv”-bestanden. In elk ander “.csv”-bestand moet de eerste kolom de datum bevatten en de tweede het gewicht. Je kunt ook zelf een “.txt”-bestand schrijven, met één meting per regel:",
     "@importLongDescription": {
         "description": "Explanation of which files are supported by import."
     },
@@ -589,7 +589,7 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "dataSettings": "Gegevensinstellingen",
+    "dataSettings": "Je gegevens",
     "@dataSettings": {
         "description": "Data settings section title"
     },
@@ -699,7 +699,7 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "statsRange": "Statistiekbereik",
+    "statsRange": "Periode",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
     },
@@ -980,7 +980,7 @@
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
     },
-    "statsBasisHint": "Statistieken zijn gebaseerd op {sourceName}. Je kunt dit wijzigen in de instellingen onder “{page}”.",
+    "statsBasisHint": "Bron van de statistieken: {sourceName}. Je kunt dit wijzigen in de instellingen onder “{page}”.",
     "@statsBasisHint": {
         "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
         "placeholders": {
@@ -1013,5 +1013,418 @@
     "needsAnimatedMeasurements": "Alleen beschikbaar met geanimeerde metingen.",
     "@needsAnimatedMeasurements": {
         "description": "Line under a setting that is greyed out because the animated measurements are off"
+    },
+    "maintainWeight": "Op gewicht blijven",
+    "@maintainWeight": {
+        "description": "Name of the goal to keep the weight within a range around the target weight."
+    },
+    "weightGoalSubtitle": "Kies of je wilt afvallen, op gewicht wilt blijven of wilt aankomen.",
+    "@weightGoalSubtitle": {
+        "description": "Subtitle of the goal selector in the target weight dialog."
+    },
+    "targetRange": "Doelbereik",
+    "@targetRange": {
+        "description": "Label of the target weight range of the maintain goal."
+    },
+    "inTargetRangeShort": "in doelbereik",
+    "@inTargetRangeShort": {
+        "description": "Short note that the trend is inside the target range."
+    },
+    "zoomOut": "Uitzoomen",
+    "@zoomOut": {
+        "description": "Tooltip of the button that shows more days in the chart"
+    },
+    "zoomIn": "Inzoomen",
+    "@zoomIn": {
+        "description": "Tooltip of the button that shows fewer days in the chart"
+    },
+    "restoreSettings": "Instellingen herstellen",
+    "@restoreSettings": {
+        "description": "Switch in the import dialog to restore the settings included in a backup."
+    },
+    "note": "Notitie",
+    "@note": {
+        "description": "Label of the optional note field of a measurement."
+    },
+    "measuredWeight": "gemeten: {weight}",
+    "@measuredWeight": {
+        "description": "Line in the chart's tooltip with the measured weight of the day, below its trend weight.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "72.8 kg"
+            }
+        }
+    },
+    "chart": "Grafiek",
+    "@chart": {
+        "description": "Title of the personalization section that customizes the chart."
+    },
+    "chartStripes": "Horizontale strepen",
+    "@chartStripes": {
+        "description": "Toggle label for faint horizontal stripes in the chart between the weights of its axis."
+    },
+    "chartStripesSubtitle": "Maakt gewichten in de grafiek beter af te lezen.",
+    "@chartStripesSubtitle": {
+        "description": "Subtitle of the chart stripes toggle."
+    },
+    "scientificChart": "Wetenschappelijke grafiek",
+    "@scientificChart": {
+        "description": "Toggle label for drawing the trend as a line with the range the measurements are expected in; only available with the physiological AI model."
+    },
+    "scientificChartSubtitle": "Toont de trend als een lijn met het bereik waarin ongeveer 95 van de 100 metingen worden verwacht, zodra je op zeven dagen hebt gemeten.",
+    "@scientificChartSubtitle": {
+        "description": "Subtitle of the scientific chart toggle."
+    },
+    "decreaseRate": "Tempo verlagen",
+    "@decreaseRate": {
+        "description": "Tooltip of the minus button beside the weekly rate"
+    },
+    "increaseRate": "Tempo verhogen",
+    "@increaseRate": {
+        "description": "Tooltip of the plus button beside the weekly rate"
+    },
+    "interpolationExplanationPhysiological": "Het fysiologische AI-model vindt de trend achter je dagelijkse pieken en dalen met een Kalman-smoother, berekend op je apparaat. Het leert van je metingen hoeveel je gewicht van dag tot dag en van week tot week schommelt. Een hogere sterkte vlakt de dagelijkse schommelingen meer af, maar volgt echte veranderingen langzamer. Kies “{noneInterpol}” om je metingen met rechte lijnen te verbinden; het tempo en de voorspelling komen dan nog steeds uit de gemiddelde afvlakking.",
+    "@interpolationExplanationPhysiological": {
+        "description": "Explanation text for interpolation settings when the physiological AI model is on",
+        "placeholders": {
+            "noneInterpol": {
+                "type": "String",
+                "example": "none"
+            }
+        }
+    },
+    "physiologicalModel": "fysiologisch AI-model",
+    "@physiologicalModel": {
+        "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
+    },
+    "physiologicalModelSubtitle": "Leert van je gegevens hoe je gewicht schommelt, volledig op je apparaat.",
+    "@physiologicalModelSubtitle": {
+        "description": "Subtitle of the physiological AI model setting"
+    },
+    "autoStrength": "automatische sterkte",
+    "@autoStrength": {
+        "description": "Title of the setting that lets the physiological AI model choose its strength by whether the weight holds or changes"
+    },
+    "autoStrengthSubtitle": "Rustig zolang je gewicht stabiel blijft, sneller als het verandert of nadat je een doel hebt ingesteld.",
+    "@autoStrengthSubtitle": {
+        "description": "Subtitle of the automatic strength setting"
+    },
+    "autoStrengthCalm": "Rustig sinds {date}.",
+    "@autoStrengthCalm": {
+        "description": "Line under the automatic strength setting while the trend reads the weight as holding",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/03/2026"
+            }
+        }
+    },
+    "autoStrengthFollowing": "Volgt een verandering sinds {date}.",
+    "@autoStrengthFollowing": {
+        "description": "Line under the automatic strength setting while the trend follows a change of the weight",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/03/2026"
+            }
+        }
+    },
+    "needsPhysiologicalModel": "Alleen beschikbaar met het fysiologische AI-model.",
+    "@needsPhysiologicalModel": {
+        "description": "Line under a setting that is greyed out because the physiological AI model is off"
+    },
+    "needsSmoothing": "Niet beschikbaar zonder afvlakking.",
+    "@needsSmoothing": {
+        "description": "Line under a setting that is greyed out because the smoothing strength is set to none"
+    },
+    "strengthIsAutomatic": "Automatisch ingesteld.",
+    "@strengthIsAutomatic": {
+        "description": "Line under the strength slider while it is greyed out because the automatic strength is on"
+    },
+    "starOnGithub": "Ster op GitHub",
+    "@starOnGithub": {
+        "description": "Star banner title"
+    },
+    "starOnGithubSubtitle": "Steun ons met een ster.",
+    "@starOnGithubSubtitle": {
+        "description": "Star banner subtitle"
+    },
+    "measurementExists": "Er is al een meting op dit tijdstip.",
+    "@measurementExists": {
+        "description": "Message when a measurement was not saved, as there is one with the same date and time"
+    },
+    "trend": "trend",
+    "@trend": {
+        "description": "Current speed of the weight trend, as in 'trend / week'"
+    },
+    "dailyFluctuation": "dagschommeling",
+    "@dailyFluctuation": {
+        "description": "Typical difference of a measurement from the weight trend"
+    },
+    "targetProgress": "voortgang",
+    "@targetProgress": {
+        "description": "Share of the way to the target weight already covered"
+    },
+    "weekdayPattern": "weekpatroon",
+    "@weekdayPattern": {
+        "description": "Mean difference of the measurements from the trend on each weekday"
+    },
+    "weekdayExtremes": "Zwaarst op {heaviest}, lichtst op {lightest}",
+    "@weekdayExtremes": {
+        "description": "Weekday card: names of the weekdays with the highest and the lowest measurements",
+        "placeholders": {
+            "heaviest": {
+                "type": "String"
+            },
+            "lightest": {
+                "type": "String"
+            }
+        }
+    },
+    "weekdaysAlike": "Geen dag springt eruit",
+    "@weekdaysAlike": {
+        "description": "Weekday card: the measurements do not differ between the weekdays"
+    },
+    "longestGap": "langste pauze",
+    "@longestGap": {
+        "description": "Longest run of days without a measurement"
+    },
+    "homeScreen": "Startscherm",
+    "@homeScreen": {
+        "description": "Title of the settings page for the stat cards above the chart"
+    },
+    "homeScreenSubtitle": "Kies de statistieken boven de grafiek",
+    "@homeScreenSubtitle": {
+        "description": "Subtitle of the home screen settings"
+    },
+    "homeLayout": "Indeling",
+    "@homeLayout": {
+        "description": "Heading of the layouts the stat cards above the chart can take"
+    },
+    "homeStatsHint": "Tik op een kaart om te kiezen wat die laat zien.",
+    "@homeStatsHint": {
+        "description": "Hint below the preview of the stat cards above the chart"
+    },
+    "timeToTarget": "Tijd tot doel",
+    "@timeToTarget": {
+        "description": "Name of the stat with the time until the target weight is reached"
+    },
+    "defaultHomeStat": "Standaard: {stat}",
+    "@defaultHomeStat": {
+        "description": "Entry for a stat card left to its default, which follows after the colon",
+        "placeholders": {
+            "stat": {
+                "type": "String",
+                "example": "Monthly trend"
+            }
+        }
+    },
+    "targetIn": "Tot {weight}",
+    "@targetIn": {
+        "description": "Name of a stat card, above the time left, as in '71 kg in' / '4' / 'months'. Must also read right without the number. Translate freely, e.g. 'Until {weight}', and add no case ending to {weight}.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "71 kg"
+            }
+        }
+    },
+    "targetHeld": "Stabiel op {weight}",
+    "@targetHeld": {
+        "description": "Name of a stat card, above the time the weight has stayed at the target, as in 'Holding 71 kg' / '20' / 'days'",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "71 kg"
+            }
+        }
+    },
+    "forecastIn": "Voorspelling over",
+    "@forecastIn": {
+        "description": "Name of the card of the target weight in a new diary, above the number of days until there is a forecast, e.g. 'Forecast in / 5 / days'. As short as possible."
+    },
+    "targetAway": "Tot {weight}",
+    "@targetAway": {
+        "description": "Name of the card of the target weight while the trend does not lead to it, above the weight left, e.g. 'To 68 kg / 7.3 / kg'. As short as possible.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "68 kg"
+            }
+        }
+    },
+    "belowTarget": "Onder doel",
+    "@belowTarget": {
+        "description": "Name of the distance from the target weight once the weight is below it. As short as possible."
+    },
+    "aboveTarget": "Boven doel",
+    "@aboveTarget": {
+        "description": "Name of the distance from the target weight once the weight is above it. As short as possible."
+    },
+    "inTargetRange": "In doelbereik",
+    "@inTargetRange": {
+        "description": "Name of the share of the last days on which the weight stayed close to the target weight, next to a percentage. As short as possible."
+    },
+    "lastNDays": "laatste {count} dagen",
+    "@lastNDays": {
+        "description": "Below 'In range': the days the percentage counts.",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "30"
+            }
+        }
+    },
+    "toTarget": "Tot doel",
+    "@toTarget": {
+        "description": "Name of a stat card with the weight left to the target weight, as in 'To target' / '6.7' / 'kg'"
+    },
+    "behindPlan": "Achter op schema",
+    "@behindPlan": {
+        "description": "Name of a stat card with the distance from the planned weight of the day, for a trend slower than the plan"
+    },
+    "aheadOfPlan": "Voor op schema",
+    "@aheadOfPlan": {
+        "description": "Name of a stat card with the distance from the planned weight of the day, for a trend faster than the plan"
+    },
+    "progressTo": "tot {weight}",
+    "@progressTo": {
+        "description": "Follows 'Progress' in smaller type and names the target weight",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "71 kg"
+            }
+        }
+    },
+    "calorieBalanceShort": "Balans",
+    "@calorieBalanceShort": {
+        "description": "Calorie balance, as short as can be, above 'kcal / day'"
+    },
+    "fluctuation": "Dagschommeling",
+    "@fluctuation": {
+        "description": "Name of a stat card with the typical difference of a measurement from the weight trend"
+    },
+    "lowestWeight": "Laagste",
+    "@lowestWeight": {
+        "description": "Name of a stat card with the lowest weight in the stats range"
+    },
+    "highestWeight": "Hoogste",
+    "@highestWeight": {
+        "description": "Name of a stat card with the highest weight in the stats range"
+    },
+    "allTimeLow": "Laagste ooit",
+    "@allTimeLow": {
+        "description": "Name of a stat card with the lowest weight ever measured"
+    },
+    "allTimeHigh": "Hoogste ooit",
+    "@allTimeHigh": {
+        "description": "Name of a stat card with the highest weight ever measured"
+    },
+    "streak": "Reeks",
+    "@streak": {
+        "description": "Name of a stat card with the days in a row with a measurement, up to today"
+    },
+    "tracked": "Bijgehouden",
+    "@tracked": {
+        "description": "Name of a stat card with the time since the first measurement, as in 'Tracked' / '14' / 'months'"
+    },
+    "chartSummary": "Gewichtstrend van {startWeight} op {startDate} tot {endWeight} op {endDate}",
+    "@chartSummary": {
+        "description": "What screen readers say for the chart; weights include their unit",
+        "placeholders": {
+            "startWeight": {
+                "type": "String"
+            },
+            "startDate": {
+                "type": "String"
+            },
+            "endWeight": {
+                "type": "String"
+            },
+            "endDate": {
+                "type": "String"
+            }
+        }
+    },
+    "fromTarget": "Verschil met doel",
+    "@fromTarget": {
+        "description": "Name of a stat card with the signed distance from the weight to maintain while it is within the target range, as in 'From target' / '+0.3' / 'kg'. As short as possible."
+    },
+    "smoothed": "afgevlakt",
+    "@smoothed": {
+        "description": "Follows the unit of today's weight, which is that of the trend and not of the last measurement, as in 'Weight' / '72.3' / 'kg · smoothed'. As short as possible."
+    },
+    "measurementCount": "{count, plural, =1{1 meting} other{{count} metingen}}",
+    "@measurementCount": {
+        "description": "Number of measurements in a file, before importing them",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "importAction": "Importeren",
+    "@importAction": {
+        "description": "Button that imports the measurements of a file"
+    },
+    "currentTrend": "Huidige trend",
+    "@currentTrend": {
+        "description": "In the dialog of the target date, before the weekly change of the weight at present, to compare with the planned rate"
+    },
+    "lowestTargetWeight": "Het laagst mogelijke doel is {weight}.",
+    "@lowestTargetWeight": {
+        "description": "Shown when a target weight is refused as too low, before the reason",
+        "placeholders": {
+            "weight": {
+                "type": "String"
+            }
+        }
+    },
+    "smoothedValues": "afgevlakte waarden",
+    "@smoothedValues": {
+        "description": "Basis of the statistics: the weights of the trend line, as opposed to 'measurements'. Shown after 'Source of the statistics:' and as an option in the settings."
+    },
+    "overTime": "in {time}",
+    "@overTime": {
+        "description": "Below the number of measurements: the time in which they were taken, as in 'Measurements' / 'over 14 months'",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "restoreSettingsSubtitle": "Vervangt je huidige instellingen en je profiel.",
+    "@restoreSettingsSubtitle": {
+        "description": "Below the switch 'Restore settings' of the import dialog"
+    },
+    "homeLayoutLabel": "Indeling {number}: {count, plural, =0{geen kaarten} one{1 kaart} other{{count} kaarten}}",
+    "@homeLayoutLabel": {
+        "description": "For screen readers: names a sketch in the list of the layouts of the home screen",
+        "placeholders": {
+            "number": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "aboutSlogan": "gewichtsdagboek",
+    "@aboutSlogan": {
+        "description": "Slogan below the app name in the logo of the about page"
+    },
+    "aboutSimple": "simpel",
+    "@aboutSimple": {
+        "description": "First of three words describing the app in the logo of the about page"
+    },
+    "aboutStylish": "stijlvol",
+    "@aboutStylish": {
+        "description": "Second of three words describing the app in the logo of the about page"
+    },
+    "aboutSecure": "veilig",
+    "@aboutSecure": {
+        "description": "Third of three words describing the app in the logo of the about page"
     }
 }

@@ -78,6 +78,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Fixed the progress and the plan to the target weight missing after setting a target on a day without a measurement',
       ],
       ChangelogSection.otherChanges: <String>[
+        'Improved translation',
         'Upgraded deps',
         'Minor improvements to the code base',
       ],

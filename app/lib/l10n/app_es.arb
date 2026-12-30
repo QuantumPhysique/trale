@@ -15,7 +15,7 @@
     "@abort": {
         "description": "Abort (action)."
     },
-    "import": "Importar copia de seguridad",
+    "import": "Importar datos",
     "@import": {
         "description": "Import backup."
     },
@@ -124,7 +124,7 @@
     "@about": {
         "description": "Name of about menu section"
     },
-    "exportSubtitle": "Esto expone todas las mediciones a todas las aplicaciones.",
+    "exportSubtitle": "Guarda tus mediciones y ajustes en un archivo. No está cifrado, así que guárdalo donde nadie más pueda leerlo.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
     },
@@ -136,9 +136,9 @@
     "@exportDialog": {
         "description": "This will export all measurements to the external storage. Writing permissions are needed."
     },
-    "importSubtitle": "Importar mediciones de un archivo «txt» de copia de seguridad o de un archivo «csv».",
+    "importSubtitle": "Añade mediciones de un archivo de trale, openScale o Withings.",
     "@importSubtitle": {
-        "description": "Import measurements from txt backup file."
+        "description": "Import measurements from txt backup or .csv file."
     },
     "amoledSubtitle": "Cambiar el color de fondo a negro puro.",
     "@amoledSubtitle": {
@@ -156,7 +156,7 @@
     "@strong": {
         "description": "strong interpolation"
     },
-    "factoryResetDialog": "¿Restablecer la aplicación a los valores por defecto? Esto restablecerá todas las preferencias y borrará las mediciones irreversiblemente.",
+    "factoryResetDialog": "Se borrarán todos los ajustes y todas las mediciones. Esta acción no se puede deshacer.",
     "@factoryResetDialog": {
         "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
     },
@@ -168,9 +168,9 @@
     "@delete": {
         "description": "delete"
     },
-    "importDialog": "Importar todas las mediciones a la serie actual de mediciones. ¡Esta acción no se puede deshacer!",
+    "importDialog": "Se añadirán a las tuyas. Las que ya tengas se omitirán.",
     "@importDialog": {
-        "description": "Include all measurements to the current database. This can not be undone!"
+        "description": "Below the number and the dates of the measurements in a file, before importing them"
     },
     "ok": "OK",
     "@ok": {
@@ -352,7 +352,7 @@
     "@totalChange": {
         "description": "The quantity describing the overall change of body weight"
     },
-    "mean": "media aritmética",
+    "mean": "media",
     "@mean": {
         "description": "The mathematical quantity (arithmetic mean)"
     },
@@ -368,7 +368,7 @@
     "@currentStreak": {
         "description": "The current streak of measurements"
     },
-    "timeSinceFirstMeasurement": "tiempo transcurrido desde la primera medición",
+    "timeSinceFirstMeasurement": "tiempo desde la primera medición",
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
@@ -380,7 +380,7 @@
     "@min": {
         "description": "Shorthand for minimum."
     },
-    "change": "cambiar",
+    "change": "cambio",
     "@change": {
         "description": "A short word describing a difference in numbers, i.e. the change of the weight"
     },
@@ -470,7 +470,7 @@
     "@userDialogTitle": {
         "description": "User settings"
     },
-    "importLongDescription": "Puede importar datos. Esto no eliminará los datos existentes y se ignorarán las entradas duplicadas. Se admiten archivos «txt» de trale y archivos «csv» de OpenScales. En los archivos «csv», las columnas deben llamarse «weight» y «datetime»; de lo contrario, la primera columna se analizará como una fecha y la segunda como un peso. Si utiliza un archivo «txt» personalizado, debe tener uno de los siguientes formatos:",
+    "importLongDescription": "Tus mediciones se conservan y los duplicados se omiten. Las copias de seguridad de trale son archivos «.json»; openScale y Withings exportan archivos «.csv». En cualquier otro archivo «.csv», la primera columna debe contener la fecha y la segunda el peso. También puedes escribir tú mismo un archivo «.txt», con una medición por línea:",
     "@importLongDescription": {
         "description": "Explanation of which files are supported by import."
     },
@@ -482,7 +482,7 @@
     "@donationSubtitle": {
         "description": "Donation subtitle"
     },
-    "customization": "Customización",
+    "customization": "Personalización",
     "@customization": {
         "description": "Customization section title"
     },
@@ -494,7 +494,7 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "dataSettings": "Configuración de datos",
+    "dataSettings": "Tus datos",
     "@dataSettings": {
         "description": "Data settings section title"
     },
@@ -699,7 +699,7 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "statsRange": "Rango de estadísticas",
+    "statsRange": "Periodo",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
     },
@@ -980,7 +980,7 @@
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
     },
-    "statsBasisHint": "Las estadísticas se basan en {sourceName}. Puedes cambiarlo en los ajustes, en «{page}».",
+    "statsBasisHint": "Fuente de las estadísticas: {sourceName}. Puedes cambiarla en los ajustes, en «{page}».",
     "@statsBasisHint": {
         "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
         "placeholders": {
@@ -1013,5 +1013,418 @@
     "needsAnimatedMeasurements": "Solo disponible con las mediciones animadas.",
     "@needsAnimatedMeasurements": {
         "description": "Line under a setting that is greyed out because the animated measurements are off"
+    },
+    "maintainWeight": "Mantener peso",
+    "@maintainWeight": {
+        "description": "Name of the goal to keep the weight within a range around the target weight."
+    },
+    "weightGoalSubtitle": "Elige si quieres perder, mantener o aumentar de peso.",
+    "@weightGoalSubtitle": {
+        "description": "Subtitle of the goal selector in the target weight dialog."
+    },
+    "targetRange": "Rango objetivo",
+    "@targetRange": {
+        "description": "Label of the target weight range of the maintain goal."
+    },
+    "inTargetRangeShort": "en el rango",
+    "@inTargetRangeShort": {
+        "description": "Short note that the trend is inside the target range."
+    },
+    "zoomOut": "Alejar",
+    "@zoomOut": {
+        "description": "Tooltip of the button that shows more days in the chart"
+    },
+    "zoomIn": "Acercar",
+    "@zoomIn": {
+        "description": "Tooltip of the button that shows fewer days in the chart"
+    },
+    "restoreSettings": "Restaurar ajustes",
+    "@restoreSettings": {
+        "description": "Switch in the import dialog to restore the settings included in a backup."
+    },
+    "note": "Nota",
+    "@note": {
+        "description": "Label of the optional note field of a measurement."
+    },
+    "measuredWeight": "medido: {weight}",
+    "@measuredWeight": {
+        "description": "Line in the chart's tooltip with the measured weight of the day, below its trend weight.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "72.8 kg"
+            }
+        }
+    },
+    "chart": "Gráfico",
+    "@chart": {
+        "description": "Title of the personalization section that customizes the chart."
+    },
+    "chartStripes": "Franjas horizontales",
+    "@chartStripes": {
+        "description": "Toggle label for faint horizontal stripes in the chart between the weights of its axis."
+    },
+    "chartStripesSubtitle": "Facilita la lectura de los pesos en el gráfico.",
+    "@chartStripesSubtitle": {
+        "description": "Subtitle of the chart stripes toggle."
+    },
+    "scientificChart": "Gráfico científico",
+    "@scientificChart": {
+        "description": "Toggle label for drawing the trend as a line with the range the measurements are expected in; only available with the physiological AI model."
+    },
+    "scientificChartSubtitle": "Muestra la tendencia como una línea con el rango en el que se esperan unas 95 de cada 100 mediciones, en cuanto hayas medido en siete días.",
+    "@scientificChartSubtitle": {
+        "description": "Subtitle of the scientific chart toggle."
+    },
+    "decreaseRate": "Reducir el ritmo",
+    "@decreaseRate": {
+        "description": "Tooltip of the minus button beside the weekly rate"
+    },
+    "increaseRate": "Aumentar el ritmo",
+    "@increaseRate": {
+        "description": "Tooltip of the plus button beside the weekly rate"
+    },
+    "interpolationExplanationPhysiological": "El modelo fisiológico de IA encuentra la tendencia detrás de tus altibajos diarios con un suavizador de Kalman, calculado en tu dispositivo. Aprende de tus mediciones cuánto varía tu peso de un día a otro y de una semana a otra. Una fuerza mayor suaviza más las fluctuaciones diarias, pero sigue los cambios reales más despacio. Elige «{noneInterpol}» para unir tus mediciones con líneas rectas; el ritmo y la proyección se siguen calculando entonces con el suavizado medio.",
+    "@interpolationExplanationPhysiological": {
+        "description": "Explanation text for interpolation settings when the physiological AI model is on",
+        "placeholders": {
+            "noneInterpol": {
+                "type": "String",
+                "example": "none"
+            }
+        }
+    },
+    "physiologicalModel": "modelo fisiológico de IA",
+    "@physiologicalModel": {
+        "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
+    },
+    "physiologicalModelSubtitle": "Aprende de tus datos cómo varía tu peso, íntegramente en tu dispositivo.",
+    "@physiologicalModelSubtitle": {
+        "description": "Subtitle of the physiological AI model setting"
+    },
+    "autoStrength": "fuerza automática",
+    "@autoStrength": {
+        "description": "Title of the setting that lets the physiological AI model choose its strength by whether the weight holds or changes"
+    },
+    "autoStrengthSubtitle": "Tranquila mientras tu peso se mantiene, más rápida cuando cambia o tras fijar un objetivo.",
+    "@autoStrengthSubtitle": {
+        "description": "Subtitle of the automatic strength setting"
+    },
+    "autoStrengthCalm": "Tranquila desde el {date}.",
+    "@autoStrengthCalm": {
+        "description": "Line under the automatic strength setting while the trend reads the weight as holding",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/03/2026"
+            }
+        }
+    },
+    "autoStrengthFollowing": "Sigue un cambio desde el {date}.",
+    "@autoStrengthFollowing": {
+        "description": "Line under the automatic strength setting while the trend follows a change of the weight",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/03/2026"
+            }
+        }
+    },
+    "needsPhysiologicalModel": "Solo disponible con el modelo fisiológico de IA.",
+    "@needsPhysiologicalModel": {
+        "description": "Line under a setting that is greyed out because the physiological AI model is off"
+    },
+    "needsSmoothing": "No disponible sin suavizado.",
+    "@needsSmoothing": {
+        "description": "Line under a setting that is greyed out because the smoothing strength is set to none"
+    },
+    "strengthIsAutomatic": "Se ajusta automáticamente.",
+    "@strengthIsAutomatic": {
+        "description": "Line under the strength slider while it is greyed out because the automatic strength is on"
+    },
+    "starOnGithub": "Estrella en GitHub",
+    "@starOnGithub": {
+        "description": "Star banner title"
+    },
+    "starOnGithubSubtitle": "Apóyanos con una estrella.",
+    "@starOnGithubSubtitle": {
+        "description": "Star banner subtitle"
+    },
+    "measurementExists": "Ya hay una medición a esa hora.",
+    "@measurementExists": {
+        "description": "Message when a measurement was not saved, as there is one with the same date and time"
+    },
+    "trend": "tendencia",
+    "@trend": {
+        "description": "Current speed of the weight trend, as in 'trend / week'"
+    },
+    "dailyFluctuation": "fluctuación diaria",
+    "@dailyFluctuation": {
+        "description": "Typical difference of a measurement from the weight trend"
+    },
+    "targetProgress": "progreso",
+    "@targetProgress": {
+        "description": "Share of the way to the target weight already covered"
+    },
+    "weekdayPattern": "patrón semanal",
+    "@weekdayPattern": {
+        "description": "Mean difference of the measurements from the trend on each weekday"
+    },
+    "weekdayExtremes": "Más peso el {heaviest}, menos el {lightest}",
+    "@weekdayExtremes": {
+        "description": "Weekday card: names of the weekdays with the highest and the lowest measurements",
+        "placeholders": {
+            "heaviest": {
+                "type": "String"
+            },
+            "lightest": {
+                "type": "String"
+            }
+        }
+    },
+    "weekdaysAlike": "Ningún día destaca",
+    "@weekdaysAlike": {
+        "description": "Weekday card: the measurements do not differ between the weekdays"
+    },
+    "longestGap": "pausa más larga",
+    "@longestGap": {
+        "description": "Longest run of days without a measurement"
+    },
+    "homeScreen": "Pantalla de inicio",
+    "@homeScreen": {
+        "description": "Title of the settings page for the stat cards above the chart"
+    },
+    "homeScreenSubtitle": "Elige las estadísticas encima del gráfico",
+    "@homeScreenSubtitle": {
+        "description": "Subtitle of the home screen settings"
+    },
+    "homeLayout": "Distribución",
+    "@homeLayout": {
+        "description": "Heading of the layouts the stat cards above the chart can take"
+    },
+    "homeStatsHint": "Toca una tarjeta para elegir qué muestra.",
+    "@homeStatsHint": {
+        "description": "Hint below the preview of the stat cards above the chart"
+    },
+    "timeToTarget": "Tiempo hasta el objetivo",
+    "@timeToTarget": {
+        "description": "Name of the stat with the time until the target weight is reached"
+    },
+    "defaultHomeStat": "Predeterminado: {stat}",
+    "@defaultHomeStat": {
+        "description": "Entry for a stat card left to its default, which follows after the colon",
+        "placeholders": {
+            "stat": {
+                "type": "String",
+                "example": "Monthly trend"
+            }
+        }
+    },
+    "targetIn": "{weight} en",
+    "@targetIn": {
+        "description": "Name of a stat card, above the time left, as in '71 kg in' / '4' / 'months'. Must also read right without the number. Translate freely, e.g. 'Until {weight}', and add no case ending to {weight}.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "71 kg"
+            }
+        }
+    },
+    "targetHeld": "Estable en {weight}",
+    "@targetHeld": {
+        "description": "Name of a stat card, above the time the weight has stayed at the target, as in 'Holding 71 kg' / '20' / 'days'",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "71 kg"
+            }
+        }
+    },
+    "forecastIn": "Pronóstico en",
+    "@forecastIn": {
+        "description": "Name of the card of the target weight in a new diary, above the number of days until there is a forecast, e.g. 'Forecast in / 5 / days'. As short as possible."
+    },
+    "targetAway": "Hasta {weight}",
+    "@targetAway": {
+        "description": "Name of the card of the target weight while the trend does not lead to it, above the weight left, e.g. 'To 68 kg / 7.3 / kg'. As short as possible.",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "68 kg"
+            }
+        }
+    },
+    "belowTarget": "Bajo el objetivo",
+    "@belowTarget": {
+        "description": "Name of the distance from the target weight once the weight is below it. As short as possible."
+    },
+    "aboveTarget": "Sobre el objetivo",
+    "@aboveTarget": {
+        "description": "Name of the distance from the target weight once the weight is above it. As short as possible."
+    },
+    "inTargetRange": "En el rango",
+    "@inTargetRange": {
+        "description": "Name of the share of the last days on which the weight stayed close to the target weight, next to a percentage. As short as possible."
+    },
+    "lastNDays": "últimos {count} días",
+    "@lastNDays": {
+        "description": "Below 'In range': the days the percentage counts.",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "30"
+            }
+        }
+    },
+    "toTarget": "Hasta el objetivo",
+    "@toTarget": {
+        "description": "Name of a stat card with the weight left to the target weight, as in 'To target' / '6.7' / 'kg'"
+    },
+    "behindPlan": "Por detrás del plan",
+    "@behindPlan": {
+        "description": "Name of a stat card with the distance from the planned weight of the day, for a trend slower than the plan"
+    },
+    "aheadOfPlan": "Por delante del plan",
+    "@aheadOfPlan": {
+        "description": "Name of a stat card with the distance from the planned weight of the day, for a trend faster than the plan"
+    },
+    "progressTo": "hasta {weight}",
+    "@progressTo": {
+        "description": "Follows 'Progress' in smaller type and names the target weight",
+        "placeholders": {
+            "weight": {
+                "type": "String",
+                "example": "71 kg"
+            }
+        }
+    },
+    "calorieBalanceShort": "Balance",
+    "@calorieBalanceShort": {
+        "description": "Calorie balance, as short as can be, above 'kcal / day'"
+    },
+    "fluctuation": "Fluctuación",
+    "@fluctuation": {
+        "description": "Name of a stat card with the typical difference of a measurement from the weight trend"
+    },
+    "lowestWeight": "Mínimo",
+    "@lowestWeight": {
+        "description": "Name of a stat card with the lowest weight in the stats range"
+    },
+    "highestWeight": "Máximo",
+    "@highestWeight": {
+        "description": "Name of a stat card with the highest weight in the stats range"
+    },
+    "allTimeLow": "Mínimo histórico",
+    "@allTimeLow": {
+        "description": "Name of a stat card with the lowest weight ever measured"
+    },
+    "allTimeHigh": "Máximo histórico",
+    "@allTimeHigh": {
+        "description": "Name of a stat card with the highest weight ever measured"
+    },
+    "streak": "Racha",
+    "@streak": {
+        "description": "Name of a stat card with the days in a row with a measurement, up to today"
+    },
+    "tracked": "Seguimiento",
+    "@tracked": {
+        "description": "Name of a stat card with the time since the first measurement, as in 'Tracked' / '14' / 'months'"
+    },
+    "chartSummary": "Tendencia del peso de {startWeight} el {startDate} a {endWeight} el {endDate}",
+    "@chartSummary": {
+        "description": "What screen readers say for the chart; weights include their unit",
+        "placeholders": {
+            "startWeight": {
+                "type": "String"
+            },
+            "startDate": {
+                "type": "String"
+            },
+            "endWeight": {
+                "type": "String"
+            },
+            "endDate": {
+                "type": "String"
+            }
+        }
+    },
+    "fromTarget": "Frente al objetivo",
+    "@fromTarget": {
+        "description": "Name of a stat card with the signed distance from the weight to maintain while it is within the target range, as in 'From target' / '+0.3' / 'kg'. As short as possible."
+    },
+    "smoothed": "suavizado",
+    "@smoothed": {
+        "description": "Follows the unit of today's weight, which is that of the trend and not of the last measurement, as in 'Weight' / '72.3' / 'kg · smoothed'. As short as possible."
+    },
+    "measurementCount": "{count, plural, =1{1 medición} other{{count} mediciones}}",
+    "@measurementCount": {
+        "description": "Number of measurements in a file, before importing them",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "importAction": "Importar",
+    "@importAction": {
+        "description": "Button that imports the measurements of a file"
+    },
+    "currentTrend": "Tendencia actual",
+    "@currentTrend": {
+        "description": "In the dialog of the target date, before the weekly change of the weight at present, to compare with the planned rate"
+    },
+    "lowestTargetWeight": "El objetivo más bajo posible es {weight}.",
+    "@lowestTargetWeight": {
+        "description": "Shown when a target weight is refused as too low, before the reason",
+        "placeholders": {
+            "weight": {
+                "type": "String"
+            }
+        }
+    },
+    "smoothedValues": "valores suavizados",
+    "@smoothedValues": {
+        "description": "Basis of the statistics: the weights of the trend line, as opposed to 'measurements'. Shown after 'Source of the statistics:' and as an option in the settings."
+    },
+    "overTime": "en {time}",
+    "@overTime": {
+        "description": "Below the number of measurements: the time in which they were taken, as in 'Measurements' / 'over 14 months'",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "restoreSettingsSubtitle": "Sustituye tus ajustes actuales y tu perfil.",
+    "@restoreSettingsSubtitle": {
+        "description": "Below the switch 'Restore settings' of the import dialog"
+    },
+    "homeLayoutLabel": "Distribución {number}: {count, plural, =0{sin tarjetas} one{1 tarjeta} other{{count} tarjetas}}",
+    "@homeLayoutLabel": {
+        "description": "For screen readers: names a sketch in the list of the layouts of the home screen",
+        "placeholders": {
+            "number": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "aboutSlogan": "diario de peso",
+    "@aboutSlogan": {
+        "description": "Slogan below the app name in the logo of the about page"
+    },
+    "aboutSimple": "sencillo",
+    "@aboutSimple": {
+        "description": "First of three words describing the app in the logo of the about page"
+    },
+    "aboutStylish": "elegante",
+    "@aboutStylish": {
+        "description": "Second of three words describing the app in the logo of the about page"
+    },
+    "aboutSecure": "seguro",
+    "@aboutSecure": {
+        "description": "Third of three words describing the app in the logo of the about page"
     }
 }
