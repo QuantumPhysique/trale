@@ -654,14 +654,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "ตั้งค่าชุดโทนสี",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "ตั้งค่าภาษา",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "ตั้งค่าข้อมูล",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -669,10 +661,6 @@
     "importAndExport": "นำเข้าและส่งออก",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "บันทึกและโหลดข้อมูลของคุณ",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "เกี่ยวกับแอป",
     "@aboutTheApp": {
@@ -747,10 +735,6 @@
     "notifications": "ข้อความแจ้งเตือน",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "การแจ้งเตือน",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "แจ้งเตือนให้ฉันบันทึกข้อมูลน้ำหนัก",
     "@reminderSubtitle": {

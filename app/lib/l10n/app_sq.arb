@@ -593,14 +593,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Vendos skemën e ngjyrave",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Vendos gjuhën",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Cilësimet e të dhënave",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -608,10 +600,6 @@
     "importAndExport": "Importi dhe eksporti",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Ruani dhe ngarkoni të dhënat tuaja",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Rreth aplikacionit",
     "@aboutTheApp": {
@@ -678,10 +666,6 @@
     "notifications": "Njoftime",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Kujtesë",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Kujtojuni vetes të regjistroni peshën tuaj",
     "@reminderSubtitle": {

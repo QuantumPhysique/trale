@@ -597,14 +597,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Aseta värirakenne",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Aseta kieli",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Data-asetukset",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -612,10 +604,6 @@
     "importAndExport": "Tuo ja vie",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Tallenna ja lataa datasi",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Tietoja sovelluksesta",
     "@aboutTheApp": {
@@ -682,10 +670,6 @@
     "notifications": "Ilmoitukset",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Muistutus",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Muistuta minua kirjaamaan painoni",
     "@reminderSubtitle": {
@@ -1027,10 +1011,6 @@
     "unitsAndDates": "Yksiköt ja päivämäärät",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Aseta yksiköt ja päivämäärän muoto",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Tilastojen lähde: {sourceName}. Voit vaihtaa tämän asetusten kohdassa ”{page}”.",
     "@statsBasisHint": {

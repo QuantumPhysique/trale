@@ -597,14 +597,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Задайте цветовую схему",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Задайте язык",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Настройки данных",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -612,10 +604,6 @@
     "importAndExport": "Импорт и экспорт",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Сохраняйте и загружайте свои данные",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "О приложении",
     "@aboutTheApp": {
@@ -682,10 +670,6 @@
     "notifications": "Уведомления",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Напоминание",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Напоминайте себе записывать вес",
     "@reminderSubtitle": {
@@ -1003,10 +987,6 @@
     "unitsAndDates": "Единицы и даты",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Задайте единицы и формат даты",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Источник статистики: {sourceName}. Вы можете изменить это в настройках, в разделе «{page}».",
     "@statsBasisHint": {

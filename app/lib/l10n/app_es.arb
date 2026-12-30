@@ -502,14 +502,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Elige el esquema de colores",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Elige el lenguaje",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Configuración de datos",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -517,10 +509,6 @@
     "importAndExport": "Importar y exportar",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Guarda y carga tus datos",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Acerca de la aplicación",
     "@aboutTheApp": {
@@ -682,10 +670,6 @@
     "notifications": "Notificaciones",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Recordatorio",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Recuérdate registrar tu peso",
     "@reminderSubtitle": {
@@ -1003,10 +987,6 @@
     "unitsAndDates": "Unidades y fechas",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Elige unidades y formato de fecha",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Las estadísticas se basan en {sourceName}. Puedes cambiarlo en los ajustes, en «{page}».",
     "@statsBasisHint": {

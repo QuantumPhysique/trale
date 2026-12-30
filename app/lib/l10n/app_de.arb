@@ -317,25 +317,13 @@
     "@customization": {
         "description": "Customization section title"
     },
-    "themeSubtitle": "Farbschema festlegen",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Sprache festlegen",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
-    "dataSettings": "Einstellungen zu Messwerten",
+    "dataSettings": "Deine Daten",
     "@dataSettings": {
         "description": "Data settings section title"
     },
     "importAndExport": "Importieren und Exportieren",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Speichere und Lade deine Messwerte",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Über die Anwendung",
     "@aboutTheApp": {
@@ -576,10 +564,6 @@
     "notifications": "Benachrichtigungen",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Erinnerung",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Erinnere dich daran, dein Gewicht einzutragen",
     "@reminderSubtitle": {
@@ -937,10 +921,6 @@
     "unitsAndDates": "Einheiten & Datum",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Einheiten und Datumsformat festlegen",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "homeScreen": "Startbildschirm",
     "homeScreenSubtitle": "Wähle die Statistiken über dem Diagramm",

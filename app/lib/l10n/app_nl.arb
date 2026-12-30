@@ -597,14 +597,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Stel het kleurenschema in",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Stel de taal in",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Gegevensinstellingen",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -612,10 +604,6 @@
     "importAndExport": "Importeren en exporteren",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Bewaar en laad je gegevens",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Over de app",
     "@aboutTheApp": {
@@ -682,10 +670,6 @@
     "notifications": "Meldingen",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Herinnering",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Herinner jezelf eraan je gewicht te noteren",
     "@reminderSubtitle": {
@@ -1003,10 +987,6 @@
     "unitsAndDates": "Eenheden en datums",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Stel de eenheden en datumnotatie in",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Statistieken zijn gebaseerd op {sourceName}. Je kunt dit wijzigen in de instellingen onder “{page}”.",
     "@statsBasisHint": {

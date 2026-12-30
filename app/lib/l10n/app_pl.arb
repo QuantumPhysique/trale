@@ -597,14 +597,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Ustaw schemat kolorów",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Ustaw język",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Ustawienia danych",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -612,10 +604,6 @@
     "importAndExport": "Import i eksport",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Zapisuj i wczytuj swoje dane",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "O aplikacji",
     "@aboutTheApp": {
@@ -682,10 +670,6 @@
     "notifications": "Powiadomienia",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Przypomnienie",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Przypominaj sobie o zapisywaniu wagi",
     "@reminderSubtitle": {
@@ -888,10 +872,6 @@
     "unitsAndDates": "Jednostki i daty",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Ustaw jednostki i format daty",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Źródło statystyk: {sourceName}. Możesz to zmienić w ustawieniach, w sekcji „{page}”.",
     "@statsBasisHint": {

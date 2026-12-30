@@ -318,10 +318,6 @@
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
     },
-    "unitsAndDatesSubtitle": "Velg enheter og datoformat",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
-    },
     "statsBasisHint": "Statistikken er basert på {sourceName}. Du kan endre dette i innstillingene under «{page}».",
     "@statsBasisHint": {
         "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",

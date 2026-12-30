@@ -542,14 +542,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Vali värviteema",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Vali keel",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Andmete seadistused",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -557,10 +549,6 @@
     "importAndExport": "Import ja eksport",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Salvesta ja laadi oma andmeid",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "schemeVariantDescription": "Vali sobilik variant, mis määrab kuidas valitud lähtevärvist luuake terviklik värvivalik.",
     "@schemeVariantDescription": {
@@ -595,10 +583,6 @@
     "notifications": "Teavitused",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Meeldetuletus",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Et kaalu logimine ei ununeks, saada endale meeldetuletus",
     "@reminderSubtitle": {
@@ -1133,10 +1117,6 @@
     "unitsAndDates": "Ühikud ja kuupäevad",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Vali ühikud ja kuupäeva vorming",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Statistika põhineb {sourceName} andmetel. Seda saab muuta seadistuste lehel „{page}“.",
     "@statsBasisHint": {
