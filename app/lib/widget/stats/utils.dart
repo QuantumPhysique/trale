@@ -41,6 +41,11 @@ String statWeight(BuildContext context, double? weight) => weight == null
 String statChange(BuildContext context, double? change) =>
     change == null ? noStatValue : withSign(weightToString(context, change));
 
+/// Trend of [percent] of the body weight, with its sign.
+String statPercentChange(double? percent) => percent == null
+    ? noStatValue
+    : withSign(percent.toStringAsFixed(trendPercentDecimals));
+
 /// Target weight [target] with its unit, kept on one line.
 String targetToString(TraleNotifier notifier, double target) => notifier.unit
     .weightToString(target, notifier.unitPrecision, trailingZeros: false)

@@ -95,13 +95,10 @@ extension HomeStatCard on HomeStat {
           value: statChange(context, stats.monthlyTrend),
         );
       case HomeStat.weeklyTrend:
-        final double? percent = stats.weeklyTrendPercent;
         return (
           name: l10n.trend.inCaps,
           unit: '% / ${l10n.week}',
-          value: percent == null
-              ? noStatValue
-              : withSign(percent.toStringAsFixed(trendPercentDecimals)),
+          value: statPercentChange(stats.weeklyTrendPercent),
         );
       case HomeStat.calorieBalance:
         return calorieBalanceText(context, stats);

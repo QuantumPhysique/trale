@@ -167,7 +167,7 @@ QPBentoCard totalChangeCard({
   return QPBentoCard.hero(
     span: 4,
     label: '${context.l10n.totalChange}\n($unit)',
-    value: weightToString(context, stats.totalChange),
+    value: statChange(context, stats.totalChange),
     valueFlex: 3,
     textColor: Theme.of(context).colorScheme.onSecondaryContainer,
     backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
