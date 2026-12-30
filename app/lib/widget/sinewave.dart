@@ -91,8 +91,9 @@ class _SineWaveState extends State<SineWave>
     super.dispose();
   }
 
-  double get _elapsedSeconds =>
-      DateTime.now().difference(_start).inMilliseconds / 1000.0;
+  double get _elapsedSeconds => MediaQuery.disableAnimationsOf(context)
+      ? 0
+      : DateTime.now().difference(_start).inMilliseconds / 1000.0;
 
   @override
   Widget build(BuildContext context) {
