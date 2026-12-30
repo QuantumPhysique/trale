@@ -7,6 +7,7 @@ import 'package:trale/core/backup_interval.dart';
 import 'package:trale/core/first_day.dart';
 import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/interpolation.dart';
+import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 import 'package:trale/core/measurement_stats.dart';
