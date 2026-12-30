@@ -38,9 +38,12 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Plus and minus now sit right beside the weight you enter',
         'A target weight that is too low is explained right in the dialog, which stays open and names the lowest one possible',
         'Setting a target date shows your current trend next to the rate it takes',
+        'Choose your units with one tap; backups show when the last one was made, and what can be imported',
+        'The settings show at a glance what you have set',
         'Your profile shows whether you want to lose, gain or maintain weight',
         'Screen readers now sum up the chart instead of reading out its axes',
         'Importing a file first shows how many measurements it holds and from when',
+        'The smoothing strength in the settings now names its level',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed cards in the settings and dialogs looking darker than the page in dark mode',

@@ -95,10 +95,6 @@
     "@defaultLang": {
         "description": "System default language."
     },
-    "export": "Экспортировать все измерения",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportDialog": "Эта функция экспортирует все измерения во внешнюю память (за приложением). Необходимы права на доступ к памяти.",
     "@exportDialog": {
         "description": "This will export all measurements to the external storage. Writing permissions are needed."
@@ -134,10 +130,6 @@
     "home": "Домашний экран",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Да",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "ОК",
     "@ok": {
@@ -353,10 +345,6 @@
     "maxStreak": "длиннейшая серия",
     "@maxStreak": {
         "description": "The longest streak of measurements"
-    },
-    "firstDay": "Первый день",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "factoryReset": "Заводской сброс приложения.",
     "@factoryReset": {
@@ -609,14 +597,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Задайте цветовую схему",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Задайте язык",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Настройки данных",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -624,10 +604,6 @@
     "importAndExport": "Импорт и экспорт",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Сохраняйте и загружайте свои данные",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "О приложении",
     "@aboutTheApp": {
@@ -650,14 +626,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "Единица измерения",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Настройки даты",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Формат",
     "@format": {
@@ -699,17 +667,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "Единица роста",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Уведомления",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Напоминание",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Напоминайте себе записывать вес",
     "@reminderSubtitle": {
@@ -1027,10 +987,6 @@
     "unitsAndDates": "Единицы и даты",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Задайте единицы и формат даты",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Источник статистики: {sourceName}. Вы можете изменить это в настройках, в разделе «{page}».",
     "@statsBasisHint": {

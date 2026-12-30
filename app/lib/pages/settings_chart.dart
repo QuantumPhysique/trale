@@ -208,11 +208,16 @@ class _StrengthSlider extends StatelessWidget {
                   ),
                   maxLines: 1,
                 ),
-                if (automatic)
-                  Text(
-                    context.l10n.strengthIsAutomatic,
-                    style: _reasonStyle(theme),
-                  ),
+                Text(
+                  automatic
+                      ? context.l10n.strengthIsAutomatic
+                      : notifier.interpolStrength.nameLong(context).inCaps,
+                  style: automatic
+                      ? _reasonStyle(theme)
+                      : theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                ),
               ],
             ),
           ),
@@ -222,6 +227,8 @@ class _StrengthSlider extends StatelessWidget {
             min: 0.0,
             max: InterpolStrength.values.length.toDouble() - 1,
             label: notifier.interpolStrength.nameLong(context),
+            semanticFormatterCallback: (double strength) =>
+                InterpolStrength.values[strength.round()].nameLong(context),
             onChanged: automatic
                 ? null
                 : (double newStrength) => notifier.interpolStrength =

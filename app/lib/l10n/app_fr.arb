@@ -44,10 +44,6 @@
     "@amoledSubtitle": {
         "description": "Change background color to true black for dark mode."
     },
-    "export": "Exporter l'intégralité des mesures",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "open": "Ouvrir",
     "@open": {
         "description": "Open (file)."
@@ -228,10 +224,6 @@
     "@factoryResetDialog": {
         "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
     },
-    "yes": "Oui",
-    "@yes": {
-        "description": "yes"
-    },
     "save": "Enregistrer",
     "@save": {
         "description": "save"
@@ -404,10 +396,6 @@
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
-    "firstDay": "Premier jour",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "addHeight": "Entrez votre taille",
     "@addHeight": {
         "description": "Enter your height"
@@ -518,14 +506,6 @@
     "@aboutSubtitle": {
         "description": "About settings subtitle"
     },
-    "unitTitle": "Unité",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Réglages de date",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Format",
     "@format": {
         "description": "Format label"
@@ -550,10 +530,6 @@
     "@aboutDescription2": {
         "description": "About page second paragraph"
     },
-    "languageSubtitle": "Définissez la langue",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Paramètres des données",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -562,17 +538,9 @@
     "@importAndExport": {
         "description": "Import and export settings title"
     },
-    "importAndExportSubtitle": "Sauvegardez et chargez vos données",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
-    },
     "faqSubtitle": "Trouvez les réponses aux questions fréquentes",
     "@faqSubtitle": {
         "description": "FAQ settings subtitle"
-    },
-    "themeSubtitle": "Définissez le schéma de couleurs",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
     },
     "undo": "Annuler",
     "@undo": {
@@ -699,17 +667,9 @@
     "@median": {
         "description": "The mathematical quantity (median)"
     },
-    "heightUnit": "Unité de hauteur",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Notifications",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Rappel",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "N'oubliez pas de noter votre poids",
     "@reminderSubtitle": {
@@ -1127,10 +1087,6 @@
     "unitsAndDates": "Unités et dates",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Unités de mesure et format de date",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Source des statistiques : {sourceName}. Vous pouvez modifier ce choix dans les paramètres, sous « {page} ».",
     "@statsBasisHint": {

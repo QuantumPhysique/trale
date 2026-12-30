@@ -359,7 +359,7 @@ void main() {
           await capturePage(
             '$dir/09_reminder',
             const SettingsOverviewPage(),
-            () => openSetting(ctx.l10n.reminderTitle),
+            () => openSetting(ctx.l10n.qp_reminderTitle),
           );
         } else {
           await capturePage('$dir/07_theme', const ThemeSettingsPage());

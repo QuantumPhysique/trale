@@ -25,9 +25,8 @@
     "defaultLang": "System Sprache",
     "delete": "Löschen",
     "edit": "Bearbeiten",
-    "export": "Exportiere alle Messwerte",
     "exportDialog": "Dies wird alle Messwerte in den externen Speicher schreiben. Schreibberechtigung wird benötigt.",
-    "exportSubtitle": "Danach haben alle Apps Zugriff auf alle exportierten Messwerte.",
+    "exportSubtitle": "Sichert Deine Messwerte und Einstellungen in einer Datei. Sie ist nicht verschlüsselt, lege sie also dort ab, wo nur Du sie lesen kannst.",
     "faq": "FAQ",
     "faqtext": "Hier findest du Anworten zu den häufigsten Fragen. Falls du weitere Fragen haben solltest kannst du diese gerne in einem Github Issue an uns stellen.",
     "faq_a1": "Wir warten die App in unserer Freizeit und versuchen, sie simpel und funktional zu halten. Wir glauben, dass zu viele Funktionen die App unhandlich machen. Falls du glaubst, dass eine Hauptfunktionalität fehlt, kannst du gerne ein Ticket auf GitHub eröffnen.",
@@ -37,13 +36,13 @@
     "faq_q1": "Die Funktion X fehlt. Wann wird diese hinzugefügt?",
     "faq_q2": "Ist es möglich zum Introscreen zurück zukehren?",
     "faq_q3": "Was ist auf dem Appicon zu sehen?",
-    "factoryReset": "Auf Werkseinstellungen Zurücksetzen",
-    "factoryResetDialog": "Setzte App auf Werkseinstellungen zurück? Dadurch werden alle Einstellungen zurück gesetzt und Messwerte unwideruflich gelöscht.",
-    "factoryResetSubtitle": "Setzte alle Einstellungen zurück und lösche alle Messwerte.",
+    "factoryReset": "Auf Werkseinstellungen zurücksetzen",
+    "factoryResetDialog": "Alle Einstellungen und Messwerte werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    "factoryResetSubtitle": "Setzt alle Einstellungen zurück und löscht alle Messwerte.",
     "home": "Start",
     "import": "Daten importieren",
     "importDialog": "Sie werden zu deinen hinzugefügt. Schon vorhandene Messwerte werden übersprungen.",
-    "importSubtitle": "Messwerte aus einer Sicherung oder einer .csv-Datei importieren.",
+    "importSubtitle": "Messwerte aus einer Datei von trale, openScale oder Withings hinzufügen.",
     "interpolation": "Interpolation",
     "intro3": "Heute ist ein guter Tag mit dem Wiegen zu starten!",
     "language": "Sprache",
@@ -82,9 +81,7 @@
     "version": "Version",
     "weight": "Gewicht",
     "welcome": "Willkommen",
-    "yes": "Ja",
     "target_weight_warning": "Magersucht ist eine ernstzunehmende Erkrankung, die nicht zuletzt durch die vielen Negativbeispiele in den sozialen Medien zunehmend zu einem gesamtgesellschaftlichen Problem wird. Zur Unterstützung von Präventionsbemühungen erlauben wir keine Zielgewichte unter 50 kg / 110 lb / 7,9 st und BMIs unter 18,5.",
-    "firstDay": "Erster Tag",
     "gainWeight": "Gewicht zunehmen",
     "@gainWeight": {
         "description": "Gain weight switch label."
@@ -304,7 +301,7 @@
     "@userDialogTitle": {
         "description": "User settings"
     },
-    "importLongDescription": "Du kannst Messwerte importieren. Das löscht existierende Messwerte nicht und doppelte Einträge werden ignoriert. „.json“-Sicherungen und „.txt“-Dateien von trale sowie „.csv“-Dateien von OpenScales werden unterstützt. In „.csv“-Dateien müssen die Spalten als „weight“ und „datetime“ benannt sein. Andernfalls wird die erste Spalte als Zeitpunkt und die Zweite als Gewicht interpretiert. Eine „.txt“-Datei sollte eines der folgenden Formate verwenden:",
+    "importLongDescription": "Deine Messwerte bleiben erhalten, doppelte werden übersprungen. Sicherungen von trale sind „.json“-Dateien, openScale und Withings exportieren „.csv“-Dateien. In jeder anderen „.csv“-Datei muss die erste Spalte das Datum und die zweite das Gewicht enthalten. Du kannst auch selbst eine „.txt“-Datei mit einem Messwert pro Zeile schreiben:",
     "@importLongDescription": {
         "description": "Explanation of which files are supported by import."
     },
@@ -320,25 +317,13 @@
     "@customization": {
         "description": "Customization section title"
     },
-    "themeSubtitle": "Farbschema festlegen",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Sprache festlegen",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
-    "dataSettings": "Einstellungen zu Messwerten",
+    "dataSettings": "Deine Daten",
     "@dataSettings": {
         "description": "Data settings section title"
     },
     "importAndExport": "Importieren und Exportieren",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Speichere und Lade deine Messwerte",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Über die Anwendung",
     "@aboutTheApp": {
@@ -420,14 +405,6 @@
     "strengthIsAutomatic": "Automatisch gewählt.",
     "@strengthIsAutomatic": {
         "description": "Line under the strength slider while it is greyed out because the automatic strength is on"
-    },
-    "unitTitle": "Einheit",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Datumseinstellungen",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Format",
     "@format": {
@@ -584,17 +561,9 @@
     "@median": {
         "description": "The mathematical quantity (median)"
     },
-    "heightUnit": "Größeneinheit",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Benachrichtigungen",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Erinnerung",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Erinnere dich daran, dein Gewicht einzutragen",
     "@reminderSubtitle": {
@@ -952,10 +921,6 @@
     "unitsAndDates": "Einheiten & Datum",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Einheiten und Datumsformat festlegen",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "homeScreen": "Startbildschirm",
     "homeScreenSubtitle": "Wähle die Statistiken über dem Diagramm",

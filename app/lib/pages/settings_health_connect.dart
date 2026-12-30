@@ -77,7 +77,10 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(healthConnectImportMessage(context.l10n, result))),
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        content: Text(healthConnectImportMessage(context.l10n, result)),
+      ),
     );
   }
 
@@ -90,7 +93,10 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(healthConnectSyncMessage(context.l10n, result))),
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        content: Text(healthConnectSyncMessage(context.l10n, result)),
+      ),
     );
   }
 
@@ -104,6 +110,7 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
     }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
+        behavior: SnackBarBehavior.floating,
         content: Text(context.l10n.healthConnectExportSuccess(count: exported)),
       ),
     );
@@ -190,7 +197,6 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
 
                   // Master enable/disable group
                   QPWidgetGroup(
-                    title: context.l10n.healthConnect,
                     children: <Widget>[
                       QPGroupedSwitchListTile(
                         color: Theme.of(context).colorScheme.surfaceBright,
@@ -209,9 +215,12 @@ class _HealthConnectSettingsPageState extends State<HealthConnectSettingsPage> {
                                 final String msg = context
                                     .l10n
                                     .healthConnectPermissionsRequired;
-                                ScaffoldMessenger.of(
-                                  context,
-                                ).showSnackBar(SnackBar(content: Text(msg)));
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    behavior: SnackBarBehavior.floating,
+                                    content: Text(msg),
+                                  ),
+                                );
                               }
                             }
                           } else {

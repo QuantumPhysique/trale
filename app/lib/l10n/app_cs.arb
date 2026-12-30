@@ -32,10 +32,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "Exportovat všechna měření",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Tím se všechna měření zpřístupní všem aplikacím.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -147,10 +143,6 @@
     "importDialog": "Importovat všechna měření do aktuální databáze. Tuto akci nelze vrátit zpět!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
-    },
-    "yes": "Ano",
-    "@yes": {
-        "description": "yes"
     },
     "save": "Uložit",
     "@save": {
@@ -293,10 +285,6 @@
     "faq_a1": "Aplikaci spravujeme ve svém volném čase a snažíme se, aby byla elegantní a jednoduchá. Jsme přesvědčeni, že přidávání příliš mnoha funkcí zhoršuje použitelnost aplikace. Pokud se domníváte, že nám chybí nějaká klíčová funkce, neváhejte otevřít problém nebo merge request.",
     "@faq_a1": {
         "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
-    },
-    "firstDay": "První den",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "addHeight": "Zadejte svou výšku",
     "@addHeight": {
@@ -606,14 +594,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Nastavení barevného schématu",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Nastavit jazyk",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Nastavení dat",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -621,10 +601,6 @@
     "importAndExport": "Importovat a exportovat",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Uložit a načíst vaše data",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "O aplikaci",
     "@aboutTheApp": {
@@ -647,14 +623,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "Jednotka",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Nastavení data",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Formát",
     "@format": {
@@ -696,17 +664,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "Výšková jednotka",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Oznámení",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Připomínka",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Připomeňte si, že si máte zaznamenávat svou váhu",
     "@reminderSubtitle": {
@@ -751,10 +711,6 @@
     "unitsAndDates": "Jednotky a datum",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Nastavení jednotek a formátu data",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Zdroj statistik: {sourceName}. Můžete to změnit v nastavení v části „{page}“.",
     "@statsBasisHint": {

@@ -12,10 +12,6 @@
     "@about": {
         "description": "Name of about menu section"
     },
-    "firstDay": "Primeiro dia",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "trale": "trale",
     "@trale": {
         "description": "Name of app: trale"
@@ -134,10 +130,6 @@
     "theme": "Tema",
     "@theme": {
         "description": "Theme menu item."
-    },
-    "export": "Exportar todas as medições",
-    "@export": {
-        "description": "Export all measurements"
     },
     "exportSubtitle": "Expõe todas as medições para todos os aplicativos.",
     "@exportSubtitle": {
@@ -408,10 +400,6 @@
     "@highContrast": {
         "description": "High contrast mode label (accessibility setting)."
     },
-    "yes": "Sim",
-    "@yes": {
-        "description": "yes"
-    },
     "skip": "Pular",
     "@skip": {
         "description": "Skip onboarding screen."
@@ -609,14 +597,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Defina o esquema de cores",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Defina o idioma",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Configurações de dados",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -624,10 +604,6 @@
     "importAndExport": "Importar e exportar",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Salve e carregue seus dados",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Sobre o app",
     "@aboutTheApp": {
@@ -650,14 +626,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "Unidade",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Configurações de data",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Formato",
     "@format": {
@@ -699,17 +667,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "Unidade de altura",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Notificações",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Lembrete",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Lembre-se de registrar seu peso",
     "@reminderSubtitle": {
@@ -1027,10 +987,6 @@
     "unitsAndDates": "Unidades e datas",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Defina unidades e formato da data",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "As estatísticas são baseadas em {sourceName}. Você pode alterar isso nas configurações, em “{page}”.",
     "@statsBasisHint": {

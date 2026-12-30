@@ -24,10 +24,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "Esporta Dati",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Questo rende disponibili tutte le misurazioni a tutte le app.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -59,10 +55,6 @@
     "home": "Home",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Si",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "OK",
     "@ok": {
@@ -258,10 +250,6 @@
     "target_weight_warning": "L'anoressia è una malattia grave che sta diventando sempre più un problema per la società nel suo complesso, in parte a causa dei molti esempi negativi sui social media. Per contribuire alla prevenzione, non è possibile impostare un peso come obiettivo al di sotto dei 50 kg.",
     "@target_weight_warning": {
         "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. As part of our contribution to prevention, no target weight below 50kg / 110 lb / 7.9 st is possible."
-    },
-    "firstDay": "Primo giorno",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "week": "settimana",
     "year": "anno",
@@ -609,14 +597,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Imposta lo schema di colori",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Imposta la lingua",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Impostazioni dati",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -624,10 +604,6 @@
     "importAndExport": "Importa ed esporta",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Salva e carica i tuoi dati",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Informazioni sull'app",
     "@aboutTheApp": {
@@ -650,14 +626,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "Unità",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Impostazioni data",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Formato",
     "@format": {
@@ -699,17 +667,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "Unità di altezza",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Notifiche",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Promemoria",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Ricordati di registrare il tuo peso",
     "@reminderSubtitle": {
@@ -1027,10 +987,6 @@
     "unitsAndDates": "Unità e date",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Imposta le unità e il formato data",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Le statistiche si basano su {sourceName}. Puoi modificarlo nelle impostazioni, in «{page}».",
     "@statsBasisHint": {

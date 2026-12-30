@@ -111,10 +111,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "Изнасяне на измерванията",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Измерванията ще са достъпни от всички приложения.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -150,10 +146,6 @@
     "home": "Начало",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Да",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "Добре",
     "@ok": {
@@ -360,10 +352,6 @@
     "timeSinceFirstMeasurement": "време от последното измерване",
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
-    },
-    "firstDay": "Първи ден",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "importSubtitle": "Внасяне на измервания от текстово резервно копие.",
     "@importSubtitle": {

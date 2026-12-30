@@ -194,10 +194,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "Vie kaikki mittaukset",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportDialog": "Tämä vie kaikki mittauksesi ulkoiseen tallennustilaan. Kirjoitusoikeudet vaaditaan.",
     "@exportDialog": {
         "description": "This will export all measurements to the external storage. Writing permissions are needed."
@@ -225,10 +221,6 @@
     "home": "Koti",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Kyllä",
-    "@yes": {
-        "description": "yes"
     },
     "time": "Aika",
     "@time": {
@@ -312,10 +304,6 @@
     "target_weight_warning": "Anoreksia on vakava sairaus, josta on tulossa yhä enemmän koko yhteiskunnan ongelma, osittain sosiaalisen median monien negatiivisten esimerkkien vuoksi. Osana panostamme sen ennaltaehkäisyyn, alle 50 kg / 110 lb / 7,9 st tavoitepaino ei ole mahdollinen.",
     "@target_weight_warning": {
         "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. As part of our contribution to prevention, no target weight below 50kg / 110 lb / 7.9 st is possible."
-    },
-    "firstDay": "Ensimmäinen päivä",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "experimentalFeatures": "kokeelliset ominaisuudet",
     "@experimentalFeatures": {
@@ -609,14 +597,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Aseta värirakenne",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Aseta kieli",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Data-asetukset",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -624,10 +604,6 @@
     "importAndExport": "Tuo ja vie",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Tallenna ja lataa datasi",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Tietoja sovelluksesta",
     "@aboutTheApp": {
@@ -650,14 +626,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "Yksikkö",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Päivämäärän asetukset",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Formaatti",
     "@format": {
@@ -699,17 +667,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "Pituusyksikkö",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Ilmoitukset",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Muistutus",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Muistuta minua kirjaamaan painoni",
     "@reminderSubtitle": {
@@ -1051,10 +1011,6 @@
     "unitsAndDates": "Yksiköt ja päivämäärät",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Aseta yksiköt ja päivämäärän muoto",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Tilastojen lähde: {sourceName}. Voit vaihtaa tämän asetusten kohdassa ”{page}”.",
     "@statsBasisHint": {

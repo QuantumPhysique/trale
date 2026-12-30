@@ -47,10 +47,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "Izvozi vse meritve",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "open": "Odpri",
     "@open": {
         "description": "Open (file)."

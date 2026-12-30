@@ -73,10 +73,6 @@
     "@about": {
         "description": "Name of about menu section"
     },
-    "export": "Ekspordi kõik andmed",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Sellega on sinu andmed näha kõikidele rakendustele.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -318,10 +314,6 @@
     "@save": {
         "description": "save"
     },
-    "yes": "Jah",
-    "@yes": {
-        "description": "yes"
-    },
     "edit": "Muuda",
     "@edit": {
         "description": "edit"
@@ -408,10 +400,6 @@
     "@strength": {
         "description": "interpolation strength"
     },
-    "firstDay": "Nädala algus",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "experimentalFeatures": "katselised funktsionaalsused",
     "@experimentalFeatures": {
         "description": "Label for experimental features section"
@@ -494,14 +482,6 @@
     "@aboutSubtitle": {
         "description": "About settings subtitle"
     },
-    "unitTitle": "Ühik",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Kuupäeva seadistused",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Vorming",
     "@format": {
         "description": "Format label"
@@ -562,14 +542,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Vali värviteema",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Vali keel",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Andmete seadistused",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -577,10 +549,6 @@
     "importAndExport": "Import ja eksport",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Salvesta ja laadi oma andmeid",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "schemeVariantDescription": "Vali sobilik variant, mis määrab kuidas valitud lähtevärvist luuake terviklik värvivalik.",
     "@schemeVariantDescription": {
@@ -612,17 +580,9 @@
     "@showUserData": {
         "description": "Toggle label to show user's own data in the interpolation preview"
     },
-    "heightUnit": "Pikkuse mõõtühik",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Teavitused",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Meeldetuletus",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Et kaalu logimine ei ununeks, saada endale meeldetuletus",
     "@reminderSubtitle": {
@@ -1157,10 +1117,6 @@
     "unitsAndDates": "Ühikud ja kuupäevad",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Vali ühikud ja kuupäeva vorming",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Statistika põhineb {sourceName} andmetel. Seda saab muuta seadistuste lehel „{page}“.",
     "@statsBasisHint": {

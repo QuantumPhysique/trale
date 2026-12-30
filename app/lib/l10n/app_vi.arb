@@ -87,10 +87,6 @@
     "@language": {
         "description": "Language menu item."
     },
-    "export": "Xuất tất cả các phép đo",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "open": "Mở",
     "@open": {
         "description": "Open (file)."
@@ -250,10 +246,6 @@
     "time": "Thời gian",
     "@time": {
         "description": "time"
-    },
-    "yes": "Ừ",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "OK",
     "@ok": {
@@ -416,10 +408,6 @@
     "currentStreak": "chuỗi hiện tại",
     "@currentStreak": {
         "description": "The current streak of measurements"
-    },
-    "firstDay": "Ngày đầu tiên",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "timeSinceFirstMeasurement": "thời gian kể từ lần đo đầu tiên",
     "@timeSinceFirstMeasurement": {
