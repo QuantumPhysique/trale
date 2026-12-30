@@ -73,6 +73,14 @@
             }
         }
     },
+    "zoomOut": "Zoom out",
+    "@zoomOut": {
+        "description": "Tooltip of the button that shows more days in the chart"
+    },
+    "zoomIn": "Zoom in",
+    "@zoomIn": {
+        "description": "Tooltip of the button that shows fewer days in the chart"
+    },
     "week": "week",
     "year": "year",
     "today": "today",
@@ -1397,6 +1405,24 @@
     "tracked": "Tracked",
     "@tracked": {
         "description": "Name of a stat card with the time since the first measurement, as in 'Tracked' / '14' / 'months'"
+    },
+    "chartSummary": "Weight trend from {startWeight} on {startDate} to {endWeight} on {endDate}",
+    "@chartSummary": {
+        "description": "What screen readers say for the chart; weights include their unit",
+        "placeholders": {
+            "startWeight": {
+                "type": "String"
+            },
+            "startDate": {
+                "type": "String"
+            },
+            "endWeight": {
+                "type": "String"
+            },
+            "endDate": {
+                "type": "String"
+            }
+        }
     },
     "fromTarget": "From target",
     "@fromTarget": {

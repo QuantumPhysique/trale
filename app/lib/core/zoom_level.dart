@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:ml_linalg/linalg.dart';
 
+import 'package:trale/core/constants.dart';
 import 'package:trale/core/measurement_interpolation.dart';
 
 /// zoom level for line chart in [month]
@@ -28,86 +31,87 @@ enum ZoomLevel {
 
 /// extend zoom levels
 extension ZoomLevelExtension on ZoomLevel {
-  /// get the window length in month
-  double get _rangeInMilliseconds =>
-      <ZoomLevel, int>{
-        ZoomLevel.one: 1,
-        ZoomLevel.two: 2,
-        ZoomLevel.six: 6,
-        ZoomLevel.year: 12,
-        ZoomLevel.twoYear: 24,
-        ZoomLevel.fourYear: 48,
-        ZoomLevel.all: -1,
-      }[this]! *
-      30 *
-      24 *
-      3600 *
-      1000;
+  /// Length of the window in months, null for all time.
+  int? get months => <ZoomLevel, int?>{
+    ZoomLevel.one: 1,
+    ZoomLevel.two: 2,
+    ZoomLevel.six: 6,
+    ZoomLevel.year: 12,
+    ZoomLevel.twoYear: 24,
+    ZoomLevel.fourYear: 48,
+    ZoomLevel.all: null,
+  }[this];
 
-  /// get range
-  double get rangeInMilliseconds => maxX - minX;
+  /// Whether the diary is longer than the window.
+  bool get isAvailable =>
+      months == null ||
+      (_times.isNotEmpty &&
+          _times.last - months! * 30.0 * dayInMs > _firstMeasurement);
 
-  /// get next zoom level
-  ZoomLevel get next {
-    if (this == ZoomLevel.all) {
-      return ZoomLevel.one;
-    }
-    return zoomOut;
-  }
+  /// The level shown: this one, or all time in a diary shorter than it.
+  ZoomLevel get shown => isAvailable ? this : ZoomLevel.all;
 
-  /// zoom out
-  ZoomLevel get zoomOut {
-    /// if already at all return all
-    if (this == ZoomLevel.all) {
-      return ZoomLevel.all;
-    }
-    final ZoomLevel nextLevel = ZoomLevel.values[index + 1];
-
-    /// if range of measurements to short show all available
-    if ((_times.last - _times.first).abs() < nextLevel._rangeInMilliseconds) {
-      return nextLevel.zoomOut;
-    }
-    return nextLevel;
-  }
-
-  /// zoom in
-  ZoomLevel get zoomIn {
-    /// if already at all return all
-    if (this == ZoomLevel.one) {
-      return ZoomLevel.one;
-    }
-    final ZoomLevel nextLevel = ZoomLevel.values[index - 1];
-
-    /// if range of measurements to short show all available
-    if ((_times.last - _times.first).abs() < nextLevel._rangeInMilliseconds) {
-      return nextLevel.zoomIn;
-    }
-    return nextLevel;
-  }
+  /// The next wider level, or the narrowest after [ZoomLevel.all].
+  ZoomLevel get next =>
+      ZoomLevel.values[(shown.index + 1) % ZoomLevel.values.length].shown;
 
   /// get maxX value in [ms]
-  double get maxX => _times.last;
+  double get maxX {
+    if (_times.isEmpty) {
+      return _now.millisecondsSinceEpoch.toDouble();
+    }
+    final double last = MeasurementInterpolation().measured().times.last;
+    final double range = switch (shown.months) {
+      final int months => months * 30.0 * dayInMs,
+      null => last - _firstMeasurement,
+    };
+    return max(_times.last, last + _leadOut * range);
+  }
 
   /// get minX vale in [ms]
   double get minX {
-    if (this == ZoomLevel.all) {
-      return _times.first;
+    if (shown.months case final int months) {
+      return maxX - months * 30.0 * dayInMs;
     }
-    return maxX - _rangeInMilliseconds;
-  }
-
-  /// get measurements to estimate range, maxX, and minX
-  Vector get _times {
-    final Vector times = MeasurementInterpolation().times;
-    if (times.isEmpty) {
-      final double now = DateTime.now().millisecondsSinceEpoch.toDouble();
-      return Vector.fromList(<double>[now]);
-    }
-    return times;
+    return _firstMeasurement - _leadIn * (maxX - _firstMeasurement);
   }
 
   /// get string expression
   String get name => toString().split('.').last;
+}
+
+/// The narrowest level at least a day wider than [range] in [ms], null without
+/// one.
+ZoomLevel? zoomLevelWiderThan(double range) => _availableLevels
+    .where((ZoomLevel level) => level.maxX - level.minX > range + dayInMs)
+    .firstOrNull;
+
+/// The widest level at least a day narrower than [range] in [ms], null without
+/// one.
+ZoomLevel? zoomLevelNarrowerThan(double range) => _availableLevels
+    .where((ZoomLevel level) => level.maxX - level.minX < range - dayInMs)
+    .lastOrNull;
+
+Iterable<ZoomLevel> get _availableLevels =>
+    ZoomLevel.values.where((ZoomLevel level) => level.isAvailable);
+
+/// Room before the first measurement, relative to the time since.
+const double _leadIn = 0.02;
+
+/// Room after the last measurement, relative to the time shown, for the point
+/// at the end of the trend.
+const double _leadOut = 0.03;
+
+DateTime get _now => DateTime.now();
+
+Vector get _times => MeasurementInterpolation().times;
+
+/// Time of the first measurement in [ms].
+double get _firstMeasurement {
+  final Vector measured = MeasurementInterpolation().measured().times;
+  return measured.isEmpty
+      ? _now.millisecondsSinceEpoch.toDouble()
+      : measured.first;
 }
 
 /// convert units to string

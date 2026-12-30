@@ -154,6 +154,8 @@
             }
         }
     },
+    "zoomOut": "Verkleinern",
+    "zoomIn": "Vergrößern",
     "week": "Woche",
     "change": "Veränderung",
     "@change": {
@@ -982,6 +984,7 @@
     "allTimeHigh": "Allzeithoch",
     "streak": "Serie",
     "tracked": "Erfasst",
+    "chartSummary": "Gewichtsverlauf von {startWeight} am {startDate} bis {endWeight} am {endDate}",
     "fromTarget": "Vom Ziel",
     "smoothed": "geglättet",
     "smoothedValues": "geglättete Werte",

@@ -8,20 +8,10 @@ extension ThemeStateExtension on TraleNotifier {
   /// Current zoom level.
   ZoomLevel get zoomLevel => _prefs.zoomLevel;
 
-  /// Advance to the next zoom level.
-  void nextZoomLevel() {
-    final ZoomLevel newLevel = _prefs.zoomLevel.next;
-    if (newLevel != _prefs.zoomLevel) {
-      _prefs.zoomLevel = newLevel;
-      notify;
-    }
-  }
-
-  /// Zoom out one step.
-  void zoomOut() {
-    final ZoomLevel newLevel = _prefs.zoomLevel.zoomOut;
-    if (newLevel != _prefs.zoomLevel) {
-      _prefs.zoomLevel = newLevel;
+  /// Sets the zoom level of the chart.
+  set zoomLevel(ZoomLevel level) {
+    if (level != zoomLevel) {
+      _prefs.zoomLevel = level;
       notify;
     }
   }
@@ -45,15 +35,6 @@ extension ThemeStateExtension on TraleNotifier {
   set expressiveShapes(bool value) {
     if (value != _prefs.expressiveShapes) {
       _prefs.expressiveShapes = value;
-      notify;
-    }
-  }
-
-  /// Zoom in one step.
-  void zoomIn() {
-    final ZoomLevel newLevel = _prefs.zoomLevel.zoomIn;
-    if (newLevel != _prefs.zoomLevel) {
-      _prefs.zoomLevel = newLevel;
       notify;
     }
   }
