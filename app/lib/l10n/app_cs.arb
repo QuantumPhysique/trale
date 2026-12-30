@@ -32,10 +32,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "Exportovat všechna měření",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Tím se všechna měření zpřístupní všem aplikacím.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -147,10 +143,6 @@
     "importDialog": "Importovat všechna měření do aktuální databáze. Tuto akci nelze vrátit zpět!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
-    },
-    "yes": "Ano",
-    "@yes": {
-        "description": "yes"
     },
     "save": "Uložit",
     "@save": {
@@ -293,10 +285,6 @@
     "faq_a1": "Aplikaci spravujeme ve svém volném čase a snažíme se, aby byla elegantní a jednoduchá. Jsme přesvědčeni, že přidávání příliš mnoha funkcí zhoršuje použitelnost aplikace. Pokud se domníváte, že nám chybí nějaká klíčová funkce, neváhejte otevřít problém nebo merge request.",
     "@faq_a1": {
         "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
-    },
-    "firstDay": "První den",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "addHeight": "Zadejte svou výšku",
     "@addHeight": {
@@ -648,14 +636,6 @@
             }
         }
     },
-    "unitTitle": "Jednotka",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Nastavení data",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Formát",
     "@format": {
         "description": "Format label"
@@ -695,10 +675,6 @@
     "measurementHintSubtitle": "Dlouhým stisknutím měření jej upravíte nebo smažete. Přejetím prstu tuto zprávu zavřete.",
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
-    },
-    "heightUnit": "Výšková jednotka",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
     },
     "notifications": "Oznámení",
     "@notifications": {

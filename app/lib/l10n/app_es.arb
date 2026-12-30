@@ -7,10 +7,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "Exportar todas las mediciones",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "open": "Abrir",
     "@open": {
         "description": "Open (file)."
@@ -187,10 +183,6 @@
     "home": "Inicio",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Sí",
-    "@yes": {
-        "description": "yes"
     },
     "save": "Guardar",
     "@save": {
@@ -404,10 +396,6 @@
     "@maxStreak": {
         "description": "The longest streak of measurements"
     },
-    "firstDay": "Primer dia",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "experimentalFeatures": "Características experimentales",
     "@experimentalFeatures": {
         "description": "Label for experimental features section"
@@ -556,14 +544,6 @@
             }
         }
     },
-    "unitTitle": "Unidad",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Configuración de fecha",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Formato",
     "@format": {
         "description": "Format label"
@@ -698,10 +678,6 @@
     "median": "mediana",
     "@median": {
         "description": "The mathematical quantity (median)"
-    },
-    "heightUnit": "Unidad de altura",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
     },
     "notifications": "Notificaciones",
     "@notifications": {

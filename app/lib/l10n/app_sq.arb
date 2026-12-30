@@ -156,10 +156,6 @@
     "@translateSubtitle": {
         "description": "translate subtitle"
     },
-    "export": "Eksporto të gjitha matjet",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Kjo i ekspozon të gjitha matjet në të gjitha aplikacionet.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -237,10 +233,6 @@
     "home": "Shtëpi",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Po",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "OK",
     "@ok": {
@@ -571,10 +563,6 @@
     "@faq_a1": {
         "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
     },
-    "firstDay": "Dita e parë",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "bmi": "BMI",
     "back": "mbrapa",
     "userDialogTitle": "Cilësimet e përdoruesit",
@@ -647,14 +635,6 @@
             }
         }
     },
-    "unitTitle": "Njësia",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Cilësimet e datës",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Formati",
     "@format": {
         "description": "Format label"
@@ -694,10 +674,6 @@
     "measurementHintSubtitle": "Shtypni gjatë mbi një matje për ta modifikuar ose fshirë atë. Rrëshqisni këtë mesazh për ta shpërfillur.",
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
-    },
-    "heightUnit": "Njësia e lartësisë",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
     },
     "notifications": "Njoftime",
     "@notifications": {

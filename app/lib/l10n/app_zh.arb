@@ -40,10 +40,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "导出数据",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "defaultLang": "系统默认",
     "@defaultLang": {
         "description": "System default language."
@@ -249,10 +245,6 @@
     "@loading": {
         "description": "loading"
     },
-    "yes": "确定",
-    "@yes": {
-        "description": "yes"
-    },
     "ok": "确定",
     "@ok": {
         "description": "ok"
@@ -404,10 +396,6 @@
     "@biweekly": {
         "description": "Frequency of backup interval"
     },
-    "firstDay": "一周的第一天",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "strength": "插值强度",
     "@strength": {
         "description": "interpolation strength"
@@ -556,14 +544,6 @@
             }
         }
     },
-    "unitTitle": "单位",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "日期设置",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "格式",
     "@format": {
         "description": "Format label"
@@ -698,10 +678,6 @@
     "median": "中",
     "@median": {
         "description": "The mathematical quantity (median)"
-    },
-    "heightUnit": "高度单位",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
     },
     "notifications": "通知",
     "@notifications": {

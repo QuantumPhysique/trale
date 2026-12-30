@@ -44,10 +44,6 @@
     "@language": {
         "description": "Language menu item."
     },
-    "export": "Wyeksportuj wszystkie pomiary",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Ujawnia wszystkie pomiary innym aplikacjom.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -59,10 +55,6 @@
     "home": "Ekran główny",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Tak",
-    "@yes": {
-        "description": "yes"
     },
     "time": "Czas",
     "@time": {
@@ -308,10 +300,6 @@
     "onBoarding2": "Wybierz jeden z sześciu motywów, aby spersonalizować swoją aplikację. Który najbardziej odpowiada Twoim uczuciom?",
     "@onBoarding2": {
         "description": "Text of 2nd onBoarding screen."
-    },
-    "firstDay": "Pierwszy dzień",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "never": "nigdy",
     "@never": {
@@ -651,14 +639,6 @@
             }
         }
     },
-    "unitTitle": "Jednostka",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Ustawienia daty",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Format",
     "@format": {
         "description": "Format label"
@@ -698,10 +678,6 @@
     "measurementHintSubtitle": "Naciśnij i przytrzymaj pomiar, aby go edytować lub usunąć. Przesuń tę wiadomość, aby ją zamknąć.",
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
-    },
-    "heightUnit": "Jednostka wzrostu",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
     },
     "notifications": "Powiadomienia",
     "@notifications": {

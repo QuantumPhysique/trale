@@ -24,10 +24,6 @@
     "@language": {
         "description": "Language menu item."
     },
-    "export": "모든 기록 내보내기",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportDialog": "모든 기록을 외부 스토리지로 내보냅니다. 앱 권한이 필요합니다.",
     "@exportDialog": {
         "description": "This will export all measurements to the external storage. Writing permissions are needed."
@@ -111,9 +107,5 @@
     "delete": "삭제",
     "@delete": {
         "description": "delete"
-    },
-    "firstDay": "첫날",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     }
 }

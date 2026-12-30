@@ -204,10 +204,6 @@
     "@translateSubtitle": {
         "description": "translate subtitle"
     },
-    "export": "ส่งออกข้อมูลการวัดทั้งหมด",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "ข้อมูลการวัดทั้งหมดจะถูกเปิดเผยไปยังทุกแอป",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -285,10 +281,6 @@
     "home": "หน้าหลัก",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "ใช่",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "โอเค",
     "@ok": {
@@ -628,10 +620,6 @@
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
-    "firstDay": "วันแรก",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "highContrast": "คอนทราสต์สูง",
     "@highContrast": {
         "description": "High contrast mode label (accessibility setting)."
@@ -708,14 +696,6 @@
             }
         }
     },
-    "unitTitle": "หน่วย",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "ตั่งค่าวันที่",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "รูปแบบ",
     "@format": {
         "description": "Format label"
@@ -763,10 +743,6 @@
     "measurementHintSubtitle": "กดค้างที่ข้อมูลการวัดเพื่อแก้ไขหรือลบ ปัดข้อความนี้เพื่อปิด",
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
-    },
-    "heightUnit": "หน่วยความสูง",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
     },
     "notifications": "ข้อความแจ้งเตือน",
     "@notifications": {

@@ -111,10 +111,6 @@
     "@defaultLang": {
         "description": "System default language."
     },
-    "export": "Exporteer alle metingen",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Hierdoor worden alle metingen zichtbaar voor alle apps",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -166,10 +162,6 @@
     "home": "Startscherm",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Ja",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "Oké",
     "@ok": {
@@ -357,10 +349,6 @@
     "currentStreak": "Huidige reeks",
     "@currentStreak": {
         "description": "The current streak of measurements"
-    },
-    "firstDay": "Eerste dag van de week",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "onBoarding1": "Deze eenvoudige applicatie helpt je om je droomgewicht te bereiken! Of je nu wilt aankomen, afvallen of gewoon op gewicht wilt blijven: betrouwbare gewichtsvoorspellingen en veelzijdige statistieken helpen je op koers te blijven en je doel te behalen!\n\nSluit je vandaag nog aan bij onze community en start met het bijhouden van je gewicht.\n🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇",
     "@onBoarding1": {
@@ -651,14 +639,6 @@
             }
         }
     },
-    "unitTitle": "Eenheid",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Datuminstellingen",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Notatie",
     "@format": {
         "description": "Format label"
@@ -698,10 +678,6 @@
     "measurementHintSubtitle": "Houd een meting ingedrukt om deze te bewerken of te verwijderen. Veeg dit bericht weg om het te sluiten.",
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
-    },
-    "heightUnit": "Lengte-eenheid",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
     },
     "notifications": "Meldingen",
     "@notifications": {

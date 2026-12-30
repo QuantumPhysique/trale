@@ -56,10 +56,6 @@
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
-    "firstDay": "முதல் நாள்",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "achievements": "சாதனைகள்",
     "@achievements": {
         "description": "achievements"
@@ -175,10 +171,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "அனைத்து அளவீடுகளையும் ஏற்றுமதி செய்",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "இது அனைத்து அளவீடுகளையும் அனைத்து பயன்பாடுகளுக்கும் காட்டுகிறது.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -226,10 +218,6 @@
     "home": "வீடு",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "ஆம்",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "சரி",
     "@ok": {

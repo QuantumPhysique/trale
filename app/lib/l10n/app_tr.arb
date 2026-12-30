@@ -32,10 +32,6 @@
     "@home": {
         "description": "home screen"
     },
-    "yes": "Evet",
-    "@yes": {
-        "description": "yes"
-    },
     "ok": "Tamam",
     "@ok": {
         "description": "ok"
@@ -172,10 +168,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "Tüm ölçümleri dışa aktar",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "weight": "Ağırlık",
     "@weight": {
         "description": "weight"
@@ -309,10 +301,6 @@
                 "example": "MIT"
             }
         }
-    },
-    "firstDay": "Ilk gün",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "days": "gün",
     "dayUnit": "{count, plural, other{gün}}",

@@ -12,10 +12,6 @@
     "@about": {
         "description": "Name of about menu section"
     },
-    "firstDay": "Primeiro dia",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "trale": "trale",
     "@trale": {
         "description": "Name of app: trale"
@@ -134,10 +130,6 @@
     "theme": "Tema",
     "@theme": {
         "description": "Theme menu item."
-    },
-    "export": "Exportar todas as medições",
-    "@export": {
-        "description": "Export all measurements"
     },
     "exportSubtitle": "Expõe todas as medições para todos os aplicativos.",
     "@exportSubtitle": {
@@ -408,10 +400,6 @@
     "@highContrast": {
         "description": "High contrast mode label (accessibility setting)."
     },
-    "yes": "Sim",
-    "@yes": {
-        "description": "yes"
-    },
     "skip": "Pular",
     "@skip": {
         "description": "Skip onboarding screen."
@@ -651,14 +639,6 @@
             }
         }
     },
-    "unitTitle": "Unidade",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Configurações de data",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Formato",
     "@format": {
         "description": "Format label"
@@ -698,10 +678,6 @@
     "measurementHintSubtitle": "Mantenha pressionada uma medição para editá-la ou excluí-la. Deslize esta mensagem para dispensá-la.",
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
-    },
-    "heightUnit": "Unidade de altura",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
     },
     "notifications": "Notificações",
     "@notifications": {

@@ -73,10 +73,6 @@
     "@about": {
         "description": "Name of about menu section"
     },
-    "export": "Ekspordi kõik andmed",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Sellega on sinu andmed näha kõikidele rakendustele.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -318,10 +314,6 @@
     "@save": {
         "description": "save"
     },
-    "yes": "Jah",
-    "@yes": {
-        "description": "yes"
-    },
     "edit": "Muuda",
     "@edit": {
         "description": "edit"
@@ -408,10 +400,6 @@
     "@strength": {
         "description": "interpolation strength"
     },
-    "firstDay": "Nädala algus",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "experimentalFeatures": "katselised funktsionaalsused",
     "@experimentalFeatures": {
         "description": "Label for experimental features section"
@@ -493,14 +481,6 @@
     "aboutSubtitle": "Versioon ja litsentsiteave",
     "@aboutSubtitle": {
         "description": "About settings subtitle"
-    },
-    "unitTitle": "Ühik",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Kuupäeva seadistused",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Vorming",
     "@format": {
@@ -611,10 +591,6 @@
     "showUserData": "näita minu andmeid",
     "@showUserData": {
         "description": "Toggle label to show user's own data in the interpolation preview"
-    },
-    "heightUnit": "Pikkuse mõõtühik",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
     },
     "notifications": "Teavitused",
     "@notifications": {

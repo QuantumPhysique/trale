@@ -28,10 +28,6 @@
     "@weight": {
         "description": "weight"
     },
-    "export": "Eksporter alle målinger",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "user": "Brukerprofil",
     "@user": {
         "description": "Name of user menu"
@@ -159,10 +155,6 @@
     "targetWeightShort": "Mål",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
-    },
-    "yes": "Ja",
-    "@yes": {
-        "description": "yes"
     },
     "measurements": "Målinger",
     "@measurements": {
@@ -305,10 +297,6 @@
     "backup": "Sikkerhetskopi",
     "@backup": {
         "description": "backup"
-    },
-    "firstDay": "Første dagen",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "profileAndTarget": "Profil og mål",
     "@profileAndTarget": {

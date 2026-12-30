@@ -95,10 +95,6 @@
     "@defaultLang": {
         "description": "System default language."
     },
-    "export": "Экспортировать все измерения",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportDialog": "Эта функция экспортирует все измерения во внешнюю память (за приложением). Необходимы права на доступ к памяти.",
     "@exportDialog": {
         "description": "This will export all measurements to the external storage. Writing permissions are needed."
@@ -134,10 +130,6 @@
     "home": "Домашний экран",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Да",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "ОК",
     "@ok": {
@@ -353,10 +345,6 @@
     "maxStreak": "длиннейшая серия",
     "@maxStreak": {
         "description": "The longest streak of measurements"
-    },
-    "firstDay": "Первый день",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "factoryReset": "Заводской сброс приложения.",
     "@factoryReset": {
@@ -651,14 +639,6 @@
             }
         }
     },
-    "unitTitle": "Единица измерения",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Настройки даты",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Формат",
     "@format": {
         "description": "Format label"
@@ -698,10 +678,6 @@
     "measurementHintSubtitle": "Нажмите и удерживайте измерение, чтобы изменить или удалить его. Смахните это сообщение, чтобы скрыть его.",
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
-    },
-    "heightUnit": "Единица роста",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
     },
     "notifications": "Уведомления",
     "@notifications": {

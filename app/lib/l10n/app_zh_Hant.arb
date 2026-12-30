@@ -115,10 +115,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "輸出測量資料",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "導出所有數據",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -174,10 +170,6 @@
     "home": "主頁",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "確定",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "好的",
     "@ok": {
@@ -472,10 +464,6 @@
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
-    "firstDay": "第一天",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "highContrast": "高對比模式",
     "@highContrast": {
         "description": "High contrast mode label (accessibility setting)."
@@ -551,14 +539,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "單位",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "日期設定",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "格式",
     "@format": {
@@ -698,10 +678,6 @@
     "median": "中位數",
     "@median": {
         "description": "The mathematical quantity (median)"
-    },
-    "heightUnit": "身高單位",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
     },
     "notifications": "通知",
     "@notifications": {
