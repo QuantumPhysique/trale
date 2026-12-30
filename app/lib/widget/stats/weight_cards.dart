@@ -79,27 +79,6 @@ double? timeToTargetProgress(BuildContext context, MeasurementStats stats) {
       : 1 - stats.daysUntilTrend / minTrendDays;
 }
 
-/// Inline card: days until target weight is reached, or for the maintain goal
-/// days within the target range.
-QPBentoCard reachingTargetWeightCard({
-  required BuildContext context,
-  required MeasurementStats stats,
-  int delayInMilliseconds = 0,
-}) {
-  final StatText text = timeToTargetText(context, stats);
-  return QPBentoCard.stat(
-    columnSpan: 8,
-    rowSpan: 3,
-    name: text.name,
-    unit: text.unit,
-    value: text.value,
-    progress: timeToTargetProgress(context, stats),
-    textColor: Theme.of(context).colorScheme.onPrimaryContainer,
-    backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-    delayInMilliseconds: delayInMilliseconds,
-  );
-}
-
 /// Card for the target weight [target] once it is reached.
 QPBentoCard targetReachedCard({
   required BuildContext context,
@@ -143,22 +122,17 @@ QPBentoCard targetReachedCard({
   );
 }
 
-/// Text card: number of total measurements (pill shape).
+/// Text card: number of total measurements.
 QPBentoCard nMeasurementsCard({
   required BuildContext context,
   required MeasurementStats stats,
   int delayInMilliseconds = 0,
-}) {
-  final String measurementsLabel = AppLocalizations.of(
-    context,
-  )!.measurements.toLowerCase();
-  return QPBentoCard.text(
-    columnSpan: 6,
-    label: '# $measurementsLabel',
-    value: '${stats.globalNMeasurements}',
-    delayInMilliseconds: delayInMilliseconds,
-  );
-}
+}) => QPBentoCard.text(
+  columnSpan: 6,
+  label: '# ${context.l10n.measurements}',
+  value: '${stats.globalNMeasurements}',
+  delayInMilliseconds: delayInMilliseconds,
+);
 
 /// Hero card: total weight change.
 QPBentoCard totalChangeCard({
@@ -172,7 +146,7 @@ QPBentoCard totalChangeCard({
   ).unit.name;
   return QPBentoCard.hero(
     span: 4,
-    label: '${context.l10n.totalChange}\n($unit)',
+    label: '${context.l10n.totalChange.inCaps}\n($unit)',
     value: statChange(context, stats.totalChange),
     valueFlex: 3,
     textColor: Theme.of(context).colorScheme.onSecondaryContainer,
@@ -194,36 +168,34 @@ QPBentoCard dailyFluctuationCard({
   final double? fluctuation = stats.std;
   return QPBentoCard.hero(
     span: 4,
-    label: '${context.l10n.dailyFluctuation}\n($unit)',
+    label: '${context.l10n.dailyFluctuation.inCaps}\n($unit)',
     value: fluctuation == null
-        ? '--'
-        : '±${weightToString(context, fluctuation)}',
+        ? noStatValue
+        : '$leftToRightMark±${statWeight(context, fluctuation)}',
     valueFlex: 3,
     delayInMilliseconds: delayInMilliseconds,
   );
 }
 
-/// Inline card: time since first measurement (number on left, label on right).
+/// Hero card: time since the first measurement.
 QPBentoCard timeSinceFirstCard({
   required BuildContext context,
   required MeasurementStats stats,
   int delayInMilliseconds = 0,
 }) {
-  final String durationStr = stats.globalDeltaTime.durationToString(context);
-  final List<String> parts = durationStr.split(' ');
-  final String number = parts[0];
-  final String unit = parts.length > 1 ? parts.sublist(1).join(' ') : '';
+  final ({String value, String unit}) time = stats.globalDeltaTime
+      .durationParts(context);
   return QPBentoCard.hero(
     span: 4,
-    value: number,
-    label: '${context.l10n.timeSinceFirstMeasurement}\n($unit)',
+    value: time.value,
+    label: '${context.l10n.timeSinceFirstMeasurement.inCaps}\n(${time.unit})',
     delayInMilliseconds: delayInMilliseconds,
     textColor: Theme.of(context).colorScheme.onTertiaryContainer,
     backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
   );
 }
 
-/// Emphasized 4×4 card: all-time weight maximum with the date it was recorded.
+/// Inline card: highest weight of all measurements with its date.
 QPBentoCard globalMaxWeightDateCard({
   required BuildContext context,
   required MeasurementStats stats,
@@ -239,19 +211,19 @@ QPBentoCard globalMaxWeightDateCard({
       : stats.globalMaxWeightDate;
   final String dateStr = record.date != null
       ? notifier.dateFormat(context).format(record.date!)
-      : '--';
+      : noStatValue;
   final AppLocalizations l10n = context.l10n;
   return QPBentoCard.textInline(
     columnSpan: 8,
     rowSpan: 2,
-    label: '${l10n.max} (${notifier.unit.name})\n$dateStr',
-    value: weightToString(context, record.weight),
+    label: '${l10n.max.inCaps} (${notifier.unit.name})\n$dateStr',
+    value: statWeight(context, record.weight),
     delayInMilliseconds: delayInMilliseconds,
     reversed: true,
   );
 }
 
-/// Emphasized 4×4 card: all-time weight minimum with the date it was recorded.
+/// Inline card: lowest weight of all measurements with its date.
 QPBentoCard globalMinWeightDateCard({
   required BuildContext context,
   required MeasurementStats stats,
@@ -267,18 +239,18 @@ QPBentoCard globalMinWeightDateCard({
       : stats.globalMinWeightDate;
   final String dateStr = record.date != null
       ? notifier.dateFormat(context).format(record.date!)
-      : '--';
+      : noStatValue;
   final AppLocalizations l10n = context.l10n;
   return QPBentoCard.textInline(
     columnSpan: 8,
     rowSpan: 2,
-    label: '${l10n.min} (${notifier.unit.name})\n$dateStr',
-    value: weightToString(context, record.weight),
+    label: '${l10n.min.inCaps} (${notifier.unit.name})\n$dateStr',
+    value: statWeight(context, record.weight),
     delayInMilliseconds: delayInMilliseconds,
   );
 }
 
-/// Emphasized card: median weight.
+/// Inline card: median weight.
 QPBentoCard medianWeightCard({
   required BuildContext context,
   required MeasurementStats stats,
@@ -294,15 +266,14 @@ QPBentoCard medianWeightCard({
   return QPBentoCard.textInline(
     columnSpan: 8,
     rowSpan: 2,
-    label: '${context.l10n.median} (${notifier.unit.name})',
-    value: weightToString(context, weight),
+    label: '${context.l10n.median.inCaps} (${notifier.unit.name})',
+    value: statWeight(context, weight),
     reversed: true,
     delayInMilliseconds: delayInMilliseconds,
   );
 }
 
-/// Emphasized-text card: minimum recorded weight with date
-/// (label, value, date).
+/// Card: lowest weight of the stats range with its date.
 QPBentoCard minWeightCard({
   required BuildContext context,
   required MeasurementStats stats,
@@ -318,20 +289,19 @@ QPBentoCard minWeightCard({
       : stats.minWeightDate;
   final String dateStr = record.date != null
       ? notifier.dateFormat(context).format(record.date!)
-      : '--';
+      : noStatValue;
   final AppLocalizations l10n = context.l10n;
   return QPBentoCard.textEmphasized(
     columnSpan: 4,
     rowSpan: 4,
-    label: '${l10n.min} (${notifier.unit.name})',
-    value: weightToString(context, record.weight),
+    label: '${l10n.min.inCaps} (${notifier.unit.name})',
+    value: statWeight(context, record.weight),
     sublabel: dateStr,
     delayInMilliseconds: delayInMilliseconds,
   );
 }
 
-/// Emphasized-text card: maximum recorded weight with date
-/// (value, label, date).
+/// Card: highest weight of the stats range with its date.
 QPBentoCard maxWeightCard({
   required BuildContext context,
   required MeasurementStats stats,
@@ -347,19 +317,19 @@ QPBentoCard maxWeightCard({
       : stats.maxWeightDate;
   final String dateStr = record.date != null
       ? notifier.dateFormat(context).format(record.date!)
-      : '--';
+      : noStatValue;
   final AppLocalizations l10n = context.l10n;
   return QPBentoCard.textEmphasized(
     columnSpan: 4,
     rowSpan: 4,
-    label: '${l10n.max} (${notifier.unit.name})',
-    value: weightToString(context, record.weight),
+    label: '${l10n.max.inCaps} (${notifier.unit.name})',
+    value: statWeight(context, record.weight),
     sublabel: dateStr,
     delayInMilliseconds: delayInMilliseconds,
   );
 }
 
-/// Emphasized card: mean weight.
+/// Inline card: mean weight.
 QPBentoCard meanWeightCard({
   required BuildContext context,
   required MeasurementStats stats,
@@ -375,8 +345,8 @@ QPBentoCard meanWeightCard({
   return QPBentoCard.textInline(
     columnSpan: 8,
     rowSpan: 2,
-    label: '${context.l10n.mean} (${notifier.unit.name})',
-    value: weightToString(context, weight),
+    label: '${context.l10n.mean.inCaps} (${notifier.unit.name})',
+    value: statWeight(context, weight),
     delayInMilliseconds: delayInMilliseconds,
   );
 }

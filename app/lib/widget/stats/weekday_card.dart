@@ -10,6 +10,8 @@ QPBentoCard weekdayPatternCard({
   required MeasurementStats stats,
   int delayInMilliseconds = 0,
 }) {
+  final TextTheme textTheme = Theme.of(context).textTheme;
+  final ColorScheme colorScheme = Theme.of(context).colorScheme;
   final MaterialLocalizations material = MaterialLocalizations.of(context);
   final String unit = Provider.of<TraleNotifier>(
     context,
@@ -17,6 +19,8 @@ QPBentoCard weekdayPatternCard({
   ).unit.name;
   final List<double?> deviation = stats.weekdayDeviation;
   // Material counts the weekdays from Sunday, the stats from Monday.
+  double? deviationOf(int day) =>
+      deviation[(day + DateTime.daysPerWeek - 1) % DateTime.daysPerWeek];
   final List<int> days = <int>[
     for (int column = 0; column < DateTime.daysPerWeek; column++)
       (material.firstDayOfWeekIndex + column) % DateTime.daysPerWeek,
@@ -27,19 +31,36 @@ QPBentoCard weekdayPatternCard({
   );
   return QPBentoCard(
     columnSpan: 12,
-    rowSpan: 6,
+    rowSpan: hasLargeText(context) ? 8 : 6,
     delayInMilliseconds: delayInMilliseconds,
     child: Padding(
       padding: const EdgeInsets.all(QPLayout.padding),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          AutoSizeText(
-            '${context.l10n.weekdayPattern} ($unit)',
-            style: Theme.of(
-              context,
-            ).textTheme.emphasized.bodyLarge!.onSurface(context),
+          Text.rich(
+            TextSpan(
+              children: <InlineSpan>[
+                TextSpan(
+                  text: context.l10n.weekdayPattern.inCaps,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                TextSpan(
+                  text: ' $unit',
+                  style: TextStyle(color: colorScheme.onSurfaceVariant),
+                ),
+              ],
+            ),
+            style: textTheme.bodyMedium,
             maxLines: 1,
           ),
+          if (_weekdayExtremes(context, deviation) case final String extremes)
+            Text(
+              extremes,
+              style: textTheme.bodySmall!.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
           const SizedBox(height: QPLayout.smallPadding),
           Expanded(
             child: Row(
@@ -49,9 +70,7 @@ QPBentoCard weekdayPatternCard({
                     child: _weekdayBar(
                       context,
                       label: material.narrowWeekdays[day],
-                      value:
-                          deviation[(day + DateTime.daysPerWeek - 1) %
-                              DateTime.daysPerWeek],
+                      value: deviationOf(day),
                       largest: largest,
                     ),
                   ),
@@ -61,6 +80,32 @@ QPBentoCard weekdayPatternCard({
         ],
       ),
     ),
+  );
+}
+
+/// The weekdays with the highest and the lowest measurements, from their
+/// [deviation] from the trend since Monday; null with too few measurements.
+String? _weekdayExtremes(BuildContext context, List<double?> deviation) {
+  final List<double> values = deviation.whereType<double>().toList();
+  if (values.isEmpty) {
+    return null;
+  }
+  final AppLocalizations l10n = context.l10n;
+  final double highest = values.reduce(max);
+  final double lowest = values.reduce(min);
+  if (highest - lowest < minWeekdayDifference) {
+    return l10n.weekdaysAlike;
+  }
+  final List<String> names = DateFormat(
+    null,
+    l10n.localeName,
+  ).dateSymbols.STANDALONEWEEKDAYS;
+  // The names start on Sunday.
+  String nameOf(double value) =>
+      names[(deviation.indexOf(value) + 1) % DateTime.daysPerWeek];
+  return l10n.weekdayExtremes(
+    heaviest: nameOf(highest),
+    lightest: nameOf(lowest),
   );
 }
 
@@ -98,11 +143,15 @@ Widget _weekdayBar(
       ? null
       : Padding(
           padding: const EdgeInsets.symmetric(vertical: QPLayout.space),
-          child: Text(
-            '${above ? '+' : ''}'
-            '${(value / unit.scaling).toStringAsFixed(_weekdayValueDecimals)}',
-            style: Theme.of(context).textTheme.labelSmall!.copyWith(
-              color: colorScheme.onSurfaceVariant,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              withSign(
+                (value / unit.scaling).toStringAsFixed(_weekdayValueDecimals),
+              ),
+              style: Theme.of(context).textTheme.labelSmall!.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         );

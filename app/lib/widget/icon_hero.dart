@@ -114,6 +114,7 @@ class _IconHeroStatScreenState extends State<IconHeroStatScreen> {
           sloganColor: ctheme.primary,
         ),
       ),
+      semanticsLabel: 'trale',
     );
   }
 }

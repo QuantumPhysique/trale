@@ -1,9 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/measurement_stats.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/weight_goal.dart';
-import 'package:trale/widget/stats_widgets.dart';
+import 'package:trale/widget/home_stats.dart';
 
 import '../helpers/widget_test_helper.dart';
 
@@ -30,9 +31,11 @@ void main() {
           builder: (BuildContext context) => SizedBox(
             width: 400,
             height: 150,
-            child: reachingTargetWeightCard(
-              context: context,
-              stats: MeasurementStats(),
+            child: HomeStat.timeToTarget.card(
+              context,
+              MeasurementStats(),
+              columnSpan: 12,
+              rowSpan: 4,
             ),
           ),
         ),

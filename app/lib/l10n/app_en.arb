@@ -1214,6 +1214,22 @@
     "@weekdayPattern": {
         "description": "Mean difference of the measurements from the trend on each weekday"
     },
+    "weekdayExtremes": "Heaviest on {heaviest}, lightest on {lightest}",
+    "@weekdayExtremes": {
+        "description": "Weekday card: names of the weekdays with the highest and the lowest measurements",
+        "placeholders": {
+            "heaviest": {
+                "type": "String"
+            },
+            "lightest": {
+                "type": "String"
+            }
+        }
+    },
+    "weekdaysAlike": "No day stands out",
+    "@weekdaysAlike": {
+        "description": "Weekday card: the measurements do not differ between the weekdays"
+    },
     "longestGap": "longest gap",
     "@longestGap": {
         "description": "Longest run of days without a measurement"

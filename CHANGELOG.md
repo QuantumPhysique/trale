@@ -32,6 +32,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A gentle wave now animates the measurements in the chart; the spinning shapes have their own setting
 - Scientific chart for the AI model: the trend as a line with the range your measurements are expected in
 - Choose the time range of the statistics with a tap, or pick its dates in a calendar
+- The weekday pattern names your heaviest and your lightest day
 - Your current weight now shows above the chart, and with a target date how far you are from your plan
 
 ### Bugfix 🐛:
