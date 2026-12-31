@@ -1,20 +1,24 @@
-Erreiche Dein optimales Gewicht mit Hilfe dieser schlichten App im Material Design.
+Stell dich an zwei Tagen hintereinander auf die Waage und du bekommst zwei verschiedene Zahlen. Der Unterschied ist meistens nur Wasser und Essen. trale ist ein Gewichtstagebuch, das den Trend dahinter findet und schätzt, wann du dein Ziel erreichst. Kostenlos und ohne Werbung.
 
-<b> Wieso trale 🐺?</b>
-* Komplett <b>kostenlos</b>: Keine nervige Werbung, keine Tracker
-* Modernes Design basierend auf <b>Material Design 3</b>
-* <b>Anpassbar</b>: Viele Farbthemen, <b>Dark Mode</b>, und verschiedene <b>Gewichtseinheiten</b>
-* Verfolge deinen Fortschritt mit <b>state-of-the-art</b> Datenmodellierung 🧑‍💻
-* Import und Export der Messwerte möglich
-* <b>Privatsphäre</b>: Berechtigungen sind optional. Nur Erinnerungen und die Health-Connect-Synchronisierung fragen danach, und wir sammeln keinerlei Daten
-* <b><a href="https://github.com/comradekingu/trale/blob/main/LICENSE">Open-source</a></b>: Unsere Worte sind nicht nur leere Versprechen
+<b>Wer wir sind</b>
+Wir sind zwei Physiker. Als im Lockdown 2020 die Fitnessstudios zu waren, kamen die Kilos, und jede Gewichts-App, die wir ausprobiert haben, war entweder voller Werbung oder sah aus wie ein Steuerformular. Also haben wir selbst eine gebaut. Das machen wir bis heute mit viel Liebe und in unserer Freizeit. Eine Firma oder Investoren stecken nicht dahinter.
 
-<b>Zukünftige Funktionen 🚀</b>
-* Errungenschaften und motivierende Nachrichten
+<b>Was trale macht</b>
+* Es bekommt keine Panik wegen <b>Geburtstagskuchen</b>. Die Waage springt am nächsten Morgen nach oben, dein Trend bewegt sich kaum. Unser KI-Modell lernt, wie stark dein Gewicht von Tag zu Tag schwankt, und läuft direkt auf deinem Handy
+* Es behält <b>dein Ziel</b> im Blick: abnehmen, zunehmen oder einfach das Gewicht halten, auf Wunsch mit Zieldatum
+* Es sagt dir, <b>wie sicher es ist</b>. Das wissenschaftliche Diagramm zeigt den Bereich, in dem etwa 95 von 100 Messungen landen sollten
+* Viele <b>Statistiken</b>, vom Monatstrend bis zum BMI. Welche davon auf der Startseite stehen, entscheidest du
+* <b>Erinnerungen</b>, die still bleiben, wenn du dein Gewicht an dem Tag schon eingetragen hast
+* Synchronisierung mit <b>Health Connect</b>, CSV-Import (zum Beispiel aus openScale) und JSON-Backups
+* Viele <b>Farbthemen</b>, Material You und Dark Mode. In kg, lb oder st, auf Handys, Foldables und Tablets
+* Mehr als <b>20 Sprachen</b>, dank unserer freiwilligen Übersetzer
 
-Werde noch heute Teil unserer Community! 🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇
+<b>Kann ich euch mein Gewicht anvertrauen?</b>
+Musst du gar nicht. trale hat keine Internet-Berechtigung und könnte uns dein Gewicht selbst dann nicht schicken, wenn wir das wollten. Kein Konto, kein Tracking. Wer nachschauen will: <a href="https://github.com/QuantumPhysique/trale">Der ganze Code ist offen</a> (AGPLv3+).
 
-<b>Disclaimer ⚠️</b>
-Magersucht ist eine ernstzunehmende Krankheit. Insbesondere durch die vielen Negativbeispiele in den sozialen Medien wird Magersucht zunehmend zu einem gesamtgesellschaftlichen Problem. Um unseren Beitrag zur Prävention zu leisten, ist daher keine Zielgewichteingabe unter 50 kg / 110 lb / 7,9 st möglich.
+<b>Mach mit</b>
+Fehler gefunden oder eine Idee? Schreib uns auf <a href="https://github.com/QuantumPhysique/trale">GitHub</a>. Deine Sprache fehlt? Hilf uns beim Übersetzen auf <a href="https://hosted.weblate.org/engage/trale/">Weblate</a>. Und wenn dir trale gefällt, erzähl deinen Freunden davon :)
 
-Diese App befindet sich noch im <b>beta</b> Stadium und kann Fehler enthalten. Falls Du einen Fehler findest oder eine Funktion vermisst, bitte <a href="https://github.com/quantumphysique/trale/issues">eröffne ein neues Issue</a>.
+<b>Hinweis</b>
+Wir sind Physiker, keine Ärzte. trale ist ein Tagebuch und kein Medizinprodukt, Trend und Prognose sind nur Schätzungen.
+Magersucht ist eine ernste Krankheit, und die sozialen Medien sind voll von schlechten Vorbildern. Dazu wollen wir nicht beitragen. Deshalb erlaubt trale kein Zielgewicht unter 50 kg / 110 lb / 7,9 st. Sobald du deine Körpergröße angibst, liegt die Grenze stattdessen bei einem BMI von 18,5.

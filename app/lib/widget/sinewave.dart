@@ -14,17 +14,21 @@ class SineWave extends StatefulWidget {
     this.speed = 10,
     this.strokeWidth = 4,
     this.sampleStep = 1,
+    this.bleed = QPLayout.padding,
+    this.verticalPadding = 2 * QPLayout.padding,
     this.color,
   });
 
-  /// Named constructor for thin sine wave variant.
+  /// Thin variant within its bounds, for a line of text.
   const SineWave.thin({
     super.key,
-    this.amplitude = 4,
-    this.wavelength = 30,
+    this.amplitude = 2,
+    this.wavelength = 12,
     this.speed = 10,
-    this.strokeWidth = 1,
+    this.strokeWidth = 1.5,
     this.sampleStep = 1,
+    this.bleed = 0,
+    this.verticalPadding = 2,
     this.color,
   });
 
@@ -45,6 +49,12 @@ class SineWave extends StatefulWidget {
 
   /// Sample step size.
   final double sampleStep;
+
+  /// How far the wave reaches past its bounds on both sides.
+  final double bleed;
+
+  /// Space above and below the wave.
+  final double verticalPadding;
 
   @override
   State<SineWave> createState() => _SineWaveState();
@@ -81,40 +91,26 @@ class _SineWaveState extends State<SineWave>
     super.dispose();
   }
 
-  double get _elapsedSeconds =>
-      DateTime.now().difference(_start).inMilliseconds / 1000.0;
+  double get _elapsedSeconds => MediaQuery.disableAnimationsOf(context)
+      ? 0
+      : DateTime.now().difference(_start).inMilliseconds / 1000.0;
 
   @override
   Widget build(BuildContext context) {
-    final double height =
-        widget.amplitude + widget.strokeWidth + 4 * QPLayout.padding;
-    const double pad = QPLayout.padding;
-    // Bleeds one padding past the content on both sides.
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) => SizedBox(
-        width: double.infinity,
-        height: height,
-        child: OverflowBox(
-          maxWidth: constraints.maxWidth + 2 * pad,
-          alignment: Alignment.centerLeft,
-          child: Transform.translate(
-            offset: const Offset(-pad, 0),
-            child: SizedBox(
-              height: height,
-              width: constraints.maxWidth + 2 * pad,
-              child: CustomPaint(
-                painter: SineWavePainter(
-                  amplitude: widget.amplitude,
-                  wavelength: widget.wavelength,
-                  speed: widget.speed,
-                  elapsed: _elapsedSeconds,
-                  color: widget.color ?? Theme.of(context).colorScheme.primary,
-                  strokeWidth: widget.strokeWidth,
-                  sampleStep: widget.sampleStep,
-                ),
-              ),
-            ),
-          ),
+    return SizedBox(
+      width: double.infinity,
+      height:
+          widget.amplitude + widget.strokeWidth + 2 * widget.verticalPadding,
+      child: CustomPaint(
+        painter: SineWavePainter(
+          amplitude: widget.amplitude,
+          wavelength: widget.wavelength,
+          speed: widget.speed,
+          elapsed: _elapsedSeconds,
+          color: widget.color ?? Theme.of(context).colorScheme.primary,
+          strokeWidth: widget.strokeWidth,
+          sampleStep: widget.sampleStep,
+          bleed: widget.bleed,
         ),
       ),
     );
@@ -132,6 +128,7 @@ class SineWavePainter extends CustomPainter {
     required this.color,
     required this.strokeWidth,
     required this.sampleStep,
+    required this.bleed,
   });
 
   /// Wave amplitude.
@@ -155,6 +152,9 @@ class SineWavePainter extends CustomPainter {
   /// Sample step size.
   final double sampleStep;
 
+  /// How far the wave reaches past its bounds on both sides.
+  final double bleed;
+
   @override
   void paint(Canvas canvas, Size size) {
     final Paint paint = Paint()
@@ -169,7 +169,7 @@ class SineWavePainter extends CustomPainter {
     final double offset = speed * elapsed; // moves wave to the right
 
     bool started = false;
-    for (double x = 0; x <= size.width; x += sampleStep) {
+    for (double x = -bleed; x <= size.width + bleed; x += sampleStep) {
       final double y = centerY + amplitude * sin(k * (x - offset));
       if (!started) {
         path.moveTo(x, y);

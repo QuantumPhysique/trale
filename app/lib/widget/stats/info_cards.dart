@@ -39,7 +39,9 @@ QPBentoCard iconHeroCard({
   final ColorScheme colorScheme = Theme.of(context).colorScheme;
   return QPBentoCard.shaped(
     span: 4,
-    backgroundColor: colorScheme.tertiaryContainer,
+    backgroundColor: icon == null
+        ? colorScheme.surfaceContainerHighest
+        : colorScheme.tertiaryContainer,
     delayInMilliseconds: delayInMilliseconds,
     m3eShape: shape,
     rotateDuration: const Duration(seconds: 60),
@@ -53,8 +55,10 @@ QPBentoCard iconHeroCard({
               color: colorScheme.onTertiaryContainer,
             ),
             null => Padding(
-              padding: EdgeInsets.only(bottom: constraints.maxHeight * 0.1),
-              child: const IconHeroStatScreen(),
+              padding: EdgeInsets.symmetric(
+                vertical: constraints.maxHeight * 0.05,
+              ),
+              child: Semantics(label: 'trale', child: const TraleMark()),
             ),
           },
     ),

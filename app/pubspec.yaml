@@ -73,6 +73,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   hive_ce_generator: ^1.12.1
+  image: ^4.13.1
   integration_test:
     sdk: flutter
   translations_cleaner: ^0.2.2
@@ -86,6 +87,8 @@ flutter_launcher_icons:
   android: true
   adaptive_icon_background: "assets/launcher/background.png"
   adaptive_icon_foreground: "assets/launcher/foreground.png"
+  # The masters already have their own margin.
+  adaptive_icon_foreground_inset: 0
   adaptive_icon_monochrome: "assets/launcher/icon_monochrome.png"
 
 # For information on the generic Dart part of this file, see the
@@ -111,7 +114,6 @@ flutter:
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
   assets:
-    - assets/trale_icon_extended.svg
     - assets/trale_icon.svg
 
   # An image asset can refer to one or more resolution-specific "variants", see

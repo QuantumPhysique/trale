@@ -19,6 +19,11 @@
 // their pages, so 03_measurements is the chart with the list and 06_settings
 // already shows the profile page.
 //
+// NOTE ON THE CLOCK:
+//   The tour takes place on demoDay, to which the make targets set the clock of
+//   the device.  Two tours of the same app give the same images, so whatever
+//   depends on chance or on the moment of the capture has to be held still.
+//
 // NOTE ON POINTER EVENTS:
 //   binding.convertFlutterSurfaceToImage() is one-way inside a single
 //   testWidgets body — the binding only reverts it in its own tearDown — and it
@@ -33,24 +38,34 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'dart:async';
+import 'dart:ui' as ui;
 
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:trale/core/home_layout.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
+import 'package:trale/core/preferences.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/main.dart' as app;
+import 'package:trale/pages/about.dart';
 import 'package:trale/pages/overview.dart';
 import 'package:trale/pages/settings_chart.dart';
 import 'package:trale/pages/settings_overview.dart';
 import 'package:trale/pages/settings_reminder.dart';
 import 'package:trale/pages/settings_theme.dart';
 import 'package:trale/widget/add_weight_dialog.dart';
+import 'package:trale/widget/home_stats.dart';
+import 'package:trale/widget/linechart.dart';
+import 'package:trale/widget/stats_widgets_list.dart';
 import 'package:trale/widget/user_dialog.dart';
 
 import 'screenshot_data.dart';
@@ -58,6 +73,26 @@ import 'screenshot_data.dart';
 /// Device class the tour runs on, naming the top folder of its shots; set with
 /// `--dart-define=SCREENSHOT_FORM_FACTOR=...`.
 const String _formFactor = String.fromEnvironment('SCREENSHOT_FORM_FACTOR');
+
+/// Whether to capture what the store screenshots are composed from, in every
+/// language of the store listing, instead of the theme sweep; set with
+/// `--dart-define=SCREENSHOT_STORE=true`.
+const bool _store = bool.fromEnvironment('SCREENSHOT_STORE');
+
+/// Store listing folders with the language their shots are captured in.
+const Map<String, String> _storeLanguages = <String, String>{
+  'en-US': 'en',
+  'de': 'de',
+};
+
+/// What the first persona notes down on [demoDay], by language.
+const Map<String, String> _todaysNote = <String, String>{
+  'en': 'Pancakes for breakfast 🥞',
+  'de': 'Pfannkuchen-Sonntag 🥞',
+};
+
+/// Target weight in kg that the first persona has just reached.
+const double _reachedTarget = 82;
 
 /// The values [_formFactor] may take.
 const Set<String> _formFactors = <String>{'phone', 'foldable', 'tablet'};
@@ -122,6 +157,11 @@ void main() {
       contains(_formFactor),
       reason: 'Set --dart-define=SCREENSHOT_FORM_FACTOR.',
     );
+    expect(
+      DateUtils.dateOnly(DateTime.now()),
+      demoDay,
+      reason: 'The make targets set the clock of the device to the demo day.',
+    );
 
     // Must happen before app.main(): Preferences() is constructed as part of
     // TraleNotifier() inside runApp().  This swaps in an in-memory store, so
@@ -133,6 +173,11 @@ void main() {
         nightMode: 'off',
       ),
     );
+
+    // Waves would be caught at another moment every time.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 
     app.main();
     await waitForApp(tester);
@@ -176,7 +221,8 @@ void main() {
         )
         .onPressed!();
 
-    /// Replaces the database content and user profile with [persona]'s.
+    /// Replaces the database content and user profile with [persona]'s, whose
+    /// notes are in [language].
     ///
     /// insertMeasurementList dedups, inserts in bulk and calls reinit() once
     /// — unlike insertMeasurement it triggers no notification or Health
@@ -184,9 +230,16 @@ void main() {
     /// seeding: the set-date getter returns null unless that day actually
     /// carries a measurement, and the chart only draws its three-segment
     /// target ramp when it resolves.
-    Future<void> applyPersona(DemoPersona persona) async {
-      final List<Measurement> demo = persona.measurements();
+    Future<void> applyPersona(
+      DemoPersona persona, {
+      String language = 'en',
+    }) async {
+      final List<Measurement> demo = persona.measurements(language: language);
       await MeasurementDatabase().deleteAllMeasurements();
+      // The model would keep what it learned from the persona before.
+      Preferences()
+        ..smoothingState = null
+        ..smoothingFittedDays = 0;
       await MeasurementDatabase().insertMeasurementList(demo);
       await tester.pump(const Duration(seconds: 5));
 
@@ -248,6 +301,82 @@ void main() {
       await binding.takeScreenshot(name);
     }
 
+    /// Captures only the [cards] on the current screen as [name], at twice the
+    /// resolution of the device for a page that shows them enlarged.
+    Future<void> shootCards(String name, List<Finder> cards) async {
+      await live(const Duration(seconds: 1));
+      final Rect rect = cards
+          .map(tester.getRect)
+          .reduce((Rect a, Rect b) => a.expandToInclude(b));
+      final RenderRepaintBoundary boundary = find
+          .ancestor(of: cards.first, matching: find.byType(RepaintBoundary))
+          .evaluate()
+          .map((Element e) => e.renderObject! as RenderRepaintBoundary)
+          .firstWhere((RenderRepaintBoundary candidate) {
+            final Rect area =
+                candidate.localToGlobal(Offset.zero) & candidate.size;
+            return area.expandToInclude(rect) == area;
+          });
+      final double ratio = 2 * tester.view.devicePixelRatio;
+      final Offset topLeft = boundary.globalToLocal(rect.topLeft) * ratio;
+      final ByteData? png = await tester.runAsync<ByteData?>(() async {
+        final ui.Image page = await boundary.toImage(pixelRatio: ratio);
+        final ui.PictureRecorder recorder = ui.PictureRecorder();
+        Canvas(recorder).drawImage(page, -topLeft, Paint());
+        final ui.Image cut = await recorder.endRecording().toImage(
+          (rect.width * ratio).round(),
+          (rect.height * ratio).round(),
+        );
+        return cut.toByteData(format: ui.ImageByteFormat.png);
+      });
+      // Where the binding leaves its own shots for the driver.
+      final Map<String, dynamic> report = binding.reportData ??=
+          <String, dynamic>{};
+      ((report['screenshots'] ??= <dynamic>[]) as List<dynamic>).add(
+        <String, dynamic>{
+          'screenshotName': name,
+          'bytes': png!.buffer.asUint8List(),
+        },
+      );
+    }
+
+    /// Puts the shapes of the stats page, which turn slowly, into the same pose
+    /// every time, and the logo, which starts in a random one, into a clover.
+    Future<void> poseShapes() async {
+      final Finder turning = find.descendant(
+        of: find.byType(StatsWidgetsList),
+        matching: find.byType(RotationTransition),
+      );
+      final Finder shaped = find.ancestor(
+        of: turning,
+        matching: find.byWidgetPredicate(
+          (Widget w) => '${w.runtimeType}' == '_RotatingShape',
+        ),
+      );
+      final Finder card = find.ancestor(
+        of: turning,
+        matching: find.byType(GestureDetector),
+      );
+      // Every tap picks another shape at random.
+      while ((tester.widget(shaped) as dynamic).shape !=
+          MaterialShapes.clover4Leaf) {
+        await live(
+          const Duration(milliseconds: 100),
+          tester.widget<GestureDetector>(card.first).onTap,
+        );
+      }
+      for (final RotationTransition shape
+          in tester.widgetList<RotationTransition>(
+            find.byType(RotationTransition),
+          )) {
+        if (shape.turns case final AnimationController turns) {
+          turns
+            ..stop()
+            ..value = 0;
+        }
+      }
+    }
+
     /// Switches to the home tab at [index] and captures it.
     ///
     /// Uses animateTo rather than assigning `index`: the tab content relies
@@ -255,15 +384,20 @@ void main() {
     /// to trigger its entrance animations, which an instant jump skips.
     Future<void> captureTab(String name, int index) async {
       await live(const Duration(seconds: 3), () => tabs.animateTo(index));
+      if (index == 1) {
+        await poseShapes();
+      }
       await shoot(name);
     }
 
-    /// Pushes [page], runs [then] on it, captures it, then pops back to Home.
+    /// Pushes [page], runs [then] on it, captures it, along with the [card] on
+    /// it if there is one, then pops back to Home.
     Future<void> capturePage(
       String name,
-      Widget page, [
+      Widget page, {
       VoidCallback? then,
-    ]) async {
+      Finder? card,
+    }) async {
       await live(
         const Duration(seconds: 3),
         () => unawaited(
@@ -276,22 +410,25 @@ void main() {
         await live(const Duration(seconds: 3), then);
       }
       await shoot(name);
+      if (card != null) {
+        await shootCards('${name}_card', <Finder>[card]);
+      }
       await live(const Duration(seconds: 2), () => Navigator.of(ctx).pop());
     }
 
     /// Shows the settings page of the tile titled [title] beside the list,
-    /// scrolled to the tile if it is below the screen.
+    /// which may have to scroll for it.
     void openSetting(String title) {
       final Finder tile = find
           .widgetWithText(QPGroupedListTile, title, skipOffstage: false)
           .first;
-      tester.widget<ListTile>(tile).onTap!();
       unawaited(
         Scrollable.ensureVisible(
           tester.element(tile),
           alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
         ),
       );
+      tester.widget<ListTile>(tile).onTap!();
     }
 
     /// Opens a dialog via [open], captures it, then dismisses it.
@@ -300,14 +437,162 @@ void main() {
     /// are popped with `false` so no measurement is written.
     Future<void> captureDialog(
       String name,
-      Future<bool> Function() open,
-    ) async {
+      Future<bool> Function() open, {
+      VoidCallback? then,
+    }) async {
       await live(const Duration(seconds: 3), () => unawaited(open()));
+      then?.call();
       await shoot(name);
       await live(
         const Duration(seconds: 2),
         () => Navigator.of(ctx, rootNavigator: true).pop(false),
       );
+    }
+
+    /// Switches the app to the given look.
+    Future<void> setLook(
+      QPCustomTheme theme, [
+      QPSchemeVariant variant = QPSchemeVariant.expressive,
+      ThemeMode mode = ThemeMode.light,
+    ]) => live(const Duration(seconds: 2), () {
+      notifier
+        ..theme = theme
+        ..schemeVariant = variant
+        ..themeMode = mode;
+    });
+
+    /// Captures the cards of the home screen: the stats and the chart.
+    Future<void> captureHomeCards(String name) async {
+      await live(const Duration(seconds: 3), () => tabs.animateTo(0));
+      await shootCards(name, <Finder>[
+        find.byType(HomeStatsGrid),
+        // The zoom buttons below the chart are cards too.
+        find
+            .descendant(
+              of: find.byType(CustomLineChart),
+              matching: find.byType(Card),
+            )
+            .first,
+      ]);
+    }
+
+    if (_store) {
+      for (final MapEntry<String, String> language in _storeLanguages.entries) {
+        final String dir = language.key;
+        await live(
+          const Duration(seconds: 2),
+          () => notifier.language = QPLanguage(language.value),
+        );
+
+        // The progress reads without knowing the line to the target, unlike
+        // the difference from it that the slot shows by default.
+        notifier.setHomeShortStat(2, HomeStat.targetProgress);
+
+        await applyPersona(demoPersonas[3]);
+        await setLook(QPCustomTheme.amber);
+        await captureHomeCards('$dir/gain');
+
+        await applyPersona(demoPersonas[0], language: language.value);
+        await setLook(QPCustomTheme.berry);
+        await captureHomeCards('$dir/lose');
+        // Without its date, no line to the target crosses the trend.
+        notifier
+          ..userTargetWeightDate = null
+          ..scientificChart = true;
+        await captureTab('$dir/home', 0);
+        await captureDialog(
+          '$dir/log',
+          () => showAddWeightDialog(
+            context: ctx,
+            weight: MeasurementDatabase().latestMeasurement.weight,
+            date: demoDay.add(const Duration(hours: 8)),
+          ),
+          then: () =>
+              tester
+                      .widget<EditableText>(find.byType(EditableText))
+                      .controller
+                      .text =
+                  _todaysNote[language.value]!,
+        );
+        await capturePage(
+          '$dir/model',
+          const ChartSettingsPage(),
+          card: find.widgetWithText(
+            QPGroupedSwitchListTile,
+            ctx.l10n.physiologicalModel.inCaps,
+          ),
+        );
+        notifier.scientificChart = false;
+        final Finder cake = find.textContaining(
+          demoPersonas[0].notes.first.text[language.value]!,
+          skipOffstage: false,
+        );
+        await live(const Duration(seconds: 3), () => tabs.animateTo(2));
+        await live(
+          const Duration(seconds: 1),
+          () => unawaited(
+            Scrollable.ensureVisible(tester.element(cake), alignment: 0.755),
+          ),
+        );
+        await shoot('$dir/diary');
+        await shootCards('$dir/diary_card', <Finder>[
+          find.ancestor(of: cake, matching: find.byType(QPGroupedListTile)),
+        ]);
+
+        // One look after another for the page about them.
+        await setLook(QPCustomTheme.lemon, QPSchemeVariant.vibrant);
+        await capturePage('$dir/theme', const ThemeSettingsPage());
+        await setLook(QPCustomTheme.teal, QPSchemeVariant.vibrant);
+        await captureTab('$dir/measurements', 2);
+        await setLook(QPCustomTheme.fire, QPSchemeVariant.vibrant);
+        await captureTab('$dir/stats_fire', 1);
+        await capturePage('$dir/chart', const ChartSettingsPage());
+        await setLook(
+          QPCustomTheme.plum,
+          QPSchemeVariant.vibrant,
+          ThemeMode.dark,
+        );
+        notifier.scientificChart = true;
+        await captureTab('$dir/home_plum', 0);
+        notifier.scientificChart = false;
+        await setLook(
+          QPCustomTheme.amber,
+          QPSchemeVariant.vibrant,
+          ThemeMode.dark,
+        );
+        await capturePage('$dir/settings', const SettingsOverviewPage());
+        await setLook(
+          QPCustomTheme.forest,
+          QPSchemeVariant.vibrant,
+          ThemeMode.dark,
+        );
+        await captureTab('$dir/stats_forest', 1);
+        await setLook(QPCustomTheme.forest, QPSchemeVariant.vibrant);
+        await captureTab('$dir/home_forest', 0);
+        await setLook(QPCustomTheme.coffee, QPSchemeVariant.vibrant);
+        await capturePage('$dir/about', const About());
+
+        await setLook(QPCustomTheme.berry);
+        notifier.userTargetWeight = _reachedTarget;
+        await captureTab('$dir/stats', 1);
+        await live(const Duration(seconds: 3), () => tabs.animateTo(0));
+        await shootCards('$dir/reached', <Finder>[
+          find.ancestor(
+            of: find.descendant(
+              of: find.byType(HomeStatsGrid),
+              matching: find.byIcon(PhosphorIconsFill.trophy),
+            ),
+            matching: find.byType(QPBentoCard),
+          ),
+        ]);
+
+        // Holding the weight has no progress to show.
+        notifier.setHomeShortStat(2, HomeStat.currentStreak);
+        await applyPersona(demoPersonas[2]);
+        await setLook(QPCustomTheme.water);
+        await captureHomeCards('$dir/keep');
+      }
+      return;
     }
 
     for (int i = 0; i < themes.length; i++) {
@@ -349,7 +634,7 @@ void main() {
           () => showAddWeightDialog(
             context: ctx,
             weight: MeasurementDatabase().latestMeasurement.weight,
-            date: DateTime.now(),
+            date: demoDay.add(const Duration(hours: 8)),
           ),
         );
         await captureDialog('$dir/05_user', () => showUserDialog(context: ctx));
@@ -359,17 +644,17 @@ void main() {
           await capturePage(
             '$dir/07_theme',
             const SettingsOverviewPage(),
-            () => openSetting(ctx.l10n.theme),
+            then: () => openSetting(ctx.l10n.theme),
           );
           await capturePage(
             '$dir/08_chart',
             const SettingsOverviewPage(),
-            () => openSetting(ctx.l10n.trendAndChart),
+            then: () => openSetting(ctx.l10n.trendAndChart),
           );
           await capturePage(
             '$dir/09_reminder',
             const SettingsOverviewPage(),
-            () => openSetting(ctx.l10n.qp_reminderTitle),
+            then: () => openSetting(ctx.l10n.qp_reminderTitle),
           );
         } else {
           await capturePage('$dir/07_theme', const ThemeSettingsPage());

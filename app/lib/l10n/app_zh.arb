@@ -297,14 +297,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "应用程序图标显示的是什么？",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
-    "faq_a3": "一只坐着嚎叫的狼，它的尾巴被字母 \"t \"和字母 \"r \"遮住了一部分。",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
     "days": "天",
     "dayUnit": "{count, plural, other{天}}",
     "weekUnit": "{count, plural, other{周}}",

@@ -54,7 +54,14 @@ What F-Droid and the stores show next to the update — the version section boil
 - Immer weißer Startbildschirm behoben, er folgt jetzt dem Dunkelmodus
 ```
 
-## Step 4 — After merge
+## Step 4 — Screenshots
+
+The push of the branch starts `screenshots.yml` (about 20 minutes), which commits every screenshot that changed to it, or none.
+
+1. Wait for the run: `gh run watch $(gh run list --workflow=screenshots.yml --branch release/prepare_vX.Y.Z --limit 1 --json databaseId --jq '.[0].databaseId')`. If it fails, show why; the release can go on with the old screenshots.
+2. `git pull`, look at every changed image in `fastlane/metadata/android/{en-US,de}/images/` and say what changed. Cut-off text, an arrow pointing nowhere or a headline that no longer fits needs a fix in `app/tool/store_screenshots.dart` before the merge.
+
+## Step 5 — After merge
 
 Only once the PR is merged, and after asking: create the GitHub release, which tags `vX.Y.Z` and starts `flutter-release.yml`.
 

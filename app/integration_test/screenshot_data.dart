@@ -6,7 +6,8 @@
 // same day produce identical curves.  Dates are anchored to "today" on
 // purpose: several stats cards (current streak, measurement frequency, time
 // since first measurement) read [DateTime.now] and would render as `--` or
-// `0` on a frozen historical dataset.
+// `0` on a frozen historical dataset.  The make targets set the clock of the
+// device to [demoDay], which makes every run the same day.
 
 import 'dart:math';
 
@@ -14,15 +15,17 @@ import 'package:trale/core/measurement.dart';
 import 'package:trale/core/weight_goal.dart';
 import 'package:trale/core/zoom_level.dart';
 
+/// The day the tour takes place on: the fifth birthday of trale, counted from
+/// its first commit.
+///
+/// A Sunday morning in summer, so that neither the chart of two months nor the
+/// one of half a year crosses a change of year.
+final DateTime demoDay = DateTime(2026, 8, 16);
+
 /// Number of days of history the demo dataset spans.
 ///
-/// Six months is a deliberate trade-off.  It keeps the chart legible — over a
-/// much longer span the daily points compress into a featureless band — at the
-/// cost of the "change / year" figure on the stats page, which renders `--`
-/// because [MeasurementStats.deltaWeightLastYear] needs an interpolated value
-/// a full 365 days back and the interpolation only reaches 21 days beyond the
-/// oldest measurement.
-const int demoHistoryDays = 186;
+/// More than a year, for the change over the last 365 days on the stats page.
+const int demoHistoryDays = 400;
 
 /// Number of most recent days that always carry a measurement.
 ///
@@ -87,22 +90,20 @@ const double _waterPersistence = 0.75;
 /// Standard deviation in kg of the daily water-retention innovation, at
 /// [_referenceWeight].
 ///
-/// With [_waterPersistence] this settles at about 0.26 kg of swing, the low
-/// end of what a real scale shows — which is what someone weighing in fasted
-/// every morning, like this dataset does, actually sees.
-///
-/// Staying at the low end is also what keeps the screenshots coherent.  The
-/// "change / month", "calorie deficit" and "weeks left to reach target weight"
-/// cards are all driven by [MeasurementInterpolation.slopeAtDay], a five-point
-/// derivative of a curve smoothed with a 4-day Gaussian — an estimator that
-/// only sees about a week either side of today.  At twice this amplitude a
-/// single ordinary swing in the final days swings that slope by a factor of
-/// three, and the cards start contradicting the curve above them.
-const double _waterKick = 0.17;
+/// With [_waterPersistence] this settles at about 0.4 kg of swing, enough to
+/// see in the chart how the trend differs from the measurements.
+const double _waterKick = 0.26;
 
 /// Standard deviation in kg of the scale's own reading error, at
 /// [_referenceWeight].
-const double _readingError = 0.08;
+const double _readingError = 0.15;
+
+/// Decay constant in days with which the [DemoNote.gain] comes back off.
+const double _noteDecay = 1.3;
+
+/// A day worth a note in the diary, by language, with the weight in kg it
+/// shows on the scale.
+typedef DemoNote = ({int daysAgo, Map<String, String> text, double gain});
 
 /// Standard normal sample drawn from [rng] (Box–Muller transform).
 ///
@@ -124,6 +125,8 @@ class DemoPersona {
     required this.targetWeight,
     required this.targetSetDaysAgo,
     required this.targetDaysAhead,
+    this.maintains = false,
+    this.notes = const <DemoNote>[],
   });
 
   /// User name shown in the user dialog.
@@ -137,12 +140,12 @@ class DemoPersona {
   /// Not arbitrary: the last week or two of the series is what the
   /// slope-driven cards read, so each seed is chosen to leave the tail close
   /// to the persona's designed closing rate and those cards agreeing with the
-  /// curve above them.
+  /// curve above them, whichever weekday the tour runs on.
   final int seed;
 
   /// Corner points of the underlying weight trend, oldest first, in kg.
   ///
-  /// Reads as a realistic six-month course rather than a straight line — the
+  /// Reads as a realistic course rather than a straight line — the
   /// piecewise-linear corners are rounded off by [_trendAt] below.
   final List<({int day, double weight})> anchors;
 
@@ -164,14 +167,27 @@ class DemoPersona {
   /// to it.
   final int targetDaysAhead;
 
-  /// Whether this persona works the scale downwards or upwards.
+  /// Whether this persona keeps the weight, which the target alone, always a
+  /// little off the current weight, does not tell.
+  final bool maintains;
+
+  /// What this persona wrote down along the way.
+  final List<DemoNote> notes;
+
+  /// Whether this persona works the scale downwards, upwards or not at all.
   ///
   /// Decides on which side of the current weight the target counts as
   /// reached. Left at the shipped default (lose), a gainer's target reads as
   /// already completed and the "time to target" card renders 🥳 instead of a
   /// forecast.
-  WeightGoal get weightGoal =>
-      targetWeight < anchors.last.weight ? WeightGoal.lose : WeightGoal.gain;
+  WeightGoal get weightGoal {
+    if (maintains) {
+      return WeightGoal.maintain;
+    }
+    return targetWeight < anchors.last.weight
+        ? WeightGoal.lose
+        : WeightGoal.gain;
+  }
 
   /// Noise amplitude relative to the [_referenceWeight] the constants were
   /// tuned at.
@@ -211,10 +227,10 @@ class DemoPersona {
   /// Builds the persona's weight history, newest entry dated today.
   ///
   /// Weights are in kg — the database always stores kg and unit conversion is
-  /// display-only.
-  List<Measurement> measurements() {
+  /// display-only.  Notes are written in [language].
+  List<Measurement> measurements({String language = 'en'}) {
     final Random rng = Random(seed);
-    final DateTime now = DateTime.now();
+    final DateTime now = demoDay;
     final List<Measurement> result = <Measurement>[];
     final double scale = _noiseScale;
 
@@ -253,8 +269,8 @@ class DemoPersona {
         day.year,
         day.month,
         day.day,
-        weekend ? 8 : 6,
-        (weekend ? 10 : 35) + rng.nextInt(weekend ? 70 : 45),
+        weekend ? 7 : 6,
+        (weekend ? 5 : 35) + rng.nextInt(45),
       );
 
       double weight =
@@ -268,10 +284,22 @@ class DemoPersona {
         weight += _holidayGain * scale * exp(-sinceReturn / _holidayDecay);
       }
 
+      String? note;
+      for (final DemoNote entry in notes) {
+        final int since = entry.daysAgo - daysAgo;
+        if (since >= 0) {
+          weight += entry.gain * exp(-since / _noteDecay);
+        }
+        if (since == 0) {
+          note = entry.text[language];
+        }
+      }
+
       result.add(
         Measurement(
           weight: double.parse(weight.toStringAsFixed(1)),
           date: date,
+          note: note,
         ),
       );
     }
@@ -286,7 +314,7 @@ class DemoPersona {
   /// draws its three-segment target ramp when it resolves — so snap to the
   /// measurement nearest to [targetSetDaysAgo] days ago.
   DateTime targetSetDate(List<Measurement> measurements) {
-    final DateTime now = DateTime.now();
+    final DateTime now = demoDay;
     final DateTime wanted = DateTime(
       now.year,
       now.month,
@@ -305,7 +333,7 @@ class DemoPersona {
 
   /// Date at which the target weight should be reached.
   DateTime targetDate() {
-    final DateTime now = DateTime.now();
+    final DateTime now = demoDay;
     return DateTime(now.year, now.month, now.day + targetDaysAhead);
   }
 }
@@ -313,7 +341,7 @@ class DemoPersona {
 /// The demo cast, one persona per theme: two men and two women, of whom two
 /// are losing weight, one is holding it and one is building up.
 const List<DemoPersona> demoPersonas = <DemoPersona>[
-  // Losing: BMI 28.8 at the start, 25.5 today, 24.6 once the target is
+  // Losing: BMI 28.8 half a year ago, 25.5 today, 24.6 once the target is
   // reached.  A fast first fortnight that is mostly water, a steady stretch,
   // a plateau across the holiday, then renewed progress at ~0.34 kg/week over
   // the remaining 2.8 kg.
@@ -322,63 +350,98 @@ const List<DemoPersona> demoPersonas = <DemoPersona>[
     height: 178,
     seed: 29,
     anchors: <({int day, double weight})>[
-      (day: 0, weight: 91.2),
-      (day: 17, weight: 89.2),
-      (day: 70, weight: 85.6),
-      (day: 100, weight: 85.0),
-      (day: 186, weight: 80.8),
+      (day: 0, weight: 90.4),
+      (day: 110, weight: 91.0),
+      (day: 214, weight: 91.2),
+      (day: 231, weight: 89.2),
+      (day: 284, weight: 85.6),
+      (day: 314, weight: 85.0),
+      (day: 400, weight: 80.8),
     ],
     targetWeight: 78,
-    targetSetDaysAgo: 120,
+    targetSetDaysAgo: 150,
     targetDaysAhead: 60,
+    notes: <DemoNote>[
+      (
+        daysAgo: 7,
+        text: <String, String>{
+          'en': 'Birthday cake 🎂',
+          'de': 'Geburtstagskuchen 🎂',
+        },
+        gain: 1.1,
+      ),
+      (
+        daysAgo: 3,
+        text: <String, String>{
+          'en': 'Back at the gym 🏋️',
+          'de': 'Endlich wieder Gym 🏋️',
+        },
+        gain: 0,
+      ),
+      (
+        daysAgo: 1,
+        text: <String, String>{
+          'en': 'Coded all night 💻',
+          'de': 'Nachts programmiert 💻',
+        },
+        gain: 0,
+      ),
+    ],
   ),
-  // Losing: BMI 29.9 at the start, 26.8 today, 25.8 at the target — the same
+  // Losing: BMI 29.9 half a year ago, 26.8 today, 25.8 at the target — the same
   // story at a smaller scale, closing at ~0.28 kg/week over the remaining
   // 2.9 kg.
   DemoPersona(
     name: 'Emma',
     height: 166,
-    seed: 9,
+    seed: 7,
     anchors: <({int day, double weight})>[
-      (day: 0, weight: 82.4),
-      (day: 17, weight: 80.9),
-      (day: 70, weight: 77.8),
-      (day: 100, weight: 77.3),
-      (day: 186, weight: 73.9),
+      (day: 0, weight: 81.4),
+      (day: 120, weight: 82.2),
+      (day: 214, weight: 82.4),
+      (day: 231, weight: 80.9),
+      (day: 284, weight: 77.8),
+      (day: 314, weight: 77.3),
+      (day: 400, weight: 73.9),
     ],
     targetWeight: 71,
     targetSetDaysAgo: 110,
     targetDaysAhead: 75,
   ),
   // Keeping: BMI steady around 21.7, wobbling within less than a kilo of the
-  // target the whole six months — maintenance, not a diet.
+  // target the whole year — maintenance, not a diet.
   DemoPersona(
     name: 'Mia',
     height: 171,
-    seed: 7,
+    seed: 38,
     anchors: <({int day, double weight})>[
-      (day: 0, weight: 63.9),
-      (day: 45, weight: 63.2),
-      (day: 95, weight: 63.7),
-      (day: 140, weight: 63.1),
-      (day: 186, weight: 63.4),
+      (day: 0, weight: 63.4),
+      (day: 110, weight: 63.8),
+      (day: 214, weight: 63.9),
+      (day: 259, weight: 63.2),
+      (day: 309, weight: 63.7),
+      (day: 354, weight: 63.2),
+      (day: 400, weight: 63.5),
     ],
-    targetWeight: 63,
+    targetWeight: 63.5,
     targetSetDaysAgo: 150,
     targetDaysAhead: 45,
+    maintains: true,
   ),
-  // Gaining: BMI 18.5 at the start, 19.7 today, 20.3 at the target — a lean
+  // Gaining: BMI 18.5 half a year ago, 19.7 today, 20.3 at the target — a lean
   // bulk at ~0.15 kg/week with 1.9 kg left to go.
   DemoPersona(
     name: 'Noah',
     height: 183,
-    seed: 11,
+    seed: 16,
     anchors: <({int day, double weight})>[
-      (day: 0, weight: 61.8),
-      (day: 20, weight: 62.4),
-      (day: 70, weight: 63.8),
-      (day: 100, weight: 64.1),
-      (day: 186, weight: 66.1),
+      (day: 0, weight: 61.9),
+      (day: 110, weight: 61.7),
+      (day: 214, weight: 61.8),
+      (day: 234, weight: 62.4),
+      (day: 284, weight: 63.8),
+      (day: 314, weight: 64.1),
+      (day: 400, weight: 66.1),
     ],
     targetWeight: 68,
     targetSetDaysAgo: 130,
@@ -412,7 +475,7 @@ Map<String, Object> demoPrefs({
     'qp_language': 'en',
     'unit': 'kg',
     // The chart defaults to showing the whole history at once, which for this
-    // dataset is all six months.  Two months gives the home screenshot enough
+    // dataset is more than a year.  Two months gives the home screenshot enough
     // room to show individual measurements instead of a dense band.
     'zoomLevel': ZoomLevel.two.index,
     // A wave passing at the moment of a capture would swell some of the dots.

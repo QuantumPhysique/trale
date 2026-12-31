@@ -14,6 +14,18 @@ CHANGELOG_GEN := lib/core/changelog.g.dart
 DEVICE ?= emulator-5554
 FORM_FACTOR ?= phone
 THEMES ?= water,berry,forest,amber
+STORE_SHOTS := build/store_screenshots
+# Every tour takes place on the same Sunday morning, so that its shots change
+# only with the app: 2026-08-16 08:00, demoDay in screenshot_data.dart.
+# Without clearing the log, flutter drive connects to the tour before, which took
+# place at the same time.
+ADB_SHELL := adb -s $(DEVICE) shell
+SET_CLOCK := $(ADB_SHELL) "settings put global auto_time 0 && \
+	settings put global auto_time_zone 0 && \
+	cmd alarm set-timezone Europe/Berlin && \
+	cmd alarm set-time 1786860000000 && logcat -c"
+RESET_CLOCK := $(ADB_SHELL) "settings put global auto_time 1 && \
+	settings put global auto_time_zone 1"
 
 # ── Code generation ───────────────────────────────────────────────────
 
@@ -107,14 +119,38 @@ coverage: $(CHANGELOG_GEN)
 ## (status bar, navigation bar) ends up in the result.
 .PHONY: screenshots
 screenshots: $(CHANGELOG_GEN)
-	flutter drive \
+	$(SET_CLOCK)
+	trap '$(RESET_CLOCK)' EXIT; flutter drive \
 		--profile \
 		--driver=test_driver/screenshot_driver.dart \
 		--target=integration_test/screenshots_test.dart \
 		--device-id=$(DEVICE) \
 		--dart-define=SCREENSHOT_FORM_FACTOR=$(FORM_FACTOR) \
 		--dart-define=SCREENSHOT_THEMES=$(THEMES)
+	dart run tool/keep_unchanged_shots.dart ../screenshots/$(FORM_FACTOR)
 	@echo "Screenshots written to ../screenshots/$(FORM_FACTOR)/"
+
+## Regenerate the phone screenshots and the feature graphic of the store listing,
+## in every language of its texts: captured on DEVICE, then composed.
+.PHONY: store-screenshots
+store-screenshots: $(CHANGELOG_GEN)
+	rm -rf $(STORE_SHOTS)
+	$(SET_CLOCK)
+	trap '$(RESET_CLOCK)' EXIT; SCREENSHOT_DIR=$(STORE_SHOTS) flutter drive \
+		--profile \
+		--driver=test_driver/screenshot_driver.dart \
+		--target=integration_test/screenshots_test.dart \
+		--device-id=$(DEVICE) \
+		--dart-define=SCREENSHOT_FORM_FACTOR=phone \
+		--dart-define=SCREENSHOT_STORE=true
+	$(MAKE) store-frames
+
+## Compose the store screenshots from the shots captured last, and the feature
+## graphic.
+.PHONY: store-frames
+store-frames:
+	SCREENSHOT_DIR=$(STORE_SHOTS) flutter test tool/store_screenshots.dart
+	dart run tool/keep_unchanged_shots.dart ../fastlane/metadata/android
 
 .PHONY: format
 format:
@@ -144,6 +180,7 @@ help:
 	@echo "  make test       – generate + flutter test"
 	@echo "  make coverage   – generate + flutter test --coverage"
 	@echo "  make screenshots – capture screenshots into ../screenshots/"
+	@echo "  make store-screenshots – capture and compose the images of the store listing"
 	@echo "  make format     – dart format ."
 	@echo "  make format-check – dart format --set-exit-if-changed"
 	@echo "  make install-hooks – install git pre-commit hooks"

@@ -305,14 +305,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "Какво изобразява пиктограмата на приложението?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
-    "faq_a3": "Седнал виещ вълк, чиято опашка е частично скрита от буквите „t“ и „r“.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
     "max": "макс",
     "@max": {
         "description": "Shorthand for maximum."

@@ -369,14 +369,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "Biểu tượng ứng dụng đang hiển thị gì?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
-    "faq_a3": "Một con sói đang hú, đuôi bị che một phần bởi chữ 't' và chữ 'r'.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
     "totalChange": "tổng số thay đổi",
     "@totalChange": {
         "description": "The quantity describing the overall change of body weight"

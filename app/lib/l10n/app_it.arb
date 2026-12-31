@@ -243,10 +243,6 @@
     "@faq_a1": {
         "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
     },
-    "faq_q3": "Cosa rappresenta l'icona dell'app?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
     "target_weight_warning": "L'anoressia è una malattia grave che sta diventando sempre più un problema per la società nel suo complesso, in parte a causa dei molti esempi negativi sui social media. Per contribuire alla prevenzione, non è possibile impostare un peso come obiettivo al di sotto dei 50 kg.",
     "@target_weight_warning": {
         "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. As part of our contribution to prevention, no target weight below 50kg / 110 lb / 7.9 st is possible."
@@ -330,10 +326,6 @@
     "weekUnit": "{count, plural, one{settimana} other{settimane}}",
     "monthUnit": "{count, plural, one{mese} other{mesi}}",
     "yearUnit": "{count, plural, one{anno} other{anni}}",
-    "faq_a3": "Un lupo che ulula seduto, con la coda nascosta in parte dalle lettere \"t\" e \"r\".",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
-    },
     "undertpl": "© {years} di {author} con licenza {licence}",
     "@undertpl": {
         "description": "String to show third-party license.",

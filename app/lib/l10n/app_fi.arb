@@ -161,10 +161,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "Mitä sovelluskuvake näyttää?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
     "achievements": "Saavutukset",
     "@achievements": {
         "description": "achievements"
@@ -296,10 +292,6 @@
     "faq_q2": "Voinko nähdä uudelleen esittelyn?",
     "@faq_q2": {
         "description": "Can I see once again the intro/onboarding screen?"
-    },
-    "faq_a3": "Ulvovaa sutta istumassa, sen häntää peittää osittain kirjain \"t\" ja kirjain \"r\".",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
     },
     "target_weight_warning": "Anoreksia on vakava sairaus, josta on tulossa yhä enemmän koko yhteiskunnan ongelma, osittain sosiaalisen median monien negatiivisten esimerkkien vuoksi. Osana panostamme sen ennaltaehkäisyyn, alle 50 kg / 110 lb / 7,9 st tavoitepaino ei ole mahdollinen.",
     "@target_weight_warning": {

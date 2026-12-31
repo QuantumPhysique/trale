@@ -198,10 +198,6 @@
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
     },
-    "faq_q3": "Što prikazuje ikona aplikacije?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
     "weight": "Težina",
     "@weight": {
         "description": "weight"
@@ -293,10 +289,6 @@
     "faqtext": "Ovdje ćete pronaći odgovore na neka od najčešćih pitanja. Ako imate još pitanja, slobodno otvorite problem na github spremištu.",
     "@faqtext": {
         "description": "Here you find answers to some of the most frequent questions. If you have any other questions, feel free to open an issue on the github repository."
-    },
-    "faq_a3": "Vuk koji zavija sjedi, rep mu je djelomično skriven slovom 't' i slovom 'r'.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
     },
     "target_weight_warning": "Anoreksija je ozbiljna bolest koja sve više postaje problem za društvo u cjelini, dijelom i zbog brojnih negativnih primjera na društvenim mrežama. Kao dio našeg doprinosa prevenciji, nije moguća ciljna težina ispod 50 kg / 110 lb / 7,9 st.",
     "@target_weight_warning": {

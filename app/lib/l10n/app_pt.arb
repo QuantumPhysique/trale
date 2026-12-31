@@ -332,17 +332,9 @@
     "@faq_a1": {
         "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
     },
-    "faq_q3": "O que o ícone do aplicativo está mostrando?",
-    "@faq_q3": {
-        "description": "What is the app icon showing?"
-    },
     "faq_a2_widget": "Voltar para a tela de introdução",
     "@faq_a2_widget": {
         "description": "Return to onboarding screen"
-    },
-    "faq_a3": "Um lobo uivando sentado, com o rabo parcialmente escondido pela letra 't' e pela letra 'r'.",
-    "@faq_a3": {
-        "description": "It shows a wolf sitting an the letter 'r' and its tail is partially hidden by the letter 't'."
     },
     "totalChange": "mudança total",
     "@totalChange": {
