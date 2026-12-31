@@ -19,7 +19,7 @@ version: 1.7.0+53
 
 environment:
   sdk: ">=3.11.0 <4.0.0"
-  flutter: ">=3.50.1"
+  flutter: ">=3.50.4"
 
 dependencies:
   file_picker: ^13.4.1
@@ -28,8 +28,6 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_auto_size_text: ^5.0.0
-  flutter_localizations:
-    sdk: flutter
   flutter_svg: ^2.5.0
   health: ^14.0.0
   hive_ce: ^2.24.0

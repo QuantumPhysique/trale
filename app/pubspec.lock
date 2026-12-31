@@ -420,7 +420,7 @@ packages:
     source: hosted
     version: "3.1.1"
   flutter_localizations:
-    dependency: "direct main"
+    dependency: transitive
     description: flutter
     source: sdk
     version: "0.0.0"
@@ -1325,4 +1325,4 @@ packages:
     version: "2.1.0"
 sdks:
   dart: ">=3.13.0 <4.0.0"
-  flutter: ">=3.50.1"
+  flutter: ">=3.50.4"
