@@ -14,72 +14,32 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-31
+
+We spent the Christmas holidays making trale even better. New year, new goals: let's tip the scales in your favour 😎
+
 ### Added Features and Improvements 🙌:
-- New app icon
-- Adapted to tablets and foldables, with the navigation at the side, settings next to their pages, more statistics at a glance, the measurement list beside the chart and as many chart labels as fit
-- The Health Connect settings now look like the other settings
-- True black now also covers the settings and the navigation bar
-- New stats: weekly trend, also relative to body weight, progress to the target weight, daily fluctuation, weekday pattern and longest gap
-- Clearer labels for the trend, the time to the target weight and the changes over the last days
-- Choose the layout and the stats of the cards above the chart in the new home screen settings
-- New look for the cards above the chart: the outline of a card shows the way to your target weight, numbers stand out and texts are no longer cut off
-- The card of your target weight now also helps off track, in your first week and while you hold your weight
-- Changes of your weight show whether they go up or down with a plus or a minus
-- The chart fills the free space of the home screen, which scrolls on short screens
-- Refreshed fonts and buttons in the Material 3 Expressive style
-- Automatic smoothing strength for the AI model: calm while your weight holds, quicker while it changes or after you set a goal
-- The AI model now draws your weight trend by default; the classic curve stays available in the interpolation settings
-- Clearer settings: your profile, the chart and the units have their own pages, and the chart stays in view while you change it
-- A gentle wave now animates the measurements in the chart; the spinning shapes have their own setting
-- Scientific chart for the AI model: the trend as a line with the range your measurements are expected in
-- Choose the time range of the statistics with a tap, or pick its dates in a calendar
-- The weekday pattern names your heaviest and your lightest day
-- Your current weight now shows above the chart, and with a target date how far you are from your plan
-- The chart now draws your trend as a line and its forecast dotted, and shows where your target weight is even when it is out of view
-- Zoom the chart with two fingers and tap a day to see its weight; the chart now follows your finger when you swipe
-- A warmer welcome: until your first measurement, every page lets you enter your weight or import your data
-- The list of measurements shows the weekday and the change since the last measurement, and its filter starts with the newest month
-- Plus and minus now sit right beside the weight you enter
-- A target weight that is too low is explained right in the dialog, which stays open and names the lowest one possible
-- Setting a target date shows your current trend next to the rate it takes
-- Choose your units with one tap; backups show when the last one was made, and what can be imported
-- The settings show at a glance what you have set
-- Your profile shows whether you want to lose, gain or maintain weight
-- Screen readers now sum up the chart instead of reading out its axes
-- Importing a file first shows how many measurements it holds and from when
-- The smoothing strength in the settings now names its level
+- New app icon and a fresh look in the Material 3 Expressive style
+- Made for tablets and foldables, with more on the screen at once (#589)
+- New home screen: your current weight and your target at a glance, with the stats you choose (#585)
+- Clearer chart: your trend as a line, a dotted forecast, zoom with two fingers and tap a day to see its weight (#389)
+- The AI model now draws your trend by default, entirely on your phone; the classic curve stays available
+- Scientific chart: see the range in which your measurements are expected (#591)
+- New stats such as weekly trend, progress to your target and weekday pattern, for any time range
+- The list of measurements shows the weekday and the change since the last one
+- A target weight that is too low is now explained, with the lowest one possible (#647)
+- Simpler settings that show at a glance what you have set
+- An easier start, and imports show what a file holds before adding it
 - Use the latest Flutter (3.50.4) with upgraded deps
 
 ### Bugfix 🐛:
-- Fixed cards in the settings and dialogs looking darker than the page in dark mode
-- Fixed the total change counting from the highest weight instead of the start of the range
-- Fixed the stats counting days outside your measurements, such as a minimum weight dated in the future
-- Fixed the target weight showing as not reached with only one measurement
+- Fixed the streak showing as lost until you log the weight of the day
+- Fixed the total change counting from your highest weight
 - Fixed trends and forecasts from only a few days of measurements
-- Fixed the achievements showing the distance to your plan as the distance to your target weight
+- Fixed times ignoring the 12-hour or 24-hour clock of your phone
+- Fixed texts being cut off with a large font size
+- Fixed missing descriptions for screen readers
 - Fixed the app declaring internet and storage permissions it never uses
-- Fixed the forecast and the trend showing an earlier day as today when the stats range ended in the past
-- Fixed the measurements per week counting too few days
-- Fixed the current streak showing as lost in the morning, before the measurement of the day
-- Fixed the time of a measurement ignoring whether your phone uses the 12-hour or the 24-hour clock
-- Fixed the new date of a measurement not showing after closing the time picker
-- Fixed the target date dialog reaching beyond short screens, suggesting dates in the past and not opening its calendar for dates far away
-- Fixed the backup interval and the default first day of the week showing in English in every language
-- Fixed dates below the chart that were cut off or ran into each other
-- Fixed the settings closing when an import is cancelled
-- Fixed the labels of the chart staying small with a larger font size of the system
-- Fixed the list of measurements cutting off dates with a large font size
-- Fixed the range around the weight you maintain hiding behind the trend in the chart
-- Fixed buttons, switches and choices without a name for screen readers
-- Fixed signs behind their numbers and cards in the wrong order in Arabic
-- Fixed the chart getting harder to read with a raised contrast
-- Fixed the wave on the about page moving with animations turned off
-- Fixed the Health Connect actions only reacting to a tap on their icon
-- Fixed typos and capital letters on the FAQ and about pages
-- Fixed the missing icon of the add weight shortcut on the app icon
-- Fixed the outdated list of third-party licenses on the about page
-- Fixed the home screen settings failing for some stats while there are no measurements
-- Fixed the progress and the plan to the target weight missing after setting a target on a day without a measurement
 
 ### Other Changes:
 - Improved translation
@@ -679,7 +639,8 @@ This release is the foundation for the upcoming version 1.0. Now that the UI has
 - initial release
 
 
-[Unreleased]: https://github.com/quantumphysique/trale/compare/v1.7.0...main
+[Unreleased]: https://github.com/quantumphysique/trale/compare/v2.0.0...main
+[2.0.0]: https://github.com/quantumphysique/trale/compare/v1.7.0...v2.0.0
 [1.7.0]: https://github.com/quantumphysique/trale/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/quantumphysique/trale/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/quantumphysique/trale/compare/v1.5.2...v1.6.0
