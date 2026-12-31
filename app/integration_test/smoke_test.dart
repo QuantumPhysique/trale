@@ -112,10 +112,13 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
 
       // ── 3. Open the add-weight dialog ───────────────────────────────────
-      // The FAB tooltip matches l10n.addWeight ("Enter your weight" in EN).
-      final Finder fab = find.byTooltip('Enter your weight');
-      expect(fab, findsOneWidget);
-      await tester.tap(fab);
+      // An empty diary has a button on the page instead of the FAB, both
+      // named l10n.addWeight ("Enter your weight" in EN).
+      final Finder add = countBefore == 0
+          ? find.text('Enter your weight')
+          : find.byTooltip('Enter your weight');
+      expect(add, findsOneWidget);
+      await tester.tap(add);
       await tester.pump(const Duration(seconds: 5));
 
       // Verify the dialog opened: title and Save button visible.
