@@ -81,6 +81,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the progress and the plan to the target weight missing after setting a target on a day without a measurement
 
 ### Other Changes:
+- Improved translation
 - Upgraded deps
 - Minor improvements to the code base
 
