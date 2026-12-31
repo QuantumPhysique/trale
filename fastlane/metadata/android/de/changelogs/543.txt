@@ -1,0 +1,9 @@
+Wir haben die Weihnachtsfeiertage genutzt, um trale noch besser zu machen. Fürs neue Jahr heißt es jetzt: ran an den Speck 😎
+
+- Neues App-Icon und frischer Look, auch auf Tablets und Foldables
+- Neuer Startbildschirm mit den Statistiken deiner Wahl
+- Klareres Diagramm mit Trend und Vorhersage
+- Das KI-Modell zeichnet jetzt deinen Trend, direkt auf dem Handy
+- Mehr Statistiken und einfachere Einstellungen
+- Verbesserte Übersetzung
+- Serie behoben, die bis zum Wiegen als verloren galt
