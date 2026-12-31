@@ -52,14 +52,7 @@ Future<void> main() async {
       buildRoutes: () => <String, WidgetBuilder>{'/': (_) => const Splash()},
       onGenerateRoute: buildReminderRoute,
       buildStrings: (BuildContext ctx) => qpStringsFromL10n(ctx.l10n),
-      // AppLocalizations.localizationsDelegates is generated against
-      // flutter_localizations, whose delegates provide the legacy
-      // MaterialLocalizations type. material_ui's MaterialApp needs its own,
-      // so pair the generated app delegate with material_ui's delegates.
-      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       onGenerateTitle: (BuildContext ctx) => ctx.l10n.trale,
     ),

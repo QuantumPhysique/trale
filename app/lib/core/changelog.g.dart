@@ -45,6 +45,7 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
         'Screen readers now sum up the chart instead of reading out its axes',
         'Importing a file first shows how many measurements it holds and from when',
         'The smoothing strength in the settings now names its level',
+        'Use the latest Flutter (3.50.4) with upgraded deps',
       ],
       ChangelogSection.bugfix: <String>[
         'Fixed cards in the settings and dialogs looking darker than the page in dark mode',
@@ -79,7 +80,6 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
       ],
       ChangelogSection.otherChanges: <String>[
         'Improved translation',
-        'Upgraded deps',
         'Minor improvements to the code base',
       ],
     },

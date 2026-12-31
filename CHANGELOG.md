@@ -48,6 +48,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Screen readers now sum up the chart instead of reading out its axes
 - Importing a file first shows how many measurements it holds and from when
 - The smoothing strength in the settings now names its level
+- Use the latest Flutter (3.50.4) with upgraded deps
 
 ### Bugfix 🐛:
 - Fixed cards in the settings and dialogs looking darker than the page in dark mode
@@ -82,7 +83,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Other Changes:
 - Improved translation
-- Upgraded deps
 - Minor improvements to the code base
 
 ## [1.7.0] - 2026-12-10
