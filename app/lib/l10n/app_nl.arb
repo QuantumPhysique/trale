@@ -21,7 +21,6 @@
     "monthUnit": "{count, plural, one{maand} other{maanden}}",
     "yearUnit": "{count, plural, other{jaar}}",
     "week": "Week",
-    "month": "Maand",
     "year": "Jaar",
     "never": "Nooit",
     "@never": {
@@ -112,10 +111,6 @@
     "@defaultLang": {
         "description": "System default language."
     },
-    "export": "Exporteer alle metingen",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Hierdoor worden alle metingen zichtbaar voor alle apps",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -160,10 +155,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Importeren is geannuleerd",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Alle metingen aan huidige database toevoegen. Dit kan niet ongedaan worden gemaakt!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
@@ -171,10 +162,6 @@
     "home": "Startscherm",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Ja",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "Oké",
     "@ok": {
@@ -279,10 +266,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "Het stellen van een streefgewicht is erg belangrijk en een stap in de goede richting. Het stellen van een doel helpt je om het doel daadwerkelijk te bereiken.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "Doel",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
@@ -294,14 +277,6 @@
     "addTargetWeight": "Doelgewicht toevoegen",
     "@addTargetWeight": {
         "description": "Press to add a target weight."
-    },
-    "intro1": "Druk hier",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "om te starten",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "intro3": "Vandaag is een mooie dag om je eerste meting in te voeren!",
     "@intro3": {
@@ -366,10 +341,6 @@
     "currentStreak": "Huidige reeks",
     "@currentStreak": {
         "description": "The current streak of measurements"
-    },
-    "firstDay": "Eerste dag van de week",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "onBoarding1": "Deze eenvoudige applicatie helpt je om je droomgewicht te bereiken! Of je nu wilt aankomen, afvallen of gewoon op gewicht wilt blijven: betrouwbare gewichtsvoorspellingen en veelzijdige statistieken helpen je op koers te blijven en je doel te behalen!\n\nSluit je vandaag nog aan bij onze community en start met het bijhouden van je gewicht.\n🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇",
     "@onBoarding1": {
@@ -449,10 +420,6 @@
     "sinceTarget": "sinds doel",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "afgelopen jaar",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "aangepast",
     "@custom": {
@@ -622,14 +589,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Stel het kleurenschema in",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Stel de taal in",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Gegevensinstellingen",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -637,10 +596,6 @@
     "importAndExport": "Importeren en exporteren",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Bewaar en laad je gegevens",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Over de app",
     "@aboutTheApp": {
@@ -663,14 +618,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "Eenheid",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Datuminstellingen",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Notatie",
     "@format": {
@@ -712,17 +659,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "Lengte-eenheid",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Meldingen",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Herinnering",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Herinner jezelf eraan je gewicht te noteren",
     "@reminderSubtitle": {
@@ -760,29 +699,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Versch. met doel",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Statistiekbereik",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Van",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Tot",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Datums",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Houd een datum ingedrukt om deze te wissen. Een niet-ingestelde startdatum betekent vanaf de eerste meting, een niet-ingestelde einddatum betekent tot vandaag.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Statistiekbasis",
     "@statsSourceTitle": {
@@ -1060,10 +979,6 @@
     "unitsAndDates": "Eenheden en datums",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Stel de eenheden en datumnotatie in",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Statistieken zijn gebaseerd op {sourceName}. Je kunt dit wijzigen in de instellingen onder “{page}”.",
     "@statsBasisHint": {

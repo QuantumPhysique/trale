@@ -12,10 +12,6 @@
     "@about": {
         "description": "Name of about menu section"
     },
-    "firstDay": "Primeiro dia",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "trale": "trale",
     "@trale": {
         "description": "Name of app: trale"
@@ -91,7 +87,6 @@
     "@looseWeightSubtitle": {
         "description": "Switching between loosing or gaining weight."
     },
-    "month": "mês",
     "monthly": "mensal",
     "@monthly": {
         "description": "Frequency of backup interval"
@@ -135,10 +130,6 @@
     "theme": "Tema",
     "@theme": {
         "description": "Theme menu item."
-    },
-    "export": "Exportar todas as medições",
-    "@export": {
-        "description": "Export all measurements"
     },
     "exportSubtitle": "Expõe todas as medições para todos os aplicativos.",
     "@exportSubtitle": {
@@ -245,10 +236,6 @@
     "@factoryResetSubtitle": {
         "description": "Reset all settings and delete all measurements."
     },
-    "importingAbort": "Importação cancelada.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "backup": "Cópia de segurança",
     "@backup": {
         "description": "backup"
@@ -321,10 +308,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "Definir uma meta de peso é muito importante e um passo na direção certa. Ter uma meta em mente motiva você a se esforçar mais para alcançá-la.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "Meta",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
@@ -332,10 +315,6 @@
     "addUserName": "Como devemos chamá-lo?",
     "@addUserName": {
         "description": "How shall we call you?"
-    },
-    "intro2": "para começar",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "intro3": "Hoje é um bom dia para começar com sua primeira medição!",
     "@intro3": {
@@ -413,10 +392,6 @@
     "@highContrast": {
         "description": "High contrast mode label (accessibility setting)."
     },
-    "yes": "Sim",
-    "@yes": {
-        "description": "yes"
-    },
     "skip": "Pular",
     "@skip": {
         "description": "Skip onboarding screen."
@@ -428,10 +403,6 @@
     "addTargetWeight": "Adicionar meta de peso",
     "@addTargetWeight": {
         "description": "Press to add a target weight."
-    },
-    "intro1": "Pressionar",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
     },
     "min": "min.",
     "@min": {
@@ -470,10 +441,6 @@
     "sinceTarget": "desde a meta",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "último ano",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "personalizado",
     "@custom": {
@@ -622,14 +589,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Defina o esquema de cores",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Defina o idioma",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Configurações de dados",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -637,10 +596,6 @@
     "importAndExport": "Importar e exportar",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Salve e carregue seus dados",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Sobre o app",
     "@aboutTheApp": {
@@ -663,14 +618,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "Unidade",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Configurações de data",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Formato",
     "@format": {
@@ -712,17 +659,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "Unidade de altura",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Notificações",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Lembrete",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Lembre-se de registrar seu peso",
     "@reminderSubtitle": {
@@ -760,29 +699,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Dif. da meta",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Intervalo de estatísticas",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "De",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Até",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Datas",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Mantenha pressionada uma data para desmarcá-la. Uma data de início não definida significa desde a primeira medição; uma data de fim não definida significa até hoje.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Base das estatísticas",
     "@statsSourceTitle": {
@@ -1060,10 +979,6 @@
     "unitsAndDates": "Unidades e datas",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Defina unidades e formato da data",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "As estatísticas são baseadas em {sourceName}. Você pode alterar isso nas configurações, em “{page}”.",
     "@statsBasisHint": {

@@ -40,10 +40,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "Eksportuoti visus matavimus",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Taip visi matavimai bus pasiekiami visoms programėlėms.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -71,10 +67,6 @@
     "reset": "Nustatyti programėlę iš naujo",
     "@reset": {
         "description": "Factory reset app."
-    },
-    "importingAbort": "Importavimas nutrauktas.",
-    "@importingAbort": {
-        "description": "Import aborted."
     },
     "importDialog": "Įtraukti visus matavimus į dabartinę duomenų bazę? To bus negalima atšaukti!",
     "@importDialog": {
@@ -200,14 +192,6 @@
     "@addTargetWeight": {
         "description": "Press to add a target weight."
     },
-    "intro2": ", kad pradėtumėte",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
-    "intro1": "Paspauskite",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
     "intro3": "Šiandien gera diena atlikti pirmąjį matavimą!",
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"
@@ -264,10 +248,6 @@
     "@home": {
         "description": "home screen"
     },
-    "yes": "Taip",
-    "@yes": {
-        "description": "yes"
-    },
     "licence": "Licencija",
     "@licence": {
         "description": "licence"
@@ -294,10 +274,6 @@
     "@onBoarding1": {
         "description": "Text of 1st onBoarding screen."
     },
-    "targetWeightMotivation": "Nustatyti siektiną svorį yra labai svarbu ir tai yra žingsnis teisinga linkme. Tikslo turėjimas motyvuoja jus labiau stengtis jį pasiekti.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "faq_a1": "Programėlę prižiūrime laisvalaikiu ir stengiamės, kad ji būtų paprasta ir elegantiška. Manome, kad per daug funkcijų programėlę padaro mažiau patogią naudoti. Jei manote, kad mums trūksta svarbios funkcijos, nedvejodami atidarykite problemą (issue) arba sujungimo užklausą (merge request).",
     "@faq_a1": {
         "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
@@ -317,9 +293,5 @@
     "target_weight_warning": "Anoreksija yra rimta liga, kuri vis dažniau tampa visos visuomenės problema, iš dalies dėl daugybės neigiamų pavyzdžių socialinėje žiniasklaidoje. Prisidėdami prie prevencijos, apribojome galimybę siekti mažesnio nei 50 kg / 110 svarų / 7,9 st. svorio.",
     "@target_weight_warning": {
         "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. As part of our contribution to prevention, no target weight below 50kg / 110 lb / 7.9 st is possible."
-    },
-    "firstDay": "Pirma diena",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     }
 }

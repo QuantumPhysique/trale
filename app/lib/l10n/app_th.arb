@@ -73,7 +73,6 @@
         }
     },
     "week": "สัปดาห์",
-    "month": "เดือน",
     "year": "ปี",
     "today": "วันนี้",
     "weightForecast": "พยากรณ์",
@@ -87,10 +86,6 @@
     "sinceTarget": "ตั้งแต่เป้าหมาย",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "ปีที่แล้ว",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "กำหนดเอง",
     "@custom": {
@@ -209,10 +204,6 @@
     "@translateSubtitle": {
         "description": "translate subtitle"
     },
-    "export": "ส่งออกข้อมูลการวัดทั้งหมด",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "ข้อมูลการวัดทั้งหมดจะถูกเปิดเผยไปยังทุกแอป",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -265,10 +256,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "การนำเข้าถูกยกเลิก",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importSuccess": "เพิ่ม {count} ข้อมูลการวัดแล้ว",
     "@importSuccess": {
         "description": "Count of measurements successfully imported.",
@@ -294,10 +281,6 @@
     "home": "หน้าหลัก",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "ใช่",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "โอเค",
     "@ok": {
@@ -473,10 +456,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "การตั้งเป้าหมายน้ำหนักเป็นขั้นตอนที่สำคัญอย่างยิ่ง และยังเป็นอีกก้าวในหนทางที่ถูกต้อง การมีเป้าหมายในใจจะผลักดันให้คุณลงมือทำมากขึ้นเพื่อบรรลุเป้าหมาย",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "เป้าหมาย",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
@@ -532,14 +511,6 @@
     "startDate": "วันที่เริ่มต้น",
     "@startDate": {
         "description": "The starting date from which the target weight timeline begins."
-    },
-    "intro1": "กด",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "เพื่อเริ่ม",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "intro3": "วันนี้เป็นวันที่ดีที่จะเริ่มการวัดครั้งแรกของคุณ!",
     "@intro3": {
@@ -641,10 +612,6 @@
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
-    "firstDay": "วันแรก",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "highContrast": "คอนทราสต์สูง",
     "@highContrast": {
         "description": "High contrast mode label (accessibility setting)."
@@ -679,14 +646,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "ตั้งค่าชุดโทนสี",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "ตั้งค่าภาษา",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "ตั้งค่าข้อมูล",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -694,10 +653,6 @@
     "importAndExport": "นำเข้าและส่งออก",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "บันทึกและโหลดข้อมูลของคุณ",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "เกี่ยวกับแอป",
     "@aboutTheApp": {
@@ -720,14 +675,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "หน่วย",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "ตั่งค่าวันที่",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "รูปแบบ",
     "@format": {
@@ -777,17 +724,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "หน่วยความสูง",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "ข้อความแจ้งเตือน",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "การแจ้งเตือน",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "แจ้งเตือนให้ฉันบันทึกข้อมูลน้ำหนัก",
     "@reminderSubtitle": {
@@ -825,29 +764,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "ความต่างจากเป้าหมาย",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "ช่วงสถิติ",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "จาก",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "ถึง",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "วันที่",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "กดค้างวันที่เพื่อยกเลิกการตั้งค่า วันที่เริ่มต้นที่ไม่กําหนดหมายถึง ตั้งแต่การวัดครั้งแรก วันที่สิ้นสุดที่ไม่กําหนดหมายถึงจนถึงวันนี้",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "พื้นฐานสถิติ",
     "@statsSourceTitle": {

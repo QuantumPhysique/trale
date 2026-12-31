@@ -25,7 +25,6 @@
     "monthUnit": "{count, plural, other{muaj}}",
     "yearUnit": "{count, plural, one{vit} other{vite}}",
     "week": "javë",
-    "month": "muaj",
     "year": "vite",
     "today": "sot",
     "weightForecast": "parashikim",
@@ -39,10 +38,6 @@
     "sinceTarget": "që nga goli",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "vitin e kaluar",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "porosi",
     "@custom": {
@@ -161,10 +156,6 @@
     "@translateSubtitle": {
         "description": "translate subtitle"
     },
-    "export": "Eksporto të gjitha matjet",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Kjo i ekspozon të gjitha matjet në të gjitha aplikacionet.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -217,10 +208,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Importi u anulua.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importSuccess": "{count} matje të shtuara",
     "@importSuccess": {
         "description": "Count of measurements successfully imported.",
@@ -246,10 +233,6 @@
     "home": "Shtëpi",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Po",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "OK",
     "@ok": {
@@ -416,10 +399,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "Vendosja e një peshe të synuar është shumë e rëndësishme dhe një hap në drejtimin e duhur. Të kesh një qëllim në mendje të motivon të bësh më shumë për ta arritur atë.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "Objektiv",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
@@ -475,14 +454,6 @@
     "startDate": "Data e fillimit",
     "@startDate": {
         "description": "The starting date from which the target weight timeline begins."
-    },
-    "intro1": "Shtyp",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "për të filluar",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "intro3": "Sot është një ditë e mirë për të filluar me matjen tuaj të parë!",
     "@intro3": {
@@ -584,10 +555,6 @@
     "@faq_a1": {
         "description": "The app is maintained in our free time and we try to keep the app sleek and simple. We believe that adding to many features making the app less usable. If you believe that we are missing a key feature, feel free to open an issue or a merge request."
     },
-    "firstDay": "Dita e parë",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "bmi": "BMI",
     "back": "mbrapa",
     "userDialogTitle": "Cilësimet e përdoruesit",
@@ -618,14 +585,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Vendos skemën e ngjyrave",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Vendos gjuhën",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Cilësimet e të dhënave",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -633,10 +592,6 @@
     "importAndExport": "Importi dhe eksporti",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Ruani dhe ngarkoni të dhënat tuaja",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Rreth aplikacionit",
     "@aboutTheApp": {
@@ -659,14 +614,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "Njësia",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Cilësimet e datës",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Formati",
     "@format": {
@@ -708,17 +655,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "Njësia e lartësisë",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Njoftime",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Kujtesë",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Kujtojuni vetes të regjistroni peshën tuaj",
     "@reminderSubtitle": {
@@ -756,29 +695,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Diferencë nga objektivi",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Diapazoni i statistikave",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Nga",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Për",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Datat",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Shtypni gjatë një datë për ta çaktivizuar atë. Një datë fillimi e pacaktuar do të thotë që nga matja e parë, një datë mbarimi e pacaktuar do të thotë deri më sot.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Baza e statistikave",
     "@statsSourceTitle": {

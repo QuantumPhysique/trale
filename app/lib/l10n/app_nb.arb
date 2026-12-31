@@ -28,10 +28,6 @@
     "@weight": {
         "description": "weight"
     },
-    "export": "Eksporter alle målinger",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "user": "Brukerprofil",
     "@user": {
         "description": "Name of user menu"
@@ -79,10 +75,6 @@
     "import": "Importer sikkerhetskopi",
     "@import": {
         "description": "Import backup."
-    },
-    "importingAbort": "Import avbrutt.",
-    "@importingAbort": {
-        "description": "Import aborted."
     },
     "amoled": "Svart",
     "@amoled": {
@@ -144,10 +136,6 @@
     "@addTargetWeight": {
         "description": "Press to add a target weight."
     },
-    "intro1": "Trykk",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
     "reset": "Tilbakestill program",
     "@reset": {
         "description": "Factory reset app."
@@ -163,10 +151,6 @@
     "targetWeightShort": "Mål",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
-    },
-    "yes": "Ja",
-    "@yes": {
-        "description": "yes"
     },
     "measurements": "Målinger",
     "@measurements": {
@@ -227,10 +211,6 @@
     "onBoarding1": "Et enkelt program som hjelper deg å legge på deg eller ta av deg vekt, i materiell deig. Pålitelige forespeilinger og sirlig statistikk for å hjelpe deg å følge din plan.\n\nTa del i gemenskapen i dag og finn din idealvekt.\n🐺🤸‍♀️🏋‍♀️🧘‍♂️🏆🥇",
     "@onBoarding1": {
         "description": "Text of 1st onBoarding screen."
-    },
-    "targetWeightMotivation": "Å sette en idealvekt er et viktig steg i rett retning. Å ha et mål motiverer deg mer til å oppnå det.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
     },
     "faq_a1": "Programmet vedlikeholdes på fritiden og vi prøver å holde det rent og enkelt. Mange funksjoner gjør fort ting mindre brukbart. Hvis du tror noe essensielt mangler kan du fortelle oss om det eller lage en flettingsforespørsel.",
     "@faq_a1": {
@@ -302,10 +282,6 @@
     "@faq_q2": {
         "description": "Can I see once again the intro/onboarding screen?"
     },
-    "intro2": "Oppstartsinstruks",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "addUserName": "Hva skal vi kalle deg?",
     "@addUserName": {
         "description": "How shall we call you?"
@@ -313,10 +289,6 @@
     "backup": "Sikkerhetskopi",
     "@backup": {
         "description": "backup"
-    },
-    "firstDay": "Første dagen",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "profileAndTarget": "Profil og mål",
     "@profileAndTarget": {
@@ -337,10 +309,6 @@
     "unitsAndDates": "Enheter og datoer",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Velg enheter og datoformat",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Statistikken er basert på {sourceName}. Du kan endre dette i innstillingene under «{page}».",
     "@statsBasisHint": {

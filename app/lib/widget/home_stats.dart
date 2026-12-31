@@ -11,37 +11,8 @@ import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/units.dart';
 import 'package:trale/widget/stats_widgets.dart';
 
-/// Text scale from which the half-width cards are a row higher.
-const double _largeTextScale = 1.15;
-
-/// Extend [HomeStat] with its name and what its cards show.
+/// Extend [HomeStat] with what its cards show.
 extension HomeStatCard on HomeStat {
-  /// Name of the stat in the list to choose it from.
-  String title(BuildContext context) {
-    final AppLocalizations l10n = context.l10n;
-    return switch (this) {
-      HomeStat.timeToTarget => l10n.timeToTarget,
-      HomeStat.diffFromTarget => l10n.diffFromTarget,
-      HomeStat.targetProgress => l10n.targetProgress.inCaps,
-      HomeStat.monthlyTrend => '${l10n.trend.inCaps} / ${l10n.month}',
-      HomeStat.weeklyTrend => '${l10n.trend.inCaps} / ${l10n.week} (%bw)',
-      HomeStat.calorieBalance => l10n.calorieBalance,
-      HomeStat.totalChange => l10n.totalChange.inCaps,
-      HomeStat.dailyFluctuation => l10n.dailyFluctuation.inCaps,
-      HomeStat.minWeight || HomeStat.allTimeMinWeight => l10n.min.inCaps,
-      HomeStat.maxWeight || HomeStat.allTimeMaxWeight => l10n.max.inCaps,
-      HomeStat.meanWeight => l10n.mean.inCaps,
-      HomeStat.medianWeight => l10n.median.inCaps,
-      HomeStat.bmi => l10n.bmi,
-      HomeStat.currentStreak => l10n.currentStreak.inCaps,
-      HomeStat.maxStreak => l10n.maxStreak.inCaps,
-      HomeStat.longestGap => l10n.longestGap.inCaps,
-      HomeStat.measurementCount => l10n.measurements,
-      HomeStat.measurementFrequency => l10n.measurementFrequency.inCaps,
-      HomeStat.timeSinceFirst => l10n.timeSinceFirstMeasurement.inCaps,
-    };
-  }
-
   /// Progress the outline of the stat's card shows, null for none.
   double? progress(BuildContext context, MeasurementStats stats) =>
       switch (this) {
@@ -68,9 +39,7 @@ extension HomeStatCard on HomeStat {
       final DateTime? date = at.date;
       return (
         name: name,
-        unit: date == null
-            ? unit
-            : '$unit · ${_recordDate(context, notifier, date)}',
+        unit: date == null ? unit : '$unit · ${_recordDate(context, date)}',
         value: statWeight(context, at.weight),
       );
     }
@@ -82,19 +51,26 @@ extension HomeStatCard on HomeStat {
     );
 
     switch (this) {
+      case HomeStat.currentWeight:
+        // The scale shows another number than the curve.
+        return (
+          name: l10n.weight,
+          unit: stats.ip.isSmoothed ? '$unit · ${l10n.smoothed}' : unit,
+          value: statWeight(context, stats.weightToday),
+        );
       case HomeStat.timeToTarget:
         return timeToTargetText(context, stats);
       case HomeStat.diffFromTarget:
         return diffFromTargetText(context, stats);
       case HomeStat.targetProgress:
         return targetProgressText(context, stats);
-      case HomeStat.monthlyTrend:
+      case HomeStat.weeklyTrend:
         return (
           name: l10n.trend.inCaps,
-          unit: '$unit / ${l10n.month}',
-          value: statChange(context, stats.monthlyTrend),
+          unit: '$unit / ${l10n.week}',
+          value: statRate(context, stats.weeklyTrend),
         );
-      case HomeStat.weeklyTrend:
+      case HomeStat.weeklyTrendPercent:
         return (
           name: l10n.trend.inCaps,
           unit: '% / ${l10n.week}',
@@ -115,7 +91,7 @@ extension HomeStatCard on HomeStat {
           unit: unit,
           value: fluctuation == null
               ? noStatValue
-              : '±${statWeight(context, fluctuation)}',
+              : '$leftToRightMark±${statWeight(context, fluctuation)}',
         );
       case HomeStat.minWeight:
         return record(
@@ -151,9 +127,11 @@ extension HomeStatCard on HomeStat {
       case HomeStat.longestGap:
         return days(l10n.longestGap.inCaps, stats.globalLongestGap);
       case HomeStat.measurementCount:
+        final ({String value, String unit}) time = stats.globalDeltaTime
+            .durationParts(context);
         return (
           name: l10n.measurements,
-          unit: '',
+          unit: l10n.overTime(time: '${time.value} ${time.unit}'),
           value: '${stats.globalNMeasurements}',
         );
       case HomeStat.measurementFrequency:
@@ -187,25 +165,66 @@ extension HomeStatCard on HomeStat {
   }
 }
 
-/// Day of a record in this year, or else its month and year.
-String _recordDate(
-  BuildContext context,
-  TraleNotifier notifier,
-  DateTime date,
-) => date.year == DateTime.now().year
-    ? notifier.dayFormat(context).format(date)
-    : DateFormat.yMMM(context.l10n.localeName).format(date);
+/// Extend [HomeStat] with its card.
+extension HomeStatCardBuilder on HomeStat {
+  /// The card of the stat, in [backgroundColor] with [textColor] or else in
+  /// the card's defaults; [progress] is its outline.
+  QPBentoCard card(
+    BuildContext context,
+    MeasurementStats stats, {
+    required int columnSpan,
+    required int rowSpan,
+    double? progress,
+    Color? textColor,
+    Color? backgroundColor,
+    int delayInMilliseconds = 0,
+    VoidCallback? onTap,
+  }) {
+    final StatText text = this.text(context, stats);
+    final bool isStacked = columnSpan <= 2 * rowSpan;
+    return QPBentoCard.stat(
+      columnSpan: columnSpan,
+      rowSpan:
+          rowSpan + (isStacked && rowSpan < 4 && hasLargeText(context) ? 1 : 0),
+      name: text.name,
+      unit: text.unit,
+      value: text.value,
+      progress: progress,
+      textColor: textColor,
+      backgroundColor: backgroundColor,
+      delayInMilliseconds: delayInMilliseconds,
+      onTap: onTap,
+    );
+  }
+}
 
-/// Extend [HomeLongStat] with its name and its card.
+/// Day of a record in this year, or else its month and year.
+String _recordDate(BuildContext context, DateTime date) {
+  final String locale = context.l10n.localeName;
+  return (date.year == DateTime.now().year
+          ? DateFormat.MMMd(locale)
+          : DateFormat.yMMM(locale))
+      .format(date);
+}
+
+/// Extend [HomeLongStat] with its texts and its card.
 extension HomeLongStatCard on HomeLongStat {
-  /// Name of the stat in the list to choose it from.
-  String title(BuildContext context) {
+  /// Name, unit and value of the stat in the list to choose it from; without
+  /// a value for the ones that have more than one.
+  StatText text(BuildContext context, MeasurementStats stats) {
     final AppLocalizations l10n = context.l10n;
     return switch (this) {
-      HomeLongStat.changeRates =>
-        '${l10n.change.inCaps} (7 / 30 / 365 ${l10n.days})',
-      HomeLongStat.forecast => l10n.weightForecast.inCaps,
-      HomeLongStat.targetProgress => l10n.targetProgress.inCaps,
+      HomeLongStat.changeRates => (
+        name: l10n.change.inCaps,
+        unit: '7 / 30 / 365 ${l10n.days}',
+        value: '',
+      ),
+      HomeLongStat.forecast => (
+        name: l10n.weightForecast.inCaps,
+        unit: '',
+        value: '',
+      ),
+      HomeLongStat.targetProgress => targetProgressText(context, stats),
     };
   }
 
@@ -286,9 +305,6 @@ class HomeStatsGrid extends StatelessWidget {
         ? double.infinity
         : homeStatsMaxWidth;
 
-    final bool largeText =
-        MediaQuery.textScalerOf(context).scale(1) > _largeTextScale;
-
     QPBentoCard cardOf(int index, HomeCard card) {
       final VoidCallback? tap = onTap == null ? null : () => onTap!(card);
       final int delayInMilliseconds = index * delay;
@@ -321,15 +337,11 @@ class HomeStatsGrid extends StatelessWidget {
           onTap: tap,
         );
       }
-      final StatText text = stat.text(context, stats);
-      return QPBentoCard.stat(
+      return stat.card(
+        context,
+        stats,
         columnSpan: card.shape.columnSpan,
-        rowSpan:
-            card.shape.rowSpan +
-            (card.shape == HomeCardShape.half && largeText ? 1 : 0),
-        name: text.name,
-        unit: text.unit,
-        value: text.value,
+        rowSpan: card.shape.rowSpan,
         progress: third ? stat.progress(context, stats) : null,
         textColor: textColor,
         backgroundColor: backgroundColor,

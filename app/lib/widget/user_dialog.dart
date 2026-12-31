@@ -1,21 +1,25 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/core/constants.dart';
 import 'package:trale/core/l10n_extension.dart';
-import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_interpolation.dart';
+import 'package:trale/core/measurement_stats.dart';
 import 'package:trale/core/preferences.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/units.dart';
 import 'package:trale/core/weight_goal.dart';
 import 'package:trale/widget/add_weight_dialog.dart';
+import 'package:trale/widget/stats_widgets.dart';
 
 part 'user_dialog/form_field.dart';
+part 'user_dialog/target_date.dart';
 part 'user_dialog/target_weight.dart';
 part 'user_dialog/user_details.dart';
 
@@ -25,22 +29,6 @@ Future<bool> showUserDialog({required BuildContext context}) async {
     context,
     listen: false,
   );
-
-  /// define actions with single button
-  List<Widget> actions(
-    BuildContext context,
-    Function onPress, {
-    bool enabled = true,
-  }) {
-    return <Widget>[
-      QPDialogAction(
-        onPressed: enabled ? () => onPress() : null,
-        icon: PhosphorIconsRegular.arrowLeft,
-        label: context.l10n.back,
-        isPrimary: true,
-      ),
-    ];
-  }
 
   final Widget content = StatefulBuilder(
     builder: (BuildContext innerContext, StateSetter setState) {
@@ -52,11 +40,9 @@ Future<bool> showUserDialog({required BuildContext context}) async {
             onRefresh: () => setState(() {}),
             title: AppLocalizations.of(innerContext)!.user,
           ),
-          SizedBox(height: QPTheme.of(innerContext)!.padding),
           TargetWeightGroup(
             notifier: notifier,
             onRefresh: () => setState(() {}),
-            title: AppLocalizations.of(innerContext)!.targetWeight,
           ),
         ],
       );
@@ -79,9 +65,15 @@ Future<bool> showUserDialog({required BuildContext context}) async {
                 child: content,
               ),
             ),
-            actions: actions(context, () {
-              Navigator.pop(context, true);
-            }),
+            contentPadding: weightDialogContentPadding,
+            actions: <Widget>[
+              QPDialogAction(
+                onPressed: () => Navigator.pop(context, true),
+                icon: PhosphorIconsRegular.arrowLeft,
+                label: context.l10n.back.inCaps,
+                isPrimary: true,
+              ),
+            ],
           );
         },
       ) ??

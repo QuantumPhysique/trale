@@ -138,10 +138,11 @@ class _TotalWeightList extends State<TotalWeightList>
       }
     }
 
-    final List<int> availableMonths = <int>[
-      for (int month = 1; month <= 12; month++)
-        if (_hasMatch(monthKeys, month)) month,
-    ];
+    // Newest first, as the list below.
+    final Set<int> availableMonths = <int>{
+      for (final _YearMonth key in monthKeys)
+        if (_hasMatch(monthKeys, key.$2)) key.$2,
+    };
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -200,6 +201,13 @@ class _TotalWeightList extends State<TotalWeightList>
     final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
     final bool showBanner = notifier.showMeasurementHintBanner;
     final String locale = Localizations.localeOf(context).toString();
+
+    final Map<Object?, double> changes = <Object?, double>{
+      for (int i = 0; i + 1 < measurements.length; i++)
+        measurements[i].key:
+            measurements[i].measurement.weight -
+            measurements[i + 1].measurement.weight,
+    };
 
     // Group measurements by calendar month, preserving newest-first order.
     final List<_YearMonth> monthKeys = <_YearMonth>[];
@@ -318,13 +326,14 @@ class _TotalWeightList extends State<TotalWeightList>
             // there is one group per month, so building them all up front
             // would materialise the entire history on every rebuild.
             sliver: QPSliverWidgetGroup(
-              title: '${key.$1} - ${_monthName(locale, key.$2)}',
+              title: DateFormat.yMMMM(locale).format(DateTime(key.$1, key.$2)),
               itemCount: measurementsPerMonth[key]!.length,
               itemBuilder: (BuildContext context, int index) {
                 final SortedMeasurement m = measurementsPerMonth[key]![index];
                 return WeightListTile(
                   key: ValueKey<Object?>(m.key),
                   measurement: m,
+                  change: changes[m.key],
                 );
               },
             ),

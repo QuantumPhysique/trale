@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:quantumphysique/quantumphysique.dart';
+import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
-import 'package:trale/widget/empty_chart.dart';
+import 'package:trale/widget/empty_diary.dart';
 import 'package:trale/widget/weight_list.dart';
 
 /// Measurement screen widget.
@@ -83,7 +85,10 @@ class _MeasurementScreen extends State<MeasurementScreen>
           MeasurementDatabase().sortedMeasurements;
       return measurements.isNotEmpty
           ? measurementScreen(context)
-          : defaultEmptyChart(context: context);
+          : EmptyDiary(
+              title: context.l10n.measurements,
+              icon: PhosphorIconsFill.archive,
+            );
     }
 
     return QPAnimationReplayScope(

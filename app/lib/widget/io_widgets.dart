@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:file_saver/file_saver.dart';
-import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
@@ -15,7 +14,6 @@ import 'package:trale/core/backup.dart';
 import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
-import 'package:trale/core/measurement_formatter.dart';
 import 'package:trale/core/trale_notifier.dart';
 
 /// Export backup
@@ -347,58 +345,30 @@ Future<bool> importBackup(BuildContext context) async {
           builder: (BuildContext context) => StatefulBuilder(
             builder: (BuildContext context, StateSetter setState) => QPDialog(
               title: context.l10n.import,
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: <Widget>[
-                  if (newMeasurements.isNotEmpty) ...<Widget>[
-                    SizedBox(
-                      width: double.maxFinite,
-                      height: MediaQuery.of(context).size.height / 4,
-                      child: Scrollbar(
-                        child: ListView.builder(
-                          shrinkWrap: true,
-                          itemCount: newMeasurements.length,
-                          itemBuilder: (BuildContext context, int index) {
-                            return Center(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 2,
-                                  horizontal: QPLayout.padding,
-                                ),
-                                child: AutoSizeText(
-                                  MeasurementFormatter.fromContext(
-                                    context,
-                                  ).measureToString(
-                                    newMeasurements[index],
-                                    ws: 8,
-                                  ),
-                                  style: Theme.of(
-                                    context,
-                                  ).textTheme.monospace.bodyLarge,
-                                  maxLines: 1,
-                                ),
-                              ),
-                            );
-                          },
-                        ),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    if (newMeasurements.isNotEmpty) ...<Widget>[
+                      _ImportSummary(measurements: newMeasurements),
+                      const SizedBox(height: QPLayout.padding),
+                      Text(
+                        context.l10n.importDialog,
+                        style: Theme.of(context).textTheme.bodyMedium,
                       ),
-                    ),
-                    const Divider(height: 2 * QPLayout.padding),
+                    ],
+                    if (hasSettings)
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(context.l10n.restoreSettings),
+                        subtitle: Text(context.l10n.restoreSettingsSubtitle),
+                        value: restoreSettings,
+                        onChanged: (bool value) =>
+                            setState(() => restoreSettings = value),
+                      ),
                   ],
-                  Text(
-                    context.l10n.importDialog,
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                  if (hasSettings)
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(context.l10n.restoreSettings),
-                      value: restoreSettings,
-                      onChanged: (bool value) =>
-                          setState(() => restoreSettings = value),
-                    ),
-                ],
+                ),
               ),
               actions: <Widget>[
                 QPDialogAction(
@@ -409,7 +379,7 @@ Future<bool> importBackup(BuildContext context) async {
                 QPDialogAction(
                   onPressed: () => Navigator.pop(context, true),
                   icon: PhosphorIconsRegular.download,
-                  label: context.l10n.yes,
+                  label: context.l10n.importAction,
                   isPrimary: true,
                 ),
               ],
@@ -443,16 +413,44 @@ Future<bool> importBackup(BuildContext context) async {
     }
   }
 
-  if (!context.mounted) {
-    return true;
-  }
-  if (!pickedSuccess || !accepted) {
-    sm.showSnackBar(
-      SnackBar(
-        content: Text(context.l10n.importingAbort),
-        behavior: SnackBarBehavior.floating,
-      ),
+  return accepted;
+}
+
+/// Number and dates of the [measurements] of a file.
+class _ImportSummary extends StatelessWidget {
+  const _ImportSummary({required this.measurements});
+
+  /// The measurements in the file, at least one.
+  final List<Measurement> measurements;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final DateFormat format = Provider.of<TraleNotifier>(
+      context,
+      listen: false,
+    ).dateFormat(context);
+    final List<DateTime> dates = <DateTime>[
+      for (final Measurement measurement in measurements) measurement.date,
+    ]..sort();
+    final String first = format.format(dates.first);
+    final String last = format.format(dates.last);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          context.l10n.measurementCount(count: measurements.length),
+          style: theme.textTheme.sporty.headlineSmall!.copyWith(
+            color: theme.colorScheme.primary,
+          ),
+        ),
+        Text(
+          first == last ? first : '$first – $last',
+          style: theme.textTheme.bodyMedium!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
     );
   }
-  return accepted;
 }

@@ -19,10 +19,6 @@
     "@packages": {
         "description": "packages"
     },
-    "targetWeightMotivation": "Определянето на желаното тегло е важно и е стъпка в правилната посока. Наличието на цел ви мотивира да направите повече за постигането ѝ.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "backupReminder": "Редовно правете резервно копие",
     "@backupReminder": {
         "description": "Please remember to back up your data regularly."
@@ -33,7 +29,6 @@
     "weekUnit": "{count, plural, one{седмица} other{седмици}}",
     "monthUnit": "{count, plural, one{месец} other{месеца}}",
     "yearUnit": "{count, plural, one{година} other{години}}",
-    "month": "месец",
     "year": "година",
     "never": "никога",
     "@never": {
@@ -116,10 +111,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "Изнасяне на измерванията",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Измерванията ще са достъпни от всички приложения.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -152,17 +143,9 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Внасянето е прекъснато.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "home": "Начало",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Да",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "Добре",
     "@ok": {
@@ -362,10 +345,6 @@
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
-    "firstDay": "Първи ден",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "importSubtitle": "Внасяне на измервания от текстово резервно копие.",
     "@importSubtitle": {
         "description": "Import measurements from txt backup file."
@@ -394,17 +373,9 @@
     "@licence": {
         "description": "licence"
     },
-    "intro1": "Докоснете",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
     "target_weight_warning": "Анорексията е сериозно заболяване, което се превръща в проблем за обществото, отчасти поради множеството отрицателни примери в социалните медии. За да подкрепим усилията за предотвратяване ѝ, в приложението не е възможно да изберете желано тегло под 50 кг и индекс на телесна маса под 18.5.",
     "@target_weight_warning": {
         "description": "Anorexia is a serious disease that is increasingly becoming a problem for society as a whole, partly due to the many negative examples on social media. As part of our contribution to prevention, no target weight below 50kg / 110 lb / 7.9 st is possible."
-    },
-    "intro2": ", за да започнете",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "onBoarding2": "Изберете една от шестте теми, за да пригодите приложението. Коя от тях изразява най-добре чувствата ви?",
     "@onBoarding2": {

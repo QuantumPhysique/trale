@@ -29,7 +29,6 @@
     "monthUnit": "{count, plural, one{месяц} few{месяца} many{месяцев} other{месяца}}",
     "yearUnit": "{count, plural, one{год} few{года} many{лет} other{года}}",
     "week": "Неделя",
-    "month": "Месяц",
     "year": "Год",
     "never": "Никогда",
     "@never": {
@@ -96,10 +95,6 @@
     "@defaultLang": {
         "description": "System default language."
     },
-    "export": "Экспортировать все измерения",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportDialog": "Эта функция экспортирует все измерения во внешнюю память (за приложением). Необходимы права на доступ к памяти.",
     "@exportDialog": {
         "description": "This will export all measurements to the external storage. Writing permissions are needed."
@@ -132,17 +127,9 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Импорт данных отменён.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "home": "Домашний экран",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Да",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "ОК",
     "@ok": {
@@ -210,10 +197,6 @@
     "addTargetWeight": "Добавить целевой вес",
     "@addTargetWeight": {
         "description": "Press to add a target weight."
-    },
-    "intro1": "Нажмите",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
     },
     "faq_q1": "Этой возможности пока что нет. Когда её наконец уже доделают?",
     "@faq_q1": {
@@ -327,10 +310,6 @@
     "@onBoarding3": {
         "description": "Text of 3rd onBoarding screen."
     },
-    "targetWeightMotivation": "Ставить цель для веса - очень важный этап для правильного пути. Если у вас есть цель, у вас есть больше мотивации для ее достижения.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "Цель",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
@@ -338,10 +317,6 @@
     "addUserName": "Как мы должны Вас называть?",
     "@addUserName": {
         "description": "How shall we call you?"
-    },
-    "intro2": "чтобы начать",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "intro3": "Сегодня очень хороший день чтобы начать ваше первое измерение веса!",
     "@intro3": {
@@ -362,10 +337,6 @@
     "maxStreak": "длиннейшая серия",
     "@maxStreak": {
         "description": "The longest streak of measurements"
-    },
-    "firstDay": "Первый день",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "factoryReset": "Заводской сброс приложения.",
     "@factoryReset": {
@@ -441,10 +412,6 @@
     "sinceTarget": "с момента цели",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "последний год",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "произвольно",
     "@custom": {
@@ -622,14 +589,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Задайте цветовую схему",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Задайте язык",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Настройки данных",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -637,10 +596,6 @@
     "importAndExport": "Импорт и экспорт",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Сохраняйте и загружайте свои данные",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "О приложении",
     "@aboutTheApp": {
@@ -663,14 +618,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "Единица измерения",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Настройки даты",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Формат",
     "@format": {
@@ -712,17 +659,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "Единица роста",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Уведомления",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Напоминание",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Напоминайте себе записывать вес",
     "@reminderSubtitle": {
@@ -760,29 +699,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Откл. от цели",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Диапазон статистики",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "С",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "По",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Даты",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Нажмите и удерживайте дату, чтобы сбросить её. Не заданная дата начала означает «с первого измерения», не заданная дата окончания означает «до сегодняшнего дня».",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Основа статистики",
     "@statsSourceTitle": {
@@ -1060,10 +979,6 @@
     "unitsAndDates": "Единицы и даты",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Задайте единицы и формат даты",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Источник статистики: {sourceName}. Вы можете изменить это в настройках, в разделе «{page}».",
     "@statsBasisHint": {

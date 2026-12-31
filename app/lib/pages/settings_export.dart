@@ -1,4 +1,3 @@
-import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
@@ -8,295 +7,221 @@ import 'package:trale/core/l10n_extension.dart';
 import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/widget/custom_scroll_view_snapping.dart';
 import 'package:trale/widget/io_widgets.dart';
+import 'package:trale/widget/menu_list_tile.dart';
+
+/// Lines of a text file with own measurements that can be imported.
+const String _importExample = '2025-12-24 67.9\n2025-12-24T16:00 67.9';
 
 /// Export settings page.
-class ExportSettingsPage extends StatefulWidget {
+class ExportSettingsPage extends StatelessWidget {
   /// Constructor.
   const ExportSettingsPage({super.key});
 
   @override
-  State<ExportSettingsPage> createState() => _ExportSettingsPageState();
-}
-
-class _ExportSettingsPageState extends State<ExportSettingsPage> {
-  @override
   Widget build(BuildContext context) {
-    final DateTime? nextBackupDate = Provider.of<TraleNotifier>(
-      context,
-    ).nextBackupDate;
-    final DateTime? latestBackupDate = Provider.of<TraleNotifier>(
-      context,
-    ).latestBackupDate;
-
-    String date2string(DateTime? date) => date == null
-        ? context.l10n.never
-        : Provider.of<TraleNotifier>(
-            context,
-            listen: false,
-          ).dateFormat(context).format(date);
-
-    final List<Widget> sliverList = <Widget>[
-      QPWidgetGroup(
-        title: context.l10n.export,
-        children: <Widget>[
-          const ExportListTile(),
-          const BackupIntervalListTile(),
-          QPGroupedListTile(
-            color: Theme.of(context).colorScheme.surfaceBright,
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                AutoSizeText(
-                  context.l10n.lastBackup.inCaps,
-                  style: Theme.of(context).textTheme.bodyLarge,
-                  maxLines: 1,
-                ),
-                Text(
-                  date2string(latestBackupDate),
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-              ],
-            ),
-          ),
-          QPGroupedListTile(
-            color: Theme.of(context).colorScheme.surfaceBright,
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                AutoSizeText(
-                  context.l10n.nextBackup.inCaps,
-                  style: Theme.of(context).textTheme.bodyLarge,
-                  maxLines: 1,
-                ),
-                Text(
-                  date2string(nextBackupDate),
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-      QPWidgetGroup(
-        title: context.l10n.import,
-        children: const <Widget>[ImportListTile()],
-      ),
-      QPGroupedText(
-        text: Text(
-          context.l10n.importLongDescription,
-          style: Theme.of(context).textTheme.bodyMedium,
-          textAlign: TextAlign.justify,
-        ),
-      ),
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
-        child: QPWidgetGroup(
-          children: <QPGroupedText>[
-            for (final String fmt in <String>[
-              '2025-12-24T16:00 67.9',
-              '2025-12-24 67.9',
-            ])
-              QPGroupedText(
-                color: Theme.of(context).colorScheme.surfaceBright,
-                text: Text(
-                  fmt,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                  textAlign: TextAlign.justify,
-                ),
-              ),
-          ],
-        ),
-      ),
-      QPWidgetGroup(
-        title: context.l10n.dangerzone,
-        children: const <Widget>[ResetListTile()],
-      ),
-    ];
-
+    final AppLocalizations l10n = context.l10n;
+    final ThemeData theme = Theme.of(context);
+    final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
+    final DateTime? nextBackup = notifier.nextBackupDate;
     return Scaffold(
       body: SliverAppBarSnap(
-        title: context.l10n.importAndExport,
-        sliverlist: sliverList,
-      ),
-    );
-  }
-}
-
-/// ListTile for changing units settings
-class BackupIntervalListTile extends StatelessWidget {
-  /// constructor
-  const BackupIntervalListTile({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceBright,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: QPLayout.padding,
-        vertical: QPLayout.padding,
-      ),
-      title: AutoSizeText(
-        context.l10n.backupInterval,
-        style: Theme.of(context).textTheme.bodyLarge,
-        maxLines: 1,
-      ),
-      trailing: DropdownMenu<BackupInterval>(
-        initialSelection: Provider.of<TraleNotifier>(context).backupInterval,
-        label: AutoSizeText(
-          context.l10n.backupInterval,
-          style: Theme.of(context).textTheme.bodyLarge,
-          maxLines: 1,
-        ),
-        dropdownMenuEntries: <DropdownMenuEntry<BackupInterval>>[
-          for (final BackupInterval interval in BackupInterval.values)
-            DropdownMenuEntry<BackupInterval>(
-              value: interval,
-              label: interval.nameLong(context).inCaps,
-            ),
-        ],
-        onSelected: (BackupInterval? newInterval) async {
-          if (newInterval != null) {
-            Provider.of<TraleNotifier>(context, listen: false).backupInterval =
-                newInterval;
-          }
-        },
-      ),
-    );
-  }
-}
-
-/// ListTile for changing Amoled settings
-class ExportListTile extends StatelessWidget {
-  /// constructor
-  const ExportListTile({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceBright,
-      title: AutoSizeText(
-        context.l10n.export,
-        style: Theme.of(context).textTheme.bodyLarge,
-        maxLines: 1,
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
-      subtitle: AutoSizeText(
-        context.l10n.exportSubtitle,
-        style: Theme.of(context).textTheme.labelSmall,
-      ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          IconButton(
-            icon: PPIcon(PhosphorIconsDuotone.shareNetwork, context),
-            onPressed: () => exportBackup(context, share: true),
+        title: l10n.importAndExport,
+        sliverlist: <Widget>[
+          QPWidgetGroup(
+            title: l10n.backup,
+            children: <Widget>[
+              const _BackupTile(),
+              MenuListTile<BackupInterval>(
+                title: l10n.backupInterval,
+                value: notifier.backupInterval,
+                values: BackupInterval.values,
+                nameOf: (BackupInterval interval) =>
+                    interval.nameLong(context).inCaps,
+                details: nextBackup == null
+                    ? null
+                    : '${l10n.nextBackup.inCaps}: '
+                          '${notifier.dateFormat(context).format(nextBackup)}',
+                onSelected: (BackupInterval interval) =>
+                    notifier.backupInterval = interval,
+              ),
+            ],
           ),
-          IconButton(
-            icon: PPIcon(PhosphorIconsDuotone.upload, context),
-            onPressed: () => exportBackup(context),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// ListTile for importing
-class ImportListTile extends StatelessWidget {
-  /// constructor
-  const ImportListTile({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceBright,
-      title: AutoSizeText(
-        context.l10n.import,
-        style: Theme.of(context).textTheme.bodyLarge,
-        maxLines: 1,
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
-      subtitle: AutoSizeText(
-        context.l10n.importSubtitle,
-        style: Theme.of(context).textTheme.labelSmall,
-      ),
-      trailing: IconButton(
-        icon: PPIcon(PhosphorIconsDuotone.download, context),
-        onPressed: () async {
-          if (await importBackup(context) && context.mounted) {
-            _leaveSettings(context);
-          }
-        },
-      ),
-    );
-  }
-}
-
-/// ListTile for changing Amoled settings
-class ResetListTile extends StatelessWidget {
-  /// constructor
-  const ResetListTile({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.errorContainer,
-      title: AutoSizeText(
-        context.l10n.factoryReset,
-        style: Theme.of(context).textTheme.bodyLarge!.apply(
-          color: Theme.of(context).colorScheme.onErrorContainer,
-        ),
-        maxLines: 1,
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
-      subtitle: AutoSizeText(
-        context.l10n.factoryResetSubtitle,
-        style: Theme.of(context).textTheme.labelSmall!.apply(
-          color: Theme.of(context).colorScheme.onErrorContainer,
-        ),
-      ),
-      trailing: IconButton(
-        icon: PPIcon(
-          PhosphorIconsDuotone.trash,
-          context,
-          duotoneSecondaryColor: Theme.of(context).colorScheme.onError,
-        ),
-        onPressed: () async {
-          final bool accepted =
-              await showDialog<bool>(
-                context: context,
-                builder: (BuildContext context) => QPDialog(
-                  title: context.l10n.factoryReset,
-                  content: Text(
-                    context.l10n.factoryResetDialog,
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                  actions: <Widget>[
-                    QPDialogAction(
-                      onPressed: () => Navigator.pop(context, false),
-                      icon: PhosphorIconsRegular.x,
-                      label: context.l10n.abort,
+          QPWidgetGroup(
+            children: <Widget>[
+              const _ImportTile(),
+              QPGroupedText(
+                color: theme.colorScheme.surfaceBright,
+                text: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      l10n.importLongDescription,
+                      style: theme.textTheme.bodyMedium,
                     ),
-                    QPDialogAction(
-                      onPressed: () => Navigator.pop(context, true),
-                      icon: PhosphorIconsRegular.trash,
-                      label: context.l10n.yes,
-                      isDestructive: true,
+                    const SizedBox(height: QPLayout.smallPadding),
+                    Text(
+                      _importExample,
+                      style: theme.textTheme.monospace.bodyMedium,
                     ),
                   ],
                 ),
-              ) ??
-              false;
-          if (!context.mounted) {
-            return;
-          }
-          if (accepted) {
-            Provider.of<TraleNotifier>(context, listen: false).factoryReset();
-            _leaveSettings(context);
-          }
-        },
+              ),
+            ],
+          ),
+          QPWidgetGroup(
+            title: l10n.dangerzone,
+            children: const <Widget>[_ResetTile()],
+          ),
+        ],
       ),
     );
+  }
+}
+
+/// Date of the last backup and the buttons to make a new one.
+class _BackupTile extends StatelessWidget {
+  const _BackupTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
+    final DateTime? latest = notifier.latestBackupDate;
+    return QPGroupedWidget(
+      color: theme.colorScheme.surfaceBright,
+      child: Padding(
+        padding: const EdgeInsets.all(QPLayout.padding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            SizedBox(
+              width: double.infinity,
+              child: Text(
+                context.l10n.lastBackup.inCaps,
+                style: theme.textTheme.bodyLarge,
+              ),
+            ),
+            Text(
+              latest == null
+                  ? context.l10n.never.inCaps
+                  : notifier.dateFormat(context).format(latest),
+              style: theme.textTheme.sporty.headlineSmall,
+            ),
+            const SizedBox(height: QPLayout.smallPadding),
+            Text(
+              context.l10n.exportSubtitle,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: QPLayout.padding),
+            Wrap(
+              spacing: QPLayout.smallPadding,
+              runSpacing: QPLayout.smallPadding,
+              children: <Widget>[
+                FilledButton.icon(
+                  icon: const Icon(PhosphorIconsBold.downloadSimple),
+                  label: Text(context.l10n.save),
+                  onPressed: () => exportBackup(context),
+                ),
+                FilledButton.tonalIcon(
+                  icon: const Icon(PhosphorIconsBold.shareNetwork),
+                  label: Text(
+                    MaterialLocalizations.of(context).shareButtonLabel,
+                  ),
+                  onPressed: () => exportBackup(context, share: true),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Imports measurements from a file.
+class _ImportTile extends StatelessWidget {
+  const _ImportTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    return QPGroupedListTile(
+      color: theme.colorScheme.surfaceBright,
+      contentPadding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
+      leading: PPIcon(PhosphorIconsDuotone.fileArrowUp, context),
+      title: Text(context.l10n.import, style: theme.textTheme.bodyLarge),
+      subtitle: Text(context.l10n.importSubtitle),
+      onTap: () async {
+        if (await importBackup(context) && context.mounted) {
+          _leaveSettings(context);
+        }
+      },
+    );
+  }
+}
+
+/// Deletes all settings and measurements.
+class _ResetTile extends StatelessWidget {
+  const _ResetTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final Color color = theme.colorScheme.onErrorContainer;
+    return QPGroupedListTile(
+      color: theme.colorScheme.errorContainer,
+      contentPadding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
+      leading: PPIcon(
+        PhosphorIconsDuotone.trash,
+        context,
+        duotoneSecondaryColor: theme.colorScheme.onError,
+      ),
+      title: Text(
+        context.l10n.factoryReset,
+        style: theme.textTheme.bodyLarge?.copyWith(color: color),
+      ),
+      subtitle: Text(
+        context.l10n.factoryResetSubtitle,
+        style: theme.textTheme.bodyMedium?.copyWith(color: color),
+      ),
+      onTap: () => _reset(context),
+    );
+  }
+
+  Future<void> _reset(BuildContext context) async {
+    final bool accepted =
+        await showDialog<bool>(
+          context: context,
+          builder: (BuildContext context) => QPDialog(
+            title: context.l10n.factoryReset,
+            content: SingleChildScrollView(
+              child: Text(
+                context.l10n.factoryResetDialog,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+            ),
+            actions: <Widget>[
+              QPDialogAction(
+                onPressed: () => Navigator.pop(context, false),
+                icon: PhosphorIconsRegular.x,
+                label: context.l10n.abort,
+              ),
+              QPDialogAction(
+                onPressed: () => Navigator.pop(context, true),
+                icon: PhosphorIconsRegular.trash,
+                label: context.l10n.delete,
+                isDestructive: true,
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (accepted && context.mounted) {
+      Provider.of<TraleNotifier>(context, listen: false).factoryReset();
+      _leaveSettings(context);
+    }
   }
 }
 

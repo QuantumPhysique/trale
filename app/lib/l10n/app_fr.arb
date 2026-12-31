@@ -44,10 +44,6 @@
     "@amoledSubtitle": {
         "description": "Change background color to true black for dark mode."
     },
-    "export": "Exporter l'intégralité des mesures",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "open": "Ouvrir",
     "@open": {
         "description": "Open (file)."
@@ -79,10 +75,6 @@
     "delete": "Supprimer",
     "@delete": {
         "description": "delete"
-    },
-    "importingAbort": "Importation annulée.",
-    "@importingAbort": {
-        "description": "Import aborted."
     },
     "importDialog": "Ajouter toutes les mesures dans la base de données actuelle. Cette opération est irréversible !",
     "@importDialog": {
@@ -180,10 +172,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "Définir un objectif de poids est très important, et c'est un premier pas dans la bonne direction. Avoir un objectif clairement en tête vous motive à faire plus pour l'atteindre.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "addUserName": "Comment devons-nous vous appeler ?",
     "@addUserName": {
         "description": "How shall we call you?"
@@ -191,14 +179,6 @@
     "addTargetWeight": "Ajoutez votre objectif de poids",
     "@addTargetWeight": {
         "description": "Press to add a target weight."
-    },
-    "intro1": "Appuyez",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "pour commencer",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "intro3": "C'est une belle journée pour ajouter votre première mesure de poids !",
     "@intro3": {
@@ -239,10 +219,6 @@
     "factoryResetDialog": "Réinitialiser complètement l'application ? Cela va supprimer tous vos réglages ainsi que toutes les mesures que vous auriez pu ajouter. Cette opération est irréversible.",
     "@factoryResetDialog": {
         "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
-    },
-    "yes": "Oui",
-    "@yes": {
-        "description": "yes"
     },
     "save": "Enregistrer",
     "@save": {
@@ -358,7 +334,6 @@
         "description": "Frequency of backup interval"
     },
     "week": "semaine",
-    "month": "mois",
     "nextBackup": "prochaine sauvegarde",
     "@nextBackup": {
         "description": "Time of last backup"
@@ -412,10 +387,6 @@
     "timeSinceFirstMeasurement": "temps depuis la première mesure",
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
-    },
-    "firstDay": "Premier jour",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "addHeight": "Entrez votre taille",
     "@addHeight": {
@@ -527,14 +498,6 @@
     "@aboutSubtitle": {
         "description": "About settings subtitle"
     },
-    "unitTitle": "Unité",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Réglages de date",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Format",
     "@format": {
         "description": "Format label"
@@ -559,10 +522,6 @@
     "@aboutDescription2": {
         "description": "About page second paragraph"
     },
-    "languageSubtitle": "Définissez la langue",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Paramètres des données",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -571,17 +530,9 @@
     "@importAndExport": {
         "description": "Import and export settings title"
     },
-    "importAndExportSubtitle": "Sauvegardez et chargez vos données",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
-    },
     "faqSubtitle": "Trouvez les réponses aux questions fréquentes",
     "@faqSubtitle": {
         "description": "FAQ settings subtitle"
-    },
-    "themeSubtitle": "Définissez le schéma de couleurs",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
     },
     "undo": "Annuler",
     "@undo": {
@@ -617,10 +568,6 @@
     "weightForecast": "prévision",
     "@weightForecast": {
         "description": "Header for the weight forecast card (today, +1 week, +1 month)"
-    },
-    "lastYear": "depuis l'année dernière",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "all": "depuis le début",
     "@all": {
@@ -712,17 +659,9 @@
     "@median": {
         "description": "The mathematical quantity (median)"
     },
-    "heightUnit": "Unité de hauteur",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Notifications",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Rappel",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "N'oubliez pas de noter votre poids",
     "@reminderSubtitle": {
@@ -760,25 +699,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Diff. par rapport à l'objectif",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Plage de statistiques",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Du",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Au",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Dates",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
     },
     "qp_defaultLangLabel": "Valeurs par défaut du système",
     "@qp_defaultLangLabel": {
@@ -843,10 +766,6 @@
     "qp_firstDayOfWeek": "Premier jour de la semaine",
     "@qp_firstDayOfWeek": {
         "description": "First day of week setting label"
-    },
-    "customDateHint": "Appuyez longuement sur une date pour la réinitialiser. Une date de début non définie correspond à la première mesure, une date de fin non définie correspond à aujourd'hui.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Base des statistiques",
     "@statsSourceTitle": {
@@ -1160,10 +1079,6 @@
     "unitsAndDates": "Unités et dates",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Unités de mesure et format de date",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Source des statistiques : {sourceName}. Vous pouvez modifier ce choix dans les paramètres, sous « {page} ».",
     "@statsBasisHint": {

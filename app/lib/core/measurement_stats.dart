@@ -105,9 +105,6 @@ class MeasurementStats {
   /// re initialize database
   void reinit() {
     _globalStreakList = null;
-    _deltaWeightLastWeek = null;
-    _deltaWeightLastMonth = null;
-    _deltaWeightLastYear = null;
     _measurements = null;
     _weights = null;
     _diff = null;
@@ -130,18 +127,6 @@ class MeasurementStats {
     }
     return weight - weightLastN;
   }
-
-  /// get max weight
-  double? get maxWeight => measurements.max();
-
-  /// get max interpolated weight in stats range
-  double? get maxInterpolatedWeight => weights.max();
-
-  /// get min weight
-  double? get minWeight => measurements.min();
-
-  /// get min interpolated weight in stats range
-  double? get minInterpolatedWeight => weights.min();
 
   /// get max measured weight with date in stats range
   ({double? weight, DateTime? date}) get maxWeightDate {
@@ -244,13 +229,6 @@ class MeasurementStats {
     return end - start;
   }
 
-  /// the start of the first measurement until now
-  /// get time of records
-  Duration get deltaTime => toDate.difference(fromDate);
-
-  /// get frequency of taking measurements (in stats range) [/week]
-  double? get frequency => 7 * nMeasurements / (deltaTime.inDays + 1);
-
   ////////////////////////////////////////////////////////////////////
   // Global stats (always computed over the full measurement range) //
   ////////////////////////////////////////////////////////////////////
@@ -258,9 +236,10 @@ class MeasurementStats {
   /// get total number of measurements (all time)
   int get globalNMeasurements => db.nMeasurements;
 
-  /// the start of the first measurement until now (all time)
-  Duration get globalDeltaTime =>
-      db.isEmpty ? Duration.zero : DateTime.now().difference(db.firstDate);
+  /// Calendar days from the first measurement to today, both counted.
+  Duration get globalDeltaTime => db.isEmpty
+      ? Duration.zero
+      : Duration(days: _countDays(db.firstDate, DateTime.now()));
 
   Vector? _globalStreakList;
 
@@ -300,17 +279,9 @@ class MeasurementStats {
   }
 
   /// get frequency of taking measurements (all time) [/week]
-  double? get globalFrequency {
-    if (db.isEmpty) {
-      return null;
-    }
-    final Duration span = DateUtils.dateOnly(
-      DateTime.now(),
-    ).difference(DateUtils.dateOnly(db.firstDate));
-    // Rounded, as a day is an hour shorter or longer when the clocks change.
-    final int days = (span.inHours / Duration.hoursPerDay).round() + 1;
-    return DateTime.daysPerWeek * globalNMeasurements / days;
-  }
+  double? get globalFrequency => db.isEmpty
+      ? null
+      : DateTime.daysPerWeek * globalNMeasurements / globalDeltaTime.inDays;
 
   /// get global max weight with date
   ({double? weight, DateTime? date}) get globalMaxWeightDate {
@@ -398,24 +369,6 @@ class MeasurementStats {
     }
     return Vector.fromList(streakList);
   }
-
-  double? _deltaWeightLastYear;
-
-  /// get weight change [kg] within last month from last measurement
-  double? get deltaWeightLastYear =>
-      _deltaWeightLastYear ??= deltaWeightLastNDays(365);
-
-  double? _deltaWeightLastMonth;
-
-  /// get weight change [kg] within last month from last measurement
-  double? get deltaWeightLastMonth =>
-      _deltaWeightLastMonth ??= deltaWeightLastNDays(30);
-
-  double? _deltaWeightLastWeek;
-
-  /// get weight change [kg] within last week from last measurement
-  double? get deltaWeightLastWeek =>
-      _deltaWeightLastWeek ??= deltaWeightLastNDays(7);
 
   /// get time until the trend enters [range]
   Duration? timeToTargetRange(TargetRange? range) {
@@ -519,16 +472,17 @@ class MeasurementStats {
   double get rate => ip.slopeAtDay(DateTime.now());
 
   /// Days until the diary spans the [constants.minTrendDays] a trend needs.
-  int get daysUntilTrend {
-    if (db.isEmpty) {
-      return constants.minTrendDays;
-    }
+  int get daysUntilTrend => db.isEmpty
+      ? constants.minTrendDays
+      : max(0, constants.minTrendDays - _countDays(db.firstDate, db.lastDate));
+
+  /// Number of calendar days from [from] to [to], both counted.
+  static int _countDays(DateTime from, DateTime to) {
     final Duration span = DateUtils.dateOnly(
-      db.lastDate,
-    ).difference(DateUtils.dateOnly(db.firstDate));
+      to,
+    ).difference(DateUtils.dateOnly(from));
     // Rounded, as a day is an hour shorter or longer when the clocks change.
-    final int days = (span.inHours / Duration.hoursPerDay).round() + 1;
-    return max(0, constants.minTrendDays - days);
+    return (span.inHours / Duration.hoursPerDay).round() + 1;
   }
 
   /// Whether the diary is long enough for its [rate] to say something.
@@ -548,9 +502,6 @@ class MeasurementStats {
     final double? trend = weeklyTrend;
     return weight == null || trend == null ? null : 100 * trend / weight;
   }
-
-  /// Trend [kg/month], see [rate].
-  double? get monthlyTrend => hasTrend ? rate * 30 : null;
 
   /// Share of the way from the weight the target was set at to the target
   /// that the trend has covered, or for the maintain goal of the last
@@ -573,12 +524,13 @@ class MeasurementStats {
   /// Share of the last [constants.targetRangeDays] days, or of all days of a
   /// shorter diary, on which the trend was within [range].
   double _shareInRange(TargetRange range) {
-    final DateTime from = toDate.subtract(
+    final DateTime today = DateTime.now();
+    final DateTime from = today.subtract(
       const Duration(days: constants.targetRangeDays - 1),
     );
     final Vector weights = ip.weightsInRange(
       from: from.isBefore(db.firstDate) ? db.firstDate : from,
-      to: toDate,
+      to: today,
     );
     return weights.where(range.contains).length / weights.length;
   }
@@ -623,26 +575,6 @@ class MeasurementStats {
 
   /// get forecast weight in 1 month [kg], continued at [rate]
   double? get weightInOneMonth => weightInNDays(30);
-
-  /// get standard deviation from interpolation
-  double? stdLastNDays(int nDays) {
-    final Vector diff = ip
-        .measuredDiff(
-          from: toDate.subtract(Duration(days: nDays)),
-          to: toDate,
-        )
-        .difference;
-    if (diff.isEmpty) {
-      return null;
-    }
-    return sqrt(diff.pow(2).mean());
-  }
-
-  /// get standard deviation from interpolation in last month
-  double? get stdLastMonth => stdLastNDays(30);
-
-  /// get standard deviation from interpolation in last year
-  double? get stdLastYear => stdLastNDays(365);
 
   /// get standard deviation from interpolation in stats range
   double? get std {

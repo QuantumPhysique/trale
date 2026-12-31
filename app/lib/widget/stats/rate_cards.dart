@@ -61,8 +61,8 @@ QPBentoCard weightForecastCard({
   );
 }
 
-/// Inline card: trend per month, as on the home screen.
-QPBentoCard monthlyTrendCard({
+/// Inline card: trend per week, as on the home screen.
+QPBentoCard weeklyTrendCard({
   required BuildContext context,
   required MeasurementStats stats,
   int delayInMilliseconds = 0,
@@ -75,8 +75,8 @@ QPBentoCard monthlyTrendCard({
   return QPBentoCard.textInline(
     columnSpan: 8,
     rowSpan: 2,
-    label: '${l10n.trend} / ${l10n.month} ($unit)',
-    value: statChange(context, stats.monthlyTrend),
+    label: '${l10n.trend.inCaps} / ${l10n.week} ($unit)',
+    value: statRate(context, stats.weeklyTrend),
     delayInMilliseconds: delayInMilliseconds,
   );
 }
@@ -91,7 +91,7 @@ QPBentoCard weeklyTrendPercentCard({
   return QPBentoCard.textInline(
     columnSpan: 8,
     rowSpan: 2,
-    label: '${l10n.trend} / ${l10n.week} (%bw)',
+    label: '${l10n.trend.inCaps} / ${l10n.week} (%bw)',
     value: statPercentChange(stats.weeklyTrendPercent),
     reversed: true,
     delayInMilliseconds: delayInMilliseconds,

@@ -73,8 +73,15 @@
             }
         }
     },
+    "zoomOut": "Zoom out",
+    "@zoomOut": {
+        "description": "Tooltip of the button that shows more days in the chart"
+    },
+    "zoomIn": "Zoom in",
+    "@zoomIn": {
+        "description": "Tooltip of the button that shows fewer days in the chart"
+    },
     "week": "week",
-    "month": "month",
     "year": "year",
     "today": "today",
     "weightForecast": "forecast",
@@ -88,10 +95,6 @@
     "sinceTarget": "since goal",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "last year",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "custom",
     "@custom": {
@@ -210,11 +213,7 @@
     "@translateSubtitle": {
         "description": "translate subtitle"
     },
-    "export": "Export all measurements",
-    "@export": {
-        "description": "Export all measurements"
-    },
-    "exportSubtitle": "This exposes all measurements to all apps.",
+    "exportSubtitle": "Keeps your measurements and settings in a file. It is not encrypted, so store it where only you can read it.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
     },
@@ -230,11 +229,11 @@
     "@abort": {
         "description": "Abort (action)."
     },
-    "import": "Import backup",
+    "import": "Import data",
     "@import": {
         "description": "Import backup."
     },
-    "importSubtitle": "Import measurements from a backup or a .csv file.",
+    "importSubtitle": "Add measurements from a file of trale, openScale or Withings.",
     "@importSubtitle": {
         "description": "Import measurements from txt backup or .csv file."
     },
@@ -254,21 +253,17 @@
     "@factoryReset": {
         "description": "Factory reset app."
     },
-    "factoryResetSubtitle": "Reset all settings and delete all measurements.",
+    "factoryResetSubtitle": "Resets all settings and deletes all measurements.",
     "@factoryResetSubtitle": {
         "description": "Reset all settings and delete all measurements."
     },
-    "factoryResetDialog": "Reset application to default? This will delete all settings, and added measurements. This can not be undone.",
+    "factoryResetDialog": "All settings and measurements will be deleted. This cannot be undone.",
     "@factoryResetDialog": {
         "description": "Reset application to default? This will delete all settings, and added measurements. This can not be undone."
     },
     "delete": "Delete",
     "@delete": {
         "description": "delete"
-    },
-    "importingAbort": "Import cancelled.",
-    "@importingAbort": {
-        "description": "Import aborted."
     },
     "importSuccess": "{count} measurements added",
     "@importSuccess": {
@@ -288,9 +283,9 @@
     "@importNoMeasurements": {
         "description": "Warning shown when the file was read but no valid measurements were parsed."
     },
-    "importDialog": "Import all measurements to the current database. This can not be undone!",
+    "importDialog": "They are added to yours. Measurements you already have are skipped.",
     "@importDialog": {
-        "description": "Include all measurements to the current database. This can not be undone!"
+        "description": "Below the number and the dates of the measurements in a file, before importing them"
     },
     "restoreSettings": "Restore settings",
     "@restoreSettings": {
@@ -299,10 +294,6 @@
     "home": "Home",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Yes",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "OK",
     "@ok": {
@@ -524,10 +515,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "Setting a target weight is very important and a step in the right direction. Having a goal in mind motivates you to do more to achieve it.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "Target",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
@@ -576,6 +563,14 @@
     "@targetWeightPrompt": {
         "description": "Explanation shown when prompting the user to add a weight for target date/rate."
     },
+    "decreaseRate": "Lower the rate",
+    "@decreaseRate": {
+        "description": "Tooltip of the minus button beside the weekly rate"
+    },
+    "increaseRate": "Raise the rate",
+    "@increaseRate": {
+        "description": "Tooltip of the plus button beside the weekly rate"
+    },
     "targetWeightRateAdvice": "Choose a moderate rate. Too low and progress will be hard to notice; too high and you risk losing muscle mass instead of fat.",
     "@targetWeightRateAdvice": {
         "description": "Advice text shown in the rate picker dialog."
@@ -583,14 +578,6 @@
     "startDate": "Start date",
     "@startDate": {
         "description": "The starting date from which the target weight timeline begins."
-    },
-    "intro1": "Press",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "to get started",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "intro3": "Today is a good day to start with your first measurement!",
     "@intro3": {
@@ -692,10 +679,6 @@
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
-    "firstDay": "First day",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "highContrast": "High contrast",
     "@highContrast": {
         "description": "High contrast mode label (accessibility setting)."
@@ -706,7 +689,7 @@
     "@userDialogTitle": {
         "description": "User settings"
     },
-    "importLongDescription": "You can import data. This will not delete your existing data and any duplicate entries will be ignored. 'json' backups and 'txt' files from trale and 'csv' files from OpenScales are supported. In 'csv' files, the columns must be named 'weight' and 'datetime'; otherwise, the first column will be parsed as a date and the second as a weight. If you are using a custom 'txt' file, it should have one of the following formats:",
+    "importLongDescription": "Your measurements stay, and duplicates are skipped. Backups of trale are '.json' files, openScale and Withings export '.csv' files. In any other '.csv' file, the first column has to hold the date and the second the weight. You can also write a '.txt' file yourself, with one measurement per line:",
     "@importLongDescription": {
         "description": "Explanation of which files are supported by import."
     },
@@ -722,25 +705,13 @@
     "@customization": {
         "description": "Customization section title"
     },
-    "themeSubtitle": "Set the color scheme",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Set the language",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
-    "dataSettings": "Data settings",
+    "dataSettings": "Your data",
     "@dataSettings": {
         "description": "Data settings section title"
     },
     "importAndExport": "Import and export",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Save and load your data",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "About the app",
     "@aboutTheApp": {
@@ -826,14 +797,6 @@
     "@strengthIsAutomatic": {
         "description": "Line under the strength slider while it is greyed out because the automatic strength is on"
     },
-    "unitTitle": "Unit",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Date settings",
-    "@dateSettings": {
-        "description": "Date settings section title"
-    },
     "format": "Format",
     "@format": {
         "description": "Format label"
@@ -866,6 +829,10 @@
     "@aboutDescription3": {
         "description": "About page third paragraph"
     },
+    "measurementExists": "There already is a measurement at this time.",
+    "@measurementExists": {
+        "description": "Message when a measurement was not saved, as there is one with the same date and time"
+    },
     "measurementDeleted": "Measurement was deleted.",
     "@measurementDeleted": {
         "description": "Message shown when a measurement is deleted"
@@ -882,17 +849,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "Height unit",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Notifications",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Reminder",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Remind yourself to log your weight",
     "@reminderSubtitle": {
@@ -930,29 +889,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Diff. from target",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
-    "statsRange": "Stats range",
+    "statsRange": "Time range",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "From",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "To",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Dates",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Long press a date to unset it. An unset start date means from the first measurement, an unset end date means until today.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Statistics basis",
     "@statsSourceTitle": {
@@ -962,7 +901,7 @@
     "@statsSourceExplanation": {
         "description": "Text explaining the difference between using interpolated values vs. raw measurements as the basis for statistics calculations."
     },
-    "statsBasisHint": "Statistics are based on {sourceName}. You can change this in the settings under “{page}”.",
+    "statsBasisHint": "Source of the statistics: {sourceName}. You can change this in the settings under “{page}”.",
     "@statsBasisHint": {
         "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
         "placeholders": {
@@ -1231,6 +1170,22 @@
     "@weekdayPattern": {
         "description": "Mean difference of the measurements from the trend on each weekday"
     },
+    "weekdayExtremes": "Heaviest on {heaviest}, lightest on {lightest}",
+    "@weekdayExtremes": {
+        "description": "Weekday card: names of the weekdays with the highest and the lowest measurements",
+        "placeholders": {
+            "heaviest": {
+                "type": "String"
+            },
+            "lightest": {
+                "type": "String"
+            }
+        }
+    },
+    "weekdaysAlike": "No day stands out",
+    "@weekdaysAlike": {
+        "description": "Weekday card: the measurements do not differ between the weekdays"
+    },
     "longestGap": "longest gap",
     "@longestGap": {
         "description": "Longest run of days without a measurement"
@@ -1254,10 +1209,6 @@
     "unitsAndDates": "Units & dates",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Set the units and the date format",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "homeScreen": "Home screen",
     "@homeScreen": {
@@ -1367,10 +1318,6 @@
             }
         }
     },
-    "calorieBalance": "Calorie balance",
-    "@calorieBalance": {
-        "description": "Name of the stat with the estimated calories eaten per day less those burnt, negative while losing weight"
-    },
     "calorieBalanceShort": "Balance",
     "@calorieBalanceShort": {
         "description": "Calorie balance, as short as can be, above 'kcal / day'"
@@ -1418,5 +1365,86 @@
     "aboutSecure": "secure",
     "@aboutSecure": {
         "description": "Third of three words describing the app in the logo of the about page"
+    },
+    "chartSummary": "Weight trend from {startWeight} on {startDate} to {endWeight} on {endDate}",
+    "@chartSummary": {
+        "description": "What screen readers say for the chart; weights include their unit",
+        "placeholders": {
+            "startWeight": {
+                "type": "String"
+            },
+            "startDate": {
+                "type": "String"
+            },
+            "endWeight": {
+                "type": "String"
+            },
+            "endDate": {
+                "type": "String"
+            }
+        }
+    },
+    "fromTarget": "From target",
+    "@fromTarget": {
+        "description": "Name of a stat card with the signed distance from the weight to maintain while it is within the target range, as in 'From target' / '+0.3' / 'kg'. As short as possible."
+    },
+    "smoothed": "smoothed",
+    "@smoothed": {
+        "description": "Follows the unit of today's weight, which is that of the trend and not of the last measurement, as in 'Weight' / '72.3' / 'kg · smoothed'. As short as possible."
+    },
+    "measurementCount": "{count, plural, =1{1 measurement} other{{count} measurements}}",
+    "@measurementCount": {
+        "description": "Number of measurements in a file, before importing them",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "importAction": "Import",
+    "@importAction": {
+        "description": "Button that imports the measurements of a file"
+    },
+    "currentTrend": "Current trend",
+    "@currentTrend": {
+        "description": "In the dialog of the target date, before the weekly change of the weight at present, to compare with the planned rate"
+    },
+    "lowestTargetWeight": "The lowest possible target is {weight}.",
+    "@lowestTargetWeight": {
+        "description": "Shown when a target weight is refused as too low, before the reason",
+        "placeholders": {
+            "weight": {
+                "type": "String"
+            }
+        }
+    },
+    "smoothedValues": "smoothed values",
+    "@smoothedValues": {
+        "description": "Basis of the statistics: the weights of the trend line, as opposed to 'measurements'. Shown after 'Source of the statistics:' and as an option in the settings."
+    },
+    "overTime": "over {time}",
+    "@overTime": {
+        "description": "Below the number of measurements: the time in which they were taken, as in 'Measurements' / 'over 14 months'",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "restoreSettingsSubtitle": "Replaces your current settings and your profile.",
+    "@restoreSettingsSubtitle": {
+        "description": "Below the switch 'Restore settings' of the import dialog"
+    },
+    "homeLayoutLabel": "Layout {number}: {count, plural, =0{no cards} one{1 card} other{{count} cards}}",
+    "@homeLayoutLabel": {
+        "description": "For screen readers: names a sketch in the list of the layouts of the home screen",
+        "placeholders": {
+            "number": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
     }
 }

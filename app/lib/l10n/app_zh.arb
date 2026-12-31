@@ -40,10 +40,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "导出数据",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "defaultLang": "系统默认",
     "@defaultLang": {
         "description": "System default language."
@@ -120,10 +116,6 @@
     "medium": "中",
     "@medium": {
         "description": "medium interpolation"
-    },
-    "intro2": "开始记录",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "none": "无",
     "@none": {
@@ -213,10 +205,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "已取消导入。",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "导入所有测量数据。注意：此操作无法撤销！",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
@@ -257,10 +245,6 @@
     "@loading": {
         "description": "loading"
     },
-    "yes": "确定",
-    "@yes": {
-        "description": "yes"
-    },
     "ok": "确定",
     "@ok": {
         "description": "ok"
@@ -289,10 +273,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "设定目标体重非常重要，是朝着正确方向迈出的一步。有了目标，就会激励自己为实现目标做出更多努力。",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "addUserName": "我们该如何称呼您？",
     "@addUserName": {
         "description": "How shall we call you?"
@@ -300,10 +280,6 @@
     "addTargetWeight": "填写目标体重",
     "@addTargetWeight": {
         "description": "Press to add a target weight."
-    },
-    "intro1": "点击",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
     },
     "version": "版本号",
     "@version": {
@@ -327,7 +303,6 @@
     "monthUnit": "{count, plural, other{个月}}",
     "yearUnit": "{count, plural, other{年}}",
     "week": "周",
-    "month": "月",
     "year": "年",
     "monthly": "每月备份",
     "@monthly": {
@@ -412,10 +387,6 @@
     "biweekly": "每两周备份",
     "@biweekly": {
         "description": "Frequency of backup interval"
-    },
-    "firstDay": "一周的第一天",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "strength": "插值强度",
     "@strength": {
@@ -523,14 +494,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "设置配色方案",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "设置语言",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "数据设置",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -538,10 +501,6 @@
     "importAndExport": "导入与导出",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "保存与恢复你的数据",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "关于应用",
     "@aboutTheApp": {
@@ -564,14 +523,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "单位",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "日期设置",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "格式",
     "@format": {
@@ -625,10 +576,6 @@
     "sinceTarget": "设定目标后",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "过去一年",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "自定义",
     "@custom": {
@@ -712,17 +659,9 @@
     "@median": {
         "description": "The mathematical quantity (median)"
     },
-    "heightUnit": "高度单位",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "通知",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "提醒",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "记录体重提醒",
     "@reminderSubtitle": {
@@ -756,29 +695,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "距目标差距",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "统计范围",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "从",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "到",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "日期",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "长按某个日期即可取消设置。不设置起始日期则从第一条测量数据开始，不设置结束日期则截止到今日。",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "统计依据",
     "@statsSourceTitle": {
@@ -945,10 +864,6 @@
     "unitsAndDates": "单位与日期",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "设置单位和日期格式",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "统计数据基于{sourceName}。你可以在设置的“{page}”中更改此项。",
     "@statsBasisHint": {

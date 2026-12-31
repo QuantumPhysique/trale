@@ -24,10 +24,6 @@
     "@language": {
         "description": "Language menu item."
     },
-    "export": "모든 기록 내보내기",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportDialog": "모든 기록을 외부 스토리지로 내보냅니다. 앱 권한이 필요합니다.",
     "@exportDialog": {
         "description": "This will export all measurements to the external storage. Writing permissions are needed."
@@ -59,10 +55,6 @@
     "factoryResetSubtitle": "모든 설정을 초기화하고 모든 기록을 삭제합니다.",
     "@factoryResetSubtitle": {
         "description": "Reset all settings and delete all measurements."
-    },
-    "importingAbort": "가져오기가 중단되었습니다.",
-    "@importingAbort": {
-        "description": "Import aborted."
     },
     "achievements": "업적",
     "@achievements": {
@@ -115,9 +107,5 @@
     "delete": "삭제",
     "@delete": {
         "description": "delete"
-    },
-    "firstDay": "첫날",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     }
 }

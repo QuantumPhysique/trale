@@ -1,5 +1,9 @@
 part of '../stats_widgets.dart';
 
+/// [time] in days, with the unit.
+String _inDays(BuildContext context, Duration time) =>
+    '${time.inDays} ${context.l10n.dayUnit(count: time.inDays)}';
+
 /// Text card: all-time max streak.
 QPBentoCard maxStreakCard({
   required BuildContext context,
@@ -7,8 +11,8 @@ QPBentoCard maxStreakCard({
   int delayInMilliseconds = 0,
 }) => QPBentoCard.text(
   columnSpan: 6,
-  label: context.l10n.maxStreak,
-  value: stats.globalMaxStreak.streakToStringDays(context),
+  label: context.l10n.maxStreak.inCaps,
+  value: _inDays(context, stats.globalMaxStreak),
   delayInMilliseconds: delayInMilliseconds,
 );
 
@@ -19,8 +23,8 @@ QPBentoCard longestGapCard({
   int delayInMilliseconds = 0,
 }) => QPBentoCard.text(
   columnSpan: 6,
-  label: context.l10n.longestGap,
-  value: stats.globalLongestGap.streakToStringDays(context),
+  label: context.l10n.longestGap.inCaps,
+  value: _inDays(context, stats.globalLongestGap),
   delayInMilliseconds: delayInMilliseconds,
 );
 
@@ -33,11 +37,8 @@ QPBentoCard currentStreakCard({
   final AppLocalizations l10n = context.l10n;
   return QPBentoCard.hero(
     span: 6,
-    label: '${l10n.currentStreak}\n(/ ${l10n.days})',
-    value: stats.globalCurrentStreak.streakToStringDays(
-      context,
-      addLabel: false,
-    ),
+    label: '${l10n.currentStreak.inCaps}\n(/ ${l10n.days})',
+    value: '${stats.globalCurrentStreak.inDays}',
     textColor: Theme.of(context).colorScheme.onPrimaryContainer,
     backgroundColor: Theme.of(context).colorScheme.primaryContainer,
     delayInMilliseconds: delayInMilliseconds,
@@ -56,7 +57,7 @@ QPBentoCard measurementFrequencyCard({
   return QPBentoCard.textInline(
     reversed: true,
     columnSpan: 12,
-    label: '${l10n.measurementFrequency}\n(/ ${l10n.week})',
+    label: '${l10n.measurementFrequency.inCaps}\n(/ ${l10n.week})',
     value: stats.globalFrequency!.toStringAsFixed(measurementFrequencyDecimals),
     delayInMilliseconds: delayInMilliseconds,
   );

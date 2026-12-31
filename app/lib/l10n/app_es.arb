@@ -7,10 +7,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "Exportar todas las mediciones",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "open": "Abrir",
     "@open": {
         "description": "Open (file)."
@@ -30,10 +26,6 @@
     "reset": "Restablecer la aplicación",
     "@reset": {
         "description": "Factory reset app."
-    },
-    "importingAbort": "Importación cancelada.",
-    "@importingAbort": {
-        "description": "Import aborted."
     },
     "time": "Hora",
     "@time": {
@@ -78,10 +70,6 @@
     "startApp": "Comenzar",
     "@startApp": {
         "description": "Press to start the app."
-    },
-    "intro2": "para comenzar",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "faq_q1": "Echo en falta una característica o función. ¿Cuándo se implementará?",
     "@faq_q1": {
@@ -192,10 +180,6 @@
     "@home": {
         "description": "home screen"
     },
-    "yes": "Sí",
-    "@yes": {
-        "description": "yes"
-    },
     "save": "Guardar",
     "@save": {
         "description": "save"
@@ -281,10 +265,6 @@
     "@intro3": {
         "description": "Text shown on statsOverview in case of no measurements"
     },
-    "targetWeightMotivation": "Marcarte un peso objetivo es muy importante y un paso en la dirección correcta. Tener un objetivo en mente te motiva a hacer más para conseguirlo.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "addUserName": "¿Cómo deberíamos llamarte?",
     "@addUserName": {
         "description": "How shall we call you?"
@@ -296,10 +276,6 @@
     "targetWeightShort": "Objetivo",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
-    },
-    "intro1": "Presionar",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
     },
     "faqtext": "Aquí puedes encontrar respuestas a algunas de las preguntas más frecuentes. Si tienes cualquier otra pregunta no dudes en abrir una incidencia en nuestro repositorio de GitHub.",
     "@faqtext": {
@@ -363,7 +339,6 @@
     "monthUnit": "{count, plural, one{mes} other{meses}}",
     "yearUnit": "{count, plural, one{año} other{años}}",
     "week": "semana",
-    "month": "mes",
     "year": "año",
     "lastBackup": "última copia de seguridad",
     "@lastBackup": {
@@ -412,10 +387,6 @@
     "maxStreak": "racha máxima",
     "@maxStreak": {
         "description": "The longest streak of measurements"
-    },
-    "firstDay": "Primer dia",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "experimentalFeatures": "Características experimentales",
     "@experimentalFeatures": {
@@ -523,14 +494,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Elige el esquema de colores",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Elige el lenguaje",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Configuración de datos",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -538,10 +501,6 @@
     "importAndExport": "Importar y exportar",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Guarda y carga tus datos",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "Acerca de la aplicación",
     "@aboutTheApp": {
@@ -564,14 +523,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "Unidad",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Configuración de fecha",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Formato",
     "@format": {
@@ -625,10 +576,6 @@
     "sinceTarget": "desde el objetivo",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "último año",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "personalizado",
     "@custom": {
@@ -712,17 +659,9 @@
     "@median": {
         "description": "The mathematical quantity (median)"
     },
-    "heightUnit": "Unidad de altura",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Notificaciones",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Recordatorio",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Recuérdate registrar tu peso",
     "@reminderSubtitle": {
@@ -760,29 +699,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Dif. del objetivo",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Rango de estadísticas",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Desde",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Hasta",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Fechas",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Mantén pulsada una fecha para anularla. Una fecha de inicio sin definir significa desde la primera medición; una fecha de fin sin definir significa hasta hoy.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Base de las estadísticas",
     "@statsSourceTitle": {
@@ -1060,10 +979,6 @@
     "unitsAndDates": "Unidades y fechas",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Elige unidades y formato de fecha",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Las estadísticas se basan en {sourceName}. Puedes cambiarlo en los ajustes, en «{page}».",
     "@statsBasisHint": {

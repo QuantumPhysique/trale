@@ -125,6 +125,9 @@ extension HomeLayoutExtension on HomeLayout {
 
 /// A stat with a single value, for every card shape but [HomeCardShape.full].
 enum HomeStat {
+  /// Weight of the trend today.
+  currentWeight,
+
   /// Time until the target weight is reached, or for the maintain goal the
   /// days in the target range.
   timeToTarget,
@@ -135,11 +138,11 @@ enum HomeStat {
   /// Progress towards the target weight.
   targetProgress,
 
-  /// Trend per month.
-  monthlyTrend,
+  /// Trend per week.
+  weeklyTrend,
 
   /// Trend per week relative to body weight.
-  weeklyTrend,
+  weeklyTrendPercent,
 
   /// Estimated daily calorie balance.
   calorieBalance,
@@ -190,10 +193,36 @@ enum HomeStat {
   allTimeMaxWeight,
 }
 
+/// Time a [HomeStat] is about.
+enum HomeStatTime {
+  /// Today and where the trend leads.
+  current,
+
+  /// The stats range.
+  range,
+
+  /// All measurements.
+  allTime,
+}
+
 /// Extend [HomeStat].
 extension HomeStatExtension on HomeStat {
-  /// Whether the stat covers all measurements rather than the stats range.
-  bool get isAllTime => switch (this) {
+  /// Time the stat is about.
+  HomeStatTime get time => switch (this) {
+    HomeStat.currentWeight ||
+    HomeStat.timeToTarget ||
+    HomeStat.diffFromTarget ||
+    HomeStat.targetProgress ||
+    HomeStat.weeklyTrend ||
+    HomeStat.weeklyTrendPercent ||
+    HomeStat.calorieBalance ||
+    HomeStat.bmi => HomeStatTime.current,
+    HomeStat.totalChange ||
+    HomeStat.dailyFluctuation ||
+    HomeStat.minWeight ||
+    HomeStat.maxWeight ||
+    HomeStat.meanWeight ||
+    HomeStat.medianWeight => HomeStatTime.range,
     HomeStat.currentStreak ||
     HomeStat.maxStreak ||
     HomeStat.longestGap ||
@@ -201,20 +230,7 @@ extension HomeStatExtension on HomeStat {
     HomeStat.measurementFrequency ||
     HomeStat.timeSinceFirst ||
     HomeStat.allTimeMinWeight ||
-    HomeStat.allTimeMaxWeight => true,
-    HomeStat.timeToTarget ||
-    HomeStat.diffFromTarget ||
-    HomeStat.targetProgress ||
-    HomeStat.monthlyTrend ||
-    HomeStat.weeklyTrend ||
-    HomeStat.calorieBalance ||
-    HomeStat.totalChange ||
-    HomeStat.dailyFluctuation ||
-    HomeStat.minWeight ||
-    HomeStat.maxWeight ||
-    HomeStat.meanWeight ||
-    HomeStat.medianWeight ||
-    HomeStat.bmi => false,
+    HomeStat.allTimeMaxWeight => HomeStatTime.allTime,
   };
 }
 
@@ -231,43 +247,24 @@ enum HomeLongStat {
 }
 
 /// Short stats shown in empty slots, by slot, for whether a target weight
-/// [hasTarget] and for the weight [goal]; [isDistanceShown] when the card of
-/// the target weight already gives the distance to it.
+/// [hasTarget] and whether it is due on a date, [hasPlan].
 List<HomeStat> homeStatDefaults({
   required bool hasTarget,
-  required WeightGoal goal,
-  required bool isDistanceShown,
-}) {
-  if (!hasTarget) {
-    return const <HomeStat>[
-      HomeStat.monthlyTrend,
-      HomeStat.weeklyTrend,
-      HomeStat.calorieBalance,
-      HomeStat.currentStreak,
-    ];
-  }
-  if (isDistanceShown) {
-    return const <HomeStat>[
-      HomeStat.timeToTarget,
-      HomeStat.monthlyTrend,
-      HomeStat.calorieBalance,
-      HomeStat.currentStreak,
-    ];
-  }
-  return goal == WeightGoal.maintain
-      ? const <HomeStat>[
-          HomeStat.timeToTarget,
-          HomeStat.monthlyTrend,
-          HomeStat.diffFromTarget,
-          HomeStat.currentStreak,
-        ]
-      : const <HomeStat>[
-          HomeStat.timeToTarget,
-          HomeStat.monthlyTrend,
-          HomeStat.diffFromTarget,
-          HomeStat.calorieBalance,
-        ];
-}
+  required bool hasPlan,
+}) => !hasTarget
+    ? const <HomeStat>[
+        HomeStat.currentWeight,
+        HomeStat.weeklyTrend,
+        HomeStat.calorieBalance,
+        HomeStat.currentStreak,
+      ]
+    : <HomeStat>[
+        HomeStat.timeToTarget,
+        HomeStat.currentWeight,
+        // Who has a plan wants to know whether they keep to it.
+        hasPlan ? HomeStat.diffFromTarget : HomeStat.weeklyTrend,
+        hasPlan ? HomeStat.weeklyTrend : HomeStat.calorieBalance,
+      ];
 
 /// Long stats shown in empty slots, by slot, for whether a target weight
 /// [hasTarget] and for the weight [goal].

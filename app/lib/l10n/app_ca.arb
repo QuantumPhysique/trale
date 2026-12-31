@@ -25,7 +25,6 @@
     "monthUnit": "{count, plural, one{mes} other{mesos}}",
     "yearUnit": "{count, plural, one{any} other{anys}}",
     "week": "setmana",
-    "month": "mes",
     "year": "any",
     "never": "mai",
     "@never": {
@@ -136,10 +135,6 @@
     "@translateSubtitle": {
         "description": "translate subtitle"
     },
-    "export": "Exporta totes les mesures",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Això fa accessibles totes les mesures a qualsevol aplicació.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -244,10 +239,6 @@
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
     },
-    "lastYear": "any anterior",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
-    },
     "custom": "personalitza",
     "@custom": {
         "description": "Stats range: user-selected date range"
@@ -296,10 +287,6 @@
     "@factoryResetSubtitle": {
         "description": "Reset all settings and delete all measurements."
     },
-    "importingAbort": "Importació interrompuda.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importSuccess": "{count} mesures afegides",
     "@importSuccess": {
         "description": "Count of measurements successfully imported.",
@@ -329,10 +316,6 @@
     "importDialog": "Importa totes les mesures a la base de dades actual. Això no es pot desfer!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
-    },
-    "yes": "Sí",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "D'acord",
     "@ok": {
@@ -499,10 +482,6 @@
     "unitsAndDates": "Unitats i dates",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Unitats i format de la data",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Les estadístiques es basen en {sourceName}. Ho pots canviar a les preferències, a «{page}».",
     "@statsBasisHint": {

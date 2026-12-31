@@ -1,4 +1,3 @@
-import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/quantumphysique.dart';
@@ -9,6 +8,7 @@ import 'package:trale/core/trale_notifier.dart';
 import 'package:trale/core/unit_precision.dart';
 import 'package:trale/core/units.dart';
 import 'package:trale/widget/custom_scroll_view_snapping.dart';
+import 'package:trale/widget/menu_list_tile.dart';
 
 /// Settings page for the units and the date format.
 class UnitsSettingsPage extends StatelessWidget {
@@ -16,247 +16,136 @@ class UnitsSettingsPage extends StatelessWidget {
   const UnitsSettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SliverAppBarSnap(
-      title: context.l10n.unitsAndDates,
-      sliverlist: <Widget>[
-        QPWidgetGroup(
-          title: context.l10n.unitTitle,
-          children: const <Widget>[
-            UnitsListTile(),
-            UnitPrecisionListTile(),
-            HeightUnitListTile(),
-          ],
-        ),
-        QPWidgetGroup(
-          title: context.l10n.dateSettings,
-          children: const <Widget>[FirstDayListTile(), DatePrintListTile()],
-        ),
-      ],
-    ),
-  );
-}
-
-/// ListTile for changing units settings
-class UnitsListTile extends StatelessWidget {
-  /// constructor
-  const UnitsListTile({super.key});
-
-  @override
   Widget build(BuildContext context) {
-    return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceBright,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: QPLayout.padding,
-        vertical: QPLayout.padding,
-      ),
-      title: AutoSizeText(
-        context.l10n.unit,
-        style: Theme.of(context).textTheme.bodyLarge,
-        maxLines: 1,
-      ),
-      trailing: DropdownMenu<TraleUnit>(
-        initialSelection: Provider.of<TraleNotifier>(context).unit,
-        label: AutoSizeText(
-          context.l10n.unit,
-          style: Theme.of(context).textTheme.bodyLarge,
-          maxLines: 1,
-        ),
-        dropdownMenuEntries: <DropdownMenuEntry<TraleUnit>>[
-          for (final TraleUnit unit in TraleUnit.values)
-            DropdownMenuEntry<TraleUnit>(value: unit, label: unit.name),
+    final AppLocalizations l10n = context.l10n;
+    final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
+    return Scaffold(
+      body: SliverAppBarSnap(
+        title: l10n.unitsAndDates,
+        sliverlist: <Widget>[
+          QPWidgetGroup(
+            title: l10n.unit,
+            children: <Widget>[
+              _ButtonsTile<TraleUnit>(
+                title: l10n.weight,
+                value: notifier.unit,
+                values: TraleUnit.values,
+                nameOf: (TraleUnit unit) => unit.name,
+                onSelected: (TraleUnit unit) => notifier.unit = unit,
+              ),
+              _ButtonsTile<TraleUnitPrecision>(
+                title: l10n.precision.inCaps,
+                value: notifier.unitPrecision,
+                values: TraleUnitPrecision.values,
+                nameOf: (TraleUnitPrecision precision) =>
+                    precision.settingsName ?? l10n.defaultFormat,
+                onSelected: (TraleUnitPrecision precision) =>
+                    notifier.unitPrecision = precision,
+              ),
+              _ButtonsTile<TraleUnitHeight>(
+                title: l10n.height.inCaps,
+                value: notifier.heightUnit,
+                values: TraleUnitHeight.values,
+                nameOf: (TraleUnitHeight unit) => unit.label,
+                onSelected: (TraleUnitHeight unit) =>
+                    notifier.heightUnit = unit,
+              ),
+            ],
+          ),
+          QPWidgetGroup(
+            title: l10n.date,
+            children: <Widget>[
+              const _FirstDayTile(),
+              MenuListTile<TraleDatePrintFormat>(
+                title: l10n.format,
+                value: notifier.datePrintFormat,
+                values: TraleDatePrintFormat.values,
+                nameOf: (TraleDatePrintFormat format) =>
+                    format.pattern ?? l10n.defaultFormat,
+                details: notifier.dateFormat(context).format(DateTime.now()),
+                onSelected: (TraleDatePrintFormat format) =>
+                    notifier.datePrintFormat = format,
+              ),
+            ],
+          ),
         ],
-        onSelected: (TraleUnit? newUnit) async {
-          if (newUnit != null) {
-            Provider.of<TraleNotifier>(context, listen: false).unit = newUnit;
-          }
-        },
       ),
     );
   }
 }
 
-/// ListTile for changing the precision of weights
-class UnitPrecisionListTile extends StatelessWidget {
-  /// constructor
-  const UnitPrecisionListTile({super.key});
+/// Setting with one button per value beside its title, or below it where both
+/// do not fit in one row.
+class _ButtonsTile<T> extends StatelessWidget {
+  const _ButtonsTile({
+    required this.title,
+    required this.value,
+    required this.values,
+    required this.nameOf,
+    required this.onSelected,
+  });
+
+  final String title;
+  final T value;
+  final List<T> values;
+  final String Function(T value) nameOf;
+  final ValueChanged<T> onSelected;
 
   @override
   Widget build(BuildContext context) {
-    return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceBright,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: QPLayout.padding,
-        vertical: QPLayout.padding,
-      ),
-      title: AutoSizeText(
-        context.l10n.precision.inCaps,
-        style: Theme.of(context).textTheme.bodyLarge,
-        maxLines: 1,
-      ),
-      trailing: DropdownMenu<TraleUnitPrecision>(
-        initialSelection: Provider.of<TraleNotifier>(context).unitPrecision,
-        label: AutoSizeText(
-          context.l10n.precision,
-          style: Theme.of(context).textTheme.bodyLarge,
-          maxLines: 1,
+    final ThemeData theme = Theme.of(context);
+    return QPGroupedWidget(
+      color: theme.colorScheme.surfaceBright,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: QPLayout.padding,
+          vertical: QPLayout.smallPadding,
         ),
-        dropdownMenuEntries: <DropdownMenuEntry<TraleUnitPrecision>>[
-          for (final TraleUnitPrecision precision in TraleUnitPrecision.values)
-            DropdownMenuEntry<TraleUnitPrecision>(
-              value: precision,
-              label: precision.settingsName ?? context.l10n.defaultFormat,
-            ),
-        ],
-        onSelected: (TraleUnitPrecision? newPrecision) async {
-          if (newPrecision != null) {
-            Provider.of<TraleNotifier>(context, listen: false).unitPrecision =
-                newPrecision;
-          }
-        },
+        child: SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: QPLayout.padding,
+            runSpacing: QPLayout.smallPadding,
+            children: <Widget>[
+              Text(title, style: theme.textTheme.bodyLarge),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: QPButtonGroup<T>(
+                  items: values,
+                  selected: value,
+                  color: theme.colorScheme.surfaceContainer,
+                  onSelected: onSelected,
+                  labelBuilder: (_, T value, _) => Text(nameOf(value)),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
 }
 
-/// ListTile for changing the first day of the week
-class FirstDayListTile extends StatelessWidget {
-  /// constructor
-  const FirstDayListTile({super.key});
+/// First day of the week, whose names load for the language of the app.
+class _FirstDayTile extends StatelessWidget {
+  const _FirstDayTile();
 
   @override
   Widget build(BuildContext context) {
     final String locale = Localizations.localeOf(context).toString();
-    final TraleNotifier traleNotifier = Provider.of<TraleNotifier>(context);
+    final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
     return FutureBuilder<void>(
       future: TraleFirstDayExtension.loadLocalizedNames(locale),
-      builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
-        return QPGroupedListTile(
-          color: Theme.of(context).colorScheme.surfaceBright,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: QPLayout.padding,
-            vertical: QPLayout.padding,
-          ),
-          title: AutoSizeText(
-            context.l10n.firstDay,
-            style: Theme.of(context).textTheme.bodyLarge,
-            maxLines: 1,
-          ),
-          trailing: DropdownMenu<TraleFirstDay>(
-            initialSelection: traleNotifier.firstDay,
-            label: AutoSizeText(
-              context.l10n.firstDay,
-              style: Theme.of(context).textTheme.bodyLarge,
-              maxLines: 1,
-            ),
-            dropdownMenuEntries: <DropdownMenuEntry<TraleFirstDay>>[
-              for (final TraleFirstDay firstDay in TraleFirstDay.values)
-                DropdownMenuEntry<TraleFirstDay>(
-                  value: firstDay,
-                  label: firstDay == TraleFirstDay.Default
-                      ? context.l10n.defaultFormat
-                      : TraleFirstDayExtension.getLocalizedName(
-                          firstDay,
-                          locale,
-                        ),
-                ),
-            ],
-            onSelected: (TraleFirstDay? newFirstDay) async {
-              if (newFirstDay != null) {
-                traleNotifier.firstDay = newFirstDay;
-              }
-            },
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// ListTile for changing the date format
-class DatePrintListTile extends StatelessWidget {
-  /// constructor
-  const DatePrintListTile({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    // Fetch the current date print format from the provider
-    final TraleNotifier traleNotifier = Provider.of<TraleNotifier>(context);
-
-    return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceBright,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: QPLayout.padding,
-        vertical: QPLayout.padding,
-      ),
-      title: AutoSizeText(
-        context.l10n.format,
-        style: Theme.of(context).textTheme.bodyLarge,
-        maxLines: 1,
-      ),
-      trailing: DropdownMenu<TraleDatePrintFormat>(
-        initialSelection: Provider.of<TraleNotifier>(context).datePrintFormat,
-        label: AutoSizeText(
-          context.l10n.format,
-          style: Theme.of(context).textTheme.bodyLarge,
-          maxLines: 1,
-        ),
-        dropdownMenuEntries: <DropdownMenuEntry<TraleDatePrintFormat>>[
-          for (final TraleDatePrintFormat datePrintFormat
-              in TraleDatePrintFormat.values)
-            DropdownMenuEntry<TraleDatePrintFormat>(
-              value: datePrintFormat,
-              label: datePrintFormat.pattern ?? context.l10n.defaultFormat,
-            ),
-        ],
-        onSelected: (TraleDatePrintFormat? newDatePrintFormat) async {
-          if (newDatePrintFormat != null) {
-            traleNotifier.datePrintFormat = newDatePrintFormat;
-          }
-        },
-      ),
-    );
-  }
-}
-
-/// ListTile for changing height unit settings
-class HeightUnitListTile extends StatelessWidget {
-  /// constructor
-  const HeightUnitListTile({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceBright,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: QPLayout.padding,
-        vertical: QPLayout.padding,
-      ),
-      title: AutoSizeText(
-        context.l10n.heightUnit,
-        style: Theme.of(context).textTheme.bodyLarge,
-        maxLines: 1,
-      ),
-      trailing: DropdownMenu<TraleUnitHeight>(
-        initialSelection: Provider.of<TraleNotifier>(context).heightUnit,
-        label: AutoSizeText(
-          context.l10n.heightUnit,
-          style: Theme.of(context).textTheme.bodyLarge,
-          maxLines: 1,
-        ),
-        dropdownMenuEntries: <DropdownMenuEntry<TraleUnitHeight>>[
-          for (final TraleUnitHeight heightUnit in TraleUnitHeight.values)
-            DropdownMenuEntry<TraleUnitHeight>(
-              value: heightUnit,
-              label: heightUnit.label,
-            ),
-        ],
-        onSelected: (TraleUnitHeight? newHeightUnit) async {
-          if (newHeightUnit != null) {
-            Provider.of<TraleNotifier>(context, listen: false).heightUnit =
-                newHeightUnit;
-          }
-        },
+      builder: (BuildContext context, _) => MenuListTile<TraleFirstDay>(
+        title: context.l10n.qp_firstDayOfWeek,
+        value: notifier.firstDay,
+        values: TraleFirstDay.values,
+        nameOf: (TraleFirstDay day) => day == TraleFirstDay.Default
+            ? context.l10n.defaultFormat
+            : TraleFirstDayExtension.getLocalizedName(day, locale),
+        onSelected: (TraleFirstDay day) => notifier.firstDay = day,
       ),
     );
   }

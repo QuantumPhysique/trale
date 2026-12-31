@@ -28,12 +28,12 @@ void main() {
 
   /// Formats [days] as a duration in [locale].
   Future<String> format(WidgetTester tester, String locale, int days) =>
-      inLocale(
-        tester,
-        locale,
-        (BuildContext context) =>
-            Duration(days: days).durationToString(context),
-      );
+      inLocale(tester, locale, (BuildContext context) {
+        final ({String value, String unit}) parts = Duration(
+          days: days,
+        ).durationParts(context);
+        return '${parts.value} ${parts.unit}';
+      });
 
   testWidgets('a single day is not counted in the plural', (
     WidgetTester tester,

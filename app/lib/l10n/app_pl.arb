@@ -44,10 +44,6 @@
     "@language": {
         "description": "Language menu item."
     },
-    "export": "Wyeksportuj wszystkie pomiary",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "Ujawnia wszystkie pomiary innym aplikacjom.",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -59,10 +55,6 @@
     "home": "Ekran główny",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "Tak",
-    "@yes": {
-        "description": "yes"
     },
     "time": "Czas",
     "@time": {
@@ -144,10 +136,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Importowanie przerwane.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "strong": "Mocna",
     "@strong": {
         "description": "strong interpolation"
@@ -212,10 +200,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "Ustawienie wagi docelowej jest bardzo ważnym krokiem w dobrą stronę. Posiadanie celu bardziej motywuje Cię do osiągnięcia oczekiwanego efektu.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "Cel",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
@@ -227,14 +211,6 @@
     "addTargetWeight": "Dodaj wagę docelową",
     "@addTargetWeight": {
         "description": "Press to add a target weight."
-    },
-    "intro1": "Kliknij",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "aby zacząć",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "intro3": "Dzisiaj jest dobry dzień na Twój pierwszy pomiar!",
     "@intro3": {
@@ -317,10 +293,6 @@
     "@onBoarding2": {
         "description": "Text of 2nd onBoarding screen."
     },
-    "firstDay": "Pierwszy dzień",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "never": "nigdy",
     "@never": {
         "description": "Frequency of backup interval"
@@ -380,7 +352,6 @@
     "monthUnit": "{count, plural, one{miesiąc} few{miesiące} many{miesięcy} other{miesiąca}}",
     "yearUnit": "{count, plural, one{rok} few{lata} many{lat} other{roku}}",
     "week": "tydzień",
-    "month": "miesiąc",
     "backupReminderButton": "wykonaj kopię zapasową",
     "@backupReminderButton": {
         "description": "Back up now"
@@ -449,10 +420,6 @@
     "sinceTarget": "od celu",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "ostatni rok",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "niestandardowy",
     "@custom": {
@@ -622,14 +589,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "Ustaw schemat kolorów",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "Ustaw język",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "Ustawienia danych",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -637,10 +596,6 @@
     "importAndExport": "Import i eksport",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "Zapisuj i wczytuj swoje dane",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "O aplikacji",
     "@aboutTheApp": {
@@ -663,14 +618,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "Jednostka",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "Ustawienia daty",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "Format",
     "@format": {
@@ -712,17 +659,9 @@
     "@measurementHintSubtitle": {
         "description": "Subtitle explaining how to edit or delete measurements"
     },
-    "heightUnit": "Jednostka wzrostu",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "Powiadomienia",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "Przypomnienie",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "Przypominaj sobie o zapisywaniu wagi",
     "@reminderSubtitle": {
@@ -760,29 +699,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "Różn. od celu",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "Zakres statystyk",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "Od",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "Do",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "Daty",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "Naciśnij i przytrzymaj datę, aby ją wyczyścić. Nieustawiona data początkowa oznacza od pierwszego pomiaru, nieustawiona data końcowa oznacza do dzisiaj.",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "Podstawa statystyk",
     "@statsSourceTitle": {
@@ -945,10 +864,6 @@
     "unitsAndDates": "Jednostki i daty",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "Ustaw jednostki i format daty",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "Źródło statystyk: {sourceName}. Możesz to zmienić w ustawieniach, w sekcji „{page}”.",
     "@statsBasisHint": {

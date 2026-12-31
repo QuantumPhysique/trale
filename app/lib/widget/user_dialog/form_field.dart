@@ -11,10 +11,8 @@ class _GroupedFormFieldTile extends StatelessWidget {
     this.initialValue,
     this.keyboardType,
     this.inputFormatters,
-    this.readOnly = false,
     this.onChanged,
     this.onSubmitted,
-    this.onTap,
   });
 
   final Color color;
@@ -26,7 +24,6 @@ class _GroupedFormFieldTile extends StatelessWidget {
   final String? initialValue;
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
-  final bool readOnly;
   final ValueChanged<String>? onChanged;
 
   /// Called when the input is committed with the keyboard's done key.
@@ -36,7 +33,6 @@ class _GroupedFormFieldTile extends StatelessWidget {
   /// what closes the keyboard, so a field that supplied it left the keyboard
   /// open with nothing happening on done.
   final VoidCallback? onSubmitted;
-  final GestureTapCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +46,6 @@ class _GroupedFormFieldTile extends StatelessWidget {
         key: fieldKey,
         keyboardType: keyboardType,
         inputFormatters: inputFormatters,
-        readOnly: readOnly,
         maxLines: 1,
         initialValue: initialValue,
         style: textStyle,
@@ -66,9 +61,7 @@ class _GroupedFormFieldTile extends StatelessWidget {
         onFieldSubmitted: onSubmitted == null
             ? null
             : (String _) => onSubmitted!(),
-        onTap: onTap,
       ),
-      onTap: () {},
     );
   }
 }

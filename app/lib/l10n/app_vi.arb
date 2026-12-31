@@ -25,7 +25,6 @@
     "monthUnit": "{count, plural, other{tháng}}",
     "yearUnit": "{count, plural, other{năm}}",
     "week": "tuần",
-    "month": "tháng",
     "year": "năm",
     "never": "không bao giờ",
     "@never": {
@@ -87,10 +86,6 @@
     "language": "Ngôn ngữ",
     "@language": {
         "description": "Language menu item."
-    },
-    "export": "Xuất tất cả các phép đo",
-    "@export": {
-        "description": "Export all measurements"
     },
     "open": "Mở",
     "@open": {
@@ -172,10 +167,6 @@
     "@faqtext": {
         "description": "Here you find answers to some of the most frequent questions. If you have any other questions, feel free to open an issue on the github repository."
     },
-    "targetWeightMotivation": "Đặt mục tiêu cân nặng là rất quan trọng và là bước đi đúng hướng. Có mục tiêu trong đầu sẽ thúc đẩy bạn làm nhiều hơn để đạt được mục tiêu đó.",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "addWeight": "Nhập cân nặng của bạn",
     "@addWeight": {
         "description": "Enter your weight"
@@ -232,10 +223,6 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "Đã hủy bỏ việc nhập.",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "importDialog": "Bao gồm tất cả các phép đo vào cơ sở dữ liệu hiện tại. Không thể hoàn tác thao tác này!",
     "@importDialog": {
         "description": "Include all measurements to the current database. This can not be undone!"
@@ -259,10 +246,6 @@
     "time": "Thời gian",
     "@time": {
         "description": "time"
-    },
-    "yes": "Ừ",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "OK",
     "@ok": {
@@ -374,14 +357,6 @@
     "@addUserName": {
         "description": "How shall we call you?"
     },
-    "intro1": "Nhấn",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "để bắt đầu",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
-    },
     "faq_q2": "Tôi có thể xem lại màn hình giới thiệu/hướng dẫn không?",
     "@faq_q2": {
         "description": "Can I see once again the intro/onboarding screen?"
@@ -425,10 +400,6 @@
     "currentStreak": "chuỗi hiện tại",
     "@currentStreak": {
         "description": "The current streak of measurements"
-    },
-    "firstDay": "Ngày đầu tiên",
-    "@firstDay": {
-        "description": "First displayed day of the week"
     },
     "timeSinceFirstMeasurement": "thời gian kể từ lần đo đầu tiên",
     "@timeSinceFirstMeasurement": {

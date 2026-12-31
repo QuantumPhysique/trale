@@ -228,129 +228,93 @@ class RulerPickerState extends State<RulerPicker>
   Widget build(BuildContext context) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
+    return QPWidgetGroup(
       children: <Widget>[
-        QPWidgetGroup(
-          // The bottom margin is dropped: the stepper row below supplies
-          // the whole gap itself, via its own top margin.
-          padding: const EdgeInsets.only(top: QPLayout.smallPadding),
-          children: <Widget>[
-            AnimatedBuilder(
-              animation: _collapse,
-              builder: (BuildContext context, _) {
-                // With the ruler collapsed the bar is no longer a tile stacked
-                // on top of it, so it morphs from the flush tile corners into
-                // the pill shape a standalone element has in this design.
-                final ShapeBorder shape = ShapeBorder.lerp(
-                  const StadiumBorder(),
-                  QPLayout.innerBorderShape,
-                  _collapse.value,
-                )!;
-                return QPGroupedWidget(
-                  color: colorScheme.secondary,
-                  shape: shape,
-                  child: _WeightValueField(
-                    value: _scrolledValue,
-                    ticksPerStep: widget.ticksPerStep,
-                    shape: shape,
-                    editing: _editing,
-                    onEditingStarted: _startEditing,
-                    onDraftChanged: widget.onValueChange,
-                    onCommitted: _commitEditing,
+        AnimatedBuilder(
+          animation: _collapse,
+          builder: (BuildContext context, _) {
+            // With the ruler collapsed the bar is no longer a tile stacked
+            // on top of it, so it morphs from the flush tile corners into
+            // the pill shape a standalone element has in this design.
+            final ShapeBorder shape = ShapeBorder.lerp(
+              const StadiumBorder(),
+              QPLayout.innerBorderShape,
+              _collapse.value,
+            )!;
+            return QPGroupedWidget(
+              color: colorScheme.secondary,
+              shape: shape,
+              child: Row(
+                children: <Widget>[
+                  _stepperButton(
+                    icon: PhosphorIconsRegular.minus,
+                    steps: -1,
+                    tooltip: context.l10n.decreaseWeight,
                   ),
-                );
-              },
-            ),
-            SizeTransition(
-              sizeFactor: _collapse,
-              alignment: AlignmentDirectional.topStart,
-              child: QPGroupedWidget(
-                color: colorScheme.secondaryContainer,
-                child: SizedBox(
-                  height: widget.height,
-                  width: MediaQuery.of(context).size.width,
-                  child: LayoutBuilder(
-                    builder:
-                        (BuildContext context, BoxConstraints constraints) =>
-                            _WeightSlider(
-                              constraints: constraints,
-                              scrollController: _scrollController,
-                              ticksPerStep: widget.ticksPerStep,
-                              onValueChange: _updateWeightValue,
-                              tickWidth: tickWidth,
-                            ),
+                  Expanded(
+                    child: _WeightValueField(
+                      value: _scrolledValue,
+                      ticksPerStep: widget.ticksPerStep,
+                      shape: shape,
+                      editing: _editing,
+                      onEditingStarted: _startEditing,
+                      onDraftChanged: widget.onValueChange,
+                      onCommitted: _commitEditing,
+                    ),
                   ),
-                ),
+                  _stepperButton(
+                    icon: PhosphorIconsRegular.plus,
+                    steps: 1,
+                    tooltip: context.l10n.increaseWeight,
+                  ),
+                ],
               ),
-            ),
-          ],
+            );
+          },
         ),
-        // The steppers are part of the ruler and collapse along with it: while
-        // typing, the keyboard offers the same fine adjustment.
         SizeTransition(
           sizeFactor: _collapse,
           alignment: AlignmentDirectional.topStart,
-          child: _stepperRow(context, colorScheme),
+          child: QPGroupedWidget(
+            color: colorScheme.secondaryContainer,
+            child: SizedBox(
+              height: widget.height,
+              width: MediaQuery.of(context).size.width,
+              child: LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints constraints) =>
+                    _WeightSlider(
+                      constraints: constraints,
+                      scrollController: _scrollController,
+                      ticksPerStep: widget.ticksPerStep,
+                      onValueChange: _updateWeightValue,
+                      tickWidth: tickWidth,
+                    ),
+              ),
+            ),
+          ),
         ),
       ],
     );
   }
 
-  /// The `-` / `+` pair below the ruler.
-  ///
-  /// It repeats the grouped icon button design of the chart's zoom controls,
-  /// but takes the colour of the ruler so that both read as one control. The
-  /// gap to the ruler is [QPLayout.bentoPadding], matching the tight spacing
-  /// between bento cells rather than the wider gap used between unrelated
-  /// widget groups elsewhere in the dialog.
-  Widget _stepperRow(BuildContext context, ColorScheme colorScheme) => Row(
-    mainAxisAlignment: MainAxisAlignment.end,
-    children: <Widget>[
-      QPWidgetGroup(
-        direction: Axis.horizontal,
-        padding: const EdgeInsets.only(
-          top: QPLayout.bentoPadding,
-          bottom: QPLayout.smallPadding,
-        ),
-        children: <Widget>[
-          _stepperButton(
-            context,
-            colorScheme,
-            icon: PhosphorIconsRegular.minus,
-            steps: -1,
-            tooltip: context.l10n.decreaseWeight,
-          ),
-          _stepperButton(
-            context,
-            colorScheme,
-            icon: PhosphorIconsRegular.plus,
-            steps: 1,
-            tooltip: context.l10n.increaseWeight,
-          ),
-        ],
-      ),
-    ],
-  );
-
-  /// A single stepper button moving the value by [steps] ticks.
-  Widget _stepperButton(
-    BuildContext context,
-    ColorScheme colorScheme, {
+  /// A button at the side of the value that moves it by [steps] ticks. While
+  /// typing, the keyboard offers the same fine adjustment.
+  Widget _stepperButton({
     required IconData icon,
     required int steps,
     required String tooltip,
-  }) => QPGroupedWidget(
-    color: colorScheme.secondaryContainer,
-    child: IconButton(
-      onPressed: _canStep(steps) ? () => _stepBy(steps) : null,
-      color: colorScheme.onSecondaryContainer,
-      disabledColor: colorScheme.onSecondaryContainer.withValues(alpha: 0.38),
-      tooltip: tooltip,
-      // No explicit colour: an [Icon] prefers its own over the [IconTheme],
-      // so setting one here would hide the disabled tint at the ends of the
-      // ruler and the button would keep looking pressable.
-      icon: PPIcon(icon, context),
-    ),
-  );
+  }) {
+    final Color color = Theme.of(context).colorScheme.onSecondary;
+    return SizeTransition(
+      sizeFactor: _collapse,
+      axis: Axis.horizontal,
+      child: IconButton(
+        onPressed: _canStep(steps) ? () => _stepBy(steps) : null,
+        color: color,
+        disabledColor: color.withValues(alpha: 0.38),
+        tooltip: tooltip,
+        icon: Icon(icon),
+      ),
+    );
+  }
 }

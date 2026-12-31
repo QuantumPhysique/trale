@@ -75,7 +75,9 @@ void main() {
     await tapInDialog(tester, find.byTooltip('Maintain weight'));
     await tapInDialog(tester, find.text('Save'));
 
-    expect(find.byType(SnackBar), findsOneWidget);
+    // Still open, with the reason.
+    expect(find.text('Save'), findsOneWidget);
+    expect(find.textContaining('BMI'), findsOneWidget);
     expect(notifier.userTargetWeight, isNull);
     expect(notifier.weightGoal, WeightGoal.lose);
   });

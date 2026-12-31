@@ -1,5 +1,4 @@
-import 'dart:async';
-
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
@@ -10,8 +9,8 @@ import 'package:trale/core/measurement.dart';
 import 'package:trale/core/measurement_database.dart';
 import 'package:trale/core/measurement_stats.dart';
 import 'package:trale/core/trale_notifier.dart';
-import 'package:trale/widget/empty_chart.dart';
-import 'package:trale/widget/stats_range_dialog.dart';
+import 'package:trale/widget/empty_diary.dart';
+import 'package:trale/widget/stats_range_picker.dart';
 import 'package:trale/widget/stats_widgets_list.dart';
 
 /// Stats screen widget.
@@ -26,15 +25,12 @@ class StatsScreen extends StatefulWidget {
 }
 
 class _StatsScreen extends State<StatsScreen>
-    with AutomaticKeepAliveClientMixin, SingleTickerProviderStateMixin {
+    with AutomaticKeepAliveClientMixin {
   final ScrollController scrollController = ScrollController();
   final GlobalKey<ScaffoldState> key = GlobalKey();
   late final Stream<List<Measurement>> _measurementStream;
   final QPAnimationReplayController _replayController =
       QPAnimationReplayController();
-
-  Timer? _bannerTimer;
-  late final AnimationController _bannerController;
 
   /// Whether this tab is currently the nearest visible tab.
   bool _isActive = false;
@@ -67,44 +63,22 @@ class _StatsScreen extends State<StatsScreen>
     _isActive = widget.tabController.index == 1;
     _lastAnimValue = widget.tabController.animation?.value ?? 1.0;
     widget.tabController.animation?.addListener(_onTabAnimationTick);
-
-    _bannerController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 200),
-    );
-
-    WidgetsBinding.instance.addPostFrameCallback((Duration _) {
-      final TraleNotifier notifier = Provider.of<TraleNotifier>(
-        context,
-        listen: false,
-      );
-      if (!notifier.showStatsHintBanner) {
-        return;
-      }
-      _bannerTimer?.cancel();
-      _bannerTimer = Timer(const Duration(seconds: 3), () {
-        if (!mounted) {
-          return;
-        }
-        _bannerController.forward();
-      });
-    });
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _bannerController.duration = QPTheme.of(context)!.transitionDuration.normal;
   }
 
   @override
   void dispose() {
     widget.tabController.animation?.removeListener(_onTabAnimationTick);
     _replayController.dispose();
-    _bannerTimer?.cancel();
-    _bannerController.dispose();
     super.dispose();
   }
+
+  /// Moves [child] in together with the first cards.
+  Widget _entrance(Widget child) => QPAnimateInEffect(
+    durationInMilliseconds: QPTheme.of(
+      context,
+    )!.transitionDuration.slow.inMilliseconds,
+    child: child,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -112,38 +86,10 @@ class _StatsScreen extends State<StatsScreen>
 
     Widget statsScreen(BuildContext context) {
       final MeasurementStats stats = MeasurementStats();
-      final TraleNotifier notifier = Provider.of<TraleNotifier>(
-        context,
-        listen: false,
-      );
-      final String fromStr = notifier
-          .dateFormat(context)
-          .format(stats.fromDate);
-      final String toStr = notifier.dateFormat(context).format(stats.toDate);
-
-      final DateTime dbFirstDate = MeasurementDatabase().firstDate;
-      final DateTime today = DateTime.now();
-      const double minVal = 0;
-      final double maxVal = today
-          .difference(dbFirstDate)
-          .inDays
-          .clamp(1, 1 << 30)
-          .toDouble();
-      final double fromVal = stats.fromDate
-          .difference(dbFirstDate)
-          .inDays
-          .clamp(0, maxVal.toInt())
-          .toDouble();
-      final double toVal = stats.toDate
-          .difference(dbFirstDate)
-          .inDays
-          .clamp(0, maxVal.toInt())
-          .toDouble();
-
-      final int animationDurationInMilliseconds = QPTheme.of(
-        context,
-      )!.transitionDuration.slow.inMilliseconds;
+      final TraleNotifier notifier = Provider.of<TraleNotifier>(context);
       final AppLocalizations l10n = context.l10n;
+      final ThemeData theme = Theme.of(context);
+      final DateFormat format = notifier.dateFormat(context);
 
       return CustomScrollView(
         physics: const NeverScrollableScrollPhysics(),
@@ -151,151 +97,60 @@ class _StatsScreen extends State<StatsScreen>
           MediaQuery.of(context).size.height,
         ),
         slivers: <Widget>[
-          SliverToBoxAdapter(
-            child: Consumer<TraleNotifier>(
-              builder: (BuildContext ctx, TraleNotifier n, Widget? _) {
-                final String sourceName = n.statsUseInterpolation
-                    ? l10n.interpolation
-                    : l10n.measurements;
-                return SizeTransition(
-                  sizeFactor: CurvedAnimation(
-                    parent: _bannerController,
-                    curve: Curves.easeOut,
+          SliverList.list(
+            children: <Widget>[
+              _entrance(
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    QPLayout.padding,
+                    QPLayout.padding,
+                    QPLayout.padding,
+                    0,
                   ),
-                  alignment: AlignmentDirectional.topStart,
-                  child: !n.showStatsHintBanner
-                      ? const SizedBox.shrink()
-                      : Padding(
-                          padding: EdgeInsets.fromLTRB(
-                            QPTheme.of(ctx)!.padding,
-                            QPTheme.of(ctx)!.padding,
-                            QPTheme.of(ctx)!.padding,
-                            0,
-                          ),
-                          child: Dismissible(
-                            key: const Key('stats_hint_banner'),
-                            direction: DismissDirection.horizontal,
-                            onDismissed: (DismissDirection direction) {
-                              n.showStatsHintBanner = false;
-                            },
-                            child: Material(
-                              elevation: 0,
-                              borderRadius: BorderRadius.circular(4),
-                              color: Theme.of(ctx).colorScheme.inverseSurface,
-                              child: Padding(
-                                padding: EdgeInsets.all(
-                                  QPTheme.of(ctx)!.padding,
-                                ),
-                                child: Row(
-                                  children: <Widget>[
-                                    Icon(
-                                      PhosphorIconsBold.info,
-                                      color: Theme.of(
-                                        ctx,
-                                      ).colorScheme.onInverseSurface,
-                                      size: 20,
-                                    ),
-                                    SizedBox(width: QPTheme.of(ctx)!.padding),
-                                    Expanded(
-                                      child: Text(
-                                        l10n.statsBasisHint(
-                                          sourceName: sourceName,
-                                          page: l10n.trendAndChart,
-                                        ),
-                                        style: Theme.of(ctx)
-                                            .textTheme
-                                            .bodyMedium!
-                                            .copyWith(
-                                              color: Theme.of(
-                                                ctx,
-                                              ).colorScheme.onInverseSurface,
-                                            ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                );
-              },
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: QPAnimateInEffect(
-              durationInMilliseconds: animationDurationInMilliseconds,
-              child: Padding(
-                padding: const EdgeInsets.all(QPLayout.padding),
-                child: Center(
                   child: Text(
                     l10n.stats,
-                    style: Theme.of(context).textTheme.sporty.displaySmall,
+                    style: theme.textTheme.sporty.displaySmall,
                     textAlign: TextAlign.center,
                   ),
                 ),
               ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: QPAnimateInEffect(
-              durationInMilliseconds: animationDurationInMilliseconds,
-              child: InkWell(
-                onTap: () => showStatsRangeDialog(context: context),
-                borderRadius: BorderRadius.circular(QPLayout.padding),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 3 * QPLayout.padding,
-                  ),
-                  child: Row(
-                    children: <Widget>[
-                      Text(
-                        fromStr,
-                        style: Theme.of(context).textTheme.emphasized.bodyLarge,
-                      ),
-                      Expanded(
-                        child: IgnorePointer(
-                          child: RangeSlider(
-                            values: RangeValues(fromVal, toVal),
-                            min: minVal,
-                            max: maxVal,
-                            divisions: maxVal.toInt(),
-                            onChanged: (_) {},
-                          ),
-                        ),
-                      ),
-                      Text(
-                        toStr,
-                        style: Theme.of(context).textTheme.emphasized.bodyLarge,
-                      ),
-                    ],
+              _entrance(
+                _SectionHeading(
+                  title: l10n.statsRange,
+                  detail:
+                      '${format.format(stats.fromDate)} – '
+                      '${format.format(stats.toDate)}',
+                ),
+              ),
+              _entrance(const StatsRangePicker()),
+              StatsWidgetsList(
+                key: ValueKey<int>(
+                  Object.hash(
+                    notifier.statsRange,
+                    stats.fromDate,
+                    notifier.statsRangeTo,
+                    stats.ip.hashCode,
                   ),
                 ),
               ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            key: ValueKey<int>(stats.hashCode),
-            child: const StatsWidgetsList(),
-          ),
-          SliverToBoxAdapter(
-            child: QPAnimateInEffect(
-              durationInMilliseconds: animationDurationInMilliseconds,
-              child: Padding(
-                padding: const EdgeInsets.all(QPLayout.padding),
-                child: Center(
-                  child: Text(
-                    l10n.allTimeStats,
-                    style: Theme.of(context).textTheme.sporty.displaySmall,
-                    textAlign: TextAlign.center,
+              _entrance(_SectionHeading(title: l10n.allTimeStats)),
+              GlobalStatsWidgetsList(key: ValueKey<int>(stats.ip.hashCode)),
+              Padding(
+                padding: const EdgeInsets.all(2 * QPLayout.padding),
+                child: Text(
+                  l10n.statsBasisHint(
+                    sourceName: notifier.statsUseInterpolation
+                        ? l10n.smoothedValues
+                        : l10n.measurements,
+                    page: l10n.trendAndChart,
                   ),
+                  style: theme.textTheme.bodySmall!.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
               ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            key: ValueKey<int>(stats.ip.hashCode),
-            child: const GlobalStatsWidgetsList(),
+            ],
           ),
         ],
       );
@@ -303,7 +158,10 @@ class _StatsScreen extends State<StatsScreen>
 
     Widget statsScreenWrapper(BuildContext context) {
       return MeasurementDatabase().isEmpty
-          ? defaultEmptyChart(context: context)
+          ? EmptyDiary(
+              title: context.l10n.stats,
+              icon: PhosphorIconsFill.trophy,
+            )
           : statsScreen(context);
     }
 
@@ -312,6 +170,47 @@ class _StatsScreen extends State<StatsScreen>
       child: StreamBuilder<List<Measurement>>(
         stream: _measurementStream,
         builder: (BuildContext context, _) => statsScreenWrapper(context),
+      ),
+    );
+  }
+}
+
+/// Heading of a part of the statistics, with a [detail] at the end of its
+/// line, or below it where both are too long for one.
+class _SectionHeading extends StatelessWidget {
+  const _SectionHeading({required this.title, this.detail});
+
+  /// Name of the part.
+  final String title;
+
+  /// What the part is about, such as its dates.
+  final String? detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 2 * QPLayout.padding,
+        vertical: QPLayout.padding,
+      ),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: QPLayout.padding,
+        children: <Widget>[
+          Semantics(
+            header: true,
+            child: Text(title, style: theme.textTheme.sporty.headlineSmall),
+          ),
+          if (detail case final String detail)
+            Text(
+              detail,
+              style: theme.textTheme.bodyMedium!.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+        ],
       ),
     );
   }

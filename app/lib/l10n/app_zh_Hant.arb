@@ -21,7 +21,6 @@
     "monthUnit": "{count, plural, other{個月}}",
     "yearUnit": "{count, plural, other{年}}",
     "week": "週",
-    "month": "月",
     "year": "年",
     "never": "從不",
     "@never": {
@@ -116,10 +115,6 @@
     "@theme": {
         "description": "Theme menu item."
     },
-    "export": "輸出測量資料",
-    "@export": {
-        "description": "Export all measurements"
-    },
     "exportSubtitle": "導出所有數據",
     "@exportSubtitle": {
         "description": "This exposes all measurements to all apps."
@@ -172,17 +167,9 @@
     "@delete": {
         "description": "delete"
     },
-    "importingAbort": "已取消導入",
-    "@importingAbort": {
-        "description": "Import aborted."
-    },
     "home": "主頁",
     "@home": {
         "description": "home screen"
-    },
-    "yes": "確定",
-    "@yes": {
-        "description": "yes"
     },
     "ok": "好的",
     "@ok": {
@@ -357,10 +344,6 @@
     "@targetWeight": {
         "description": "Your target weight."
     },
-    "targetWeightMotivation": "設定目標體重有助於建立清楚的健康管理目標，並持續評估進展。",
-    "@targetWeightMotivation": {
-        "description": "Explanation to clarify the importance of a target weight."
-    },
     "targetWeightShort": "目標",
     "@targetWeightShort": {
         "description": "Short label to show for indicating target weight in line chart."
@@ -376,14 +359,6 @@
     "addTargetWeight": "新增目標體重",
     "@addTargetWeight": {
         "description": "Press to add a target weight."
-    },
-    "intro1": "點擊",
-    "@intro1": {
-        "description": "Start of 'press + to get started'"
-    },
-    "intro2": "開始",
-    "@intro2": {
-        "description": "End of 'press + to get started'"
     },
     "intro3": "今天適合記錄首次體重測量！",
     "@intro3": {
@@ -481,10 +456,6 @@
     "@timeSinceFirstMeasurement": {
         "description": "A brief sentence describing the duration from the first measurement to the present"
     },
-    "firstDay": "第一天",
-    "@firstDay": {
-        "description": "First displayed day of the week"
-    },
     "highContrast": "高對比模式",
     "@highContrast": {
         "description": "High contrast mode label (accessibility setting)."
@@ -519,14 +490,6 @@
     "@personalizationSubtitle": {
         "description": "Personalization settings subtitle"
     },
-    "themeSubtitle": "設定配色方案",
-    "@themeSubtitle": {
-        "description": "Theme settings subtitle"
-    },
-    "languageSubtitle": "設定語言",
-    "@languageSubtitle": {
-        "description": "Language settings subtitle"
-    },
     "dataSettings": "資料設定",
     "@dataSettings": {
         "description": "Data settings section title"
@@ -534,10 +497,6 @@
     "importAndExport": "匯入與匯出",
     "@importAndExport": {
         "description": "Import and export settings title"
-    },
-    "importAndExportSubtitle": "儲存與還原你的資料",
-    "@importAndExportSubtitle": {
-        "description": "Import and export settings subtitle"
     },
     "aboutTheApp": "關於應用程式",
     "@aboutTheApp": {
@@ -560,14 +519,6 @@
                 "example": "none"
             }
         }
-    },
-    "unitTitle": "單位",
-    "@unitTitle": {
-        "description": "Unit section title"
-    },
-    "dateSettings": "日期設定",
-    "@dateSettings": {
-        "description": "Date settings section title"
     },
     "format": "格式",
     "@format": {
@@ -625,10 +576,6 @@
     "sinceTarget": "自目標起",
     "@sinceTarget": {
         "description": "Stats range: since target weight was set"
-    },
-    "lastYear": "去年",
-    "@lastYear": {
-        "description": "Stats range: last 365 days"
     },
     "custom": "自訂",
     "@custom": {
@@ -712,17 +659,9 @@
     "@median": {
         "description": "The mathematical quantity (median)"
     },
-    "heightUnit": "身高單位",
-    "@heightUnit": {
-        "description": "Label for height unit selection"
-    },
     "notifications": "通知",
     "@notifications": {
         "description": "Notifications section title in settings"
-    },
-    "reminderTitle": "提醒",
-    "@reminderTitle": {
-        "description": "Title for the reminder settings page"
     },
     "reminderSubtitle": "提醒自己記錄體重",
     "@reminderSubtitle": {
@@ -760,29 +699,9 @@
     "@reminderNotificationBody": {
         "description": "Body text of the reminder notification"
     },
-    "diffFromTarget": "與目標差距",
-    "@diffFromTarget": {
-        "description": "Label for the difference from target weight stat"
-    },
     "statsRange": "統計範圍",
     "@statsRange": {
         "description": "Title for the stats date range selector dialog"
-    },
-    "from": "從",
-    "@from": {
-        "description": "Label for the start date in the stats range selector"
-    },
-    "to": "至",
-    "@to": {
-        "description": "Label for the end date in the stats range selector"
-    },
-    "dates": "日期",
-    "@dates": {
-        "description": "Section title for the date range in the stats range selector"
-    },
-    "customDateHint": "長按日期可取消設定。未設定開始日期表示從第一筆測量起，未設定結束日期表示直到今天。",
-    "@customDateHint": {
-        "description": "Hint text explaining custom date range behaviour"
     },
     "statsSourceTitle": "統計依據",
     "@statsSourceTitle": {
@@ -945,10 +864,6 @@
     "unitsAndDates": "單位與日期",
     "@unitsAndDates": {
         "description": "Title of the settings page for the units and the date format"
-    },
-    "unitsAndDatesSubtitle": "設定單位與日期格式",
-    "@unitsAndDatesSubtitle": {
-        "description": "Subtitle of the units and dates settings"
     },
     "statsBasisHint": "統計是根據{sourceName}。您可以在設定的「{page}」中變更。",
     "@statsBasisHint": {
