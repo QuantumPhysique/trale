@@ -398,6 +398,7 @@ class _CutOut extends StatelessWidget {
     required this.width,
     required this.radius,
     required this.color,
+    this.edge = 8,
   });
 
   final ui.Image shot;
@@ -410,16 +411,17 @@ class _CutOut extends StatelessWidget {
 
   final Color color;
 
-  static const double _edge = 8;
+  /// Width of the edge.
+  final double edge;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       color: color,
-      borderRadius: BorderRadius.circular(radius + _edge),
+      borderRadius: BorderRadius.circular(radius + edge),
     ),
     child: Padding(
-      padding: const EdgeInsets.all(_edge),
+      padding: EdgeInsets.all(edge),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(radius),
         child: ColoredBox(
@@ -823,8 +825,8 @@ class _Shares extends StatelessWidget {
 /// The tilted phone that runs on from the first page to the second, placed on
 /// the second one.
 Widget _tiltedPhone(_Sources sources, {required int page}) => Positioned(
-  left: -71 + (1 - page) * (_pageSize.width + _pageGap),
-  top: 227,
+  left: -63 + (1 - page) * (_pageSize.width + _pageGap),
+  top: 213,
   child: Transform.rotate(
     angle: -16 * pi / 180,
     alignment: Alignment.topLeft,
@@ -863,17 +865,18 @@ List<List<Widget>> _pages(_Sources sources) {
     <Widget>[_tiltedPhone(sources, page: 1), _Shares(texts.privacy)],
     <Widget>[
       phone('stats', achieved: true),
+      // Covers the numbers of the cards behind it whole or not at all.
       _Shape(
         MaterialShapes.cookie9Sided,
-        at: const Offset(242, 404),
-        size: 222,
+        at: const Offset(239, 446),
+        size: 236,
         color: _theme.colorScheme.primaryContainer,
       ),
       Positioned(
-        left: 141,
-        top: 303,
+        left: 131,
+        top: 338,
         child: CustomPaint(
-          size: const Size.square(202),
+          size: const Size.square(216),
           painter: _ShotPainter(shots['reached']!),
         ),
       ),
@@ -885,12 +888,13 @@ List<List<Widget>> _pages(_Sources sources) {
     <Widget>[
       phone('diary'),
       Positioned(
-        left: 20,
-        top: 552,
+        left: 26,
+        top: 556,
         child: _CutOut(
           shots['diary_card']!,
-          width: 304,
+          width: 296,
           radius: 12,
+          edge: 6,
           color: _theme.colorScheme.tertiaryContainer,
         ),
       ),
@@ -945,7 +949,7 @@ List<List<Widget>> _pages(_Sources sources) {
       phone('model'),
       Positioned(
         left: 22,
-        top: 480,
+        bottom: 81,
         child: _CutOut(
           shots['model_card']!,
           width: 300,
@@ -1091,8 +1095,8 @@ List<Widget> _title(String diaryName, Offset at) => <Widget>[
     ),
 ];
 
-/// Draws a [trend] with its band, and around it the [measurements] as the
-/// shapes that the app can draw them in.
+/// Draws a [trend] over the [measurements] on its band, in the colours of the
+/// chart of the app and in the shapes that it can draw them in.
 class _TrendPainter extends CustomPainter {
   const _TrendPainter({
     required this.trend,
@@ -1136,21 +1140,18 @@ class _TrendPainter extends CustomPainter {
           to - (trend[min(trend.length - 1, i + 2)] - from) / 6;
       curve.cubicTo(leave.dx, leave.dy, reach.dx, reach.dy, to.dx, to.dy);
     }
-    canvas
-      ..drawPath(
-        curve,
-        Paint()
-          ..color = colors.secondaryContainer
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = band,
-      )
-      ..drawPath(
-        curve,
-        Paint()
-          ..color = colors.secondary
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 4,
-      );
+    canvas.drawPath(
+      curve,
+      Paint()
+        ..color = colors.secondaryContainer
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = band,
+    );
+    final Color measurement = Color.lerp(
+      colors.secondaryContainer,
+      colors.primary,
+      0.7,
+    )!;
     for (final (int i, Offset at) in measurements.indexed) {
       canvas
         ..save()
@@ -1160,10 +1161,17 @@ class _TrendPainter extends CustomPainter {
           MaterialShapeBorder(
             shape: _shapes[i % _shapes.length],
           ).getOuterPath(Rect.fromCircle(center: Offset.zero, radius: dot / 2)),
-          Paint()..color = colors.primary,
+          Paint()..color = measurement,
         )
         ..restore();
     }
+    canvas.drawPath(
+      curve,
+      Paint()
+        ..color = colors.primary
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 4,
+    );
   }
 
   @override
@@ -1647,16 +1655,16 @@ List<Widget> _header(_Sources sources) => <Widget>[
   ..._title(sources.texts.diaryName, const Offset(40, 102)),
   Positioned(
     left: 412,
-    top: 44,
+    top: 47,
     width: 190,
     child: FittedBox(child: _Glow(child: _Phone.shot(sources.shots['home']!))),
   ),
   const Positioned(
     left: 542,
-    top: 240,
+    top: 243,
     child: CustomPaint(size: Size(22, 21), painter: _RingPainter(width: 2.4)),
   ),
-  _Remark(sources.texts.cake, size: 21, at: const Offset(552, 217)),
+  _Remark(sources.texts.cake, size: 21, at: const Offset(552, 220)),
   const _Remark(
     'gyms closed',
     size: 24,
