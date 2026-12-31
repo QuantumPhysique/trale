@@ -436,7 +436,7 @@
     "@onBoarding3": {
         "description": "Text of 3rd onBoarding screen."
     },
-    "onBoarding2Title": "ไสตล์",
+    "onBoarding2Title": "สไตล์",
     "@onBoarding2Title": {
         "description": "Title of 2nd onBoarding screen."
     },
@@ -1035,7 +1035,7 @@
             }
         }
     },
-    "physiologicalModel": "โมเดล AI ทางสรีรวิทยา",
+    "physiologicalModel": "โมเดล AI สรีรวิทยา",
     "@physiologicalModel": {
         "description": "Title of the setting that switches the weight curve to the experimental physiological AI model"
     },
@@ -1130,5 +1130,103 @@
                 "example": "Monthly trend"
             }
         }
+    },
+    "expressiveShapes": "รูปทรงแบบ Expressive",
+    "@expressiveShapes": {
+        "description": "Title of the setting that draws the measurements in the line chart as spinning shapes instead of dots"
+    },
+    "expressiveShapesSubtitle": "รูปทรงหมุนแทนจุดเมื่อคุณซูมเข้า",
+    "@expressiveShapesSubtitle": {
+        "description": "Subtitle of the expressive shapes setting. Zoomed out, the measurements stay dots."
+    },
+    "scientificChart": "แผนภูมิทางวิทยาศาสตร์",
+    "@scientificChart": {
+        "description": "Toggle label for drawing the trend as a line with the range the measurements are expected in; only available with the physiological AI model."
+    },
+    "scientificChartSubtitle": "แสดงแนวโน้มเป็นเส้นที่มีช่วงที่คาดว่าจะมีการวัดประมาณ 95 จาก 100 ครั้ง หลังจากวัดในเจ็ดวัน",
+    "@scientificChartSubtitle": {
+        "description": "Subtitle of the scientific chart toggle."
+    },
+    "autoStrength": "ความเข้มข้นอัตโนมัติ",
+    "@autoStrength": {
+        "description": "Title of the setting that lets the physiological AI model choose its strength by whether the weight holds or changes"
+    },
+    "autoStrengthSubtitle": "เบาลงขณะน้ำหนักคงที่ และเร็วขึ้นเมื่อน้ําหนักเปลี่ยน หรือหลังจากตั้งเป้าหมายไว้",
+    "@autoStrengthSubtitle": {
+        "description": "Subtitle of the automatic strength setting"
+    },
+    "autoStrengthCalm": "เบาลงตั้งแต่ {date}",
+    "@autoStrengthCalm": {
+        "description": "Line under the automatic strength setting while the trend reads the weight as holding",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/03/2026"
+            }
+        }
+    },
+    "autoStrengthFollowing": "กำลังติดตามการเปลี่ยนแปลงตั้งแต่ {date}",
+    "@autoStrengthFollowing": {
+        "description": "Line under the automatic strength setting while the trend follows a change of the weight",
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "12/03/2026"
+            }
+        }
+    },
+    "needsAnimatedMeasurements": "มีให้เฉพาะกับการวัดแบบเคลื่อนไหวเท่านั้น",
+    "@needsAnimatedMeasurements": {
+        "description": "Line under a setting that is greyed out because the animated measurements are off"
+    },
+    "needsPhysiologicalModel": "มีให้เฉพาะกับโมเดล AI สรีรวิทยาเท่านั้น",
+    "@needsPhysiologicalModel": {
+        "description": "Line under a setting that is greyed out because the physiological AI model is off"
+    },
+    "needsSmoothing": "ไม่มีหากไม่ได้ใช้ความเรียบเนียน",
+    "@needsSmoothing": {
+        "description": "Line under a setting that is greyed out because the smoothing strength is set to none"
+    },
+    "strengthIsAutomatic": "ตั้งอัตโนมัติ",
+    "@strengthIsAutomatic": {
+        "description": "Line under the strength slider while it is greyed out because the automatic strength is on"
+    },
+    "statsBasisHint": "สถิติอ้างอิงจาก {sourceName} คุณสามารถเปลี่ยนสถิติได้ในการตั้งค่าด้านล่าง \" {page}\"",
+    "@statsBasisHint": {
+        "description": "Hint banner on the stats screen telling the user what the stats are based on, and on which settings page to change it.",
+        "placeholders": {
+            "sourceName": {
+                "type": "String",
+                "example": "interpolation"
+            },
+            "page": {
+                "type": "String",
+                "example": "Trend & chart"
+            }
+        }
+    },
+    "profileAndTarget": "โปรไฟล์และเป้าหมาย",
+    "@profileAndTarget": {
+        "description": "Title of the settings page for the name, the height and the target weight"
+    },
+    "profileAndTargetSubtitle": "ชื่อของคุณพร้อมความสูงและน้ำหนัก",
+    "@profileAndTargetSubtitle": {
+        "description": "Subtitle of the profile and target settings"
+    },
+    "trendAndChart": "แนวโน้มและแผนภูมิ",
+    "@trendAndChart": {
+        "description": "Title of the settings page for the interpolation, the statistics basis and the look of the chart"
+    },
+    "trendAndChartSubtitle": "ตั้งความเรียบเนียนและสไตล์แผนภูมิ",
+    "@trendAndChartSubtitle": {
+        "description": "Subtitle of the trend and chart settings"
+    },
+    "unitsAndDates": "หน่วยและวันที่",
+    "@unitsAndDates": {
+        "description": "Title of the settings page for the units and the date format"
+    },
+    "unitsAndDatesSubtitle": "ตั้งค่าหน่วยและรูปแบบวันที่",
+    "@unitsAndDatesSubtitle": {
+        "description": "Subtitle of the units and dates settings"
     }
 }
