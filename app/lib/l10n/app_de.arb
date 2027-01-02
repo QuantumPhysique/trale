@@ -335,6 +335,14 @@
     "@aboutSubtitle": {
         "description": "About settings subtitle"
     },
+    "privacyPolicy": "Datenschutzerklärung",
+    "@privacyPolicy": {
+        "description": "Title of the banner that opens the privacy policy"
+    },
+    "privacyPolicySubtitle": "Lies nach, wie trale mit deinen Daten umgeht",
+    "@privacyPolicySubtitle": {
+        "description": "Subtitle of the banner that opens the privacy policy"
+    },
     "interpolationExplanation": "Interpolation verwendet einen Gauß-Filter, um die Gewichtskurve zu glätten und einen Trend erkennbar zu machen. Ein stärkerer Filter reduziert tägliche Sprünge aber versteckt eventuell kurzweilige Änderungen. Wähle „{noneInterpol}“, um die rohen Messwerte zu sehen. Extrapolierte Werte werden dann trotzdem noch leicht geglättet.",
     "@interpolationExplanation": {
         "description": "Explanation text for interpolation settings",

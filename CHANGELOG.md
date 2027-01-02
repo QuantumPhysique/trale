@@ -14,6 +14,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added Features and Improvements 🙌:
+- The privacy policy can now be opened from the about page and from Health Connect
+
 ### Bugfix 🐛:
 - Fixed switching from F-Droid to Google Play or Accrescent
 
