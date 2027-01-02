@@ -14,6 +14,9 @@ const Changelog changelog = Changelog(<ChangelogEntry>[
       ChangelogSection.addedFeatures: <String>[
         'The privacy policy can now be opened from the about page and from Health Connect',
       ],
+      ChangelogSection.bugfix: <String>[
+        'Fixed switching from F-Droid to Google Play or Accrescent',
+      ],
     },
   ),
   ChangelogEntry(

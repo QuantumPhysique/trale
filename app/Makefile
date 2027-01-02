@@ -59,9 +59,13 @@ build: $(CHANGELOG_GEN)
 			--target-platform=$$platform || exit 1; \
 	done
 
+# The code of the arm64 APK (build number, then ABI digit 3, see build.gradle):
+# with a lower one Android refuses to switch here from F-Droid, as a downgrade.
+BUNDLE_VERSION_CODE := $(shell sed -n -E 's/^version: .*\+([0-9]+)$$/\13/p' pubspec.yaml)
+
 .PHONY: build-aab
 build-aab: $(CHANGELOG_GEN)
-	flutter build appbundle --release
+	flutter build appbundle --release --build-number=$(BUNDLE_VERSION_CODE)
 
 # Override for a jar: BUNDLETOOL="java -jar /path/to/bundletool-all.jar"
 BUNDLETOOL ?= bundletool
