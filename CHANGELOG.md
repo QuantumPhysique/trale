@@ -14,6 +14,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added Features and Improvements 🙌:
+- The privacy policy can now be opened from the about page and from Health Connect
+
 ## [2.0.0] - 2026-12-31
 
 We spent the Christmas holidays making trale even better. New year, new goals: let's tip the scales in your favour 😎

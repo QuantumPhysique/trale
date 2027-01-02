@@ -10,6 +10,11 @@ part of 'changelog.dart';
 const Changelog changelog = Changelog(<ChangelogEntry>[
   ChangelogEntry(
     version: 'Unreleased',
+    sections: <ChangelogSection, List<String>>{
+      ChangelogSection.addedFeatures: <String>[
+        'The privacy policy can now be opened from the about page and from Health Connect',
+      ],
+    },
   ),
   ChangelogEntry(
     version: '2.0.0',

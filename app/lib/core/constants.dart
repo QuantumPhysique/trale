@@ -1,3 +1,7 @@
+/// Address of the privacy policy, also opened by `PrivacyPolicyActivity.kt`.
+const String privacyPolicyUrl =
+    'https://github.com/QuantumPhysique/trale/blob/main/docs/privacy_policy.html';
+
 /// 24 hours expressed in milliseconds.
 const int dayInMs = 24 * 3600 * 1000;
 

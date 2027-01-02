@@ -725,6 +725,14 @@
     "@aboutSubtitle": {
         "description": "About settings subtitle"
     },
+    "privacyPolicy": "Privacy policy",
+    "@privacyPolicy": {
+        "description": "Title of the banner that opens the privacy policy"
+    },
+    "privacyPolicySubtitle": "Read how trale handles your data",
+    "@privacyPolicySubtitle": {
+        "description": "Subtitle of the banner that opens the privacy policy"
+    },
     "interpolationExplanation": "Interpolation uses state-of-the-art Gaussian filtering to smooth your weight curve and create a clearer trend. Higher strength levels reduce daily fluctuations but may hide short-term changes. Choose '{noneInterpol}' to see your raw measurements, though extrapolation will still use soft smoothing.",
     "@interpolationExplanation": {
         "description": "Explanation text for interpolation settings",
