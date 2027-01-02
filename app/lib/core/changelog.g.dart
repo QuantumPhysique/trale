@@ -10,6 +10,11 @@ part of 'changelog.dart';
 const Changelog changelog = Changelog(<ChangelogEntry>[
   ChangelogEntry(
     version: 'Unreleased',
+    sections: <ChangelogSection, List<String>>{
+      ChangelogSection.bugfix: <String>[
+        'Fixed switching from F-Droid to Google Play or Accrescent',
+      ],
+    },
   ),
   ChangelogEntry(
     version: '2.0.0',
